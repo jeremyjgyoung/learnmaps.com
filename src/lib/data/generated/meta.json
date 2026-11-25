@@ -1,0 +1,1366 @@
+{
+	"width": 1000,
+	"height": 442,
+	"views": {
+		"world": [0, 0, 1000, 442],
+		"africa": [444.4, 135.4, 202.8, 238.7],
+		"asia": [558.5, 79, 358.1, 214.4],
+		"europe": [434.4, 33.5, 223.1, 114.8],
+		"north-america": [28.3, 5.3, 445.1, 236.6],
+		"south-america": [272.2, 216.2, 148.2, 220.9],
+		"oceania": [770.8, 258, 229.2, 154.4]
+	},
+	"points": {
+		"fiji": { "x": 987.1, "y": 315.4, "a": 14.5, "lat": -17.8, "lon": 178, "nb": [] },
+		"tanzania": {
+			"x": 596.3,
+			"y": 278.1,
+			"a": 680.1,
+			"lat": -6.3,
+			"lon": 34.7,
+			"nb": ["burundi", "dr-congo", "kenya", "malawi", "mozambique", "rwanda", "uganda", "zambia"]
+		},
+		"western-sahara": {
+			"x": 467.2,
+			"y": 179.8,
+			"a": 75.1,
+			"lat": 24.3,
+			"lon": -12.2,
+			"nb": ["algeria", "mauritania", "morocco"]
+		},
+		"canada": {
+			"x": 267.9,
+			"y": 75.9,
+			"a": 11045.2,
+			"lat": 58.4,
+			"lon": -97.9,
+			"nb": ["united-states"]
+		},
+		"united-states": {
+			"x": 246.2,
+			"y": 131.2,
+			"a": 8661.5,
+			"lat": 39.9,
+			"lon": -98.7,
+			"nb": ["canada", "mexico"]
+		},
+		"kazakhstan": {
+			"x": 665.4,
+			"y": 103.3,
+			"a": 2544.2,
+			"lat": 48.4,
+			"lon": 67.2,
+			"nb": ["china", "kyrgyzstan", "russia", "turkmenistan", "uzbekistan"]
+		},
+		"uzbekistan": {
+			"x": 660.8,
+			"y": 123.5,
+			"a": 406.2,
+			"lat": 41.8,
+			"lon": 63.4,
+			"nb": ["afghanistan", "kazakhstan", "kyrgyzstan", "tajikistan", "turkmenistan"]
+		},
+		"papua-new-guinea": {
+			"x": 900,
+			"y": 279.4,
+			"a": 339.3,
+			"lat": -6.6,
+			"lon": 144.3,
+			"nb": ["indonesia"]
+		},
+		"indonesia": {
+			"x": 816.7,
+			"y": 258.8,
+			"a": 1321.1,
+			"lat": -0.3,
+			"lon": 114,
+			"nb": ["malaysia", "papua-new-guinea", "timor-leste"]
+		},
+		"argentina": {
+			"x": 330.6,
+			"y": 370.6,
+			"a": 2330.4,
+			"lat": -34.6,
+			"lon": -64.7,
+			"nb": ["bolivia", "brazil", "chile", "paraguay", "uruguay"]
+		},
+		"chile": {
+			"x": 315.5,
+			"y": 376.3,
+			"a": 701.5,
+			"lat": -35.9,
+			"lon": -71.2,
+			"nb": ["argentina", "bolivia", "peru"]
+		},
+		"dr-congo": {
+			"x": 565.4,
+			"y": 267.2,
+			"a": 1690.2,
+			"lat": -2.8,
+			"lon": 23.6,
+			"nb": [
+				"angola",
+				"burundi",
+				"central-african-republic",
+				"republic-of-the-congo",
+				"rwanda",
+				"south-sudan",
+				"tanzania",
+				"uganda",
+				"zambia"
+			]
+		},
+		"somalia": {
+			"x": 626.8,
+			"y": 242.8,
+			"a": 352.8,
+			"lat": 4.7,
+			"lon": 45.7,
+			"nb": ["ethiopia", "kenya", "somaliland"]
+		},
+		"kenya": {
+			"x": 604.9,
+			"y": 256.1,
+			"a": 428.6,
+			"lat": 0.6,
+			"lon": 37.8,
+			"nb": ["ethiopia", "somalia", "south-sudan", "tanzania", "uganda"]
+		},
+		"sudan": {
+			"x": 581.9,
+			"y": 206.6,
+			"a": 1383.9,
+			"lat": 16,
+			"lon": 29.8,
+			"nb": [
+				"central-african-republic",
+				"chad",
+				"egypt",
+				"eritrea",
+				"ethiopia",
+				"libya",
+				"south-sudan"
+			]
+		},
+		"chad": {
+			"x": 551,
+			"y": 208.8,
+			"a": 948.4,
+			"lat": 15.3,
+			"lon": 18.6,
+			"nb": ["cameroon", "central-african-republic", "libya", "niger", "sudan"]
+		},
+		"haiti": {
+			"x": 301.5,
+			"y": 197.2,
+			"a": 21.6,
+			"lat": 18.9,
+			"lon": -72.7,
+			"nb": ["dominican-republic"]
+		},
+		"dominican-republic": {
+			"x": 307.5,
+			"y": 197.2,
+			"a": 36.4,
+			"lat": 18.9,
+			"lon": -70.5,
+			"nb": ["haiti"]
+		},
+		"russia": {
+			"x": 716.1,
+			"y": 64.6,
+			"a": 18915.6,
+			"lat": 65.9,
+			"lon": 95.7,
+			"nb": [
+				"azerbaijan",
+				"belarus",
+				"china",
+				"estonia",
+				"finland",
+				"georgia",
+				"kazakhstan",
+				"latvia",
+				"lithuania",
+				"mongolia",
+				"north-korea",
+				"norway",
+				"poland",
+				"ukraine"
+			]
+		},
+		"bahamas": { "x": 289.7, "y": 179.1, "a": 12.2, "lat": 24.5, "lon": -77.9, "nb": [] },
+		"falkland-islands": { "x": 356.9, "y": 424, "a": 15.8, "lat": -51.7, "lon": -59.4, "nb": [] },
+		"norway": {
+			"x": 529.9,
+			"y": 54.9,
+			"a": 511,
+			"lat": 64.1,
+			"lon": 12.4,
+			"nb": ["finland", "russia", "sweden"]
+		},
+		"greenland": { "x": 416.5, "y": 28.9, "a": 3375.2, "lat": 73.2, "lon": -42, "nb": [] },
+		"french-southern-lands": {
+			"x": 669.9,
+			"y": 416.5,
+			"a": 10.9,
+			"lat": -49.3,
+			"lon": 69.5,
+			"nb": []
+		},
+		"timor-leste": {
+			"x": 848.7,
+			"y": 286.2,
+			"a": 10.8,
+			"lat": -8.8,
+			"lon": 126,
+			"nb": ["indonesia"]
+		},
+		"south-africa": {
+			"x": 566.9,
+			"y": 351.3,
+			"a": 972.5,
+			"lat": -28.9,
+			"lon": 25.2,
+			"nb": ["botswana", "eswatini", "lesotho", "mozambique", "namibia", "zimbabwe"]
+		},
+		"lesotho": {
+			"x": 575,
+			"y": 353.5,
+			"a": 22.1,
+			"lat": -29.6,
+			"lon": 28.2,
+			"nb": ["south-africa"]
+		},
+		"mexico": {
+			"x": 223.3,
+			"y": 181.1,
+			"a": 1529.3,
+			"lat": 23.9,
+			"lon": -102.2,
+			"nb": ["belize", "guatemala", "united-states"]
+		},
+		"uruguay": {
+			"x": 352.4,
+			"y": 363.7,
+			"a": 145.1,
+			"lat": -32.8,
+			"lon": -56,
+			"nb": ["argentina", "brazil"]
+		},
+		"brazil": {
+			"x": 353.8,
+			"y": 292.6,
+			"a": 6298.4,
+			"lat": -10.7,
+			"lon": -53.2,
+			"nb": [
+				"argentina",
+				"bolivia",
+				"colombia",
+				"france",
+				"guyana",
+				"paraguay",
+				"peru",
+				"suriname",
+				"uruguay",
+				"venezuela"
+			]
+		},
+		"bolivia": {
+			"x": 322.8,
+			"y": 311.8,
+			"a": 813.8,
+			"lat": -16.7,
+			"lon": -64.7,
+			"nb": ["argentina", "brazil", "chile", "paraguay", "peru"]
+		},
+		"peru": {
+			"x": 294.3,
+			"y": 287.5,
+			"a": 961.2,
+			"lat": -9.1,
+			"lon": -74.4,
+			"nb": ["bolivia", "brazil", "chile", "colombia", "ecuador"]
+		},
+		"colombia": {
+			"x": 297.3,
+			"y": 245.4,
+			"a": 838,
+			"lat": 3.9,
+			"lon": -73.1,
+			"nb": ["brazil", "ecuador", "panama", "peru", "venezuela"]
+		},
+		"panama": {
+			"x": 278.2,
+			"y": 230.6,
+			"a": 55.1,
+			"lat": 8.5,
+			"lon": -80.1,
+			"nb": ["colombia", "costa-rica"]
+		},
+		"costa-rica": {
+			"x": 267.3,
+			"y": 226,
+			"a": 39.5,
+			"lat": 10,
+			"lon": -84.2,
+			"nb": ["nicaragua", "panama"]
+		},
+		"nicaragua": {
+			"x": 265.6,
+			"y": 216.7,
+			"a": 95.8,
+			"lat": 12.8,
+			"lon": -85,
+			"nb": ["costa-rica", "honduras"]
+		},
+		"honduras": {
+			"x": 261.9,
+			"y": 210.3,
+			"a": 84.7,
+			"lat": 14.8,
+			"lon": -86.6,
+			"nb": ["el-salvador", "guatemala", "nicaragua"]
+		},
+		"el-salvador": {
+			"x": 255.3,
+			"y": 213.9,
+			"a": 15.5,
+			"lat": 13.7,
+			"lon": -88.9,
+			"nb": ["guatemala", "honduras"]
+		},
+		"guatemala": {
+			"x": 251.9,
+			"y": 207.5,
+			"a": 81.7,
+			"lat": 15.7,
+			"lon": -90.4,
+			"nb": ["belize", "el-salvador", "honduras", "mexico"]
+		},
+		"belize": {
+			"x": 257,
+			"y": 202.7,
+			"a": 16.5,
+			"lat": 17.2,
+			"lon": -88.7,
+			"nb": ["guatemala", "mexico"]
+		},
+		"venezuela": {
+			"x": 316.7,
+			"y": 235,
+			"a": 663.2,
+			"lat": 7.2,
+			"lon": -66.2,
+			"nb": ["brazil", "colombia", "guyana"]
+		},
+		"guyana": {
+			"x": 336.4,
+			"y": 242.6,
+			"a": 152.6,
+			"lat": 4.8,
+			"lon": -59,
+			"nb": ["brazil", "suriname", "venezuela"]
+		},
+		"suriname": {
+			"x": 344.8,
+			"y": 244.8,
+			"a": 104.9,
+			"lat": 4.1,
+			"lon": -55.9,
+			"nb": ["brazil", "france", "guyana"]
+		},
+		"france": {
+			"x": 505.8,
+			"y": 108.1,
+			"a": 575.7,
+			"lat": 46.6,
+			"lon": 2.3,
+			"nb": [
+				"belgium",
+				"brazil",
+				"germany",
+				"italy",
+				"luxembourg",
+				"spain",
+				"suriname",
+				"switzerland"
+			]
+		},
+		"ecuador": {
+			"x": 282.3,
+			"y": 262.7,
+			"a": 181.9,
+			"lat": -1.5,
+			"lon": -78.4,
+			"nb": ["colombia", "peru"]
+		},
+		"puerto-rico": { "x": 318.2, "y": 199.3, "a": 7, "lat": 18.2, "lon": -66.5, "nb": [] },
+		"jamaica": { "x": 288.5, "y": 199.7, "a": 9.4, "lat": 18.1, "lon": -77.3, "nb": [] },
+		"cuba": { "x": 285.5, "y": 188.4, "a": 88, "lat": 21.6, "lon": -78.9, "nb": [] },
+		"zimbabwe": {
+			"x": 581.4,
+			"y": 318.9,
+			"a": 284.6,
+			"lat": -18.9,
+			"lon": 29.8,
+			"nb": ["botswana", "mozambique", "south-africa", "zambia"]
+		},
+		"botswana": {
+			"x": 564.5,
+			"y": 329.2,
+			"a": 454.7,
+			"lat": -22.1,
+			"lon": 23.8,
+			"nb": ["namibia", "south-africa", "zambia", "zimbabwe"]
+		},
+		"namibia": {
+			"x": 546.5,
+			"y": 329.1,
+			"a": 634,
+			"lat": -22,
+			"lon": 17.1,
+			"nb": ["angola", "botswana", "south-africa", "zambia"]
+		},
+		"senegal": {
+			"x": 460.1,
+			"y": 211.9,
+			"a": 144.4,
+			"lat": 14.4,
+			"lon": -14.5,
+			"nb": ["gambia", "guinea", "guinea-bissau", "mali", "mauritania"]
+		},
+		"mali": {
+			"x": 490.3,
+			"y": 202.5,
+			"a": 928.1,
+			"lat": 17.2,
+			"lon": -3.6,
+			"nb": ["algeria", "burkina-faso", "cote-d-ivoire", "guinea", "mauritania", "niger", "senegal"]
+		},
+		"mauritania": {
+			"x": 471.9,
+			"y": 193,
+			"a": 801.8,
+			"lat": 20.2,
+			"lon": -10.3,
+			"nb": ["algeria", "mali", "senegal", "western-sahara"]
+		},
+		"benin": {
+			"x": 506.5,
+			"y": 227,
+			"a": 85.8,
+			"lat": 9.6,
+			"lon": 2.3,
+			"nb": ["burkina-faso", "niger", "nigeria", "togo"]
+		},
+		"niger": {
+			"x": 525.5,
+			"y": 202.2,
+			"a": 888.2,
+			"lat": 17.3,
+			"lon": 9.3,
+			"nb": ["algeria", "benin", "burkina-faso", "cameroon", "chad", "libya", "mali", "nigeria"]
+		},
+		"nigeria": {
+			"x": 522.1,
+			"y": 227.3,
+			"a": 663.7,
+			"lat": 9.5,
+			"lon": 8,
+			"nb": ["benin", "cameroon", "niger"]
+		},
+		"cameroon": {
+			"x": 535,
+			"y": 239.8,
+			"a": 335.3,
+			"lat": 5.7,
+			"lon": 12.6,
+			"nb": [
+				"central-african-republic",
+				"chad",
+				"equatorial-guinea",
+				"gabon",
+				"niger",
+				"nigeria",
+				"republic-of-the-congo"
+			]
+		},
+		"togo": {
+			"x": 502.8,
+			"y": 230.9,
+			"a": 44.6,
+			"lat": 8.4,
+			"lon": 1,
+			"nb": ["benin", "burkina-faso", "ghana"]
+		},
+		"ghana": {
+			"x": 496.6,
+			"y": 232.5,
+			"a": 177.9,
+			"lat": 7.9,
+			"lon": -1.2,
+			"nb": ["burkina-faso", "cote-d-ivoire", "togo"]
+		},
+		"cote-d-ivoire": {
+			"x": 484.5,
+			"y": 233.7,
+			"a": 240.9,
+			"lat": 7.6,
+			"lon": -5.6,
+			"nb": ["burkina-faso", "ghana", "guinea", "liberia", "mali"]
+		},
+		"guinea": {
+			"x": 469.4,
+			"y": 224.4,
+			"a": 176,
+			"lat": 10.5,
+			"lon": -11.1,
+			"nb": ["cote-d-ivoire", "guinea-bissau", "liberia", "mali", "senegal", "sierra-leone"]
+		},
+		"guinea-bissau": {
+			"x": 458.3,
+			"y": 219.4,
+			"a": 26.7,
+			"lat": 12,
+			"lon": -15.1,
+			"nb": ["guinea", "senegal"]
+		},
+		"liberia": {
+			"x": 473.9,
+			"y": 237.4,
+			"a": 71.6,
+			"lat": 6.4,
+			"lon": -9.4,
+			"nb": ["cote-d-ivoire", "guinea", "sierra-leone"]
+		},
+		"sierra-leone": {
+			"x": 467.3,
+			"y": 230.6,
+			"a": 55.6,
+			"lat": 8.5,
+			"lon": -11.8,
+			"nb": ["guinea", "liberia"]
+		},
+		"burkina-faso": {
+			"x": 495.1,
+			"y": 218.4,
+			"a": 200.5,
+			"lat": 12.3,
+			"lon": -1.8,
+			"nb": ["benin", "cote-d-ivoire", "ghana", "mali", "niger", "togo"]
+		},
+		"central-african-republic": {
+			"x": 556.5,
+			"y": 237,
+			"a": 453.3,
+			"lat": 6.5,
+			"lon": 20.4,
+			"nb": ["cameroon", "chad", "dr-congo", "republic-of-the-congo", "south-sudan", "sudan"]
+		},
+		"republic-of-the-congo": {
+			"x": 542,
+			"y": 260.7,
+			"a": 246.5,
+			"lat": -0.8,
+			"lon": 15.1,
+			"nb": ["angola", "cameroon", "central-african-republic", "dr-congo", "gabon"]
+		},
+		"gabon": {
+			"x": 532.5,
+			"y": 260.1,
+			"a": 195.5,
+			"lat": -0.6,
+			"lon": 11.7,
+			"nb": ["cameroon", "equatorial-guinea", "republic-of-the-congo"]
+		},
+		"equatorial-guinea": {
+			"x": 528.8,
+			"y": 252.7,
+			"a": 19.7,
+			"lat": 1.6,
+			"lon": 10.4,
+			"nb": ["cameroon", "gabon"]
+		},
+		"zambia": {
+			"x": 576.4,
+			"y": 301.1,
+			"a": 557.1,
+			"lat": -13.4,
+			"lon": 27.8,
+			"nb": [
+				"angola",
+				"botswana",
+				"dr-congo",
+				"malawi",
+				"mozambique",
+				"namibia",
+				"tanzania",
+				"zimbabwe"
+			]
+		},
+		"malawi": {
+			"x": 594.2,
+			"y": 300.4,
+			"a": 82.3,
+			"lat": -13.2,
+			"lon": 34.2,
+			"nb": ["mozambique", "tanzania", "zambia"]
+		},
+		"mozambique": {
+			"x": 597.2,
+			"y": 313.4,
+			"a": 609.9,
+			"lat": -17.2,
+			"lon": 35.5,
+			"nb": ["eswatini", "malawi", "south-africa", "tanzania", "zambia", "zimbabwe"]
+		},
+		"eswatini": {
+			"x": 584.3,
+			"y": 343.4,
+			"a": 14.2,
+			"lat": -26.5,
+			"lon": 31.4,
+			"nb": ["mozambique", "south-africa"]
+		},
+		"angola": {
+			"x": 548.3,
+			"y": 297.5,
+			"a": 919.7,
+			"lat": -12.3,
+			"lon": 17.5,
+			"nb": ["dr-congo", "namibia", "republic-of-the-congo", "zambia"]
+		},
+		"burundi": {
+			"x": 583.1,
+			"y": 268.9,
+			"a": 19,
+			"lat": -3.4,
+			"lon": 29.9,
+			"nb": ["dr-congo", "rwanda", "tanzania"]
+		},
+		"israel": {
+			"x": 592.6,
+			"y": 156.5,
+			"a": 18.7,
+			"lat": 31.5,
+			"lon": 35,
+			"nb": ["egypt", "jordan", "lebanon", "palestine", "syria"]
+		},
+		"lebanon": {
+			"x": 594.2,
+			"y": 148.6,
+			"a": 8.3,
+			"lat": 33.9,
+			"lon": 35.9,
+			"nb": ["israel", "syria"]
+		},
+		"madagascar": { "x": 627.4, "y": 320.3, "a": 446.8, "lat": -19.3, "lon": 46.7, "nb": [] },
+		"palestine": {
+			"x": 593.2,
+			"y": 155,
+			"a": 4.1,
+			"lat": 31.9,
+			"lon": 35.3,
+			"nb": ["israel", "jordan"]
+		},
+		"gambia": { "x": 457.5, "y": 214.7, "a": 10.4, "lat": 13.5, "lon": -15.4, "nb": ["senegal"] },
+		"tunisia": {
+			"x": 525,
+			"y": 147.8,
+			"a": 129.5,
+			"lat": 34.1,
+			"lon": 9.5,
+			"nb": ["algeria", "libya"]
+		},
+		"algeria": {
+			"x": 506.9,
+			"y": 167.3,
+			"a": 1844.8,
+			"lat": 28.1,
+			"lon": 2.6,
+			"nb": ["libya", "mali", "mauritania", "morocco", "niger", "tunisia", "western-sahara"]
+		},
+		"jordan": {
+			"x": 597.4,
+			"y": 157.3,
+			"a": 72.4,
+			"lat": 31.2,
+			"lon": 36.8,
+			"nb": ["iraq", "israel", "palestine", "saudi-arabia", "syria"]
+		},
+		"united-arab-emirates": {
+			"x": 646.5,
+			"y": 181.1,
+			"a": 62,
+			"lat": 23.9,
+			"lon": 54.2,
+			"nb": ["oman", "saudi-arabia"]
+		},
+		"qatar": { "x": 637.9, "y": 176.4, "a": 8.9, "lat": 25.3, "lon": 51.2, "nb": ["saudi-arabia"] },
+		"kuwait": {
+			"x": 626.8,
+			"y": 163.5,
+			"a": 13.3,
+			"lat": 29.3,
+			"lon": 47.6,
+			"nb": ["iraq", "saudi-arabia"]
+		},
+		"iraq": {
+			"x": 615.2,
+			"y": 151.5,
+			"a": 359.4,
+			"lat": 33,
+			"lon": 43.8,
+			"nb": ["iran", "jordan", "kuwait", "saudi-arabia", "syria", "turkey"]
+		},
+		"oman": {
+			"x": 652.7,
+			"y": 191.8,
+			"a": 235.7,
+			"lat": 20.6,
+			"lon": 56.1,
+			"nb": ["saudi-arabia", "united-arab-emirates", "yemen"]
+		},
+		"vanuatu": { "x": 958.6, "y": 307, "a": 5.6, "lat": -15.2, "lon": 166.9, "nb": [] },
+		"cambodia": {
+			"x": 789.1,
+			"y": 217.2,
+			"a": 134.7,
+			"lat": 12.7,
+			"lon": 104.9,
+			"nb": ["laos", "thailand", "vietnam"]
+		},
+		"thailand": {
+			"x": 777.5,
+			"y": 209.7,
+			"a": 380.2,
+			"lat": 15,
+			"lon": 101,
+			"nb": ["cambodia", "laos", "malaysia", "myanmar"]
+		},
+		"laos": {
+			"x": 783.6,
+			"y": 198.7,
+			"a": 172.9,
+			"lat": 18.4,
+			"lon": 103.8,
+			"nb": ["cambodia", "china", "myanmar", "thailand", "vietnam"]
+		},
+		"myanmar": {
+			"x": 762.4,
+			"y": 190.4,
+			"a": 519.4,
+			"lat": 20.9,
+			"lon": 96.5,
+			"nb": ["bangladesh", "china", "india", "laos", "thailand"]
+		},
+		"vietnam": {
+			"x": 791.2,
+			"y": 204.5,
+			"a": 252.2,
+			"lat": 16.6,
+			"lon": 106.3,
+			"nb": ["cambodia", "china", "laos"]
+		},
+		"north-korea": {
+			"x": 825.6,
+			"y": 128.6,
+			"a": 109.1,
+			"lat": 40.1,
+			"lon": 127.1,
+			"nb": ["china", "north-korea", "russia", "south-korea"]
+		},
+		"south-korea": {
+			"x": 832.4,
+			"y": 140.5,
+			"a": 83.5,
+			"lat": 36.4,
+			"lon": 127.8,
+			"nb": ["north-korea"]
+		},
+		"mongolia": {
+			"x": 755.2,
+			"y": 107.5,
+			"a": 1421.7,
+			"lat": 47,
+			"lon": 103,
+			"nb": ["china", "russia"]
+		},
+		"india": {
+			"x": 715.3,
+			"y": 184.4,
+			"a": 2429.5,
+			"lat": 22.8,
+			"lon": 79.5,
+			"nb": ["bangladesh", "bhutan", "china", "myanmar", "nepal", "pakistan"]
+		},
+		"bangladesh": {
+			"x": 744,
+			"y": 181.2,
+			"a": 103.6,
+			"lat": 23.8,
+			"lon": 90.3,
+			"nb": ["india", "myanmar"]
+		},
+		"bhutan": {
+			"x": 742.4,
+			"y": 169.6,
+			"a": 31.2,
+			"lat": 27.4,
+			"lon": 90.5,
+			"nb": ["china", "india"]
+		},
+		"nepal": { "x": 724.6, "y": 167, "a": 119.9, "lat": 28.2, "lon": 84, "nb": ["china", "india"] },
+		"pakistan": {
+			"x": 684.3,
+			"y": 161.5,
+			"a": 703.7,
+			"lat": 29.9,
+			"lon": 69.2,
+			"nb": ["afghanistan", "china", "india", "iran"]
+		},
+		"afghanistan": {
+			"x": 673.4,
+			"y": 148.9,
+			"a": 539.4,
+			"lat": 33.8,
+			"lon": 66,
+			"nb": ["china", "iran", "pakistan", "tajikistan", "turkmenistan", "uzbekistan"]
+		},
+		"tajikistan": {
+			"x": 683.1,
+			"y": 133.6,
+			"a": 118.4,
+			"lat": 38.6,
+			"lon": 71,
+			"nb": ["afghanistan", "china", "kyrgyzstan", "uzbekistan"]
+		},
+		"kyrgyzstan": {
+			"x": 689.9,
+			"y": 124.2,
+			"a": 172.1,
+			"lat": 41.5,
+			"lon": 74.6,
+			"nb": ["china", "kazakhstan", "tajikistan", "uzbekistan"]
+		},
+		"turkmenistan": {
+			"x": 652.5,
+			"y": 132,
+			"a": 413.9,
+			"lat": 39.1,
+			"lon": 59.3,
+			"nb": ["afghanistan", "iran", "kazakhstan", "uzbekistan"]
+		},
+		"iran": {
+			"x": 643.3,
+			"y": 153.3,
+			"a": 1325.1,
+			"lat": 32.5,
+			"lon": 54.5,
+			"nb": ["afghanistan", "armenia", "azerbaijan", "iraq", "pakistan", "turkey", "turkmenistan"]
+		},
+		"syria": {
+			"x": 600.8,
+			"y": 145.1,
+			"a": 154.4,
+			"lat": 35,
+			"lon": 38.5,
+			"nb": ["iraq", "israel", "jordan", "lebanon", "turkey"]
+		},
+		"armenia": {
+			"x": 615.2,
+			"y": 128.3,
+			"a": 24.9,
+			"lat": 40.2,
+			"lon": 45,
+			"nb": ["azerbaijan", "georgia", "iran", "turkey"]
+		},
+		"sweden": {
+			"x": 536.6,
+			"y": 59.6,
+			"a": 507.3,
+			"lat": 62.4,
+			"lon": 16.1,
+			"nb": ["finland", "norway"]
+		},
+		"belarus": {
+			"x": 566.6,
+			"y": 86.6,
+			"a": 205.9,
+			"lat": 53.5,
+			"lon": 28,
+			"nb": ["latvia", "lithuania", "poland", "russia", "ukraine"]
+		},
+		"ukraine": {
+			"x": 576.5,
+			"y": 100.1,
+			"a": 538.9,
+			"lat": 49.2,
+			"lon": 31.3,
+			"nb": ["belarus", "hungary", "moldova", "poland", "romania", "russia", "slovakia"]
+		},
+		"poland": {
+			"x": 546.4,
+			"y": 90.8,
+			"a": 301.2,
+			"lat": 52.1,
+			"lon": 19.3,
+			"nb": ["belarus", "czechia", "germany", "lithuania", "russia", "slovakia", "ukraine"]
+		},
+		"austria": {
+			"x": 534.7,
+			"y": 104.8,
+			"a": 78.9,
+			"lat": 47.6,
+			"lon": 14.1,
+			"nb": ["czechia", "germany", "hungary", "italy", "slovakia", "slovenia", "switzerland"]
+		},
+		"hungary": {
+			"x": 547.9,
+			"y": 106.1,
+			"a": 85.5,
+			"lat": 47.2,
+			"lon": 19.3,
+			"nb": ["austria", "croatia", "romania", "serbia", "slovakia", "slovenia", "ukraine"]
+		},
+		"moldova": {
+			"x": 570.3,
+			"y": 106.1,
+			"a": 29.9,
+			"lat": 47.2,
+			"lon": 28.4,
+			"nb": ["romania", "ukraine"]
+		},
+		"romania": {
+			"x": 562.1,
+			"y": 110.4,
+			"a": 217.5,
+			"lat": 45.9,
+			"lon": 25,
+			"nb": ["bulgaria", "hungary", "moldova", "serbia", "ukraine"]
+		},
+		"lithuania": {
+			"x": 556.2,
+			"y": 81.1,
+			"a": 64.2,
+			"lat": 55.3,
+			"lon": 23.9,
+			"nb": ["belarus", "latvia", "poland", "russia"]
+		},
+		"latvia": {
+			"x": 557.8,
+			"y": 76.6,
+			"a": 65.6,
+			"lat": 56.8,
+			"lon": 24.8,
+			"nb": ["belarus", "estonia", "lithuania", "russia"]
+		},
+		"estonia": {
+			"x": 559.4,
+			"y": 71.1,
+			"a": 47,
+			"lat": 58.6,
+			"lon": 25.8,
+			"nb": ["latvia", "russia"]
+		},
+		"germany": {
+			"x": 524.9,
+			"y": 94,
+			"a": 343.2,
+			"lat": 51.1,
+			"lon": 10.3,
+			"nb": [
+				"austria",
+				"belgium",
+				"czechia",
+				"denmark",
+				"france",
+				"luxembourg",
+				"netherlands",
+				"poland",
+				"switzerland"
+			]
+		},
+		"bulgaria": {
+			"x": 563.7,
+			"y": 120.2,
+			"a": 97.9,
+			"lat": 42.8,
+			"lon": 25.2,
+			"nb": ["greece", "north-macedonia", "romania", "serbia", "turkey"]
+		},
+		"greece": {
+			"x": 558,
+			"y": 131.2,
+			"a": 113.7,
+			"lat": 39.3,
+			"lon": 22.5,
+			"nb": ["albania", "bulgaria", "north-macedonia", "turkey"]
+		},
+		"turkey": {
+			"x": 591.1,
+			"y": 132.3,
+			"a": 687.5,
+			"lat": 39.1,
+			"lon": 35.4,
+			"nb": ["armenia", "bulgaria", "georgia", "greece", "iran", "iraq", "syria"]
+		},
+		"albania": {
+			"x": 551.1,
+			"y": 125.4,
+			"a": 26,
+			"lat": 41.1,
+			"lon": 20,
+			"nb": ["greece", "kosovo", "montenegro", "north-macedonia"]
+		},
+		"croatia": {
+			"x": 541.4,
+			"y": 113,
+			"a": 52.1,
+			"lat": 45,
+			"lon": 16.6,
+			"nb": ["bosnia-and-herzegovina", "hungary", "montenegro", "serbia", "slovenia"]
+		},
+		"switzerland": {
+			"x": 520.1,
+			"y": 107.4,
+			"a": 42.5,
+			"lat": 46.8,
+			"lon": 8.1,
+			"nb": ["austria", "france", "germany", "italy"]
+		},
+		"luxembourg": {
+			"x": 514.5,
+			"y": 98.1,
+			"a": 2.3,
+			"lat": 49.8,
+			"lon": 6,
+			"nb": ["belgium", "france", "germany"]
+		},
+		"belgium": {
+			"x": 511.1,
+			"y": 95.3,
+			"a": 28.8,
+			"lat": 50.7,
+			"lon": 4.6,
+			"nb": ["france", "germany", "luxembourg", "netherlands"]
+		},
+		"netherlands": {
+			"x": 513.2,
+			"y": 90.3,
+			"a": 38.9,
+			"lat": 52.3,
+			"lon": 5.5,
+			"nb": ["belgium", "germany"]
+		},
+		"portugal": { "x": 479.3, "y": 130.2, "a": 80.8, "lat": 39.6, "lon": -8.1, "nb": ["spain"] },
+		"spain": {
+			"x": 490.7,
+			"y": 128,
+			"a": 436.9,
+			"lat": 40.3,
+			"lon": -3.6,
+			"nb": ["france", "portugal"]
+		},
+		"ireland": {
+			"x": 480.9,
+			"y": 87.6,
+			"a": 57.4,
+			"lat": 53.2,
+			"lon": -8,
+			"nb": ["united-kingdom"]
+		},
+		"new-caledonia": { "x": 950.1, "y": 326.5, "a": 17.8, "lat": -21.3, "lon": 165.5, "nb": [] },
+		"solomon-islands": { "x": 940.7, "y": 283.4, "a": 18.1, "lat": -7.9, "lon": 159.1, "nb": [] },
+		"new-zealand": { "x": 928.9, "y": 399.7, "a": 244.1, "lat": -44, "lon": 170.6, "nb": [] },
+		"australia": { "x": 861, "y": 340.1, "a": 6037.1, "lat": -25.6, "lon": 134.2, "nb": [] },
+		"sri-lanka": { "x": 723.5, "y": 233.3, "a": 47.8, "lat": 7.7, "lon": 80.7, "nb": [] },
+		"china": {
+			"x": 768.8,
+			"y": 140.9,
+			"a": 7943.1,
+			"lat": 36.7,
+			"lon": 103.4,
+			"nb": [
+				"afghanistan",
+				"bhutan",
+				"india",
+				"kazakhstan",
+				"kyrgyzstan",
+				"laos",
+				"mongolia",
+				"myanmar",
+				"nepal",
+				"north-korea",
+				"pakistan",
+				"russia",
+				"tajikistan",
+				"vietnam"
+			]
+		},
+		"taiwan": { "x": 827.1, "y": 181.6, "a": 26.6, "lat": 23.7, "lon": 121, "nb": [] },
+		"italy": {
+			"x": 530.9,
+			"y": 118,
+			"a": 279.7,
+			"lat": 43.4,
+			"lon": 12.4,
+			"nb": ["austria", "france", "slovenia", "switzerland"]
+		},
+		"denmark": { "x": 521.8, "y": 78.3, "a": 43.4, "lat": 56.2, "lon": 9.3, "nb": ["germany"] },
+		"united-kingdom": {
+			"x": 493.8,
+			"y": 85.6,
+			"a": 247.5,
+			"lat": 53.8,
+			"lon": -2.6,
+			"nb": ["ireland"]
+		},
+		"iceland": { "x": 459, "y": 52.5, "a": 126.8, "lat": 65.1, "lon": -18.8, "nb": [] },
+		"azerbaijan": {
+			"x": 622,
+			"y": 128.1,
+			"a": 79.2,
+			"lat": 40.3,
+			"lon": 47.7,
+			"nb": ["armenia", "georgia", "iran", "russia"]
+		},
+		"georgia": {
+			"x": 610.3,
+			"y": 122.1,
+			"a": 61,
+			"lat": 42.2,
+			"lon": 43.5,
+			"nb": ["armenia", "azerbaijan", "russia", "turkey"]
+		},
+		"philippines": { "x": 833.7, "y": 207.4, "a": 215.6, "lat": 15.7, "lon": 121.6, "nb": [] },
+		"malaysia": {
+			"x": 818.3,
+			"y": 246.6,
+			"a": 245.7,
+			"lat": 3.5,
+			"lon": 114.7,
+			"nb": ["brunei", "indonesia", "thailand"]
+		},
+		"brunei": { "x": 818.9, "y": 243, "a": 7.8, "lat": 4.7, "lon": 114.9, "nb": ["malaysia"] },
+		"slovenia": {
+			"x": 537.2,
+			"y": 109.5,
+			"a": 17.5,
+			"lat": 46.1,
+			"lon": 14.9,
+			"nb": ["austria", "croatia", "hungary", "italy"]
+		},
+		"finland": {
+			"x": 557.5,
+			"y": 54.5,
+			"a": 396.6,
+			"lat": 64.3,
+			"lon": 26.1,
+			"nb": ["norway", "russia", "sweden"]
+		},
+		"slovakia": {
+			"x": 547.8,
+			"y": 101.3,
+			"a": 44.1,
+			"lat": 48.7,
+			"lon": 19.5,
+			"nb": ["austria", "czechia", "hungary", "poland", "ukraine"]
+		},
+		"czechia": {
+			"x": 537.4,
+			"y": 98.1,
+			"a": 76.9,
+			"lat": 49.8,
+			"lon": 15.3,
+			"nb": ["austria", "germany", "poland", "slovakia"]
+		},
+		"eritrea": {
+			"x": 606.3,
+			"y": 208.4,
+			"a": 88.9,
+			"lat": 15.4,
+			"lon": 38.7,
+			"nb": ["djibouti", "ethiopia", "sudan"]
+		},
+		"japan": { "x": 856.3, "y": 141.9, "a": 344.4, "lat": 36, "lon": 136.7, "nb": [] },
+		"paraguay": {
+			"x": 341.9,
+			"y": 332.9,
+			"a": 310,
+			"lat": -23.2,
+			"lon": -58.4,
+			"nb": ["argentina", "bolivia", "brazil"]
+		},
+		"yemen": {
+			"x": 630.5,
+			"y": 206.8,
+			"a": 340.5,
+			"lat": 15.9,
+			"lon": 47.5,
+			"nb": ["oman", "saudi-arabia"]
+		},
+		"saudi-arabia": {
+			"x": 620.3,
+			"y": 180.4,
+			"a": 1491.6,
+			"lat": 24.1,
+			"lon": 44.6,
+			"nb": ["iraq", "jordan", "kuwait", "oman", "qatar", "united-arab-emirates", "yemen"]
+		},
+		"northern-cyprus": {
+			"x": 587.7,
+			"y": 144.2,
+			"a": 3.2,
+			"lat": 35.3,
+			"lon": 33.6,
+			"nb": ["cyprus"]
+		},
+		"cyprus": {
+			"x": 586.4,
+			"y": 145.4,
+			"a": 5.2,
+			"lat": 34.9,
+			"lon": 33,
+			"nb": ["northern-cyprus"]
+		},
+		"morocco": {
+			"x": 477.4,
+			"y": 161.8,
+			"a": 476.2,
+			"lat": 29.8,
+			"lon": -8.7,
+			"nb": ["algeria", "western-sahara"]
+		},
+		"egypt": {
+			"x": 580.1,
+			"y": 172.7,
+			"a": 785.3,
+			"lat": 26.5,
+			"lon": 29.9,
+			"nb": ["israel", "libya", "sudan"]
+		},
+		"libya": {
+			"x": 548.2,
+			"y": 171.1,
+			"a": 1290.9,
+			"lat": 27,
+			"lon": 18,
+			"nb": ["algeria", "chad", "egypt", "niger", "sudan", "tunisia"]
+		},
+		"ethiopia": {
+			"x": 609.5,
+			"y": 230.2,
+			"a": 828.9,
+			"lat": 8.6,
+			"lon": 39.6,
+			"nb": ["djibouti", "eritrea", "kenya", "somalia", "somaliland", "south-sudan", "sudan"]
+		},
+		"djibouti": {
+			"x": 617.3,
+			"y": 220.2,
+			"a": 16.1,
+			"lat": 11.8,
+			"lon": 42.5,
+			"nb": ["eritrea", "ethiopia", "somaliland"]
+		},
+		"somaliland": {
+			"x": 627.8,
+			"y": 226.7,
+			"a": 122.8,
+			"lat": 9.8,
+			"lon": 46.2,
+			"nb": ["djibouti", "ethiopia", "somalia"]
+		},
+		"uganda": {
+			"x": 589.9,
+			"y": 253.9,
+			"a": 178.3,
+			"lat": 1.3,
+			"lon": 32.4,
+			"nb": ["dr-congo", "kenya", "rwanda", "south-sudan", "tanzania"]
+		},
+		"rwanda": {
+			"x": 583.1,
+			"y": 264.5,
+			"a": 16.9,
+			"lat": -2,
+			"lon": 29.9,
+			"nb": ["burundi", "dr-congo", "tanzania", "uganda"]
+		},
+		"bosnia-and-herzegovina": {
+			"x": 544.8,
+			"y": 115.7,
+			"a": 45.5,
+			"lat": 44.2,
+			"lon": 17.8,
+			"nb": ["croatia", "montenegro", "serbia"]
+		},
+		"north-macedonia": {
+			"x": 555.2,
+			"y": 123.9,
+			"a": 22,
+			"lat": 41.6,
+			"lon": 21.7,
+			"nb": ["albania", "bulgaria", "greece", "kosovo", "serbia"]
+		},
+		"serbia": {
+			"x": 552.3,
+			"y": 115.5,
+			"a": 68.7,
+			"lat": 44.2,
+			"lon": 20.8,
+			"nb": [
+				"bosnia-and-herzegovina",
+				"bulgaria",
+				"croatia",
+				"hungary",
+				"kosovo",
+				"montenegro",
+				"north-macedonia",
+				"romania"
+			]
+		},
+		"montenegro": {
+			"x": 548.8,
+			"y": 120.1,
+			"a": 11.9,
+			"lat": 42.8,
+			"lon": 19.3,
+			"nb": ["albania", "bosnia-and-herzegovina", "croatia", "kosovo", "serbia"]
+		},
+		"kosovo": {
+			"x": 552.9,
+			"y": 120.8,
+			"a": 10,
+			"lat": 42.6,
+			"lon": 20.9,
+			"nb": ["albania", "montenegro", "north-macedonia", "serbia"]
+		},
+		"trinidad-and-tobago": {
+			"x": 330.5,
+			"y": 224.5,
+			"a": 5.7,
+			"lat": 10.4,
+			"lon": -61.3,
+			"nb": []
+		},
+		"south-sudan": {
+			"x": 583.7,
+			"y": 234.6,
+			"a": 456.1,
+			"lat": 7.3,
+			"lon": 30.2,
+			"nb": ["central-african-republic", "dr-congo", "ethiopia", "kenya", "sudan", "uganda"]
+		}
+	},
+	"extras": ["falkland-islands", "french-southern-lands", "northern-cyprus", "somaliland"],
+	"extraNames": {
+		"falkland-islands": "Falkland Islands",
+		"french-southern-lands": "French Southern Lands",
+		"northern-cyprus": "Northern Cyprus",
+		"somaliland": "Somaliland"
+	}
+}

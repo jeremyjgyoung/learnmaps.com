@@ -1,0 +1,96 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
+	import CountryCard from '#lib/components/CountryCard.svelte';
+	import { COUNTRIES, COUNTRY, countriesIn, type ContinentId } from '#lib/data/countries.ts';
+	import { nameOf } from '#lib/geo.ts';
+	import { setMap } from '#lib/state/map.svelte.ts';
+	import { progress } from '#lib/state/progress.svelte.ts';
+
+	let selected = $state<string | null>(null);
+	let hovered = $state<ContinentId | null>(null);
+
+	const names = COUNTRIES.map((c) => c.name).sort();
+
+	// Outline the continent the selected country (or hovered card) belongs to.
+	const outlined = $derived(hovered ?? (selected ? COUNTRY[selected]?.continent : null) ?? null);
+
+	$effect(() => {
+		setMap({
+			view: 'world',
+			colour: 'progress',
+			selected,
+			labels: selected ? [selected] : [],
+			outline: outlined ? countriesIn(outlined).map((c) => c.id) : [],
+			clickable: true,
+			onpick: (id) => (selected = id)
+		});
+	});
+
+	function find(e: Event) {
+		const value = (e.currentTarget as HTMLInputElement).value.trim().toLowerCase();
+		const match = COUNTRIES.find((c) => c.name.toLowerCase() === value);
+		if (match) selected = match.id;
+	}
+</script>
+
+<svelte:head><title>Learn Maps — explore the world</title></svelte:head>
+
+{#if selected}
+	<CountryCard
+		id={selected}
+		onpick={(id: string) => (selected = id)}
+		onclose={() => (selected = null)}
+	/>
+	<p class="visually-hidden" role="status">{nameOf(selected)} selected</p>
+{:else}
+	<div class="stack">
+		<div class="stack-s">
+			<p class="kicker">{progress.seenTotal} of {COUNTRIES.length} countries seen</p>
+			<h1>Click any country to start learning it</h1>
+		</div>
+
+		<label class="find kicker">
+			Find
+			<input type="search" list="countries" placeholder="Type a country" oninput={find} />
+		</label>
+		<datalist id="countries">
+			{#each names as name (name)}<option value={name}></option>{/each}
+		</datalist>
+
+		<div class="grid-2">
+			<a class="btn primary" href={resolve('/learn')}>Learn</a>
+			<a class="btn primary" href={resolve('/quiz')}>Quiz</a>
+		</div>
+
+		<hr class="rule" />
+
+		<div class="stack-s">
+			<h2 class="kicker">Learn a continent</h2>
+			<ContinentPicker onhover={(c: ContinentId | null) => (hovered = c)} />
+		</div>
+	</div>
+{/if}
+
+<style>
+	.find {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	input {
+		flex: 1;
+		min-width: 0;
+		height: 44px;
+		padding: 0 14px;
+		border: var(--bw) solid var(--line);
+		border-radius: var(--r1);
+		background: var(--paper);
+		font-family: var(--font);
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+</style>

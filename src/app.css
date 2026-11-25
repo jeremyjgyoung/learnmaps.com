@@ -1,0 +1,232 @@
+/* Design tokens from the Learn Maps canvas design (#8): palette "ink", look "field".
+   To restyle the app, change the variables in :root; nothing else hard-codes a colour. */
+@import '@fontsource-variable/archivo/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+
+:root {
+	--paper: #f3ede0;
+	--card: #fbf8f0;
+	--ink: #23211c;
+	--ink-2: #645c4c;
+	--line: #b3a88d;
+	--ocean: #dee6e5;
+	--land: #efe8d7;
+	--off: #e7e0ce;
+	--stroke: #a99d82;
+	--primary: #27476e;
+	--on-primary: #fbf8f0;
+	--on-primary-2: #dce3ec;
+	--lo: #d5dce3;
+	--select: #c2593a;
+	--good: #2f6b4f;
+	--bad: #a8322a;
+
+	--font: 'Archivo Variable', system-ui, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--r1: 12px;
+	--r2: 16px;
+	--r3: 22px;
+	--bw: 1.5px;
+	--gutter: clamp(16px, 2.8vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: 15px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2.5px solid var(--primary);
+	outline-offset: 2px;
+}
+
+h1 {
+	font-size: clamp(30px, 3vw, 44px);
+	font-weight: 900;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: 17px;
+	font-weight: 900;
+}
+
+/* ---------- shared pieces ---------- */
+.kicker {
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink-2);
+}
+
+.muted {
+	color: var(--ink-2);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.stack-s {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 12px 18px;
+	border: var(--bw) solid var(--line);
+	border-radius: var(--r2);
+	background: var(--paper);
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+}
+
+.btn:hover {
+	border-color: var(--ink);
+}
+
+.btn.primary {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: var(--on-primary);
+	font-weight: 900;
+	font-size: 17px;
+}
+
+.btn.primary:hover {
+	filter: brightness(1.12);
+}
+
+.btn.small {
+	min-height: 44px;
+	padding: 8px 14px;
+	border-radius: var(--r1);
+	font-size: 14px;
+}
+
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.tile {
+	background: var(--paper);
+	border: var(--bw) solid var(--line);
+	border-radius: var(--r1);
+	padding: 14px 16px;
+}
+
+.tile dd,
+.tile strong {
+	display: block;
+	margin-top: 4px;
+	font-weight: 900;
+	font-size: 17px;
+	line-height: 1.25;
+}
+
+.grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.rule {
+	border: 0;
+	border-top: var(--bw) dashed var(--line);
+	margin: 0;
+}
+
+.bar {
+	display: block;
+	height: 6px;
+	border-radius: 3px;
+	background: var(--land);
+	border: 1px solid var(--line);
+	overflow: hidden;
+}
+
+.bar > span {
+	display: block;
+	height: 100%;
+	background: var(--primary);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

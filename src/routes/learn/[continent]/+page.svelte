@@ -1,0 +1,141 @@
+<script lang="ts">
+	import { untrack } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { continentName, countriesIn, regionsIn } from '#lib/data/countries.ts';
+	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { setMap } from '#lib/state/map.svelte.ts';
+	import { progress } from '#lib/state/progress.svelte.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+
+	const continent = $derived(data.continent);
+	const title = $derived(continentName(continent));
+	const list = $derived(countriesIn(continent));
+	const groups = $derived(regionsIn(continent));
+
+	let index = $state(0);
+	const current = $derived(list[Math.min(index, list.length - 1)]);
+	const last = $derived(index >= list.length - 1);
+
+	// Start at the country named in `?at=`, e.g. when arriving from a country card.
+	$effect(() => {
+		const at = page.url.searchParams.get('at');
+		const start = list.findIndex((c) => c.id === at);
+		untrack(() => (index = Math.max(0, start)));
+	});
+
+	$effect(() => progress.markSeen(current.id));
+
+	$effect(() => {
+		setMap({
+			view: continent,
+			scope: list.map((c) => c.id),
+			colour: 'progress',
+			selected: current.id,
+			labels: [current.id],
+			clickable: true,
+			onpick: go
+		});
+	});
+
+	function go(id: string) {
+		const i = list.findIndex((c) => c.id === id);
+		if (i >= 0) index = i;
+	}
+
+	function step(by: number) {
+		index = Math.min(Math.max(index + by, 0), list.length - 1);
+	}
+
+	function onkeydown(e: KeyboardEvent) {
+		// Leave arrow keys alone while the learner is typing or using a control.
+		if ((e.target as HTMLElement).closest('input, select, textarea')) return;
+		if (e.key === 'ArrowRight') step(1);
+		if (e.key === 'ArrowLeft') step(-1);
+	}
+</script>
+
+<svelte:head><title>Learn {title} — Learn Maps</title></svelte:head>
+<svelte:window {onkeydown} />
+
+<div class="stack">
+	<div class="stack-s">
+		<p class="kicker">Learn {title} · {index + 1} of {list.length}</p>
+		<h1 aria-live="polite">{current.name}</h1>
+		<p class="kicker">{current.region} · {coordsOf(current.id)}</p>
+	</div>
+
+	<dl class="stack-s">
+		<div class="tile">
+			<dt class="kicker">Capital</dt>
+			<dd>{current.capital}</dd>
+		</div>
+		<div class="tile">
+			<dt class="kicker">Borders</dt>
+			<dd class="borders">
+				{neighboursOf(current.id)
+					.map((id) => nameOf(id))
+					.join(', ') || 'No land borders'}
+			</dd>
+		</div>
+	</dl>
+
+	<div class="grid-2">
+		<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
+		{#if last}
+			<a class="btn primary" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me</a>
+		{:else}
+			<button class="btn primary" onclick={() => step(1)}>Next ›</button>
+		{/if}
+	</div>
+
+	<hr class="rule" />
+
+	<nav class="stack-s" aria-label="Countries in {title}">
+		<p class="kicker">{progress.seenIn(continent)} of {list.length} seen · tap to jump</p>
+		{#each groups as group (group.region)}
+			{#if groups.length > 1}<h2 class="kicker">{group.region}</h2>{/if}
+			<ul class="row">
+				{#each group.countries as c (c.id)}
+					<li>
+						<button
+							class="btn small"
+							class:seen={progress.get(c.id).seen}
+							aria-current={c.id === current.id ? 'step' : undefined}
+							onclick={() => go(c.id)}
+						>
+							{c.name}
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/each}
+	</nav>
+
+	<a class="btn" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me on {title}</a>
+</div>
+
+<style>
+	.borders {
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.btn.small:not(.seen) {
+		border-style: dashed;
+		color: var(--ink-2);
+	}
+
+	.btn.small[aria-current] {
+		background: var(--select);
+		border-color: var(--ink);
+		border-style: solid;
+		color: #fff;
+	}
+
+	h2 {
+		margin-top: 6px;
+	}
+</style>

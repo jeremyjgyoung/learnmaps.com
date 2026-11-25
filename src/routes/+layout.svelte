@@ -1,0 +1,136 @@
+<script lang="ts">
+	import '../app.css';
+	import headingFont from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import favicon from '#lib/assets/favicon.svg';
+	import MapView from '#lib/components/MapView.svelte';
+	import { progress } from '#lib/state/progress.svelte.ts';
+	import type { LayoutProps } from './$types';
+
+	let { children }: LayoutProps = $props();
+
+	const section = $derived(page.route.id?.split('/')[1] ?? '');
+
+	onMount(() => progress.load());
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+	<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
+	<meta
+		name="description"
+		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself."
+	/>
+</svelte:head>
+
+<div class="shell">
+	<header>
+		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
+		<nav aria-label="Main">
+			<a href={resolve('/')} aria-current={section === '' ? 'page' : undefined}>Explore</a>
+			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
+			<a href={resolve('/quiz')} aria-current={section === 'quiz' ? 'page' : undefined}>Quiz</a>
+		</nav>
+	</header>
+
+	<div class="frame">
+		<main class="panel">
+			{@render children()}
+		</main>
+		<!-- Outside the page content on purpose: the map survives every navigation. -->
+		<div class="mapcol">
+			<MapView />
+		</div>
+	</div>
+</div>
+
+<style>
+	.shell {
+		min-height: 100vh;
+		padding: 20px var(--gutter) 40px;
+	}
+
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 24px;
+		padding-bottom: 20px;
+	}
+
+	.wordmark {
+		font-weight: 900;
+		font-size: 22px;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+
+	.wordmark span {
+		color: var(--primary);
+	}
+
+	nav {
+		display: flex;
+		gap: 4px;
+	}
+
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 16px;
+		border: var(--bw) solid transparent;
+		border-radius: var(--r1);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		border-color: var(--line);
+	}
+
+	nav a[aria-current='page'] {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+
+	.frame {
+		display: grid;
+		grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+		gap: 32px;
+		align-items: start;
+	}
+
+	.panel {
+		min-width: 0;
+		background: var(--card);
+		border: var(--bw) solid var(--line);
+		border-radius: var(--r3);
+		padding: clamp(18px, 2vw, 28px);
+	}
+
+	.mapcol {
+		position: sticky;
+		top: 20px;
+		min-width: 0;
+	}
+
+	@media (max-width: 900px) {
+		.frame {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+		}
+
+		/* On a phone the map goes first and stays in view while the panel scrolls. */
+		.mapcol {
+			order: -1;
+			top: 0;
+			z-index: 2;
+			padding: 8px 0;
+			background: var(--paper);
+		}
+	}
+</style>

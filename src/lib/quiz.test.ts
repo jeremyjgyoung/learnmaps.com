@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest';
+import { CONTINENTS, COUNTRIES, COUNTRY, countriesIn } from './data/countries';
+import meta from './data/generated/meta.json';
+import {
+	advance,
+	answer,
+	buildRound,
+	isFinished,
+	mulberry32,
+	REVEAL_AFTER,
+	shuffle,
+	startRound,
+	summarize,
+	type RoundOptions
+} from './quiz';
+
+const points = meta.points as Record<string, { nb: string[] }>;
+const base = (over: Partial<RoundOptions> = {}): RoundOptions => ({
+	pool: countriesIn('south-america').map((c) => c.id),
+	type: 'find',
+	length: 10,
+	rng: mulberry32(7),
+	all: COUNTRIES.map((c) => c.id),
+	neighbours: (id) => points[id].nb,
+	group: (id) => COUNTRY[id].continent,
+	...over
+});
+
+describe('shuffle', () => {
+	it('keeps every item and is repeatable for a seed', () => {
+		const items = [1, 2, 3, 4, 5, 6];
+		const a = shuffle(items, mulberry32(1));
+		expect(a.slice().sort()).toEqual(items);
+		expect(shuffle(items, mulberry32(1))).toEqual(a);
+		expect(items).toEqual([1, 2, 3, 4, 5, 6]);
+	});
+});
+
+describe('buildRound', () => {
+	it('asks about distinct countries from the pool, capped at its size', () => {
+		const round = buildRound(base({ length: 50 }));
+		const targets = round.map((q) => q.target);
+		expect(targets).toHaveLength(12);
+		expect(new Set(targets).size).toBe(12);
+		expect(targets.every((id) => COUNTRY[id].continent === 'south-america')).toBe(true);
+	});
+
+	it('gives name questions four distinct options including the answer', () => {
+		for (const { id } of CONTINENTS) {
+			const pool = countriesIn(id).map((c) => c.id);
+			for (const q of buildRound(base({ pool, type: 'name', length: 100 }))) {
+				expect(q.kind).toBe('name');
+				expect(new Set(q.options).size).toBe(4);
+				expect(q.options).toContain(q.target);
+			}
+		}
+	});
+
+	it('prefers neighbours as wrong options', () => {
+		const [q] = buildRound(base({ pool: ['brazil'], type: 'name' }));
+		const wrong = q.options.filter((id) => id !== 'brazil');
+		expect(wrong.every((id) => points.brazil.nb.includes(id))).toBe(true);
+	});
+
+	it('alternates both kinds in a mixed round', () => {
+		const kinds = buildRound(base({ type: 'mix', length: 6 })).map((q) => q.kind);
+		expect(kinds.filter((k) => k === 'find')).toHaveLength(3);
+		expect(kinds.filter((k) => k === 'name')).toHaveLength(3);
+		expect(kinds[0]).not.toBe(kinds[1]);
+	});
+});
+
+describe('answering', () => {
+	const round = buildRound(base({ pool: ['peru', 'chile'], length: 2 }));
+	const other = (target: string) => (target === 'peru' ? 'chile' : 'peru');
+
+	it('scores a first-try answer and moves on', () => {
+		let state = startRound();
+		const first = answer(round[0], state, round[0].target);
+		expect(first.correct).toBe(true);
+		state = advance(first.state);
+		expect(state.index).toBe(1);
+		expect(isFinished(round, state)).toBe(false);
+		state = answer(round[1], state, round[1].target).state;
+		expect(isFinished(round, state)).toBe(true);
+		expect(summarize(round, state)).toMatchObject({ total: 2, firstTry: 2, accuracy: 1 });
+	});
+
+	it('records wrong picks, flags neighbours and reveals after repeated misses', () => {
+		const q = { kind: 'find' as const, target: 'peru', options: [] };
+		let step = answer(q, startRound(), 'chile', (id) => points[id].nb);
+		expect(step).toMatchObject({ correct: false, neighbour: true, reveal: false });
+		step = answer(q, step.state, 'japan', (id) => points[id].nb);
+		expect(step.neighbour).toBe(false);
+		expect(step.state.wrong).toHaveLength(REVEAL_AFTER);
+		expect(step.reveal).toBe(true);
+		const done = answer(q, step.state, 'peru');
+		expect(done.correct).toBe(true);
+		expect(summarize([q], done.state).missed).toEqual([
+			{ target: 'peru', kind: 'find', wrong: ['chile', 'japan'] }
+		]);
+	});
+
+	it('ignores a repeated wrong pick and anything after the answer', () => {
+		const q = round[0];
+		const miss = answer(q, startRound(), other(q.target));
+		expect(answer(q, miss.state, other(q.target)).state).toBe(miss.state);
+		const done = answer(q, miss.state, q.target);
+		expect(answer(q, done.state, other(q.target)).state).toBe(done.state);
+		expect(advance(miss.state)).toBe(miss.state);
+	});
+});
