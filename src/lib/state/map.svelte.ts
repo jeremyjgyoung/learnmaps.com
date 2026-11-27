@@ -14,6 +14,8 @@ export type MapState = {
 	wrong: string | null;
 	/** Country whose outline pulses (the "here it is" hint). */
 	pulse: string | null;
+	/** Country the page is about. If it is a speck in `view`, the map moves in closer to it. */
+	focus: string | null;
 	/** Countries drawn with a darker outline. */
 	outline: readonly string[];
 	/** Countries whose name is written on the map. */
@@ -32,6 +34,7 @@ const defaults: MapState = {
 	correct: null,
 	wrong: null,
 	pulse: null,
+	focus: null,
 	outline: [],
 	labels: [],
 	names: true,

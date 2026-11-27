@@ -22,6 +22,31 @@ describe('country data', () => {
 		expect(Object.keys(shapes)).toHaveLength(COUNTRIES.length + meta.extras.length);
 	});
 
+	it('lists every UN member state, both observer states, Taiwan and Kosovo', () => {
+		const observers = ['vatican-city', 'palestine'];
+		const partlyRecognised = ['taiwan', 'kosovo'];
+		const territories = ['greenland', 'puerto-rico', 'western-sahara', 'new-caledonia'];
+		const others = [...observers, ...partlyRecognised, ...territories];
+		for (const id of others) expect(COUNTRY, id).toHaveProperty(id);
+		expect(COUNTRIES.length - others.length).toBe(193);
+
+		// Sovereign states per continent, as the UN geoscheme groups them (see countries.ts for
+		// where transcontinental countries go), then the extra places listed above.
+		const count = (id: (typeof CONTINENTS)[number]['id']) => countriesIn(id).length;
+		expect(count('africa')).toBe(54 + 1); // + Western Sahara
+		expect(count('asia')).toBe(48 + 1); // 47 members + Palestine, + Taiwan
+		expect(count('europe')).toBe(44 + 1); // 43 members + Vatican City, + Kosovo
+		expect(count('north-america')).toBe(23 + 2); // + Greenland, Puerto Rico
+		expect(count('south-america')).toBe(12);
+		expect(count('oceania')).toBe(14 + 1); // + New Caledonia
+	});
+
+	it('puts the Pacific islands east of 180° beside the rest of Oceania', () => {
+		const points = meta.points as Record<string, { x: number }>;
+		for (const id of ['samoa', 'tonga']) expect(points[id].x, id).toBeGreaterThan(points.fiji.x);
+		expect(points.kiribati.x).toBeGreaterThan(points.nauru.x);
+	});
+
 	it('has enough countries per continent for four answer choices', () => {
 		for (const { id } of CONTINENTS) expect(countriesIn(id).length).toBeGreaterThanOrEqual(4);
 	});

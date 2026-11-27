@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion, Tween } from 'svelte/motion';
-	import { COUNTRY } from '#lib/data/countries.ts';
+	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
 	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
 	import { map } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -15,6 +15,8 @@
 	const TINY_AREA = 120; // countries smaller than this get a snap-to click target
 	const TINY_RADIUS = 12;
 	const MARKER_AREA = 10; // countries this small are near-invisible, so they get a ring
+	const CLOSE_UP_NEIGHBOURS = 4; // a close-up shows the country and this many nearest others
+	const CLOSE_UP_MIN = 18; // smallest close-up, in map units from the centre to the edge
 	const OCEAN_RADIUS = 16;
 	const DRAG_THRESHOLD = 4;
 
@@ -42,6 +44,21 @@
 		return [x - w * by, y - h * by, w * (1 + 2 * by), h * (1 + 2 * by)];
 	}
 
+	// Where the map goes for a country that is a speck in `home`: in close enough to tell
+	// it from its nearest few neighbours. Null when the country is easy to see as it is.
+	function closeUp(id: string | null, home: Box): Box | null {
+		const at = id ? POINTS[id] : undefined;
+		if (!at) return null;
+		const homeUnit = Math.max(home[2] / (boxWidth || 1), home[3] / (boxHeight || 1));
+		if (at.a / (homeUnit * homeUnit) >= MARKER_AREA) return null;
+		const distances = COUNTRIES.filter((c) => c.id !== id)
+			.map((c) => Math.hypot(POINTS[c.id].x - at.x, POINTS[c.id].y - at.y))
+			.sort((a, b) => a - b);
+		const reach = Math.max(distances[CLOSE_UP_NEIGHBOURS - 1] * 1.3, CLOSE_UP_MIN);
+		if (reach * 2 >= Math.min(home[2], home[3])) return null;
+		return [at.x - reach, at.y - reach, reach * 2, reach * 2];
+	}
+
 	const box = new Tween<Box>(WORLD, { easing: cubicOut });
 
 	$effect(() => {
@@ -53,7 +70,7 @@
 		const home = map.view === 'world' ? WORLD : padded(VIEWS[map.view] ?? WORLD);
 		const still = instant || prefersReducedMotion.current;
 		instant = false;
-		void box.set(user ?? home, { duration: still ? 0 : 450 });
+		void box.set(user ?? closeUp(map.focus, home) ?? home, { duration: still ? 0 : 450 });
 	});
 
 	// Map units per screen pixel at the current zoom ("meet" scaling).
@@ -66,11 +83,12 @@
 		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter((id) => id !== null))
 	]);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
-	const tiny = $derived(
-		map.clickable
-			? ids.filter((id) => isLive(id) && POINTS[id].a / (unit * unit) < MARKER_AREA)
-			: []
-	);
+	const tiny = $derived(map.clickable ? ids.filter((id) => isLive(id) && isSpeck(id)) : []);
+
+	// Too small on screen at the current zoom for its own outline or colour to show.
+	function isSpeck(id: string): boolean {
+		return POINTS[id].a / (unit * unit) < MARKER_AREA;
+	}
 
 	function isLive(id: string): boolean {
 		return map.clickable && (!inPlay || inPlay.has(id));
@@ -231,6 +249,24 @@
 					{#each tiny as id (id)}
 						<circle class="tiny" cx={POINTS[id].x} cy={POINTS[id].y} r={7 * unit} />
 					{/each}
+					<!-- A speck's own outline and colour cannot be seen, so a dot stands in for it. -->
+					{#each map.outline as id (id)}
+						{#if isSpeck(id)}
+							<circle class="outline" cx={POINTS[id].x} cy={POINTS[id].y} r={4 * unit} />
+						{/if}
+					{/each}
+					{#each strong as id (id)}
+						{#if isSpeck(id)}
+							<circle
+								class="dot"
+								class:pulse={id === map.pulse}
+								cx={POINTS[id].x}
+								cy={POINTS[id].y}
+								r={5 * unit}
+								style:fill={fill(id)}
+							/>
+						{/if}
+					{/each}
 					{#each labels as id (id)}
 						<text
 							x={POINTS[id].x}
@@ -331,7 +367,8 @@
 
 	.outline,
 	.strong,
-	.tiny {
+	.tiny,
+	.dot {
 		fill: none;
 		stroke: var(--ink);
 		vector-effect: non-scaling-stroke;
@@ -341,7 +378,8 @@
 		stroke-width: 1px;
 	}
 
-	.strong {
+	.strong,
+	.dot {
 		stroke-width: 2px;
 	}
 

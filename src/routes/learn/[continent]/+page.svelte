@@ -34,6 +34,7 @@
 			scope: list.map((c) => c.id),
 			colour: 'progress',
 			selected: current.id,
+			focus: current.id,
 			labels: [current.id],
 			clickable: true,
 			onpick: go

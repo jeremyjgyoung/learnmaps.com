@@ -151,6 +151,7 @@
 				colour: 'plain',
 				names: false,
 				selected: round.answered ? null : question.target,
+				focus: question.target,
 				correct: round.answered ? question.target : null,
 				labels: round.answered ? [question.target] : []
 			});

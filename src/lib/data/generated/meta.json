@@ -1,14 +1,14 @@
 {
-	"width": 1000,
+	"width": 1031,
 	"height": 442,
 	"views": {
-		"world": [0, 0, 1000, 442],
-		"africa": [444.4, 135.4, 202.8, 238.7],
+		"world": [0, 0, 1031, 442],
+		"africa": [425, 135.4, 241.7, 238.7],
 		"asia": [558.5, 79, 358.1, 214.4],
 		"europe": [434.4, 33.5, 223.1, 114.8],
 		"north-america": [28.3, 5.3, 445.1, 236.6],
 		"south-america": [272.2, 216.2, 148.2, 220.9],
-		"oceania": [770.8, 258, 229.2, 154.4]
+		"oceania": [770.8, 209.8, 259.7, 202.7]
 	},
 	"points": {
 		"fiji": { "x": 987.1, "y": 315.4, "a": 14.5, "lat": -17.8, "lon": 178, "nb": [] },
@@ -378,11 +378,13 @@
 			"lat": 46.6,
 			"lon": 2.3,
 			"nb": [
+				"andorra",
 				"belgium",
 				"brazil",
 				"germany",
 				"italy",
 				"luxembourg",
+				"monaco",
 				"spain",
 				"suriname",
 				"switzerland"
@@ -915,7 +917,16 @@
 			"a": 78.9,
 			"lat": 47.6,
 			"lon": 14.1,
-			"nb": ["czechia", "germany", "hungary", "italy", "slovakia", "slovenia", "switzerland"]
+			"nb": [
+				"czechia",
+				"germany",
+				"hungary",
+				"italy",
+				"liechtenstein",
+				"slovakia",
+				"slovenia",
+				"switzerland"
+			]
 		},
 		"hungary": {
 			"x": 547.9,
@@ -1029,7 +1040,7 @@
 			"a": 42.5,
 			"lat": 46.8,
 			"lon": 8.1,
-			"nb": ["austria", "france", "germany", "italy"]
+			"nb": ["austria", "france", "germany", "italy", "liechtenstein"]
 		},
 		"luxembourg": {
 			"x": 514.5,
@@ -1062,7 +1073,7 @@
 			"a": 436.9,
 			"lat": 40.3,
 			"lon": -3.6,
-			"nb": ["france", "portugal"]
+			"nb": ["andorra", "france", "portugal"]
 		},
 		"ireland": {
 			"x": 480.9,
@@ -1107,7 +1118,7 @@
 			"a": 279.7,
 			"lat": 43.4,
 			"lon": 12.4,
-			"nb": ["austria", "france", "slovenia", "switzerland"]
+			"nb": ["austria", "france", "san-marino", "slovenia", "switzerland", "vatican-city"]
 		},
 		"denmark": { "x": 521.8, "y": 78.3, "a": 43.4, "lat": 56.2, "lon": 9.3, "nb": ["germany"] },
 		"united-kingdom": {
@@ -1354,7 +1365,71 @@
 			"lat": 7.3,
 			"lon": 30.2,
 			"nb": ["central-african-republic", "dr-congo", "ethiopia", "kenya", "sudan", "uganda"]
-		}
+		},
+		"vatican-city": { "x": 531.6, "y": 122.9, "a": 0, "lat": 41.9, "lon": 12.4, "nb": ["italy"] },
+		"micronesia": { "x": 938.6, "y": 235.9, "a": 0.4, "lat": 6.9, "lon": 158.2, "nb": [] },
+		"marshall-islands": { "x": 974.4, "y": 235.2, "a": 0.2, "lat": 7.1, "lon": 171.2, "nb": [] },
+		"tonga": { "x": 1002.5, "y": 326.2, "a": 0.3, "lat": -21.2, "lon": -175.2, "nb": [] },
+		"singapore": { "x": 788.4, "y": 253.7, "a": 0.3, "lat": 1.4, "lon": 103.8, "nb": [] },
+		"seychelles": { "x": 653.9, "y": 273, "a": 0.1, "lat": -4.7, "lon": 55.5, "nb": [] },
+		"sao-tome-and-principe": { "x": 518.3, "y": 257.3, "a": 0.7, "lat": 0.2, "lon": 6.6, "nb": [] },
+		"san-marino": { "x": 531.3, "y": 116.4, "a": 0.1, "lat": 43.9, "lon": 12.5, "nb": ["italy"] },
+		"samoa": { "x": 1016.5, "y": 301.9, "a": 2, "lat": -13.6, "lon": -172.4, "nb": [] },
+		"saint-vincent-and-the-grenadines": {
+			"x": 331.4,
+			"y": 215.4,
+			"a": 0.2,
+			"lat": 13.3,
+			"lon": -61.2,
+			"nb": []
+		},
+		"saint-lucia": { "x": 332.2, "y": 213.3, "a": 0.4, "lat": 13.9, "lon": -61, "nb": [] },
+		"saint-kitts-and-nevis": {
+			"x": 328.1,
+			"y": 202.3,
+			"a": 0.2,
+			"lat": 17.3,
+			"lon": -62.7,
+			"nb": []
+		},
+		"palau": { "x": 872.9, "y": 233.9, "a": 0.2, "lat": 7.5, "lon": 134.6, "nb": [] },
+		"nauru": { "x": 963.7, "y": 259.7, "a": 0, "lat": -0.5, "lon": 166.9, "nb": [] },
+		"monaco": { "x": 518.7, "y": 117, "a": 0, "lat": 43.8, "lon": 7.4, "nb": ["france"] },
+		"mauritius": { "x": 656.8, "y": 323.3, "a": 1.4, "lat": -20.3, "lon": 57.6, "nb": [] },
+		"malta": { "x": 537.6, "y": 142.3, "a": 0.2, "lat": 35.9, "lon": 14.4, "nb": [] },
+		"maldives": { "x": 704, "y": 244.5, "a": 0, "lat": 4.2, "lon": 73.5, "nb": [] },
+		"liechtenstein": {
+			"x": 523.6,
+			"y": 106.3,
+			"a": 0.1,
+			"lat": 47.1,
+			"lon": 9.5,
+			"nb": ["austria", "switzerland"]
+		},
+		"kiribati": { "x": 980.8, "y": 253.6, "a": 0.7, "lat": 1.4, "lon": 173.1, "nb": [] },
+		"grenada": { "x": 329.8, "y": 219.1, "a": 0.2, "lat": 12.1, "lon": -61.7, "nb": [] },
+		"dominica": { "x": 331.4, "y": 208.4, "a": 0.5, "lat": 15.4, "lon": -61.4, "nb": [] },
+		"comoros": { "x": 619.6, "y": 295.5, "a": 1.2, "lat": -11.7, "lon": 43.3, "nb": [] },
+		"cabo-verde": { "x": 435, "y": 209.5, "a": 2.7, "lat": 15.1, "lon": -23.6, "nb": [] },
+		"barbados": { "x": 335.9, "y": 215.6, "a": 0.3, "lat": 13.2, "lon": -59.6, "nb": [] },
+		"bahrain": { "x": 635.9, "y": 174.1, "a": 0.4, "lat": 26, "lon": 50.5, "nb": [] },
+		"antigua-and-barbuda": {
+			"x": 330.7,
+			"y": 203.1,
+			"a": 0.3,
+			"lat": 17.1,
+			"lon": -61.8,
+			"nb": []
+		},
+		"andorra": {
+			"x": 504,
+			"y": 120.9,
+			"a": 0.4,
+			"lat": 42.5,
+			"lon": 1.6,
+			"nb": ["france", "spain"]
+		},
+		"tuvalu": { "x": 996.1, "y": 285.4, "a": 0, "lat": -8.5, "lon": 179.2, "nb": [] }
 	},
 	"extras": ["falkland-islands", "french-southern-lands", "northern-cyprus", "somaliland"],
 	"extraNames": {

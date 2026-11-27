@@ -24,6 +24,10 @@ type RegionDef = [continent: ContinentId, region: string, capitals: Record<strin
 
 // Transcontinental countries follow one convention: Russia is listed under Europe;
 // Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
+//
+// The list is the 193 UN member states, the two UN observer states (Vatican City and
+// Palestine), Taiwan and Kosovo, plus four territories that are large on the map:
+// Greenland, Puerto Rico, Western Sahara and New Caledonia. countries.test.ts counts them.
 const REGIONS: RegionDef[] = [
 	[
 		'north-america',
@@ -51,8 +55,15 @@ const REGIONS: RegionDef[] = [
 			'Dominican Republic': 'Santo Domingo',
 			Jamaica: 'Kingston',
 			Bahamas: 'Nassau',
-			'Trinidad and Tobago': 'Port of Spain',
-			'Puerto Rico': 'San Juan'
+			'Puerto Rico': 'San Juan',
+			'Saint Kitts and Nevis': 'Basseterre',
+			'Antigua and Barbuda': "St. John's",
+			Dominica: 'Roseau',
+			'Saint Lucia': 'Castries',
+			'Saint Vincent and the Grenadines': 'Kingstown',
+			Barbados: 'Bridgetown',
+			Grenada: "St. George's",
+			'Trinidad and Tobago': 'Port of Spain'
 		}
 	],
 	[
@@ -102,7 +113,13 @@ const REGIONS: RegionDef[] = [
 			Austria: 'Vienna',
 			Portugal: 'Lisbon',
 			Spain: 'Madrid',
-			Italy: 'Rome'
+			Italy: 'Rome',
+			Andorra: 'Andorra la Vella',
+			Monaco: 'Monaco',
+			Liechtenstein: 'Vaduz',
+			'San Marino': 'San Marino',
+			'Vatican City': 'Vatican City',
+			Malta: 'Valletta'
 		}
 	],
 	[
@@ -162,6 +179,7 @@ const REGIONS: RegionDef[] = [
 			'United Arab Emirates': 'Abu Dhabi',
 			Qatar: 'Doha',
 			Kuwait: 'Kuwait City',
+			Bahrain: 'Manama',
 			Cyprus: 'Nicosia'
 		}
 	],
@@ -175,7 +193,8 @@ const REGIONS: RegionDef[] = [
 			Nepal: 'Kathmandu',
 			Bhutan: 'Thimphu',
 			Bangladesh: 'Dhaka',
-			'Sri Lanka': 'Sri Jayawardenepura Kotte'
+			'Sri Lanka': 'Sri Jayawardenepura Kotte',
+			Maldives: 'Malé'
 		}
 	],
 	[
@@ -200,6 +219,7 @@ const REGIONS: RegionDef[] = [
 			Vietnam: 'Hanoi',
 			Cambodia: 'Phnom Penh',
 			Malaysia: 'Kuala Lumpur',
+			Singapore: 'Singapore',
 			Indonesia: 'Jakarta',
 			Philippines: 'Manila',
 			Brunei: 'Bandar Seri Begawan',
@@ -228,6 +248,7 @@ const REGIONS: RegionDef[] = [
 			Niger: 'Niamey',
 			Nigeria: 'Abuja',
 			Senegal: 'Dakar',
+			'Cabo Verde': 'Praia',
 			Gambia: 'Banjul',
 			'Guinea-Bissau': 'Bissau',
 			Guinea: 'Conakry',
@@ -251,6 +272,7 @@ const REGIONS: RegionDef[] = [
 			'Republic of the Congo': 'Brazzaville',
 			Gabon: 'Libreville',
 			'Equatorial Guinea': 'Malabo',
+			'São Tomé and Príncipe': 'São Tomé',
 			'South Sudan': 'Juba'
 		}
 	],
@@ -267,7 +289,10 @@ const REGIONS: RegionDef[] = [
 			Rwanda: 'Kigali',
 			Burundi: 'Gitega',
 			Tanzania: 'Dodoma',
-			Madagascar: 'Antananarivo'
+			Madagascar: 'Antananarivo',
+			Comoros: 'Moroni',
+			Seychelles: 'Victoria',
+			Mauritius: 'Port Louis'
 		}
 	],
 	[
@@ -296,7 +321,15 @@ const REGIONS: RegionDef[] = [
 			Fiji: 'Suva',
 			'Solomon Islands': 'Honiara',
 			Vanuatu: 'Port Vila',
-			'New Caledonia': 'Nouméa'
+			'New Caledonia': 'Nouméa',
+			Palau: 'Ngerulmud',
+			Micronesia: 'Palikir',
+			'Marshall Islands': 'Majuro',
+			Nauru: 'Yaren (no official capital)',
+			Kiribati: 'South Tarawa',
+			Tuvalu: 'Funafuti',
+			Samoa: 'Apia',
+			Tonga: 'Nukuʻalofa'
 		}
 	]
 ];

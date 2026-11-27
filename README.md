@@ -35,4 +35,7 @@ pnpm geo        # regenerate the map shapes (only after changing the map or coun
 ## Conventions
 
 - Russia is listed under Europe; Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
-- The map is the 110m `world-atlas` set (176 shapes), so about 20 very small states are not on it yet.
+- The country list is the 193 UN member states, the two UN observer states (Vatican City and Palestine), Taiwan and Kosovo, plus four territories that are large on the map (Greenland, Puerto Rico, Western Sahara, New Caledonia): 201 places.
+- The map is the 110m `world-atlas` set. The 29 states too small to be in it (Vatican City, Singapore, most island nations) are added from the 50m set, and Tuvalu from the 10m set.
+- A country too small to see gets a dot on the map, and Learn and the "name it" quiz move in closer to it.
+- Samoa, Tonga and the Phoenix Islands of Kiribati lie just east of 180°. They are drawn in a narrow strip past the right-hand edge of the map so that Oceania is in one piece.

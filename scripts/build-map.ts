@@ -4,15 +4,16 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoCentroid, geoDistance, geoNaturalEarth1, geoPath, geoTransform } from 'd3-geo';
 import { feature, neighbors } from 'topojson-client';
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification';
 import { CONTINENTS, COUNTRY, slug } from '../src/lib/data/countries.ts';
 
-const WIDTH = 1000;
+// Width of the world from 180°W to 180°E. The finished map is a little wider: see `strip`.
+const WORLD_WIDTH = 1000;
 const PAD = 6;
 
-// Names as the map file spells them -> names the app uses.
+// Names as the map files spell them -> names the app uses.
 const ALIASES: Record<string, string> = {
 	'United States of America': 'United States',
 	'Dominican Rep.': 'Dominican Republic',
@@ -28,47 +29,116 @@ const ALIASES: Record<string, string> = {
 	eSwatini: 'Eswatini',
 	'Falkland Is.': 'Falkland Islands',
 	'Fr. S. Antarctic Lands': 'French Southern Lands',
-	'N. Cyprus': 'Northern Cyprus'
+	'N. Cyprus': 'Northern Cyprus',
+	Vatican: 'Vatican City',
+	'Antigua and Barb.': 'Antigua and Barbuda',
+	'St. Kitts and Nevis': 'Saint Kitts and Nevis',
+	'St. Vin. and Gren.': 'Saint Vincent and the Grenadines',
+	'São Tomé and Principe': 'São Tomé and Príncipe',
+	'Marshall Is.': 'Marshall Islands'
 };
 
 // Longitude/latitude window each continent view zooms to: [west, south, east, north].
+// Oceania runs past 180° to take in the islands drawn in the strip (see `strip`).
 const WINDOWS: Record<string, [number, number, number, number]> = {
-	africa: [-20, -36, 53, 38],
+	africa: [-27, -36, 60, 38],
 	asia: [25, -11, 150, 56],
 	europe: [-25, 34, 60, 72],
 	'north-america': [-170, 5, -15, 84],
 	'south-america': [-82, -56, -34, 13],
-	oceania: [110, -48, 180, 0]
+	oceania: [110, -48, 191, 15]
 };
+
+// The 110m map is the base: it is small and its borders are simple. It leaves out the
+// smallest states, so those are taken from the finer maps, first one that has them.
+const BASE = 'countries-110m.json';
+const FINER = ['countries-50m.json', 'countries-10m.json'];
+
+// The map is cut at 180°, which runs through the Pacific island nations. Their islands
+// up to this longitude east of the cut (Samoa, Tonga, the east of Fiji) are drawn in a
+// narrow strip past the right-hand edge instead of at the far left, so Oceania is in one piece.
+const STRIP_TO = -168;
+
+// Where the label goes when the largest island is not where the country is centred.
+// Kiribati's largest island, Kiritimati, is 3,000 km east of the capital and the main group.
+const LABEL_AT: Record<string, [lon: number, lat: number]> = { kiribati: [173.1, 1.4] };
 
 const require = createRequire(import.meta.url);
 type CountryGeometry = (Polygon | MultiPolygon) & { properties: { name: string } };
 type Atlas = Topology<{ countries: GeometryCollection<{ name: string }> }>;
+type Shape = GeoJSON.Polygon | GeoJSON.MultiPolygon;
+type Land = { id: string; name: string; geometry: Shape; borders: string[]; fine: boolean };
 
-const topo = JSON.parse(
-	readFileSync(require.resolve('world-atlas/countries-110m.json'), 'utf8')
-) as Atlas;
-const geometries = (topo.objects.countries.geometries as CountryGeometry[]).filter(
-	(g) => g.properties.name !== 'Antarctica'
-);
-const collection = feature(topo, {
-	type: 'GeometryCollection',
-	geometries
-}) as unknown as GeoJSON.FeatureCollection<
-	GeoJSON.Polygon | GeoJSON.MultiPolygon,
-	{ name: string }
->;
-const adjacency = neighbors(geometries);
+const nameOf = (name: string) => ALIASES[name] ?? name;
+
+function load(file: string, fine: boolean): Land[] {
+	const topo = JSON.parse(readFileSync(require.resolve(`world-atlas/${file}`), 'utf8')) as Atlas;
+	const geometries = (topo.objects.countries.geometries as CountryGeometry[]).filter(
+		(g) => g.properties.name !== 'Antarctica'
+	);
+	const { features } = feature(topo, {
+		type: 'GeometryCollection',
+		geometries
+	}) as unknown as GeoJSON.FeatureCollection<Shape, { name: string }>;
+	const ids = geometries.map((g) => slug(nameOf(g.properties.name)));
+	const adjacency = neighbors(geometries);
+	return features.map((f, i) => ({
+		id: ids[i],
+		name: nameOf(f.properties.name),
+		geometry: f.geometry,
+		borders: adjacency[i].map((j: number) => ids[j]),
+		fine
+	}));
+}
+
+const lands = load(BASE, false);
+const byId = new Map(lands.map((land) => [land.id, land]));
+for (const file of FINER) {
+	if (Object.keys(COUNTRY).every((id) => byId.has(id))) break;
+	for (const land of load(file, true)) {
+		if (!COUNTRY[land.id] || byId.has(land.id)) continue;
+		lands.push(land);
+		byId.set(land.id, land);
+	}
+}
+const missing = Object.keys(COUNTRY).filter((id) => !byId.has(id));
+if (missing.length) throw new Error(`No map shape for: ${missing.join(', ')}`);
+
+// A state added from a finer map knows its neighbours; tell the neighbours about it too.
+for (const land of lands.filter((l) => l.fine)) {
+	land.borders = land.borders.filter((id) => byId.has(id));
+	for (const id of land.borders) byId.get(id)!.borders.push(land.id);
+}
 
 // Fit the width, then crop the height to the land that is actually drawn.
-const projection = geoNaturalEarth1().fitWidth(WIDTH - PAD * 2, collection);
-const [[, top], [, bottom]] = geoPath(projection).bounds(collection);
+const base: GeoJSON.GeometryCollection<Shape> = {
+	type: 'GeometryCollection',
+	geometries: lands.filter((l) => !l.fine).map((l) => l.geometry)
+};
+const projection = geoNaturalEarth1().fitWidth(WORLD_WIDTH - PAD * 2, base);
+const [[, top], [, bottom]] = geoPath(projection).bounds(base);
 const [tx, ty] = projection.translate();
 projection.translate([tx + PAD, ty - top + PAD]);
 const height = Math.ceil(bottom - top + PAD * 2);
-const path = geoPath(projection).digits(1);
 
-const ids = collection.features.map((f) => slug(ALIASES[f.properties.name] ?? f.properties.name));
+/** Map position of a longitude/latitude. Longitudes past 180° land in the strip. */
+function place(lon: number, lat: number): [number, number] {
+	if (lon <= 180) return projection([lon, lat])!;
+	const [x, y] = projection([lon - 360, lat])!;
+	return [x + projection([180, lat])![0] - projection([-180, lat])![0], y];
+}
+
+const path = geoPath(projection).digits(1);
+// Small states need finer coordinates to keep any shape at all.
+const finePath = geoPath(projection).digits(2);
+const strip = geoPath(
+	geoTransform({
+		point(lon, lat) {
+			this.stream.point(...place(lon < 0 ? lon + 360 : lon, lat));
+		}
+	})
+).digits(2);
+
 const round = (n: number) => Math.round(n * 10) / 10;
 
 const shapes: Record<string, string> = {};
@@ -78,34 +148,59 @@ const points: Record<
 > = {};
 const names: Record<string, string> = {};
 const extras: string[] = [];
+let right = WORLD_WIDTH - PAD;
 
-collection.features.forEach((f, i) => {
-	const id = ids[i];
-	// Label and coordinates come from the largest landmass, not the average of far-flung islands.
+for (const { id, name, geometry, borders, fine } of lands) {
 	const polygons: GeoJSON.Polygon[] =
-		f.geometry.type === 'Polygon'
-			? [f.geometry]
-			: f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
-	const main = polygons.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
-	const [x, y] = path.centroid(main);
+		geometry.type === 'Polygon'
+			? [geometry]
+			: geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
+	const inStrip = (polygon: GeoJSON.Polygon) => {
+		return COUNTRY[id]?.continent === 'oceania' && geoCentroid(polygon)[0] < STRIP_TO;
+	};
+	const pen = (polygon: GeoJSON.Polygon) => (inStrip(polygon) ? strip : fine ? finePath : path);
+	const group = (polygons: GeoJSON.Polygon[]): GeoJSON.MultiPolygon => ({
+		type: 'MultiPolygon',
+		coordinates: polygons.map((p) => p.coordinates)
+	});
+	const near = polygons.filter((p) => !inStrip(p));
+	const far = polygons.filter(inStrip);
+
+	// Label and coordinates come from the largest landmass, not the average of far-flung islands.
+	const at = LABEL_AT[id];
+	const main = polygons.reduce((a, b) =>
+		at
+			? geoDistance(geoCentroid(b), at) < geoDistance(geoCentroid(a), at)
+				? b
+				: a
+			: pen(b).area(b) > pen(a).area(a)
+				? b
+				: a
+	);
+	const [x, y] = pen(main).centroid(main);
 	const [lon, lat] = geoCentroid(main);
-	shapes[id] = path(f) ?? '';
+	shapes[id] =
+		(near.length ? ((fine ? finePath : path)(group(near)) ?? '') : '') +
+		(far.length ? (strip(group(far)) ?? '') : '');
+	if (far.length) right = Math.max(right, strip.bounds(group(far))[1][0]);
 	points[id] = {
 		x: round(x),
 		y: round(y),
-		a: round(path.area(f)),
+		a: round(polygons.reduce((sum, p) => sum + pen(p).area(p), 0)),
 		lat: round(lat),
 		lon: round(lon),
-		nb: adjacency[i].map((j: number) => ids[j]).sort()
+		nb: [...new Set(borders)].sort()
 	};
 	if (!COUNTRY[id]) {
 		extras.push(id);
-		names[id] = ALIASES[f.properties.name] ?? f.properties.name;
+		names[id] = name;
 	}
-});
+}
+
+const width = Math.ceil(right + PAD);
 
 const views: Record<string, [number, number, number, number]> = {
-	world: [0, 0, WIDTH, height]
+	world: [0, 0, width, height]
 };
 for (const { id } of CONTINENTS) {
 	const [west, south, east, north] = WINDOWS[id];
@@ -121,7 +216,7 @@ for (const { id } of CONTINENTS) {
 			[lon, north],
 			[west, lat],
 			[east, lat]
-		].map((p) => projection(p as [number, number])!)) {
+		].map(([x, y]) => place(x, y))) {
 			x0 = Math.min(x0, px);
 			y0 = Math.min(y0, py);
 			x1 = Math.max(x1, px);
@@ -130,21 +225,18 @@ for (const { id } of CONTINENTS) {
 	}
 	x0 = Math.max(0, x0);
 	y0 = Math.max(0, y0);
-	x1 = Math.min(WIDTH, x1);
+	x1 = Math.min(width, x1);
 	y1 = Math.min(height, y1);
 	views[id] = [round(x0), round(y0), round(x1 - x0), round(y1 - y0)];
 }
-
-const missing = Object.keys(COUNTRY).filter((id) => !shapes[id]);
-if (missing.length) throw new Error(`No map shape for: ${missing.join(', ')}`);
 
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/generated');
 mkdirSync(out, { recursive: true });
 writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
 writeFileSync(
 	resolve(out, 'meta.json'),
-	JSON.stringify({ width: WIDTH, height, views, points, extras, extraNames: names })
+	JSON.stringify({ width, height, views, points, extras, extraNames: names })
 );
 console.log(
-	`${Object.keys(shapes).length} shapes, ${height}px tall, ${extras.length} without lessons (${extras.join(', ')})`
+	`${Object.keys(shapes).length} shapes, ${width}x${height}, ${extras.length} without lessons (${extras.join(', ')})`
 );
