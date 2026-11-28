@@ -2,13 +2,14 @@
 	// The choices every round starts with: where, which places and how many. A page adds
 	// its own choice (question type, how to answer) as content, shown before "how many".
 	import type { Snippet } from 'svelte';
-	import { CONTINENTS, quizPool } from '#lib/data/countries.ts';
+	import { CONTINENTS, quizPool, type Country } from '#lib/data/countries.ts';
 
 	let {
 		scope = $bindable(),
 		territories = $bindable(),
 		length = $bindable(),
 		many,
+		pool = quizPool,
 		children
 	}: {
 		scope: string;
@@ -16,13 +17,25 @@
 		length: string;
 		/** Heading for the last choice, e.g. "How many questions". */
 		many: string;
+		/** The places a choice of "where" and "which places" gives, when not the whole quiz pool. */
+		pool?: (scope: string, territories: boolean) => Country[];
 		children?: Snippet;
 	} = $props();
 
 	const LENGTHS = ['10', '20', 'all'];
 
-	const size = (where: string) => quizPool(where, territories).length;
-	const extra = $derived(quizPool(scope, true).length - quizPool(scope, false).length);
+	// Named first as examples of a territory, when they are among the ones on offer.
+	const KNOWN = ['greenland', 'hong-kong'];
+
+	const size = (where: string) => pool(where, territories).length;
+	const extra = $derived(pool(scope, true).filter((c) => c.kind === 'territory'));
+	const examples = $derived(
+		[...extra]
+			.sort((a, b) => Number(KNOWN.includes(b.id)) - Number(KNOWN.includes(a.id)))
+			.slice(0, 2)
+			.map((c) => c.name)
+			.join(' and ')
+	);
 </script>
 
 <fieldset>
@@ -54,7 +67,15 @@
 		<label class="option">
 			<input type="radio" bind:group={territories} value={true} />
 			<strong>With territories</strong>
-			<span class="muted">{extra} more, such as Greenland and Hong Kong</span>
+			<span class="muted">
+				{#if extra.length > 2}
+					{extra.length} more, such as {examples}
+				{:else if extra.length}
+					{extra.length} more: {examples}
+				{:else}
+					None to add here
+				{/if}
+			</span>
 		</label>
 	</div>
 </fieldset>

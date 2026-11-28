@@ -7,7 +7,7 @@
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { COUNTRY, continentName, isContinent, quizPool } from '#lib/data/countries.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
-	import { hintsFor } from '#lib/guess.ts';
+	import { hintsFor, shapePool, type Level } from '#lib/guess.ts';
 	import {
 		advance,
 		answer,
@@ -29,8 +29,15 @@
 		{ id: 'pick', name: 'Pick from four', detail: 'Easier: one of four names is right' }
 	];
 
+	const LEVELS: { id: Level; name: string; detail: string }[] = [
+		{ id: 'easy', name: 'Easy', detail: 'Big countries and well-known shapes' },
+		{ id: 'hard', name: 'Hard', detail: 'Small countries and plain shapes' },
+		{ id: 'all', name: 'All', detail: 'Every one of them' }
+	];
+
 	let scope = $state('world');
 	let territories = $state(false);
+	let level = $state<Level>('easy');
 	let mode = $state<Mode>('type');
 	let length = $state('10');
 
@@ -42,8 +49,13 @@
 	let startedAt = 0;
 	let nextButton = $state<HTMLButtonElement>();
 
-	const title = $derived(isContinent(scope) ? continentName(scope) : 'Everywhere');
-	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
+	const title = $derived(
+		(isContinent(scope) ? continentName(scope) : 'Everywhere') +
+			(level === 'all' ? '' : `, ${level}`)
+	);
+	const poolFor = (where: string, withTerritories: boolean) =>
+		shapePool(where, withTerritories, level);
+	const pool = $derived(poolFor(scope, territories).map((c) => c.id));
 	// Any place of the kind being played can be guessed, wherever the round is set.
 	const places = $derived(quizPool('world', territories));
 	const count = $derived(length === 'all' ? pool.length : Math.min(Number(length), pool.length));
@@ -250,7 +262,20 @@
 			</p>
 		</div>
 
-		<RoundSetup bind:scope bind:territories bind:length many="How many shapes">
+		<RoundSetup bind:scope bind:territories bind:length many="How many shapes" pool={poolFor}>
+			<fieldset>
+				<legend class="kicker">How hard</legend>
+				<div class="grid-3">
+					{#each LEVELS as l (l.id)}
+						<label class="option">
+							<input type="radio" bind:group={level} value={l.id} />
+							<strong>{l.name}</strong>
+							<span class="muted">{l.detail}</span>
+						</label>
+					{/each}
+				</div>
+			</fieldset>
+
 			<fieldset>
 				<legend class="kicker">How to answer</legend>
 				<div class="grid-2">
@@ -265,8 +290,8 @@
 			</fieldset>
 		</RoundSetup>
 
-		<button class="btn primary" onclick={() => begin(pool, count)}>
-			Start — {count} shapes
+		<button class="btn primary" disabled={!count} onclick={() => begin(pool, count)}>
+			{count ? `Start — ${count} ${count === 1 ? 'shape' : 'shapes'}` : 'No shapes in this choice'}
 		</button>
 	</div>
 {/if}

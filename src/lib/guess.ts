@@ -1,6 +1,40 @@
-// Typed guesses for the Shapes game: matching what was typed to a country, and the
-// hints given after a wrong guess. Pure functions, like quiz.ts.
-import { continentName, type Country } from './data/countries.ts';
+// The Shapes game's own rules: which outlines are easy, matching what was typed to a
+// country, and the hints given after a wrong guess. Pure functions, like quiz.ts.
+import { continentName, quizPool, type Country } from './data/countries.ts';
+
+export type Level = 'easy' | 'hard' | 'all';
+
+/**
+ * The easy outlines: the biggest countries (about a million km² or more) and smaller
+ * ones whose shape is widely known, such as Italy or Japan. Everything else is hard:
+ * small countries, island groups that are only dots, and shapes with nothing to tell
+ * them apart. This is a judgement, so edit the list freely.
+ */
+export const EASY: ReadonlySet<string> = new Set([
+	// Africa
+	...['algeria', 'dr-congo', 'sudan', 'libya', 'chad', 'niger', 'angola', 'mali'],
+	...['south-africa', 'ethiopia', 'mauritania', 'egypt', 'madagascar', 'somalia'],
+	// Asia
+	...['china', 'india', 'kazakhstan', 'saudi-arabia', 'indonesia', 'iran', 'mongolia'],
+	...['japan', 'turkey', 'pakistan', 'thailand', 'vietnam', 'philippines', 'malaysia'],
+	...['south-korea', 'sri-lanka'],
+	// Europe
+	...['russia', 'italy', 'united-kingdom', 'france', 'spain', 'germany', 'norway', 'sweden'],
+	...['finland', 'greece', 'iceland', 'ireland', 'portugal', 'denmark', 'ukraine', 'croatia'],
+	// North America
+	...['canada', 'united-states', 'mexico', 'cuba', 'panama', 'greenland'],
+	// South America
+	...['brazil', 'argentina', 'peru', 'colombia', 'bolivia', 'chile'],
+	// Oceania
+	...['australia', 'new-zealand', 'papua-new-guinea']
+]);
+
+/** The places a Shapes round can show: a quiz pool, narrowed to easy or hard outlines. */
+export function shapePool(scope: string, territories: boolean, level: Level): Country[] {
+	const places = quizPool(scope, territories);
+	if (level === 'all') return places;
+	return places.filter((c) => EASY.has(c.id) === (level === 'easy'));
+}
 
 /** Other names people type, by country id. */
 export const ALSO: Record<string, string[]> = {

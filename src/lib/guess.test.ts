@@ -1,8 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { COUNTRY, quizPool } from './data/countries';
-import { ALSO, fold, hintsFor, suggest } from './guess';
+import { CONTINENTS, COUNTRY, quizPool } from './data/countries';
+import { ALSO, EASY, fold, hintsFor, shapePool, suggest } from './guess';
 
 const countries = quizPool('world', false);
+
+describe('shapePool', () => {
+	it('splits every pool into easy and hard, with nothing left over', () => {
+		for (const id of EASY) expect(COUNTRY, id).toHaveProperty(id);
+		for (const scope of ['world', ...CONTINENTS.map((c) => c.id)]) {
+			for (const territories of [false, true]) {
+				const easy = shapePool(scope, territories, 'easy');
+				const hard = shapePool(scope, territories, 'hard');
+				expect(easy.length, scope).toBeGreaterThan(0);
+				expect(hard.length, scope).toBeGreaterThan(0);
+				expect([...easy, ...hard].map((c) => c.id).sort(), scope).toEqual(
+					quizPool(scope, territories)
+						.map((c) => c.id)
+						.sort()
+				);
+				expect(shapePool(scope, territories, 'all')).toEqual(quizPool(scope, territories));
+			}
+		}
+	});
+
+	it('calls big countries and well-known shapes easy, small and plain ones hard', () => {
+		const ids = (level: 'easy' | 'hard') => shapePool('world', true, level).map((c) => c.id);
+		for (const id of ['russia', 'brazil', 'chad', 'italy', 'japan', 'greenland']) {
+			expect(ids('easy'), id).toContain(id);
+		}
+		for (const id of ['luxembourg', 'tuvalu', 'burkina-faso', 'vatican-city', 'hong-kong']) {
+			expect(ids('hard'), id).toContain(id);
+		}
+	});
+});
 
 describe('suggest', () => {
 	it('ignores case, accents and punctuation', () => {
