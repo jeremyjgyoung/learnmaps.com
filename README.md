@@ -37,6 +37,7 @@ pnpm geo        # regenerate the map shapes (only after changing the map or coun
 - Russia is listed under Europe; Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
 - There are 197 countries: the 193 UN member states, the two UN observer states (Vatican City and Palestine), Taiwan and Kosovo.
 - There are 44 territories and disputed areas, such as Greenland, Hong Kong and Western Sahara. Each has a status ("Autonomous territory of Denmark"). A continent teaches them after its countries, and a quiz leaves them out unless "With territories" is chosen.
+- The seven states whose standing is disputed also show the name each uses for itself, such as "Republic of China (Taiwan)" or "Sahrawi Arab Democratic Republic" for Western Sahara.
 - A territory is included if people live there and the map data can draw it. Left out: Svalbard and Bonaire (drawn as part of Norway and the Netherlands), Christmas Island and the Cocos Islands (far outside the Oceania view), and uninhabited territories.
 - The map is the 110m `world-atlas` set. The states and territories too small to be in it are added from the 50m set, and Tuvalu and Gibraltar from the 10m set. French Guiana, Guadeloupe, Martinique, Mayotte, Réunion and Tokelau are cut out of the country the map data draws them in.
 - A country too small to see gets a dot on the map, and Learn and the "name it" quiz move in closer to it.

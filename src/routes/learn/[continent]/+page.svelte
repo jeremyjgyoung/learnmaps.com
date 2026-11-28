@@ -79,6 +79,12 @@
 				<dd class="detail">{current.status}</dd>
 			</div>
 		{/if}
+		{#if current.ownName}
+			<div class="tile">
+				<dt class="kicker">Calls itself</dt>
+				<dd class="detail">{current.ownName}</dd>
+			</div>
+		{/if}
 		<div class="tile">
 			<dt class="kicker">Borders</dt>
 			<dd class="detail">

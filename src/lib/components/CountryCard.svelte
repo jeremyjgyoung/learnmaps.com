@@ -37,6 +37,12 @@
 					<dd class="detail">{country.status}</dd>
 				</div>
 			{/if}
+			{#if country.ownName}
+				<div class="tile wide">
+					<dt class="kicker">Calls itself</dt>
+					<dd class="detail">{country.ownName}</dd>
+				</div>
+			{/if}
 		</dl>
 	{/if}
 

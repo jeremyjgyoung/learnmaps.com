@@ -50,6 +50,21 @@ describe('country data', () => {
 		expect(quizPool('world', false)).toHaveLength(197);
 	});
 
+	it('gives each state whose standing is disputed the name it uses for itself', () => {
+		const named = COUNTRIES.filter((c) => c.ownName).map((c) => c.id);
+		expect(named.sort()).toEqual([
+			'kosovo',
+			'northern-cyprus',
+			'palestine',
+			'somaliland',
+			'taiwan',
+			'vatican-city',
+			'western-sahara'
+		]);
+		expect(COUNTRY.taiwan.ownName).toBe('Republic of China (Taiwan)');
+		expect(COUNTRY.france.ownName).toBeNull();
+	});
+
 	it('keeps territories apart from countries', () => {
 		for (const id of ['greenland', 'hong-kong', 'western-sahara', 'french-guiana']) {
 			expect(COUNTRY[id].kind, id).toBe('territory');

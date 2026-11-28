@@ -25,6 +25,8 @@ export type Country = {
 	kind: Kind;
 	/** What the place is: "UN member state", "Autonomous territory of Denmark" and so on. */
 	status: string;
+	/** The name a state that others dispute uses for itself, e.g. "Republic of Kosovo". */
+	ownName: string | null;
 };
 
 type RegionDef = [continent: ContinentId, region: string, capitals: Record<string, string>];
@@ -42,6 +44,17 @@ const OTHER_STATES: Record<string, string> = {
 	Palestine: 'UN observer state',
 	Taiwan: 'Partially recognised state',
 	Kosovo: 'Partially recognised state'
+};
+
+// States whose standing is disputed, by the name each uses for itself.
+const OWN_NAMES: Record<string, string> = {
+	'Vatican City': 'Vatican City State',
+	Palestine: 'State of Palestine',
+	Taiwan: 'Republic of China (Taiwan)',
+	Kosovo: 'Republic of Kosovo',
+	'Northern Cyprus': 'Turkish Republic of Northern Cyprus',
+	Somaliland: 'Republic of Somaliland',
+	'Western Sahara': 'Sahrawi Arab Democratic Republic'
 };
 
 // Transcontinental countries follow one convention: Russia is listed under Europe;
@@ -470,7 +483,8 @@ export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) => [
 			continent: continent.id,
 			region,
 			kind: 'country',
-			status: OTHER_STATES[name] ?? MEMBER
+			status: OTHER_STATES[name] ?? MEMBER,
+			ownName: OWN_NAMES[name] ?? null
 		}))
 	),
 	...TERRITORIES.filter(([c]) => c === continent.id).flatMap(([, region, places]) =>
@@ -481,7 +495,8 @@ export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) => [
 			continent: continent.id,
 			region,
 			kind: 'territory',
-			status
+			status,
+			ownName: OWN_NAMES[name] ?? null
 		}))
 	)
 ]);
