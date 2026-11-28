@@ -11,12 +11,16 @@
 
 	const WORLD: Box = [0, 0, WIDTH, HEIGHT];
 	const ZOOM_STEP = 0.6;
+	// Closest zoom, in map units across. Close enough to tell apart the two halves of
+	// Saint Martin, the smallest neighbours on the map.
+	const MIN_ZOOM_WIDTH = 6;
 	// Sizes in screen pixels; multiplied by `unit` to get map units at the current zoom.
 	const TINY_AREA = 120; // countries smaller than this get a snap-to click target
 	const TINY_RADIUS = 12;
 	const MARKER_AREA = 10; // countries this small are near-invisible, so they get a ring
 	const CLOSE_UP_NEIGHBOURS = 4; // a close-up shows the country and this many nearest others
 	const CLOSE_UP_MIN = 18; // smallest close-up, in map units from the centre to the edge
+	const RING_GAP = 10; // rings closer together than this are drawn as one
 	const OCEAN_RADIUS = 16;
 	const DRAG_THRESHOLD = 4;
 
@@ -83,7 +87,18 @@
 		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter((id) => id !== null))
 	]);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
-	const tiny = $derived(map.clickable ? ids.filter((id) => isLive(id) && isSpeck(id)) : []);
+	// Rings round the specks that can be clicked. Where specks crowd together (the
+	// Caribbean has two dozen) one ring marks the spot instead of a pile of them.
+	const tiny = $derived.by(() => {
+		const kept: string[] = [];
+		if (!map.clickable) return kept;
+		const apart = (a: string, b: string) =>
+			Math.hypot(POINTS[a].x - POINTS[b].x, POINTS[a].y - POINTS[b].y) >= RING_GAP * unit;
+		for (const id of ids) {
+			if (isLive(id) && isSpeck(id) && kept.every((other) => apart(id, other))) kept.push(id);
+		}
+		return kept;
+	});
 
 	// Too small on screen at the current zoom for its own outline or colour to show.
 	function isSpeck(id: string): boolean {
@@ -155,7 +170,7 @@
 
 	function zoomBy(factor: number, cx?: number, cy?: number) {
 		const [x, y, w, h] = box.target;
-		const next = Math.min(Math.max(w * factor, 24), WIDTH * 1.3);
+		const next = Math.min(Math.max(w * factor, MIN_ZOOM_WIDTH), WIDTH * 1.3);
 		const k = next / w;
 		const ox = cx ?? x + w / 2;
 		const oy = cy ?? y + h / 2;

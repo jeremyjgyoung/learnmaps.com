@@ -4,7 +4,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
 
 - **Explore** (`/`): click any country for its capital, continent and neighbours.
 - **Learn** (`/learn`): pick a continent and step through its countries one by one.
-- **Quiz** (`/quiz`): a continent or everywhere; find a country on the map, name a highlighted one, or a mix.
+- **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 
 Built with SvelteKit 3 and Svelte 5 as a fully static site. Progress is saved in the browser only.
 
@@ -35,7 +35,9 @@ pnpm geo        # regenerate the map shapes (only after changing the map or coun
 ## Conventions
 
 - Russia is listed under Europe; Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
-- The country list is the 193 UN member states, the two UN observer states (Vatican City and Palestine), Taiwan and Kosovo, plus four territories that are large on the map (Greenland, Puerto Rico, Western Sahara, New Caledonia): 201 places.
-- The map is the 110m `world-atlas` set. The 29 states too small to be in it (Vatican City, Singapore, most island nations) are added from the 50m set, and Tuvalu from the 10m set.
+- There are 197 countries: the 193 UN member states, the two UN observer states (Vatican City and Palestine), Taiwan and Kosovo.
+- There are 44 territories and disputed areas, such as Greenland, Hong Kong and Western Sahara. Each has a status ("Autonomous territory of Denmark"). A continent teaches them after its countries, and a quiz leaves them out unless "With territories" is chosen.
+- A territory is included if people live there and the map data can draw it. Left out: Svalbard and Bonaire (drawn as part of Norway and the Netherlands), Christmas Island and the Cocos Islands (far outside the Oceania view), and uninhabited territories.
+- The map is the 110m `world-atlas` set. The states and territories too small to be in it are added from the 50m set, and Tuvalu and Gibraltar from the 10m set. French Guiana, Guadeloupe, Martinique, Mayotte, Réunion and Tokelau are cut out of the country the map data draws them in.
 - A country too small to see gets a dot on the map, and Learn and the "name it" quiz move in closer to it.
-- Samoa, Tonga and the Phoenix Islands of Kiribati lie just east of 180°. They are drawn in a narrow strip past the right-hand edge of the map so that Oceania is in one piece.
+- The islands of Oceania east of 180° (Samoa, Tonga, the Cook Islands, French Polynesia and others) are drawn in a strip past the right-hand edge of the map so that Oceania is in one piece. Hawaii stays on the left with the United States.

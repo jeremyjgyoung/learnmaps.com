@@ -46,7 +46,9 @@
 {:else}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">{progress.seenTotal} of {COUNTRIES.length} countries seen</p>
+			<p class="kicker">
+				{progress.seenTotal} of {COUNTRIES.length} countries and territories seen
+			</p>
 			<h1>Click any country to start learning it</h1>
 		</div>
 

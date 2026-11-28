@@ -4,13 +4,7 @@
 	import { page } from '$app/state';
 	import ProgressDots from '#lib/components/ProgressDots.svelte';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
-	import {
-		COUNTRIES,
-		COUNTRY,
-		continentName,
-		countriesIn,
-		isContinent
-	} from '#lib/data/countries.ts';
+	import { COUNTRY, continentName, isContinent, quizPool } from '#lib/data/countries.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import {
 		advance,
@@ -29,13 +23,16 @@
 
 	// How long a correct answer stays on screen before the next question appears.
 	const ADVANCE_MS = 1600;
-	const ALL = COUNTRIES.map((c) => c.id);
 
 	let { data }: PageProps = $props();
 
 	const scope = $derived(data.scope);
 	const title = $derived(isContinent(scope) ? continentName(scope) : 'Everywhere');
-	const pool = $derived(isContinent(scope) ? countriesIn(scope).map((c) => c.id) : ALL);
+	// `?t=1` adds territories and disputed areas to the countries.
+	const territories = $derived(page.url.searchParams.get('t') === '1');
+	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
+	// Wrong answer choices come from the same kind of place the quiz is about.
+	const choices = $derived(quizPool('world', territories).map((c) => c.id));
 
 	let type = $state<QuizType>('find');
 	let questions = $state.raw<Question[]>([]);
@@ -72,7 +69,7 @@
 			type,
 			length,
 			rng: Math.random,
-			all: ALL,
+			all: choices,
 			neighbours: neighboursOf,
 			group: (id) => COUNTRY[id].continent
 		});

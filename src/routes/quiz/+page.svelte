@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { CONTINENTS, COUNTRIES, countriesIn, isContinent } from '#lib/data/countries.ts';
+	import { CONTINENTS, quizPool } from '#lib/data/countries.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import type { QuizType } from '#lib/quiz.ts';
 
@@ -16,10 +16,13 @@
 	];
 
 	let scope = $state('world');
+	let territories = $state(false);
 	let type = $state<QuizType>('find');
 	let length = $state('10');
 
-	const pool = $derived(isContinent(scope) ? countriesIn(scope) : COUNTRIES);
+	const pool = $derived(quizPool(scope, territories));
+	const size = (where: string) => quizPool(where, territories).length;
+	const extra = $derived(quizPool(scope, true).length - quizPool(scope, false).length);
 	const count = $derived(length === 'all' ? pool.length : Math.min(Number(length), pool.length));
 
 	$effect(() => {
@@ -41,15 +44,31 @@
 			<label class="option wide">
 				<input type="radio" bind:group={scope} value="world" />
 				<strong>Everywhere</strong>
-				<span class="muted">{COUNTRIES.length} countries</span>
+				<span class="muted">{size('world')} places</span>
 			</label>
 			{#each CONTINENTS as c (c.id)}
 				<label class="option">
 					<input type="radio" bind:group={scope} value={c.id} />
 					<strong>{c.name}</strong>
-					<span class="muted">{countriesIn(c.id).length} countries</span>
+					<span class="muted">{size(c.id)} places</span>
 				</label>
 			{/each}
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend class="kicker">Which places</legend>
+		<div class="grid-2">
+			<label class="option">
+				<input type="radio" bind:group={territories} value={false} />
+				<strong>Countries only</strong>
+				<span class="muted">UN members and observers, Taiwan, Kosovo</span>
+			</label>
+			<label class="option">
+				<input type="radio" bind:group={territories} value={true} />
+				<strong>With territories</strong>
+				<span class="muted">{extra} more, such as Greenland and Hong Kong</span>
+			</label>
 		</div>
 	</fieldset>
 
@@ -78,7 +97,10 @@
 		</div>
 	</fieldset>
 
-	<a class="btn primary" href={resolve(`/quiz/[scope]?type=${type}&n=${length}`, { scope })}>
+	<a
+		class="btn primary"
+		href={resolve(`/quiz/[scope]?type=${type}&n=${length}${territories ? '&t=1' : ''}`, { scope })}
+	>
 		Start — {count} questions
 	</a>
 </div>

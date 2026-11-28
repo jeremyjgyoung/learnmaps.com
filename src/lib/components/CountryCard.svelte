@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { COUNTRY, continentName } from '#lib/data/countries.ts';
+	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
 
 	let { id, onpick, onclose }: { id: string; onpick: (id: string) => void; onclose: () => void } =
@@ -14,7 +14,9 @@
 	<div class="stack-s">
 		<div class="top">
 			<button class="btn small" onclick={onclose}>‹ World</button>
-			<span class="kicker">Country · {coordsOf(id)}</span>
+			<span class="kicker">
+				{country?.kind === 'country' ? 'Country' : 'Territory'} · {coordsOf(id)}
+			</span>
 		</div>
 		<h1>{nameOf(id)}</h1>
 	</div>
@@ -29,6 +31,12 @@
 				<dt class="kicker">Continent</dt>
 				<dd>{continentName(country.continent)}</dd>
 			</div>
+			{#if country.status !== MEMBER}
+				<div class="tile wide">
+					<dt class="kicker">Status</dt>
+					<dd class="detail">{country.status}</dd>
+				</div>
+			{/if}
 		</dl>
 	{/if}
 
@@ -66,6 +74,15 @@
 </div>
 
 <style>
+	.wide {
+		grid-column: 1 / -1;
+	}
+
+	.detail {
+		font-size: 15px;
+		font-weight: 600;
+	}
+
 	.top {
 		display: flex;
 		align-items: center;

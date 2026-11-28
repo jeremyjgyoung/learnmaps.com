@@ -1,14 +1,14 @@
 {
-	"width": 1031,
+	"width": 1132,
 	"height": 442,
 	"views": {
-		"world": [0, 0, 1031, 442],
+		"world": [0, 0, 1132, 442],
 		"africa": [425, 135.4, 241.7, 238.7],
 		"asia": [558.5, 79, 358.1, 214.4],
 		"europe": [434.4, 33.5, 223.1, 114.8],
 		"north-america": [28.3, 5.3, 445.1, 236.6],
 		"south-america": [272.2, 216.2, 148.2, 220.9],
-		"oceania": [770.8, 209.8, 259.7, 202.7]
+		"oceania": [770.8, 190.4, 361.2, 222]
 	},
 	"points": {
 		"fiji": { "x": 987.1, "y": 315.4, "a": 14.5, "lat": -17.8, "lon": 178, "nb": [] },
@@ -258,7 +258,7 @@
 				"argentina",
 				"bolivia",
 				"colombia",
-				"france",
+				"french-guiana",
 				"guyana",
 				"paraguay",
 				"peru",
@@ -369,26 +369,32 @@
 			"a": 104.9,
 			"lat": 4.1,
 			"lon": -55.9,
-			"nb": ["brazil", "france", "guyana"]
+			"nb": ["brazil", "french-guiana", "guyana"]
 		},
 		"france": {
 			"x": 505.8,
 			"y": 108.1,
-			"a": 575.7,
+			"a": 513.8,
 			"lat": 46.6,
 			"lon": 2.3,
 			"nb": [
 				"andorra",
 				"belgium",
-				"brazil",
 				"germany",
 				"italy",
 				"luxembourg",
 				"monaco",
 				"spain",
-				"suriname",
 				"switzerland"
 			]
+		},
+		"french-guiana": {
+			"x": 352.2,
+			"y": 245.5,
+			"a": 61.9,
+			"lat": 3.9,
+			"lon": -53.2,
+			"nb": ["brazil", "suriname"]
 		},
 		"ecuador": {
 			"x": 282.3,
@@ -1073,7 +1079,7 @@
 			"a": 436.9,
 			"lat": 40.3,
 			"lon": -3.6,
-			"nb": ["andorra", "france", "portugal"]
+			"nb": ["andorra", "france", "gibraltar", "portugal"]
 		},
 		"ireland": {
 			"x": 480.9,
@@ -1097,10 +1103,12 @@
 			"nb": [
 				"afghanistan",
 				"bhutan",
+				"hong-kong",
 				"india",
 				"kazakhstan",
 				"kyrgyzstan",
 				"laos",
+				"macao",
 				"mongolia",
 				"myanmar",
 				"nepal",
@@ -1369,6 +1377,42 @@
 		"vatican-city": { "x": 531.6, "y": 122.9, "a": 0, "lat": 41.9, "lon": 12.4, "nb": ["italy"] },
 		"micronesia": { "x": 938.6, "y": 235.9, "a": 0.4, "lat": 6.9, "lon": 158.2, "nb": [] },
 		"marshall-islands": { "x": 974.4, "y": 235.2, "a": 0.2, "lat": 7.1, "lon": 171.2, "nb": [] },
+		"northern-mariana-islands": {
+			"x": 900.5,
+			"y": 209.2,
+			"a": 0.3,
+			"lat": 15.2,
+			"lon": 145.7,
+			"nb": []
+		},
+		"u-s-virgin-islands": { "x": 322.7, "y": 200.9, "a": 0.2, "lat": 17.7, "lon": -64.8, "nb": [] },
+		"guam": { "x": 898.8, "y": 214.8, "a": 0.4, "lat": 13.4, "lon": 144.8, "nb": [] },
+		"american-samoa": { "x": 1020.8, "y": 304, "a": 0.1, "lat": -14.3, "lon": -170.7, "nb": [] },
+		"saint-helena": { "x": 484.3, "y": 309.4, "a": 0.1, "lat": -16, "lon": -5.7, "nb": [] },
+		"pitcairn-islands": { "x": 1125.6, "y": 336.5, "a": 0, "lat": -24.4, "lon": -128.3, "nb": [] },
+		"anguilla": { "x": 327.5, "y": 199.4, "a": 0.1, "lat": 18.2, "lon": -63.1, "nb": [] },
+		"cayman-islands": { "x": 278.1, "y": 195.8, "a": 0.2, "lat": 19.3, "lon": -81.3, "nb": [] },
+		"bermuda": { "x": 329.1, "y": 153.8, "a": 0.1, "lat": 32.3, "lon": -64.8, "nb": [] },
+		"british-virgin-islands": {
+			"x": 323.3,
+			"y": 198.7,
+			"a": 0.1,
+			"lat": 18.4,
+			"lon": -64.6,
+			"nb": []
+		},
+		"turks-and-caicos-islands": {
+			"x": 305.2,
+			"y": 187.8,
+			"a": 0.3,
+			"lat": 21.8,
+			"lon": -71.7,
+			"nb": []
+		},
+		"montserrat": { "x": 329.5, "y": 204.2, "a": 0.1, "lat": 16.7, "lon": -62.2, "nb": [] },
+		"jersey": { "x": 494.8, "y": 99.8, "a": 0.1, "lat": 49.2, "lon": -2.1, "nb": [] },
+		"guernsey": { "x": 493.7, "y": 99, "a": 0, "lat": 49.5, "lon": -2.6, "nb": [] },
+		"isle-of-man": { "x": 489.2, "y": 84.3, "a": 0.6, "lat": 54.2, "lon": -4.5, "nb": [] },
 		"tonga": { "x": 1002.5, "y": 326.2, "a": 0.3, "lat": -21.2, "lon": -175.2, "nb": [] },
 		"singapore": { "x": 788.4, "y": 253.7, "a": 0.3, "lat": 1.4, "lon": 103.8, "nb": [] },
 		"seychelles": { "x": 653.9, "y": 273, "a": 0.1, "lat": -4.7, "lon": 55.5, "nb": [] },
@@ -1393,6 +1437,11 @@
 			"nb": []
 		},
 		"palau": { "x": 872.9, "y": 233.9, "a": 0.2, "lat": 7.5, "lon": 134.6, "nb": [] },
+		"tokelau": { "x": 1019.1, "y": 285.6, "a": 0, "lat": -8.6, "lon": -172.5, "nb": [] },
+		"niue": { "x": 1019.2, "y": 319.3, "a": 0.1, "lat": -19, "lon": -169.9, "nb": [] },
+		"cook-islands": { "x": 1044.4, "y": 326.3, "a": 0, "lat": -21.2, "lon": -159.8, "nb": [] },
+		"aruba": { "x": 307, "y": 217.8, "a": 0.1, "lat": 12.5, "lon": -70, "nb": [] },
+		"curacao": { "x": 309.7, "y": 218.8, "a": 0.3, "lat": 12.2, "lon": -69, "nb": [] },
 		"nauru": { "x": 963.7, "y": 259.7, "a": 0, "lat": -0.5, "lon": 166.9, "nb": [] },
 		"monaco": { "x": 518.7, "y": 117, "a": 0, "lat": 43.8, "lon": 7.4, "nb": ["france"] },
 		"mauritius": { "x": 656.8, "y": 323.3, "a": 1.4, "lat": -20.3, "lon": 57.6, "nb": [] },
@@ -1408,11 +1457,46 @@
 		},
 		"kiribati": { "x": 980.8, "y": 253.6, "a": 0.7, "lat": 1.4, "lon": 173.1, "nb": [] },
 		"grenada": { "x": 329.8, "y": 219.1, "a": 0.2, "lat": 12.1, "lon": -61.7, "nb": [] },
+		"mayotte": { "x": 624.4, "y": 299.3, "a": 0.3, "lat": -12.8, "lon": 45.1, "nb": [] },
+		"reunion": { "x": 651.1, "y": 326, "a": 1.9, "lat": -21.1, "lon": 55.5, "nb": [] },
+		"martinique": { "x": 332.2, "y": 210.9, "a": 0.8, "lat": 14.7, "lon": -61, "nb": [] },
+		"guadeloupe": { "x": 330.8, "y": 206, "a": 1.1, "lat": 16.2, "lon": -61.7, "nb": [] },
+		"saint-pierre-and-miquelon": {
+			"x": 360.5,
+			"y": 106.9,
+			"a": 0.2,
+			"lat": 46.9,
+			"lon": -56.3,
+			"nb": []
+		},
+		"wallis-and-futuna": { "x": 1000.4, "y": 304, "a": 0.1, "lat": -14.3, "lon": -178.1, "nb": [] },
+		"saint-martin": {
+			"x": 327.5,
+			"y": 199.8,
+			"a": 0,
+			"lat": 18.1,
+			"lon": -63.1,
+			"nb": ["sint-maarten"]
+		},
+		"saint-barthelemy": { "x": 328, "y": 200.4, "a": 0, "lat": 17.9, "lon": -62.8, "nb": [] },
+		"french-polynesia": {
+			"x": 1076.4,
+			"y": 314.9,
+			"a": 1.9,
+			"lat": -17.7,
+			"lon": -149.4,
+			"nb": []
+		},
+		"aland": { "x": 545.3, "y": 66.4, "a": 0.8, "lat": 60.2, "lon": 19.9, "nb": [] },
 		"dominica": { "x": 331.4, "y": 208.4, "a": 0.5, "lat": 15.4, "lon": -61.4, "nb": [] },
+		"faroe-islands": { "x": 484.6, "y": 60.8, "a": 1.2, "lat": 62.2, "lon": -6.9, "nb": [] },
 		"comoros": { "x": 619.6, "y": 295.5, "a": 1.2, "lat": -11.7, "lon": 43.3, "nb": [] },
+		"macao": { "x": 808, "y": 186.5, "a": 0, "lat": 22.2, "lon": 113.5, "nb": ["china"] },
+		"hong-kong": { "x": 809.6, "y": 185.8, "a": 0.8, "lat": 22.4, "lon": 114.1, "nb": ["china"] },
 		"cabo-verde": { "x": 435, "y": 209.5, "a": 2.7, "lat": 15.1, "lon": -23.6, "nb": [] },
 		"barbados": { "x": 335.9, "y": 215.6, "a": 0.3, "lat": 13.2, "lon": -59.6, "nb": [] },
 		"bahrain": { "x": 635.9, "y": 174.1, "a": 0.4, "lat": 26, "lon": 50.5, "nb": [] },
+		"norfolk-island": { "x": 947.9, "y": 351.7, "a": 0, "lat": -29.1, "lon": 167.9, "nb": [] },
 		"antigua-and-barbuda": {
 			"x": 330.7,
 			"y": 203.1,
@@ -1429,13 +1513,17 @@
 			"lon": 1.6,
 			"nb": ["france", "spain"]
 		},
+		"sint-maarten": {
+			"x": 327.5,
+			"y": 199.9,
+			"a": 0,
+			"lat": 18.1,
+			"lon": -63.1,
+			"nb": ["saint-martin"]
+		},
+		"gibraltar": { "x": 486.1, "y": 141.5, "a": 0, "lat": 36.1, "lon": -5.3, "nb": ["spain"] },
 		"tuvalu": { "x": 996.1, "y": 285.4, "a": 0, "lat": -8.5, "lon": 179.2, "nb": [] }
 	},
-	"extras": ["falkland-islands", "french-southern-lands", "northern-cyprus", "somaliland"],
-	"extraNames": {
-		"falkland-islands": "Falkland Islands",
-		"french-southern-lands": "French Southern Lands",
-		"northern-cyprus": "Northern Cyprus",
-		"somaliland": "Somaliland"
-	}
+	"extras": ["french-southern-lands"],
+	"extraNames": { "french-southern-lands": "French Southern Lands" }
 }

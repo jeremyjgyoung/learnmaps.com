@@ -35,8 +35,33 @@ const ALIASES: Record<string, string> = {
 	'St. Kitts and Nevis': 'Saint Kitts and Nevis',
 	'St. Vin. and Gren.': 'Saint Vincent and the Grenadines',
 	'São Tomé and Principe': 'São Tomé and Príncipe',
-	'Marshall Is.': 'Marshall Islands'
+	'Marshall Is.': 'Marshall Islands',
+	'St. Pierre and Miquelon': 'Saint Pierre and Miquelon',
+	'Turks and Caicos Is.': 'Turks and Caicos Islands',
+	'Cayman Is.': 'Cayman Islands',
+	'U.S. Virgin Is.': 'U.S. Virgin Islands',
+	'British Virgin Is.': 'British Virgin Islands',
+	'St-Martin': 'Saint Martin',
+	'St-Barthélemy': 'Saint Barthélemy',
+	'Faeroe Is.': 'Faroe Islands',
+	'N. Mariana Is.': 'Northern Mariana Islands',
+	'Wallis and Futuna Is.': 'Wallis and Futuna',
+	'Cook Is.': 'Cook Islands',
+	'Fr. Polynesia': 'French Polynesia',
+	'Pitcairn Is.': 'Pitcairn Islands'
 };
+
+// Places the map files draw as part of the country they belong to. The pieces of `from`
+// whose centre is within `km` of the point are cut out and become a shape of their own.
+const CARVE: { name: string; from: string; at: [lon: number, lat: number]; km: number }[] = [
+	{ name: 'French Guiana', from: 'France', at: [-53.2, 3.9], km: 300 },
+	{ name: 'Guadeloupe', from: 'France', at: [-61.5, 16.2], km: 80 },
+	{ name: 'Martinique', from: 'France', at: [-61, 14.7], km: 60 },
+	{ name: 'Mayotte', from: 'France', at: [45.1, -12.8], km: 60 },
+	{ name: 'Réunion', from: 'France', at: [55.5, -21.1], km: 60 },
+	{ name: 'Tokelau', from: 'New Zealand', at: [-171.8, -9], km: 150 }
+];
+const EARTH_KM = 6371;
 
 // Longitude/latitude window each continent view zooms to: [west, south, east, north].
 // Oceania runs past 180° to take in the islands drawn in the strip (see `strip`).
@@ -46,18 +71,19 @@ const WINDOWS: Record<string, [number, number, number, number]> = {
 	europe: [-25, 34, 60, 72],
 	'north-america': [-170, 5, -15, 84],
 	'south-america': [-82, -56, -34, 13],
-	oceania: [110, -48, 191, 15]
+	oceania: [110, -48, 233, 21]
 };
 
 // The 110m map is the base: it is small and its borders are simple. It leaves out the
-// smallest states, so those are taken from the finer maps, first one that has them.
+// smallest states and territories, so those are taken from the finer maps, first one
+// that has them.
 const BASE = 'countries-110m.json';
 const FINER = ['countries-50m.json', 'countries-10m.json'];
 
-// The map is cut at 180°, which runs through the Pacific island nations. Their islands
-// up to this longitude east of the cut (Samoa, Tonga, the east of Fiji) are drawn in a
-// narrow strip past the right-hand edge instead of at the far left, so Oceania is in one piece.
-const STRIP_TO = -168;
+// The map is cut at 180°, which runs through the Pacific islands. The islands of Oceania
+// east of the cut (Samoa, Tonga, the Cook Islands, French Polynesia...) are drawn in a
+// strip past the right-hand edge instead of at the far left, so Oceania is in one piece.
+// Hawaii is part of the United States, so it stays on the left with the Americas.
 
 // Where the label goes when the largest island is not where the country is centred.
 // Kiribati's largest island, Kiritimati, is 3,000 km east of the capital and the main group.
@@ -71,10 +97,35 @@ type Land = { id: string; name: string; geometry: Shape; borders: string[]; fine
 
 const nameOf = (name: string) => ALIASES[name] ?? name;
 
+function carve(topo: Atlas, geometries: CountryGeometry[]): CountryGeometry[] {
+	return geometries.flatMap((g) => {
+		const cuts = CARVE.filter((c) => c.from === g.properties.name);
+		if (!cuts.length || g.type !== 'MultiPolygon') return [g];
+		const cut: Record<string, MultiPolygon['arcs']> = {};
+		const kept = g.arcs.filter((arcs) => {
+			const centre = geoCentroid(feature(topo, { type: 'Polygon', arcs }));
+			const match = cuts.find((c) => geoDistance(centre, c.at) * EARTH_KM < c.km);
+			if (match) (cut[match.name] ??= []).push(arcs);
+			return !match;
+		});
+		return [
+			{ ...g, arcs: kept },
+			...Object.entries(cut).map(([name, arcs]): CountryGeometry => ({
+				type: 'MultiPolygon',
+				arcs,
+				properties: { name }
+			}))
+		];
+	});
+}
+
 function load(file: string, fine: boolean): Land[] {
 	const topo = JSON.parse(readFileSync(require.resolve(`world-atlas/${file}`), 'utf8')) as Atlas;
-	const geometries = (topo.objects.countries.geometries as CountryGeometry[]).filter(
-		(g) => g.properties.name !== 'Antarctica'
+	const geometries = carve(
+		topo,
+		(topo.objects.countries.geometries as CountryGeometry[]).filter(
+			(g) => g.properties.name !== 'Antarctica'
+		)
 	);
 	const { features } = feature(topo, {
 		type: 'GeometryCollection',
@@ -156,7 +207,7 @@ for (const { id, name, geometry, borders, fine } of lands) {
 			? [geometry]
 			: geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
 	const inStrip = (polygon: GeoJSON.Polygon) => {
-		return COUNTRY[id]?.continent === 'oceania' && geoCentroid(polygon)[0] < STRIP_TO;
+		return COUNTRY[id]?.continent === 'oceania' && geoCentroid(polygon)[0] < 0;
 	};
 	const pen = (polygon: GeoJSON.Polygon) => (inStrip(polygon) ? strip : fine ? finePath : path);
 	const group = (polygons: GeoJSON.Polygon[]): GeoJSON.MultiPolygon => ({

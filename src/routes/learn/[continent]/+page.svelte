@@ -2,7 +2,7 @@
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { continentName, countriesIn, regionsIn } from '#lib/data/countries.ts';
+	import { continentName, countriesIn, MEMBER, regionsIn } from '#lib/data/countries.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -73,9 +73,15 @@
 			<dt class="kicker">Capital</dt>
 			<dd>{current.capital}</dd>
 		</div>
+		{#if current.status !== MEMBER}
+			<div class="tile">
+				<dt class="kicker">Status</dt>
+				<dd class="detail">{current.status}</dd>
+			</div>
+		{/if}
 		<div class="tile">
 			<dt class="kicker">Borders</dt>
-			<dd class="borders">
+			<dd class="detail">
 				{neighboursOf(current.id)
 					.map((id) => nameOf(id))
 					.join(', ') || 'No land borders'}
@@ -119,7 +125,7 @@
 </div>
 
 <style>
-	.borders {
+	.detail {
 		font-size: 15px;
 		font-weight: 600;
 	}

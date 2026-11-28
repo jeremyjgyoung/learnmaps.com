@@ -12,22 +12,44 @@ export const CONTINENTS = [
 
 export type ContinentId = (typeof CONTINENTS)[number]['id'];
 
+export type Kind = 'country' | 'territory';
+
 export type Country = {
 	id: string;
 	name: string;
 	capital: string;
 	continent: ContinentId;
+	/** Heading the place is taught under, e.g. "West Africa" or "Territories". */
 	region: string;
+	/** 'country' for the 197 states; 'territory' for dependencies and disputed areas. */
+	kind: Kind;
+	/** What the place is: "UN member state", "Autonomous territory of Denmark" and so on. */
+	status: string;
 };
 
 type RegionDef = [continent: ContinentId, region: string, capitals: Record<string, string>];
+type TerritoryDef = [
+	continent: ContinentId,
+	heading: string,
+	places: Record<string, [capital: string, status: string]>
+];
+
+export const MEMBER = 'UN member state';
+
+// The countries below that are not UN member states.
+const OTHER_STATES: Record<string, string> = {
+	'Vatican City': 'UN observer state',
+	Palestine: 'UN observer state',
+	Taiwan: 'Partially recognised state',
+	Kosovo: 'Partially recognised state'
+};
 
 // Transcontinental countries follow one convention: Russia is listed under Europe;
 // Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
 //
-// The list is the 193 UN member states, the two UN observer states (Vatican City and
-// Palestine), Taiwan and Kosovo, plus four territories that are large on the map:
-// Greenland, Puerto Rico, Western Sahara and New Caledonia. countries.test.ts counts them.
+// The countries are the 193 UN member states, the two UN observer states (Vatican City
+// and Palestine), Taiwan and Kosovo: 197. Territories and disputed areas are listed
+// separately in TERRITORIES. countries.test.ts counts both.
 const REGIONS: RegionDef[] = [
 	[
 		'north-america',
@@ -35,8 +57,7 @@ const REGIONS: RegionDef[] = [
 		{
 			Canada: 'Ottawa',
 			'United States': 'Washington, D.C.',
-			Mexico: 'Mexico City',
-			Greenland: 'Nuuk'
+			Mexico: 'Mexico City'
 		}
 	],
 	[
@@ -55,7 +76,6 @@ const REGIONS: RegionDef[] = [
 			'Dominican Republic': 'Santo Domingo',
 			Jamaica: 'Kingston',
 			Bahamas: 'Nassau',
-			'Puerto Rico': 'San Juan',
 			'Saint Kitts and Nevis': 'Basseterre',
 			'Antigua and Barbuda': "St. John's",
 			Dominica: 'Roseau',
@@ -231,7 +251,6 @@ const REGIONS: RegionDef[] = [
 		'North Africa',
 		{
 			Morocco: 'Rabat',
-			'Western Sahara': 'Laayoune (disputed territory)',
 			Algeria: 'Algiers',
 			Tunisia: 'Tunis',
 			Libya: 'Tripoli',
@@ -321,7 +340,6 @@ const REGIONS: RegionDef[] = [
 			Fiji: 'Suva',
 			'Solomon Islands': 'Honiara',
 			Vanuatu: 'Port Vila',
-			'New Caledonia': 'Nouméa',
 			Palau: 'Ngerulmud',
 			Micronesia: 'Palikir',
 			'Marshall Islands': 'Majuro',
@@ -330,6 +348,101 @@ const REGIONS: RegionDef[] = [
 			Tuvalu: 'Funafuti',
 			Samoa: 'Apia',
 			Tonga: 'Nukuʻalofa'
+		}
+	]
+];
+
+const UK = 'British Overseas Territory';
+const CROWN = 'British Crown Dependency';
+const US = 'Territory of the United States';
+const FRENCH_DEPARTMENT = 'Overseas department of France';
+const FRENCH_COLLECTIVITY = 'Overseas collectivity of France';
+const DUTCH = 'Constituent country of the Netherlands';
+const DANISH = 'Autonomous territory of Denmark';
+const WITH_NEW_ZEALAND = 'Self-governing, in free association with New Zealand';
+
+// Places that are not on the list of countries: territories that belong to a country,
+// and areas whose status is disputed. Each continent teaches them after its countries.
+// Only inhabited places that the map data can draw are here (see scripts/build-map.ts).
+const TERRITORIES: TerritoryDef[] = [
+	[
+		'north-america',
+		'Territories',
+		{
+			Greenland: ['Nuuk', DANISH],
+			'Saint Pierre and Miquelon': ['Saint-Pierre', FRENCH_COLLECTIVITY],
+			Bermuda: ['Hamilton', UK],
+			'Turks and Caicos Islands': ['Cockburn Town', UK],
+			'Cayman Islands': ['George Town', UK],
+			'Puerto Rico': ['San Juan', US],
+			'U.S. Virgin Islands': ['Charlotte Amalie', US],
+			'British Virgin Islands': ['Road Town', UK],
+			Anguilla: ['The Valley', UK],
+			'Saint Martin': ['Marigot', FRENCH_COLLECTIVITY],
+			'Sint Maarten': ['Philipsburg', DUTCH],
+			'Saint Barthélemy': ['Gustavia', FRENCH_COLLECTIVITY],
+			Montserrat: ['Brades (Plymouth was abandoned)', UK],
+			Guadeloupe: ['Basse-Terre', FRENCH_DEPARTMENT],
+			Martinique: ['Fort-de-France', FRENCH_DEPARTMENT],
+			Aruba: ['Oranjestad', DUTCH],
+			Curaçao: ['Willemstad', DUTCH]
+		}
+	],
+	[
+		'south-america',
+		'Territories',
+		{
+			'French Guiana': ['Cayenne', FRENCH_DEPARTMENT],
+			'Falkland Islands': ['Stanley', `${UK}, claimed by Argentina`]
+		}
+	],
+	[
+		'europe',
+		'Territories',
+		{
+			'Faroe Islands': ['Tórshavn', DANISH],
+			Åland: ['Mariehamn', 'Autonomous region of Finland'],
+			'Isle of Man': ['Douglas', CROWN],
+			Guernsey: ['Saint Peter Port', CROWN],
+			Jersey: ['Saint Helier', CROWN],
+			Gibraltar: ['Gibraltar', `${UK}, claimed by Spain`]
+		}
+	],
+	[
+		'asia',
+		'Territories & disputed areas',
+		{
+			'Northern Cyprus': ['North Nicosia', 'Self-declared state, recognised only by Turkey'],
+			'Hong Kong': ['Hong Kong', 'Special administrative region of China'],
+			Macao: ['Macao', 'Special administrative region of China']
+		}
+	],
+	[
+		'africa',
+		'Territories & disputed areas',
+		{
+			'Western Sahara': ['Laayoune', 'Disputed territory, mostly controlled by Morocco'],
+			Somaliland: ['Hargeisa', 'Self-declared state, claimed by Somalia'],
+			'Saint Helena': ['Jamestown', UK],
+			Mayotte: ['Mamoudzou', `${FRENCH_DEPARTMENT}, claimed by Comoros`],
+			Réunion: ['Saint-Denis', FRENCH_DEPARTMENT]
+		}
+	],
+	[
+		'oceania',
+		'Territories',
+		{
+			'New Caledonia': ['Nouméa', 'Special collectivity of France'],
+			'Norfolk Island': ['Kingston', 'External territory of Australia'],
+			Guam: ['Hagåtña', US],
+			'Northern Mariana Islands': ['Saipan', US],
+			'Wallis and Futuna': ['Mata-Utu', FRENCH_COLLECTIVITY],
+			Tokelau: ['None (each of the three atolls governs itself)', 'Territory of New Zealand'],
+			'American Samoa': ['Pago Pago', US],
+			Niue: ['Alofi', WITH_NEW_ZEALAND],
+			'Cook Islands': ['Avarua', WITH_NEW_ZEALAND],
+			'French Polynesia': ['Papeete', FRENCH_COLLECTIVITY],
+			'Pitcairn Islands': ['Adamstown', UK]
 		}
 	]
 ];
@@ -344,18 +457,34 @@ export function slug(name: string): string {
 		.replace(/^-|-$/g, '');
 }
 
-/** Every country, in teaching order: grouped by continent, then by region. */
-export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) =>
-	REGIONS.filter(([c]) => c === continent.id).flatMap(([, region, capitals]) =>
-		Object.entries(capitals).map(([name, capital]) => ({
+/**
+ * Every place with a lesson, in teaching order: grouped by continent, then by region,
+ * with a continent's territories after its countries.
+ */
+export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) => [
+	...REGIONS.filter(([c]) => c === continent.id).flatMap(([, region, capitals]) =>
+		Object.entries(capitals).map(([name, capital]): Country => ({
 			id: slug(name),
 			name,
 			capital,
 			continent: continent.id,
-			region
+			region,
+			kind: 'country',
+			status: OTHER_STATES[name] ?? MEMBER
+		}))
+	),
+	...TERRITORIES.filter(([c]) => c === continent.id).flatMap(([, region, places]) =>
+		Object.entries(places).map(([name, [capital, status]]): Country => ({
+			id: slug(name),
+			name,
+			capital,
+			continent: continent.id,
+			region,
+			kind: 'territory',
+			status
 		}))
 	)
-);
+]);
 
 export const COUNTRY: Record<string, Country> = Object.fromEntries(COUNTRIES.map((c) => [c.id, c]));
 
@@ -367,8 +496,15 @@ export function isContinent(value: string): value is ContinentId {
 	return CONTINENTS.some((c) => c.id === value);
 }
 
+/** Every place in a continent, territories included. */
 export function countriesIn(continent: ContinentId): Country[] {
 	return COUNTRIES.filter((c) => c.continent === continent);
+}
+
+/** The places a quiz can ask about: a continent or 'world', with or without territories. */
+export function quizPool(scope: string, territories: boolean): Country[] {
+	const places = isContinent(scope) ? countriesIn(scope) : COUNTRIES;
+	return territories ? places : places.filter((c) => c.kind === 'country');
 }
 
 /** Countries of a continent grouped under their region heading, in teaching order. */

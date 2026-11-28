@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTINENTS, COUNTRIES, COUNTRY, countriesIn } from './data/countries';
+import { CONTINENTS, COUNTRY, countriesIn, quizPool } from './data/countries';
 import meta from './data/generated/meta.json';
 import {
 	advance,
@@ -16,11 +16,11 @@ import {
 
 const points = meta.points as Record<string, { nb: string[] }>;
 const base = (over: Partial<RoundOptions> = {}): RoundOptions => ({
-	pool: countriesIn('south-america').map((c) => c.id),
+	pool: quizPool('south-america', false).map((c) => c.id),
 	type: 'find',
 	length: 10,
 	rng: mulberry32(7),
-	all: COUNTRIES.map((c) => c.id),
+	all: quizPool('world', false).map((c) => c.id),
 	neighbours: (id) => points[id].nb,
 	group: (id) => COUNTRY[id].continent,
 	...over

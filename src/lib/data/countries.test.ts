@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CONTINENTS, COUNTRIES, COUNTRY, countriesIn, regionsIn, slug } from './countries';
+import {
+	CONTINENTS,
+	COUNTRIES,
+	COUNTRY,
+	countriesIn,
+	MEMBER,
+	quizPool,
+	regionsIn,
+	slug,
+	type ContinentId
+} from './countries';
 import meta from './generated/meta.json';
 import shapes from './generated/shapes.json';
 
@@ -22,33 +32,56 @@ describe('country data', () => {
 		expect(Object.keys(shapes)).toHaveLength(COUNTRIES.length + meta.extras.length);
 	});
 
-	it('lists every UN member state, both observer states, Taiwan and Kosovo', () => {
-		const observers = ['vatican-city', 'palestine'];
-		const partlyRecognised = ['taiwan', 'kosovo'];
-		const territories = ['greenland', 'puerto-rico', 'western-sahara', 'new-caledonia'];
-		const others = [...observers, ...partlyRecognised, ...territories];
-		for (const id of others) expect(COUNTRY, id).toHaveProperty(id);
-		expect(COUNTRIES.length - others.length).toBe(193);
+	it('lists every UN member state, both observer states, Taiwan and Kosovo as countries', () => {
+		const countries = COUNTRIES.filter((c) => c.kind === 'country');
+		expect(countries.filter((c) => c.status === MEMBER)).toHaveLength(193);
+		const others = countries.filter((c) => c.status !== MEMBER).map((c) => c.id);
+		expect(others.sort()).toEqual(['kosovo', 'palestine', 'taiwan', 'vatican-city']);
 
-		// Sovereign states per continent, as the UN geoscheme groups them (see countries.ts for
-		// where transcontinental countries go), then the extra places listed above.
-		const count = (id: (typeof CONTINENTS)[number]['id']) => countriesIn(id).length;
-		expect(count('africa')).toBe(54 + 1); // + Western Sahara
-		expect(count('asia')).toBe(48 + 1); // 47 members + Palestine, + Taiwan
-		expect(count('europe')).toBe(44 + 1); // 43 members + Vatican City, + Kosovo
-		expect(count('north-america')).toBe(23 + 2); // + Greenland, Puerto Rico
+		// Per continent, as the UN geoscheme groups them (see countries.ts for where
+		// transcontinental countries go).
+		const count = (id: ContinentId) => quizPool(id, false).length;
+		expect(count('africa')).toBe(54);
+		expect(count('asia')).toBe(49); // 47 members, Palestine and Taiwan
+		expect(count('europe')).toBe(45); // 43 members, Vatican City and Kosovo
+		expect(count('north-america')).toBe(23);
 		expect(count('south-america')).toBe(12);
-		expect(count('oceania')).toBe(14 + 1); // + New Caledonia
+		expect(count('oceania')).toBe(14);
+		expect(quizPool('world', false)).toHaveLength(197);
+	});
+
+	it('keeps territories apart from countries', () => {
+		for (const id of ['greenland', 'hong-kong', 'western-sahara', 'french-guiana']) {
+			expect(COUNTRY[id].kind, id).toBe('territory');
+		}
+		for (const c of COUNTRIES.filter((c) => c.kind === 'territory')) {
+			expect(c.status, c.name).not.toBe(MEMBER);
+			expect(c.status, c.name).not.toBe('');
+		}
+		// A continent teaches its territories after all of its countries.
+		for (const { id } of CONTINENTS) {
+			const kinds = countriesIn(id).map((c) => c.kind);
+			expect(kinds.lastIndexOf('country'), id).toBeLessThan(kinds.indexOf('territory'));
+		}
+		expect(quizPool('world', true)).toEqual(COUNTRIES);
+	});
+
+	it('draws a territory as its own shape, not as part of its country', () => {
+		const points = meta.points as Record<string, { nb: string[] }>;
+		expect(points.france.nb).not.toContain('brazil');
+		expect(points['french-guiana'].nb).toEqual(['brazil', 'suriname']);
 	});
 
 	it('puts the Pacific islands east of 180° beside the rest of Oceania', () => {
 		const points = meta.points as Record<string, { x: number }>;
-		for (const id of ['samoa', 'tonga']) expect(points[id].x, id).toBeGreaterThan(points.fiji.x);
+		for (const id of ['samoa', 'tonga', 'cook-islands', 'french-polynesia']) {
+			expect(points[id].x, id).toBeGreaterThan(points.fiji.x);
+		}
 		expect(points.kiribati.x).toBeGreaterThan(points.nauru.x);
 	});
 
 	it('has enough countries per continent for four answer choices', () => {
-		for (const { id } of CONTINENTS) expect(countriesIn(id).length).toBeGreaterThanOrEqual(4);
+		for (const { id } of CONTINENTS) expect(quizPool(id, false).length).toBeGreaterThanOrEqual(4);
 	});
 
 	it('groups a continent by region without losing anyone', () => {
