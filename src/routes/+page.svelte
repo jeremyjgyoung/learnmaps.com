@@ -60,9 +60,10 @@
 			{#each names as name (name)}<option value={name}></option>{/each}
 		</datalist>
 
-		<div class="grid-2">
+		<div class="grid-3">
 			<a class="btn primary" href={resolve('/learn')}>Learn</a>
 			<a class="btn primary" href={resolve('/quiz')}>Quiz</a>
+			<a class="btn primary" href={resolve('/shapes')}>Shapes</a>
 		</div>
 
 		<hr class="rule" />

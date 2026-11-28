@@ -4,7 +4,16 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { geoCentroid, geoDistance, geoNaturalEarth1, geoPath, geoTransform } from 'd3-geo';
+import {
+	geoArea,
+	geoAzimuthalEquidistant,
+	geoCentroid,
+	geoDistance,
+	geoNaturalEarth1,
+	geoPath,
+	geoStereographic,
+	geoTransform
+} from 'd3-geo';
 import { feature, neighbors } from 'topojson-client';
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification';
 import { CONTINENTS, COUNTRY, slug } from '../src/lib/data/countries.ts';
@@ -119,7 +128,14 @@ function carve(topo: Atlas, geometries: CountryGeometry[]): CountryGeometry[] {
 	});
 }
 
+const loaded = new Map<string, Land[]>();
+
 function load(file: string, fine: boolean): Land[] {
+	if (!loaded.has(file)) loaded.set(file, read(file, fine));
+	return loaded.get(file)!;
+}
+
+function read(file: string, fine: boolean): Land[] {
 	const topo = JSON.parse(readFileSync(require.resolve(`world-atlas/${file}`), 'utf8')) as Atlas;
 	const geometries = carve(
 		topo,
@@ -281,13 +297,213 @@ for (const { id } of CONTINENTS) {
 	views[id] = [round(x0), round(y0), round(x1 - x0), round(y1 - y0)];
 }
 
+// ---------- Outlines for the Shapes game ----------
+// Each place drawn on its own from the finest map: turned to face the viewer, so nothing
+// is stretched the way the edges of a world map are, and scaled to fill a square.
+const OUTLINE = 1000; // side of the square; coordinates are whole numbers
+const OUTLINE_MARGIN = 40;
+const TOLERANCE = 2; // detail finer than this is smoothed away
+const MIN_RING = 6; // islands smaller than this (square units) are left out...
+const KEEP_RINGS = 30; // ...unless they are among the place's largest
+const MIN_HOLE = 30;
+// A far-off island makes the rest of the country too small to recognise. A piece stays
+// if it is within NEAR x the main landmass's width (and at least NEAR_KM) of a piece
+// that stays; a sizeable piece (Borneo for Malaysia, Bioko for Equatorial Guinea) may be
+// three times as far.
+const NEAR = 0.3;
+const NEAR_KM = 150;
+const SIZEABLE = 0.05;
+const MAX_PIECES = 300;
+// Pieces the rule above cannot judge: left out when within `km` of the point.
+const LEAVE_OUT: Record<string, { at: [lon: number, lat: number]; km: number }[]> = {
+	// Svalbard and Jan Mayen
+	norway: [
+		{ at: [18, 78], km: 600 },
+		{ at: [-8.3, 71], km: 100 }
+	]
+};
+
+type Ring = [number, number][];
+
+/** Douglas–Peucker: drop points that lie within `tolerance` of the line through their neighbours. */
+function simplify(ring: Ring, tolerance: number): Ring {
+	if (ring.length < 4) return ring;
+	// A ring has no ends, so cut it at the point farthest from the start and do each half.
+	let far = 0;
+	let farthest = 0;
+	ring.forEach(([x, y], i) => {
+		const d = Math.hypot(x - ring[0][0], y - ring[0][1]);
+		if (d > farthest) [far, farthest] = [i, d];
+	});
+	const keep = new Uint8Array(ring.length + 1);
+	const closed = [...ring, ring[0]];
+	keep[0] = keep[far] = keep[ring.length] = 1;
+	const todo: [number, number][] = [
+		[0, far],
+		[far, ring.length]
+	];
+	while (todo.length) {
+		const [a, b] = todo.pop()!;
+		const [ax, ay] = closed[a];
+		const [bx, by] = closed[b];
+		const length = Math.hypot(bx - ax, by - ay) || 1;
+		let worst = -1;
+		let distance = tolerance;
+		for (let i = a + 1; i < b; i++) {
+			const d =
+				Math.abs((bx - ax) * (ay - closed[i][1]) - (ax - closed[i][0]) * (by - ay)) / length;
+			if (d > distance) [worst, distance] = [i, d];
+		}
+		if (worst > 0) {
+			keep[worst] = 1;
+			todo.push([a, worst], [worst, b]);
+		}
+	}
+	return ring.filter((_, i) => keep[i]);
+}
+
+function ringArea(ring: Ring): number {
+	let sum = 0;
+	for (let i = 0; i < ring.length; i++) {
+		const [x0, y0] = ring[i];
+		const [x1, y1] = ring[(i + 1) % ring.length];
+		sum += x0 * y1 - x1 * y0;
+	}
+	return sum / 2;
+}
+
+/** The pieces of a place that make up its outline: the main landmass and what lies near it. */
+function mainPieces(id: string, geometry: Shape): GeoJSON.Position[][][] {
+	const all = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+	const left = LEAVE_OUT[id] ?? [];
+	const pieces = all
+		.map((coordinates) => {
+			const polygon: GeoJSON.Polygon = { type: 'Polygon', coordinates };
+			return { coordinates, area: geoArea(polygon), centre: geoCentroid(polygon) };
+		})
+		// The finest map has a few slivers with no area, which d3 reads as nothing or as
+		// the whole globe.
+		.filter((p) => p.area > 1e-12 && p.area < 2 * Math.PI)
+		.filter((p) => !left.some((l) => geoDistance(p.centre, l.at) * EARTH_KM < l.km))
+		.sort((a, b) => b.area - a.area)
+		.slice(0, MAX_PIECES);
+	if (!pieces.length) return [];
+	const at = LABEL_AT[id];
+	const main = at
+		? pieces.reduce((a, b) => (geoDistance(b.centre, at) < geoDistance(a.centre, at) ? b : a))
+		: pieces[0];
+	// Flat kilometres around the main landmass: close enough for "how far away is it".
+	const flat = geoAzimuthalEquidistant()
+		.rotate([-main.centre[0], -main.centre[1]])
+		.scale(EARTH_KM)
+		.translate([0, 0]);
+	const sample = (coordinates: GeoJSON.Position[][]): Ring => {
+		const step = Math.ceil(coordinates[0].length / 40);
+		return coordinates[0]
+			.filter((_, i) => i % step === 0)
+			.map((point) => flat(point as [number, number])!);
+	};
+	const mainPoints = sample(main.coordinates);
+	const width = 2 * Math.max(...mainPoints.map(([x, y]) => Math.hypot(x, y)));
+	const limit = Math.max(NEAR * width, NEAR_KM);
+	const limitSizeable = Math.max(3 * NEAR * width, NEAR_KM);
+	const kept = [main];
+	const near = [...mainPoints];
+	let waiting = pieces
+		.filter((p) => p !== main)
+		.map((p) => ({ ...p, points: sample(p.coordinates) }));
+	for (let grew = true; grew;) {
+		grew = false;
+		waiting = waiting.filter((p) => {
+			const reach = p.area >= SIZEABLE * main.area ? limitSizeable : limit;
+			const close = p.points.some(([x, y]) =>
+				near.some(([nx, ny]) => Math.hypot(x - nx, y - ny) < reach)
+			);
+			if (close) {
+				kept.push(p);
+				near.push(...p.points);
+				grew = true;
+			}
+			return !close;
+		});
+	}
+	return kept.map((p) => p.coordinates);
+}
+
+function outline(id: string, geometry: Shape): string | null {
+	const shape: GeoJSON.MultiPolygon = {
+		type: 'MultiPolygon',
+		coordinates: mainPieces(id, geometry)
+	};
+	if (!shape.coordinates.length) return null;
+	const [lon, lat] = geoCentroid(shape);
+	const facing = geoStereographic()
+		.rotate([-lon, -lat])
+		.fitExtent(
+			[
+				[OUTLINE_MARGIN, OUTLINE_MARGIN],
+				[OUTLINE - OUTLINE_MARGIN, OUTLINE - OUTLINE_MARGIN]
+			],
+			shape
+		);
+	const rings: Ring[] = [];
+	geoPath(facing, {
+		moveTo: (x, y) => void rings.push([[x, y]]),
+		lineTo: (x, y) => void rings[rings.length - 1].push([x, y]),
+		beginPath() {},
+		closePath() {},
+		arc() {}
+	})(shape);
+
+	const sized = rings
+		.map((ring) => ({ ring, area: ringArea(ring) }))
+		.sort((a, b) => Math.abs(b.area) - Math.abs(a.area));
+	const land = Math.sign(sized[0].area); // holes wind the other way
+	return sized
+		.filter(({ area }, i) =>
+			Math.sign(area) === land
+				? i < KEEP_RINGS || Math.abs(area) >= MIN_RING
+				: -area * land >= MIN_HOLE
+		)
+		.map(({ ring }) => {
+			const points = simplify(ring, TOLERANCE)
+				.map(([x, y]) => [Math.round(x), Math.round(y)])
+				.filter(([x, y], i, all) => i === 0 || x !== all[i - 1][0] || y !== all[i - 1][1]);
+			if (points.length > 1 && String(points[0]) === String(points[points.length - 1]))
+				points.pop();
+			if (points.length < 3) {
+				// Too small to have a shape at this size: a dot marks where the island is.
+				const [x, y] = points[0];
+				return `M${x},${y - 1}l1 1-1 1-1-1z`;
+			}
+			const steps = points.slice(1).flatMap(([x, y], i) => [x - points[i][0], y - points[i][1]]);
+			return `M${points[0].join(',')}l${steps.join(' ').replaceAll(' -', '-')}z`;
+		})
+		.join('');
+}
+
+// Each place comes from the finest map that gives it a shape (the very finest squashes
+// Vatican City to a line).
+const maps = [...FINER].reverse().map((file) => new Map(load(file, true).map((l) => [l.id, l])));
+const outlines: Record<string, string> = {};
+for (const id of Object.keys(COUNTRY)) {
+	const sources = [...maps.map((m) => m.get(id)), byId.get(id)].filter((l) => l !== undefined);
+	const drawn = sources.map((l) => outline(id, l.geometry)).find((d) => d !== null);
+	if (!drawn) throw new Error(`No outline for ${id}`);
+	outlines[id] = drawn;
+}
+
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/generated');
 mkdirSync(out, { recursive: true });
 writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
+writeFileSync(resolve(out, 'outlines.json'), JSON.stringify({ size: OUTLINE, paths: outlines }));
 writeFileSync(
 	resolve(out, 'meta.json'),
 	JSON.stringify({ width, height, views, points, extras, extraNames: names })
 );
 console.log(
 	`${Object.keys(shapes).length} shapes, ${width}x${height}, ${extras.length} without lessons (${extras.join(', ')})`
+);
+console.log(
+	`${Object.keys(outlines).length} outlines, ${Math.round(JSON.stringify(outlines).length / 1024)} kB`
 );

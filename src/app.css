@@ -191,6 +191,12 @@ h2 {
 	gap: 10px;
 }
 
+.grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+
 .rule {
 	border: 0;
 	border-top: var(--bw) dashed var(--line);
@@ -218,6 +224,128 @@ h2 {
 	height: 1px;
 	overflow: hidden;
 	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- setting up a round (Quiz, Shapes) ---------- */
+fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+legend {
+	padding: 0;
+	margin-bottom: 10px;
+}
+
+.option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 48px;
+	justify-content: center;
+	padding: 10px 14px;
+	border: var(--bw) solid var(--line);
+	border-radius: var(--r1);
+	background: var(--paper);
+	cursor: pointer;
+}
+
+.option.wide {
+	grid-column: 1 / -1;
+}
+
+.option.center {
+	align-items: center;
+}
+
+.option strong {
+	font-weight: 900;
+	line-height: 1.2;
+}
+
+.option .muted {
+	font-size: 13px;
+}
+
+/* The whole card is the radio button; the native control stays for keyboard and
+   screen readers but is drawn as the card's border and fill instead. */
+.option input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.option:has(input:checked) {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: var(--on-primary);
+}
+
+.option:has(input:checked) .muted {
+	color: var(--on-primary-2);
+}
+
+.option:has(input:focus-visible) {
+	outline: 2.5px solid var(--primary);
+	outline-offset: 2px;
+}
+
+/* ---------- playing a round (Quiz, Shapes) ---------- */
+.round-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.choice {
+	justify-content: flex-start;
+	font-size: 16px;
+}
+
+.choice.right {
+	background: var(--good);
+	border-color: var(--good);
+	color: #fff;
+	opacity: 1;
+}
+
+.choice.struck {
+	text-decoration: line-through;
+}
+
+.feedback {
+	min-height: 2.8em;
+	font-weight: 700;
+}
+
+.feedback.good {
+	color: var(--good);
+}
+
+.feedback.bad {
+	color: var(--bad);
+}
+
+.round-foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.chip {
+	padding: 6px 10px;
+	border: var(--bw) solid var(--line);
+	border-radius: 8px;
+	background: var(--paper);
+	letter-spacing: 0;
+	text-transform: none;
 	white-space: nowrap;
 }
 

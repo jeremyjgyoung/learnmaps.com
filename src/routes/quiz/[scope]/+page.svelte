@@ -3,7 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ProgressDots from '#lib/components/ProgressDots.svelte';
-	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRY, continentName, isContinent, quizPool } from '#lib/data/countries.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import {
@@ -154,76 +154,31 @@
 			});
 		}
 	});
-
-	const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 </script>
 
 <svelte:head><title>Quiz: {title} — Learn Maps</title></svelte:head>
 
 {#if finished}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Quiz · {title} · done</p>
-			<h1>{summary.missed.length ? 'Round complete' : 'Perfect round'}</h1>
-		</div>
-
-		<ScoreRing value={summary.firstTry} total={summary.total} />
-
-		<dl class="grid-2">
-			<div class="tile">
-				<dt class="kicker">Accuracy</dt>
-				<dd>{Math.round(summary.accuracy * 100)}%</dd>
-			</div>
-			<div class="tile">
-				<dt class="kicker">Time</dt>
-				<dd>{clock(seconds)}</dd>
-			</div>
-		</dl>
-
-		{#if summary.missed.length}
-			<div class="stack-s">
-				<h2 class="kicker">Worth another look</h2>
-				<ul class="stack-s">
-					{#each summary.missed as miss (miss.target)}
-						<li class="tile miss">
-							<strong>{nameOf(miss.target)}</strong>
-							<span class="muted">you picked {miss.wrong.map((id) => nameOf(id)).join(', ')}</span>
-						</li>
-					{/each}
-				</ul>
-			</div>
+	<RoundResults
+		kicker="Quiz · {title} · done"
+		{summary}
+		{seconds}
+		onreview={() =>
+			begin(
+				summary.missed.map((r) => r.target),
+				summary.missed.length
+			)}
+		onagain={() => begin(pool, summary.total)}
+	>
+		{#if isContinent(scope)}
+			<a class="btn" href={resolve('/learn/[continent]', { continent: scope })}>Learn {title}</a>
 		{/if}
-
-		<div class="stack-s">
-			{#if summary.missed.length}
-				<button
-					class="btn primary"
-					onclick={() =>
-						begin(
-							summary.missed.map((r) => r.target),
-							summary.missed.length
-						)}
-				>
-					Review the {summary.missed.length} you missed
-				</button>
-			{/if}
-			<button
-				class="btn"
-				class:primary={!summary.missed.length}
-				onclick={() => begin(pool, summary.total)}
-			>
-				Play again
-			</button>
-			{#if isContinent(scope)}
-				<a class="btn" href={resolve('/learn/[continent]', { continent: scope })}>Learn {title}</a>
-			{/if}
-			<a class="btn" href={resolve('/quiz')}>Change quiz</a>
-		</div>
-	</div>
+		<a class="btn" href={resolve('/quiz')}>Change quiz</a>
+	</RoundResults>
 {:else if question}
 	<div class="stack">
 		<div class="stack-s">
-			<div class="top">
+			<div class="round-top">
 				<p class="kicker">Question {round.index + 1} of {questions.length} · {title}</p>
 				<a class="btn small" href={resolve('/quiz')}>Quit</a>
 			</div>
@@ -253,7 +208,7 @@
 		{/if}
 
 		<p
-			class="note"
+			class="feedback"
 			class:good={note?.tone === 'good'}
 			class:bad={note?.tone === 'bad'}
 			role="status"
@@ -267,7 +222,7 @@
 			</button>
 		{/if}
 
-		<div class="foot">
+		<div class="round-foot">
 			<ProgressDots total={questions.length} results={round.results.map((r) => !r.wrong.length)} />
 			<span class="chip kicker">{summary.firstTry}/{round.results.length} first try</span>
 		</div>
@@ -275,71 +230,3 @@
 {:else}
 	<p class="kicker" role="status">Setting up your quiz…</p>
 {/if}
-
-<style>
-	.top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-	}
-
-	.choice {
-		justify-content: flex-start;
-		font-size: 16px;
-	}
-
-	.choice.right {
-		background: var(--good);
-		border-color: var(--good);
-		color: #fff;
-		opacity: 1;
-	}
-
-	.choice.struck {
-		text-decoration: line-through;
-	}
-
-	.note {
-		min-height: 2.8em;
-		font-weight: 700;
-	}
-
-	.note.good {
-		color: var(--good);
-	}
-
-	.note.bad {
-		color: var(--bad);
-	}
-
-	.foot {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-
-	.chip {
-		padding: 6px 10px;
-		border: var(--bw) solid var(--line);
-		border-radius: 8px;
-		background: var(--paper);
-		letter-spacing: 0;
-		text-transform: none;
-		white-space: nowrap;
-	}
-
-	.miss {
-		display: flex;
-		flex-direction: column;
-		padding: 10px 14px;
-	}
-
-	.miss strong {
-		margin: 0;
-	}
-
-	.miss .muted {
-		font-size: 13px;
-	}
-</style>

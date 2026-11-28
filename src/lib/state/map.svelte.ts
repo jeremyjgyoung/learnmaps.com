@@ -4,6 +4,8 @@
 export type MapState = {
 	/** 'world' or a continent id: where the map is zoomed. */
 	view: string;
+	/** Country drawn on its own, as a bare outline, in place of the map (the Shapes game). */
+	shape: string | null;
 	/** Country ids in play; everything else is dimmed and not clickable. null = all. */
 	scope: readonly string[] | null;
 	/** 'progress' tints countries by how well they are known; 'plain' gives nothing away. */
@@ -28,6 +30,7 @@ export type MapState = {
 
 const defaults: MapState = {
 	view: 'world',
+	shape: null,
 	scope: null,
 	colour: 'progress',
 	selected: null,

@@ -11,6 +11,7 @@ import {
 	type ContinentId
 } from './countries';
 import meta from './generated/meta.json';
+import outlines from './generated/outlines.json';
 import shapes from './generated/shapes.json';
 
 describe('country data', () => {
@@ -93,6 +94,27 @@ describe('country data', () => {
 			expect(points[id].x, id).toBeGreaterThan(points.fiji.x);
 		}
 		expect(points.kiribati.x).toBeGreaterThan(points.nauru.x);
+	});
+
+	it('has an outline of its own for every place, for the Shapes game', () => {
+		const paths: Record<string, string> = outlines.paths;
+		expect(Object.keys(paths).sort()).toEqual(COUNTRIES.map((c) => c.id).sort());
+		for (const [id, d] of Object.entries(paths)) expect(d, id).toMatch(/^M\d+,\d+l[-\d ]+z/);
+	});
+
+	it('leaves far-off islands out of an outline so the mainland fills the frame', () => {
+		// Height of the largest piece, which is drawn first, as a share of the square.
+		const mainHeight = (id: string) => {
+			const d = (outlines.paths as Record<string, string>)[id];
+			const [start, steps] = d.slice(1, d.indexOf('z')).split('l');
+			let y = Number(start.split(',')[1]);
+			const ys = [y];
+			(steps.match(/-?\d+/g) ?? []).forEach((n, i) => i % 2 && ys.push((y += Number(n))));
+			return (Math.max(...ys) - Math.min(...ys)) / outlines.size;
+		};
+		// With Svalbard, Easter Island or the Azores in the frame these would be far smaller.
+		for (const id of ['norway', 'chile', 'portugal'])
+			expect(mainHeight(id), id).toBeGreaterThan(0.8);
 	});
 
 	it('has enough countries per continent for four answer choices', () => {

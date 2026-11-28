@@ -21,7 +21,7 @@
 	<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
 	<meta
 		name="description"
-		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself."
+		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself or name them from their shapes."
 	/>
 </svelte:head>
 
@@ -32,6 +32,9 @@
 			<a href={resolve('/')} aria-current={section === '' ? 'page' : undefined}>Explore</a>
 			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
 			<a href={resolve('/quiz')} aria-current={section === 'quiz' ? 'page' : undefined}>Quiz</a>
+			<a href={resolve('/shapes')} aria-current={section === 'shapes' ? 'page' : undefined}>
+				Shapes
+			</a>
 		</nav>
 	</header>
 

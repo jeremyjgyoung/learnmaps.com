@@ -11,7 +11,13 @@ export type Question = {
 	options: string[];
 };
 
-export type Result = { target: string; kind: QuestionKind; wrong: string[] };
+export type Result = {
+	target: string;
+	kind: QuestionKind;
+	wrong: string[];
+	/** The learner asked for the answer, or ran out of guesses, instead of finding it. */
+	shown?: boolean;
+};
 
 export type RoundState = {
 	index: number;
@@ -138,6 +144,22 @@ export function answer(
 	};
 }
 
+/** End the question by showing the answer. It counts as missed, even with no wrong picks. */
+export function giveUp(question: Question, state: RoundState): RoundState {
+	if (state.answered) return state;
+	const result: Result = {
+		target: question.target,
+		kind: question.kind,
+		wrong: state.wrong,
+		shown: true
+	};
+	return { ...state, answered: true, results: [...state.results, result] };
+}
+
+export function isFirstTry(result: Result): boolean {
+	return !result.shown && result.wrong.length === 0;
+}
+
 /** Move to the next question. Call only after the current one is answered. */
 export function advance(state: RoundState): RoundState {
 	if (!state.answered) return state;
@@ -149,7 +171,7 @@ export function isFinished(questions: readonly Question[], state: RoundState): b
 }
 
 export function summarize(questions: readonly Question[], state: RoundState) {
-	const missed = state.results.filter((r) => r.wrong.length > 0);
+	const missed = state.results.filter((r) => !isFirstTry(r));
 	const firstTry = state.results.length - missed.length;
 	return {
 		total: questions.length,

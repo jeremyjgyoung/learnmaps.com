@@ -5,6 +5,7 @@ import {
 	advance,
 	answer,
 	buildRound,
+	giveUp,
 	isFinished,
 	mulberry32,
 	REVEAL_AFTER,
@@ -98,6 +99,18 @@ describe('answering', () => {
 		expect(done.correct).toBe(true);
 		expect(summarize([q], done.state).missed).toEqual([
 			{ target: 'peru', kind: 'find', wrong: ['chile', 'japan'] }
+		]);
+	});
+
+	it('counts a shown answer as missed, even with no wrong picks', () => {
+		const q = round[0];
+		const shown = giveUp(q, startRound());
+		expect(shown.answered).toBe(true);
+		expect(giveUp(q, shown)).toBe(shown);
+		expect(advance(shown).index).toBe(1);
+		expect(summarize([q], shown)).toMatchObject({ firstTry: 0, accuracy: 0 });
+		expect(summarize([q], shown).missed).toEqual([
+			{ target: q.target, kind: q.kind, wrong: [], shown: true }
 		]);
 	});
 

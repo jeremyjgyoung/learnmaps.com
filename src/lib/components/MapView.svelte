@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion, Tween } from 'svelte/motion';
+	import Outline from '#lib/components/Outline.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
 	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
 	import { map } from '#lib/state/map.svelte.ts';
@@ -220,10 +221,13 @@
 	<div
 		class="sea"
 		class:zoomed={user !== null}
+		class:blank={map.shape !== null}
 		bind:clientWidth={boxWidth}
 		bind:clientHeight={boxHeight}
 	>
-		{#if shapes}
+		{#if map.shape}
+			<Outline id={map.shape} />
+		{:else if shapes}
 			<!-- One listener for all countries instead of one per path. Each live path is
 			     itself a focusable button, so the map still works from the keyboard. -->
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -299,15 +303,17 @@
 				{failed ? 'Could not load the map. Reload to try again.' : 'Plotting coordinates…'}
 			</p>
 		{/if}
-		<div class="tools">
-			<button class="btn small" aria-label="Zoom in" onclick={() => zoomBy(ZOOM_STEP)}>+</button>
-			<button class="btn small" aria-label="Zoom out" onclick={() => zoomBy(1 / ZOOM_STEP)}>
-				−
-			</button>
-			{#if user}
-				<button class="btn small" onclick={() => (user = null)}>Reset</button>
-			{/if}
-		</div>
+		{#if !map.shape}
+			<div class="tools">
+				<button class="btn small" aria-label="Zoom in" onclick={() => zoomBy(ZOOM_STEP)}>+</button>
+				<button class="btn small" aria-label="Zoom out" onclick={() => zoomBy(1 / ZOOM_STEP)}>
+					−
+				</button>
+				{#if user}
+					<button class="btn small" onclick={() => (user = null)}>Reset</button>
+				{/if}
+			</div>
+		{/if}
 	</div>
 	{#if map.colour === 'progress'}
 		<ul class="legend kicker">
@@ -335,6 +341,11 @@
 		border: var(--bw) solid var(--line);
 		border-radius: var(--r3);
 		overflow: hidden;
+	}
+
+	/* A bare outline sits on paper, not on the sea: nothing hints at where it is. */
+	.sea.blank {
+		background: var(--card);
 	}
 
 	svg {
