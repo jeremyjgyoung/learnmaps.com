@@ -1,6 +1,18 @@
 // What the one persistent map shows. Each page describes the map it wants with
 // `setMap(...)` inside an `$effect`; MapView reads this and never knows about pages.
 
+/** A data layer: every country drawn in one of five shades, by a figure. */
+export type Shade = {
+	/** Heading of the key under the map, e.g. "years". */
+	title: string;
+	/** What each shade stands for, lightest first. */
+	key: readonly string[];
+	/** A country's shade, 0 (lightest) to 4, or null when it has no figure. */
+	shadeOf: (id: string) => number | null;
+	/** A country's figure as written beside its name: "84.7 years". Null when it has none. */
+	textOf: (id: string) => string | null;
+};
+
 export type MapState = {
 	/** 'world' or a continent id: where the map is zoomed. */
 	view: string;
@@ -10,6 +22,8 @@ export type MapState = {
 	scope: readonly string[] | null;
 	/** 'progress' tints countries by how well they are known; 'plain' gives nothing away. */
 	colour: 'progress' | 'plain';
+	/** Data layer to shade the map by. It takes the place of `colour` and of the accent fill. */
+	shade: Shade | null;
 	/** Country shown in the accent colour. */
 	selected: string | null;
 	correct: string | null;
@@ -33,6 +47,7 @@ const defaults: MapState = {
 	shape: null,
 	scope: null,
 	colour: 'progress',
+	shade: null,
 	selected: null,
 	correct: null,
 	wrong: null,

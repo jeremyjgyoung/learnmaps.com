@@ -21,6 +21,13 @@
 	--select: #c2593a;
 	--good: #2f6b4f;
 	--bad: #a8322a;
+	/* Data layers: one hue, light to dark, for low to high. Hatching means no figure. */
+	--shade-1: #e2e0d5;
+	--shade-2: #adbdca;
+	--shade-3: #7391b1;
+	--shade-4: #445f7f;
+	--shade-5: #1c3554;
+	--hatch: #c9bea4;
 
 	--font: 'Archivo Variable', system-ui, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -164,6 +171,13 @@ h2 {
 	font-size: 14px;
 }
 
+/* A button that is switched on, such as the group of figures on show. */
+.btn[aria-pressed='true'] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--card);
+}
+
 .btn:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
@@ -271,6 +285,10 @@ legend {
 	font-size: 13px;
 }
 
+button.option {
+	text-align: left;
+}
+
 /* The whole card is the radio button; the native control stays for keyboard and
    screen readers but is drawn as the card's border and fill instead. */
 .option input {
@@ -281,13 +299,15 @@ legend {
 	cursor: pointer;
 }
 
-.option:has(input:checked) {
+.option:has(input:checked),
+.option[aria-pressed='true'] {
 	background: var(--primary);
 	border-color: var(--primary);
 	color: var(--on-primary);
 }
 
-.option:has(input:checked) .muted {
+.option:has(input:checked) .muted,
+.option[aria-pressed='true'] .muted {
 	color: var(--on-primary-2);
 }
 

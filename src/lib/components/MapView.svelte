@@ -88,11 +88,13 @@
 		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter((id) => id !== null))
 	]);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
+	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read.
+	const specks = $derived(map.shade ? ids.filter((id) => isLive(id) && isSpeck(id)) : []);
 	// Rings round the specks that can be clicked. Where specks crowd together (the
 	// Caribbean has two dozen) one ring marks the spot instead of a pile of them.
 	const tiny = $derived.by(() => {
 		const kept: string[] = [];
-		if (!map.clickable) return kept;
+		if (!map.clickable || map.shade) return kept;
 		const apart = (a: string, b: string) =>
 			Math.hypot(POINTS[a].x - POINTS[b].x, POINTS[a].y - POINTS[b].y) >= RING_GAP * unit;
 		for (const id of ids) {
@@ -110,11 +112,25 @@
 		return map.clickable && (!inPlay || inPlay.has(id));
 	}
 
+	// A country's colour in the data layer, or null when it has no figure.
+	function tint(id: string): string | null {
+		const shade = map.shade?.shadeOf(id) ?? null;
+		return shade === null ? null : `var(--shade-${shade + 1})`;
+	}
+
+	// The name on the map and for screen readers; with a data layer on, the figure too.
+	function label(id: string): string {
+		if (!map.shade) return nameOf(id);
+		return `${nameOf(id)} · ${map.shade.textOf(id) ?? 'no figure'}`;
+	}
+
 	function fill(id: string): string {
 		if (id === map.correct) return 'var(--good)';
 		if (id === map.wrong) return 'var(--bad)';
-		if (id === map.selected) return 'var(--select)';
+		// A data layer keeps the selected country in its shade; the outline marks it.
+		if (id === map.selected && !map.shade) return 'var(--select)';
 		if ((inPlay && !inPlay.has(id)) || !COUNTRY[id]) return 'var(--off)';
+		if (map.shade) return tint(id) ?? 'url(#no-figure)';
 		if (map.colour === 'progress') {
 			const m = progress.mastery(id);
 			if (m > 0) return m === 1 ? 'var(--primary)' : 'var(--mid)';
@@ -243,6 +259,19 @@
 				onpointermove={onhover}
 				onpointerleave={() => (hover = null)}
 			>
+				<defs>
+					<!-- Hatching for a country with no figure. Sized in screen pixels. -->
+					<pattern
+						id="no-figure"
+						width={5 * unit}
+						height={5 * unit}
+						patternUnits="userSpaceOnUse"
+						patternTransform="rotate(45)"
+					>
+						<rect class="hatch-ground" width={5 * unit} height={5 * unit} />
+						<rect class="hatch-line" width={1.3 * unit} height={5 * unit} />
+					</pattern>
+				</defs>
 				{#each ids as id (id)}
 					{@const live = isLive(id)}
 					<!-- A live country gets role="button" together with its tabindex; the
@@ -255,14 +284,25 @@
 						style:fill={fill(id)}
 						tabindex={live ? 0 : undefined}
 						role={live ? 'button' : undefined}
-						aria-label={live ? (map.names ? nameOf(id) : 'Country') : undefined}
+						aria-label={live ? (map.names ? label(id) : 'Country') : undefined}
 					/>
 				{/each}
 				<g class="marks">
 					{#each map.outline as id (id)}
 						<path class="outline" d={shapes[id]} />
 					{/each}
+					{#each specks as id (id)}
+						<circle
+							class="speck"
+							cx={POINTS[id].x}
+							cy={POINTS[id].y}
+							r={2.5 * unit}
+							style:fill={tint(id) ?? 'var(--off)'}
+						/>
+					{/each}
 					{#each strong as id (id)}
+						<!-- Ink is lost against the darkest shades, so the outline gets a pale edge. -->
+						{#if map.shade}<path class="halo" d={shapes[id]} />{/if}
 						<path class="strong" class:pulse={id === map.pulse} d={shapes[id]} />
 					{/each}
 					{#each tiny as id (id)}
@@ -293,7 +333,7 @@
 							font-size={13 * unit}
 							stroke-width={3.5 * unit}
 						>
-							{nameOf(id)}
+							{label(id)}
 						</text>
 					{/each}
 				</g>
@@ -315,7 +355,15 @@
 			</div>
 		{/if}
 	</div>
-	{#if map.colour === 'progress'}
+	{#if map.shade}
+		<ul class="legend kicker">
+			<li class="of">{map.shade.title}</li>
+			{#each map.shade.key as text, i (text)}
+				<li><i style:background="var(--shade-{i + 1})"></i>{text}</li>
+			{/each}
+			<li><i class="none"></i>No figure</li>
+		</ul>
+	{:else if map.colour === 'progress'}
 		<ul class="legend kicker">
 			<li><i style:background="var(--land)"></i>Not started</li>
 			<li><i style:background="var(--mid)"></i>Seen</li>
@@ -393,11 +441,30 @@
 
 	.outline,
 	.strong,
+	.halo,
 	.tiny,
-	.dot {
+	.dot,
+	.speck {
 		fill: none;
 		stroke: var(--ink);
 		vector-effect: non-scaling-stroke;
+	}
+
+	.halo {
+		stroke: var(--card);
+		stroke-width: 5px;
+	}
+
+	.speck {
+		stroke-width: 0.75px;
+	}
+
+	.hatch-ground {
+		fill: var(--off);
+	}
+
+	.hatch-line {
+		fill: var(--hatch);
 	}
 
 	.outline {
@@ -482,6 +549,15 @@
 
 	.legend .sel {
 		border: 2px solid var(--ink);
+	}
+
+	.legend .of {
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.legend .none {
+		background: repeating-linear-gradient(45deg, var(--off) 0 3px, var(--hatch) 3px 4.5px);
 	}
 
 	@media (max-width: 720px) {

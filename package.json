@@ -17,6 +17,7 @@
 		"format": "prettier --write .",
 		"test": "vitest --run",
 		"geo": "node scripts/build-map.ts",
+		"data": "node scripts/build-data.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {

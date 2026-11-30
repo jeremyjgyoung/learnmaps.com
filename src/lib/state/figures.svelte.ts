@@ -1,0 +1,25 @@
+// The figures behind the data layers. They are their own chunk, fetched the first time
+// Explore asks, so the other pages never pay for them.
+import { unpack, type Figures, type Packed } from '#lib/figures.ts';
+
+class FiguresStore {
+	all = $state.raw<Record<string, Figures> | null>(null);
+	failed = $state(false);
+
+	#asked = false;
+
+	/** Safe to call more than once. */
+	load() {
+		if (this.#asked) return;
+		this.#asked = true;
+		void import('#lib/data/generated/figures.json')
+			.then((m) => (this.all = unpack(m.default as unknown as Packed)))
+			.catch(() => (this.failed = true));
+	}
+
+	of(layer: string): Figures | null {
+		return this.all?.[layer] ?? null;
+	}
+}
+
+export const figures = new FiguresStore();

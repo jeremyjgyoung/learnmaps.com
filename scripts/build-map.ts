@@ -493,8 +493,30 @@ for (const id of Object.keys(COUNTRY)) {
 	outlines[id] = drawn;
 }
 
+// ---------- Areas ----------
+// Measured on the globe from the finest map that gives the place a size. It is the area
+// of what the map draws: France without French Guiana, Cyprus without Northern Cyprus,
+// lakes included. The map's coordinates are a few kilometres apart, so small places come
+// out badly wrong (Monaco nine times too big); scripts/build-data.ts decides which
+// measurements are good enough to show.
+const areas: Record<string, number> = {};
+for (const id of Object.keys(COUNTRY)) {
+	const sources = [...maps.map((m) => m.get(id)), byId.get(id)].filter((l) => l !== undefined);
+	const km2 = sources
+		.map(({ geometry }) =>
+			(geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+				.map((coordinates) => geoArea({ type: 'Polygon', coordinates }))
+				.filter((area) => area > 1e-12 && area < 2 * Math.PI) // slivers: see mainPieces
+				.reduce((sum, area) => sum + area * EARTH_KM * EARTH_KM, 0)
+		)
+		.find((area) => area > 0.1);
+	if (!km2) throw new Error(`No area for ${id}`);
+	areas[id] = Number(km2.toPrecision(3));
+}
+
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/generated');
 mkdirSync(out, { recursive: true });
+writeFileSync(resolve(out, 'areas.json'), JSON.stringify(areas));
 writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
 writeFileSync(resolve(out, 'outlines.json'), JSON.stringify({ size: OUTLINE, paths: outlines }));
 writeFileSync(

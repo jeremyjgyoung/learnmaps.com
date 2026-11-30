@@ -2,7 +2,7 @@
 
 Learn the countries of the world on a map, one continent at a time, then quiz yourself.
 
-- **Explore** (`/`): click any country for its capital, continent and neighbours.
+- **Explore** (`/`): click any country for its capital, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Any figure can shade the whole map, with the countries at the top and bottom listed beside it.
 - **Learn** (`/learn`): pick a continent and step through its countries one by one.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 - **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
@@ -16,16 +16,20 @@ pnpm install
 pnpm dev        # run locally
 pnpm check      # type-check
 pnpm lint       # prettier + eslint
-pnpm test       # unit tests (quiz rules, guesses and hints, country data)
+pnpm test       # unit tests (quiz rules, guesses and hints, country data, figures)
 pnpm build      # static site in build/
 pnpm preview    # serve the built site (includes the offline service worker)
 pnpm geo        # regenerate the map shapes and outlines (only after changing the map or country data), then pnpm format
+pnpm data       # fetch the figures again from Our World in Data (needs the network; run after pnpm geo if both)
 ```
 
 ## How it fits together
 
 - `src/lib/data/countries.ts` — every country's continent, region and capital. Edit this to change facts.
 - `scripts/build-map.ts` — projects the `world-atlas` map once and writes `src/lib/data/generated/`. The browser never loads d3 or the raw map.
+- `src/lib/data/layers.ts` — the figures the map can show: name, unit, the chart each comes from and the four breaks that split the map into five shades. Add a layer here, then run `pnpm data`.
+- `scripts/build-data.ts` — fetches each layer's chart from Our World in Data once and writes `generated/figures.json`. The browser never calls their API. It stops if a figure falls outside the range its layer allows.
+- `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore opens.
 - `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. The Shapes game runs on the same rules.
 - `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.
@@ -44,5 +48,8 @@ pnpm geo        # regenerate the map shapes and outlines (only after changing th
 - A territory is included if people live there and the map data can draw it. Left out: Svalbard and Bonaire (drawn as part of Norway and the Netherlands), Christmas Island and the Cocos Islands (far outside the Oceania view), and uninhabited territories.
 - The map is the 110m `world-atlas` set. The states and territories too small to be in it are added from the 50m set, and Tuvalu and Gibraltar from the 10m set. French Guiana, Guadeloupe, Martinique, Mayotte, Réunion and Tokelau are cut out of the country the map data draws them in.
 - The outlines for Shapes (`generated/outlines.json`, loaded only by that game) are drawn from the 10m set, each country turned to face the viewer so that it is not stretched the way the edges of a world map are. Islands far from the main landmass are left out so the rest stays recognisable: Hawaii, the Canary Islands, the Galápagos, Easter Island, Svalbard and others. `scripts/build-map.ts` has the rule.
+- Each figure is the latest one from 2010 on that is a count and not a forecast. A place with none is hatched on the map. Most figures are from the UN, the FAO, the World Bank and Copernicus by way of Our World in Data, whose own work is CC BY 4.0.
+- Area is measured from the map (`generated/areas.json`), so it is the area of what the map draws: lakes and Greenland's ice included, France without French Guiana, Cyprus without Northern Cyprus, Ukraine without Crimea. The map is too coarse to measure a place under 5,000 km², so those use the World Bank's land area; a place under 1,000 km² that the World Bank does not list (Vatican City and 15 small territories) has no area.
+- A country is ranked among the countries ("26th of 197"); a territory among every place on the map.
 - A country too small to see gets a dot on the map, and Learn and the "name it" quiz move in closer to it.
 - The islands of Oceania east of 180° (Samoa, Tonga, the Cook Islands, French Polynesia and others) are drawn in a strip past the right-hand edge of the map so that Oceania is in one piece. Hawaii stays on the left with the United States.
