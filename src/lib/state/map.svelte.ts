@@ -22,7 +22,7 @@ export type MapState = {
 	scope: readonly string[] | null;
 	/** 'progress' tints countries by how well they are known; 'plain' gives nothing away. */
 	colour: 'progress' | 'plain';
-	/** Data layer to shade the map by. It takes the place of `colour` and of the accent fill. */
+	/** Data layer to shade the map by (the Atlas). It takes the place of `colour` and of the accent fill. */
 	shade: Shade | null;
 	/** Country shown in the accent colour. */
 	selected: string | null;

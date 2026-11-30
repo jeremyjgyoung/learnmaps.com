@@ -2,7 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { COUNTRIES, COUNTRY } from './data/countries';
 import packed from './data/generated/figures.json';
 import { LAYER, LAYERS } from './data/layers';
-import { endsOf, keyOf, ordinal, rankOf, say, shadeOf, unpack, write } from './figures';
+import {
+	endsOf,
+	keyOf,
+	middleOf,
+	ordinal,
+	ranked,
+	rankOf,
+	say,
+	shadeBy,
+	shadeOf,
+	spreadOf,
+	unpack,
+	write
+} from './figures';
 
 const figures = unpack(packed);
 const countries = COUNTRIES.filter((c) => c.kind === 'country');
@@ -147,5 +160,55 @@ describe('the fetched figures', () => {
 		expect(endsOf(figures.area.values, 1).least).toEqual(['monaco']);
 		// Greenland is measured with its ice, not as the ice-free strip the World Bank counts.
 		expect(figures.area.values.greenland).toBeGreaterThan(2e6);
+	});
+});
+
+describe('the Atlas list', () => {
+	const values = { france: 5, germany: 9, italy: 5, spain: 1 };
+
+	it('puts the places in order, highest first, and leaves out those with no figure', () => {
+		expect(ranked(values, ['spain', 'kosovo', 'germany', 'france'])).toEqual([
+			{ id: 'germany', value: 9, place: 1 },
+			{ id: 'france', value: 5, place: 2 },
+			{ id: 'spain', value: 1, place: 3 }
+		]);
+	});
+
+	it('gives equal figures the same place', () => {
+		expect(ranked(values, Object.keys(values)).map((r) => r.place)).toEqual([1, 2, 2, 4]);
+	});
+
+	it('agrees with the rank on the country card', () => {
+		const { values } = figures.population;
+		const rows = ranked(
+			values,
+			countries.map((c) => c.id)
+		);
+		for (const id of ['india', 'tanzania', 'monaco']) {
+			expect(rows.find((r) => r.id === id)?.place, id).toBe(rankOf(values, id)?.place);
+		}
+	});
+
+	it('finds the middle figure', () => {
+		expect(middleOf([3, 1, 2])).toBe(2);
+		expect(middleOf([4, 1, 2, 3])).toBe(2.5);
+		expect(middleOf([])).toBeNull();
+	});
+
+	it('counts the figures in each shade', () => {
+		const layer = LAYER['life-expectancy'];
+		expect(spreadOf(layer, [50, 61.9, 62, 70, 80, 85])).toEqual([2, 1, 1, 0, 2]);
+		const all = Object.values(figures[layer.id].values);
+		expect(spreadOf(layer, all).reduce((a, b) => a + b)).toBe(all.length);
+	});
+
+	it('shades the map by a layer', () => {
+		const shade = shadeBy(LAYER.population, figures.population);
+		expect(shade.key).toHaveLength(5);
+		expect(shade.shadeOf('india')).toBe(4);
+		expect(shade.shadeOf('monaco')).toBe(0);
+		expect(shade.shadeOf('nowhere')).toBeNull();
+		expect(shade.textOf('nowhere')).toBeNull();
+		expect(shade.textOf('india')).toMatch(/billion$/);
 	});
 });

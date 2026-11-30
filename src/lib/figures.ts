@@ -2,6 +2,7 @@
 // place ranks. Pure functions over plain data; state/figures.svelte.ts loads the data.
 import { COUNTRY } from './data/countries';
 import type { Layer } from './data/layers';
+import type { Shade } from './state/map.svelte.ts';
 
 /** One layer's figures by country id. A place with no figure is simply absent. */
 export type Figures = {
@@ -70,6 +71,16 @@ export function keyOf(layer: Layer): string[] {
 	];
 }
 
+/** A layer as the map draws it: each place's shade and its figure in words. */
+export function shadeBy(layer: Layer, { values }: Figures): Shade {
+	return {
+		title: layer.unit,
+		key: keyOf(layer),
+		shadeOf: (id) => (id in values ? shadeOf(layer, values[id]) : null),
+		textOf: (id) => (id in values ? write(layer, values[id]) : null)
+	};
+}
+
 /**
  * Where a place comes, highest first. A country is ranked among the countries; a
  * territory among every place, since the question for it is where it would fit in.
@@ -95,6 +106,39 @@ export function endsOf(
 		.filter((id) => COUNTRY[id]?.kind === 'country')
 		.sort((a, b) => values[b] - values[a]);
 	return { most: ids.slice(0, count), least: ids.slice(-count).reverse() };
+}
+
+/**
+ * The places that have a figure, highest first, each with where it comes in the list.
+ * Places with the same figure share a place, as in `rankOf`.
+ */
+export function ranked(
+	values: Readonly<Record<string, number>>,
+	ids: readonly string[]
+): { id: string; value: number; place: number }[] {
+	const rows = ids
+		.filter((id) => id in values)
+		.map((id) => ({ id, value: values[id], place: 0 }))
+		.sort((a, b) => b.value - a.value);
+	rows.forEach((row, i) => {
+		row.place = i > 0 && rows[i - 1].value === row.value ? rows[i - 1].place : i + 1;
+	});
+	return rows;
+}
+
+/** The middle figure: half the places are above it and half below. Null for none. */
+export function middleOf(numbers: readonly number[]): number | null {
+	if (!numbers.length) return null;
+	const sorted = [...numbers].sort((a, b) => a - b);
+	const half = sorted.length >> 1;
+	return sorted.length % 2 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2;
+}
+
+/** How many of the figures fall in each of the five shades, lightest first. */
+export function spreadOf(layer: Layer, numbers: readonly number[]): number[] {
+	const counts = [0, 0, 0, 0, 0];
+	for (const n of numbers) counts[shadeOf(layer, n)]++;
+	return counts;
 }
 
 /** 1 -> "1st", 22 -> "22nd", 113 -> "113th". */

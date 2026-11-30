@@ -1,5 +1,5 @@
 // The figures behind the data layers. They are their own chunk, fetched the first time
-// Explore asks, so the other pages never pay for them.
+// Explore or the Atlas asks, so the other pages never pay for them.
 import { unpack, type Figures, type Packed } from '#lib/figures.ts';
 
 class FiguresStore {

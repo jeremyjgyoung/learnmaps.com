@@ -6,20 +6,8 @@
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 
-	let {
-		id,
-		layer,
-		onpick,
-		onlayer,
-		onclose
-	}: {
-		id: string;
-		/** The data layer on the map, if any. */
-		layer: string | null;
-		onpick: (id: string) => void;
-		onlayer: (id: string | null) => void;
-		onclose: () => void;
-	} = $props();
+	let { id, onpick, onclose }: { id: string; onpick: (id: string) => void; onclose: () => void } =
+		$props();
 
 	const country = $derived(COUNTRY[id]);
 	const neighbours = $derived(neighboursOf(id));
@@ -76,20 +64,16 @@
 			<div class="stack-s">
 				<div class="top">
 					<h2 class="kicker">{group.name}</h2>
-					{#if i === 0}<span class="muted hint">Pick one to shade the map</span>{/if}
+					{#if i === 0}<span class="muted hint">Pick one to see it in the Atlas</span>{/if}
 				</div>
 				<div class="grid-2">
 					{#each layersIn(group.id) as l (l.id)}
 						{@const figure = figures.of(l.id)?.values[id]}
-						<button
-							class="tile fact"
-							aria-pressed={l.id === layer}
-							onclick={() => onlayer(l.id === layer ? null : l.id)}
-						>
+						<a class="tile fact" href={resolve(`/atlas/[figure]?at=${id}`, { figure: l.id })}>
 							<span class="kicker">{l.name}</span>
 							<strong>{figure === undefined ? '—' : write(l, figure)}</strong>
 							<span class="muted hint">{rank(l)}</span>
-						</button>
+						</a>
 					{/each}
 				</div>
 			</div>
@@ -166,13 +150,13 @@
 		font-weight: 700;
 	}
 
-	/* A figure is a button: pressing it shades the map by that figure. */
+	/* A figure is a link: it opens the Atlas on that figure, with this place picked. */
 	.fact {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 4px;
-		text-align: left;
+		text-decoration: none;
 	}
 
 	.fact strong {
@@ -181,15 +165,5 @@
 
 	.fact:hover {
 		border-color: var(--ink);
-	}
-
-	.fact[aria-pressed='true'] {
-		background: var(--primary);
-		border-color: var(--primary);
-		color: var(--on-primary);
-	}
-
-	.fact[aria-pressed='true'] :is(.kicker, .muted) {
-		color: var(--on-primary-2);
 	}
 </style>

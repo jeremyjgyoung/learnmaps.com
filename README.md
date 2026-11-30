@@ -2,7 +2,8 @@
 
 Learn the countries of the world on a map, one continent at a time, then quiz yourself.
 
-- **Explore** (`/`): click any country for its capital, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Any figure can shade the whole map, with the countries at the top and bottom listed beside it.
+- **Explore** (`/`): click any country for its capital, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
+- **Atlas** (`/atlas`): pick one of the twelve figures to shade the whole map by it. Its page (`/atlas/median-age`) puts every country in order, for the world or one continent, shows how the countries spread across the five shades, and names the middle figure. Pick a place on the map or in the list to see where it comes.
 - **Learn** (`/learn`): pick a continent and step through its countries one by one.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 - **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
@@ -29,7 +30,8 @@ pnpm data       # fetch the figures again from Our World in Data (needs the netw
 - `scripts/build-map.ts` — projects the `world-atlas` map once and writes `src/lib/data/generated/`. The browser never loads d3 or the raw map.
 - `src/lib/data/layers.ts` — the figures the map can show: name, unit, the chart each comes from and the four breaks that split the map into five shades. Add a layer here, then run `pnpm data`.
 - `scripts/build-data.ts` — fetches each layer's chart from Our World in Data once and writes `generated/figures.json`. The browser never calls their API. It stops if a figure falls outside the range its layer allows.
-- `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore opens.
+- `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked, and the Atlas's list, middle and spread; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore or the Atlas opens.
+- `src/routes/atlas/[figure]/` — one prerendered page for each layer. The continent, the order and the place picked are kept from one figure to the next; `?at=japan` picks a place on arrival (Explore and Learn take it too).
 - `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. The Shapes game runs on the same rules.
 - `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.

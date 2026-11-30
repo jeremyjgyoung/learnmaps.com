@@ -171,7 +171,7 @@ h2 {
 	font-size: 14px;
 }
 
-/* A button that is switched on, such as the group of figures on show. */
+/* A button that is switched on, such as the continent the Atlas is showing. */
 .btn[aria-pressed='true'] {
 	background: var(--ink);
 	border-color: var(--ink);
@@ -285,10 +285,6 @@ legend {
 	font-size: 13px;
 }
 
-button.option {
-	text-align: left;
-}
-
 /* The whole card is the radio button; the native control stays for keyboard and
    screen readers but is drawn as the card's border and fill instead. */
 .option input {
@@ -299,15 +295,13 @@ button.option {
 	cursor: pointer;
 }
 
-.option:has(input:checked),
-.option[aria-pressed='true'] {
+.option:has(input:checked) {
 	background: var(--primary);
 	border-color: var(--primary);
 	color: var(--on-primary);
 }
 
-.option:has(input:checked) .muted,
-.option[aria-pressed='true'] .muted {
+.option:has(input:checked) .muted {
 	color: var(--on-primary-2);
 }
 

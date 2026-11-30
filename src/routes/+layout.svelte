@@ -21,7 +21,7 @@
 	<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
 	<meta
 		name="description"
-		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself or name them from their shapes."
+		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself, name them from their shapes or compare them in the atlas."
 	/>
 </svelte:head>
 
@@ -30,6 +30,7 @@
 		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
 		<nav aria-label="Main">
 			<a href={resolve('/')} aria-current={section === '' ? 'page' : undefined}>Explore</a>
+			<a href={resolve('/atlas')} aria-current={section === 'atlas' ? 'page' : undefined}>Atlas</a>
 			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
 			<a href={resolve('/quiz')} aria-current={section === 'quiz' ? 'page' : undefined}>Quiz</a>
 			<a href={resolve('/shapes')} aria-current={section === 'shapes' ? 'page' : undefined}>
@@ -134,6 +135,19 @@
 			z-index: 2;
 			padding: 8px 0;
 			background: var(--paper);
+		}
+	}
+
+	/* Five modes only fit across a phone with less room round each. */
+	@media (max-width: 480px) {
+		nav {
+			width: 100%;
+			justify-content: space-between;
+			gap: 0;
+		}
+
+		nav a {
+			padding: 0 10px;
 		}
 	}
 </style>
