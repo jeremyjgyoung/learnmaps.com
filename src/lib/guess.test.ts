@@ -1,19 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { CONTINENTS, COUNTRY, quizPool } from './data/countries';
-import { ALSO, EASY, fold, hintsFor, shapePool, suggest } from './guess';
+import { ALSO, EASY, fold, hintsFor, levelOf, MEDIUM, shapePool, suggest } from './guess';
 
 const countries = quizPool('world', false);
 
 describe('shapePool', () => {
-	it('splits every pool into easy and hard, with nothing left over', () => {
-		for (const id of EASY) expect(COUNTRY, id).toHaveProperty(id);
+	const LEVELS = ['easy', 'medium', 'hard'] as const;
+
+	it('puts every place in exactly one level', () => {
+		for (const id of [...EASY, ...MEDIUM]) expect(COUNTRY, id).toHaveProperty(id);
+		expect([...EASY].filter((id) => MEDIUM.has(id))).toEqual([]);
 		for (const scope of ['world', ...CONTINENTS.map((c) => c.id)]) {
 			for (const territories of [false, true]) {
-				const easy = shapePool(scope, territories, 'easy');
-				const hard = shapePool(scope, territories, 'hard');
-				expect(easy.length, scope).toBeGreaterThan(0);
-				expect(hard.length, scope).toBeGreaterThan(0);
-				expect([...easy, ...hard].map((c) => c.id).sort(), scope).toEqual(
+				const pools = LEVELS.map((level) => shapePool(scope, territories, level));
+				for (const pool of pools) expect(pool.length, scope).toBeGreaterThan(0);
+				expect(
+					pools
+						.flat()
+						.map((c) => c.id)
+						.sort(),
+					scope
+				).toEqual(
 					quizPool(scope, territories)
 						.map((c) => c.id)
 						.sort()
@@ -23,14 +30,28 @@ describe('shapePool', () => {
 		}
 	});
 
-	it('calls big countries and well-known shapes easy, small and plain ones hard', () => {
-		const ids = (level: 'easy' | 'hard') => shapePool('world', true, level).map((c) => c.id);
-		for (const id of ['russia', 'brazil', 'chad', 'italy', 'japan', 'greenland']) {
-			expect(ids('easy'), id).toContain(id);
-		}
-		for (const id of ['luxembourg', 'tuvalu', 'burkina-faso', 'vatican-city', 'hong-kong']) {
-			expect(ids('hard'), id).toContain(id);
-		}
+	it('keeps easy to about forty countries', () => {
+		expect(shapePool('world', false, 'easy')).toHaveLength(40);
+		expect(shapePool('world', false, 'medium').length).toBeGreaterThan(50);
+		expect(shapePool('world', false, 'hard').length).toBeGreaterThan(50);
+	});
+
+	it('grades by size and by how distinctive the shape is', () => {
+		const level = Object.fromEntries(
+			['russia', 'italy', 'greenland', 'chad', 'portugal', 'luxembourg', 'tuvalu'].map((id) => [
+				id,
+				levelOf(id)
+			])
+		);
+		expect(level).toEqual({
+			russia: 'easy',
+			italy: 'easy',
+			greenland: 'easy',
+			chad: 'medium',
+			portugal: 'medium',
+			luxembourg: 'hard',
+			tuvalu: 'hard'
+		});
 	});
 });
 

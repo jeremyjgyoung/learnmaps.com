@@ -2,38 +2,67 @@
 // country, and the hints given after a wrong guess. Pure functions, like quiz.ts.
 import { continentName, quizPool, type Country } from './data/countries.ts';
 
-export type Level = 'easy' | 'hard' | 'all';
+export type Level = 'easy' | 'medium' | 'hard';
+
+// How hard an outline is to name comes down to two things: how big the country is and
+// how distinctive its shape is. The lists are a judgement, so edit them freely.
 
 /**
- * The easy outlines: the biggest countries (about a million km² or more) and smaller
- * ones whose shape is widely known, such as Italy or Japan. Everything else is hard:
- * small countries, island groups that are only dots, and shapes with nothing to tell
- * them apart. This is a judgement, so edit the list freely.
+ * The easy outlines: the very biggest countries (about 1.5 million km² or more) and the
+ * shapes nearly everyone knows, such as Italy or Japan.
  */
 export const EASY: ReadonlySet<string> = new Set([
 	// Africa
-	...['algeria', 'dr-congo', 'sudan', 'libya', 'chad', 'niger', 'angola', 'mali'],
-	...['south-africa', 'ethiopia', 'mauritania', 'egypt', 'madagascar', 'somalia'],
+	...['algeria', 'dr-congo', 'sudan', 'libya', 'egypt', 'south-africa', 'madagascar', 'somalia'],
 	// Asia
 	...['china', 'india', 'kazakhstan', 'saudi-arabia', 'indonesia', 'iran', 'mongolia'],
-	...['japan', 'turkey', 'pakistan', 'thailand', 'vietnam', 'philippines', 'malaysia'],
-	...['south-korea', 'sri-lanka'],
+	...['japan', 'turkey', 'thailand', 'vietnam', 'philippines'],
 	// Europe
 	...['russia', 'italy', 'united-kingdom', 'france', 'spain', 'germany', 'norway', 'sweden'],
-	...['finland', 'greece', 'iceland', 'ireland', 'portugal', 'denmark', 'ukraine', 'croatia'],
+	...['greece', 'iceland', 'ireland'],
 	// North America
-	...['canada', 'united-states', 'mexico', 'cuba', 'panama', 'greenland'],
+	...['canada', 'united-states', 'mexico', 'cuba', 'greenland'],
 	// South America
-	...['brazil', 'argentina', 'peru', 'colombia', 'bolivia', 'chile'],
+	...['brazil', 'argentina', 'chile'],
 	// Oceania
-	...['australia', 'new-zealand', 'papua-new-guinea']
+	...['australia', 'new-zealand']
 ]);
 
-/** The places a Shapes round can show: a quiz pool, narrowed to easy or hard outlines. */
-export function shapePool(scope: string, territories: boolean, level: Level): Country[] {
+/**
+ * The medium outlines: the other big countries (about half a million km² or more) and
+ * smaller ones with a shape that stands out, such as Portugal or Nepal.
+ */
+export const MEDIUM: ReadonlySet<string> = new Set([
+	// Africa
+	...['chad', 'niger', 'angola', 'mali', 'ethiopia', 'mauritania', 'tanzania', 'nigeria'],
+	...['namibia', 'mozambique', 'zambia', 'south-sudan', 'central-african-republic'],
+	...['botswana', 'kenya', 'morocco', 'tunisia', 'cameroon', 'senegal', 'gambia'],
+	...['western-sahara'],
+	// Asia
+	...['pakistan', 'myanmar', 'afghanistan', 'yemen', 'iraq', 'uzbekistan', 'oman', 'malaysia'],
+	...['south-korea', 'north-korea', 'taiwan', 'sri-lanka', 'nepal', 'bangladesh', 'israel'],
+	...['laos'],
+	// Europe
+	...['ukraine', 'finland', 'poland', 'romania', 'portugal', 'denmark', 'netherlands'],
+	...['switzerland', 'austria', 'czechia', 'croatia', 'cyprus'],
+	// North America
+	...['panama', 'guatemala', 'honduras', 'nicaragua', 'costa-rica', 'haiti'],
+	...['dominican-republic', 'jamaica', 'puerto-rico'],
+	// South America
+	...['peru', 'colombia', 'bolivia', 'venezuela', 'ecuador', 'paraguay', 'uruguay'],
+	// Oceania
+	...['papua-new-guinea', 'fiji', 'new-caledonia']
+]);
+
+/** Everything not listed is hard: small countries, scattered islands and plain shapes. */
+export function levelOf(id: string): Level {
+	return EASY.has(id) ? 'easy' : MEDIUM.has(id) ? 'medium' : 'hard';
+}
+
+/** The places a Shapes round can show: a quiz pool, narrowed to one level unless 'all'. */
+export function shapePool(scope: string, territories: boolean, level: Level | 'all'): Country[] {
 	const places = quizPool(scope, territories);
-	if (level === 'all') return places;
-	return places.filter((c) => EASY.has(c.id) === (level === 'easy'));
+	return level === 'all' ? places : places.filter((c) => levelOf(c.id) === level);
 }
 
 /** Other names people type, by country id. */

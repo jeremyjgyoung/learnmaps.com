@@ -29,15 +29,16 @@
 		{ id: 'pick', name: 'Pick from four', detail: 'Easier: one of four names is right' }
 	];
 
-	const LEVELS: { id: Level; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'Big countries and well-known shapes' },
+	const LEVELS: { id: Level | 'all'; name: string; detail: string }[] = [
+		{ id: 'easy', name: 'Easy', detail: 'The biggest countries and best-known shapes' },
+		{ id: 'medium', name: 'Medium', detail: 'Mid-sized countries and shapes that stand out' },
 		{ id: 'hard', name: 'Hard', detail: 'Small countries and plain shapes' },
 		{ id: 'all', name: 'All', detail: 'Every one of them' }
 	];
 
 	let scope = $state('world');
 	let territories = $state(false);
-	let level = $state<Level>('easy');
+	let level = $state<Level | 'all'>('easy');
 	let mode = $state<Mode>('type');
 	let length = $state('10');
 
@@ -265,7 +266,7 @@
 		<RoundSetup bind:scope bind:territories bind:length many="How many shapes" pool={poolFor}>
 			<fieldset>
 				<legend class="kicker">How hard</legend>
-				<div class="grid-3">
+				<div class="grid-2">
 					{#each LEVELS as l (l.id)}
 						<label class="option">
 							<input type="radio" bind:group={level} value={l.id} />

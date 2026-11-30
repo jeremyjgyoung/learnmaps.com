@@ -5,7 +5,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
 - **Explore** (`/`): click any country for its capital, continent and neighbours.
 - **Learn** (`/learn`): pick a continent and step through its countries one by one.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
-- **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the big countries and well-known shapes, Hard has the small countries and plain shapes, All has both. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
+- **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
 
 Built with SvelteKit 3 and Svelte 5 as a fully static site. Progress is saved in the browser only.
 
@@ -27,7 +27,7 @@ pnpm geo        # regenerate the map shapes and outlines (only after changing th
 - `src/lib/data/countries.ts` — every country's continent, region and capital. Edit this to change facts.
 - `scripts/build-map.ts` — projects the `world-atlas` map once and writes `src/lib/data/generated/`. The browser never loads d3 or the raw map.
 - `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. The Shapes game runs on the same rules.
-- `src/lib/guess.ts` — the Shapes game's own rules: the list of easy outlines (`EASY`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
+- `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.
 - `src/lib/components/MapView.svelte` — the one map. It lives in the root layout, so it is not rebuilt between pages. When a page asks for a `shape`, it shows that country's outline instead of the map.
 - `src/lib/components/RoundSetup.svelte` and `RoundResults.svelte` — the start and end screens that Quiz and Shapes share.
