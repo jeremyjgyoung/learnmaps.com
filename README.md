@@ -35,8 +35,9 @@ pnpm data       # fetch the figures again from Our World in Data (needs the netw
 - `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. The Shapes game runs on the same rules.
 - `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.
-- `src/lib/components/MapView.svelte` — the one map. It lives in the root layout, so it is not rebuilt between pages. When a page asks for a `shape`, it shows that country's outline instead of the map.
-- `src/lib/components/RoundSetup.svelte` and `RoundResults.svelte` — the start and end screens that Quiz and Shapes share.
+- `src/lib/components/MapView.svelte` — the one map. It lives in the root layout, so it is not rebuilt between pages. When a page asks for a `shape`, it shows that country's outline instead of the map. `MapLegend.svelte` is the key under it.
+- `src/lib/state/round.svelte.ts` — a round being played: its questions, the answers so far and what the learner is told. Quiz and Shapes each play one.
+- `src/lib/components/RoundSetup.svelte`, `RoundPlay.svelte`, `Choices.svelte` and `RoundResults.svelte` — the start, question and end screens that Quiz and Shapes share.
 - `src/lib/state/progress.svelte.ts` — what has been seen and answered, saved to `localStorage`.
 - `src/app.css` — colours, fonts and corner radii as CSS variables.
 - `src/service-worker/` — caches the built files so the app works offline.

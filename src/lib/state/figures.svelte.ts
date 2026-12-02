@@ -17,6 +17,13 @@ class FiguresStore {
 			.catch(() => (this.failed = true));
 	}
 
+	/** What to say in place of the figures while there are none to show. */
+	get waiting(): string {
+		return this.failed
+			? 'Could not load the figures. Reload to try again.'
+			: 'Fetching the figures…';
+	}
+
 	of(layer: string): Figures | null {
 		return this.all?.[layer] ?? null;
 	}

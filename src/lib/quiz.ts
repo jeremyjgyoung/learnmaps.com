@@ -103,6 +103,14 @@ export function buildRound(opts: RoundOptions): Question[] {
 	});
 }
 
+/**
+ * How many questions a round gets. `choice` is what the learner chose ("10", "20" or
+ * "all") or what the address says; anything that is not a number counts as ten.
+ */
+export function roundLength(choice: string | null, available: number): number {
+	return choice === 'all' ? available : Math.min(Number(choice) || 10, available);
+}
+
 export function startRound(): RoundState {
 	return { index: 0, wrong: [], answered: false, results: [] };
 }

@@ -1,6 +1,6 @@
 // The Shapes game's own rules: which outlines are easy, matching what was typed to a
 // country, and the hints given after a wrong guess. Pure functions, like quiz.ts.
-import { continentName, quizPool, type Country } from './data/countries.ts';
+import { continentName, quizPool, slug, type Country } from './data/countries.ts';
 
 export type Level = 'easy' | 'medium' | 'hard';
 
@@ -86,12 +86,7 @@ export const ALSO: Record<string, string[]> = {
 
 /** "Côte d'Ivoire" -> "cote d ivoire": what is compared, so accents and case never matter. */
 export function fold(text: string): string {
-	return text
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, ' ')
-		.trim();
+	return slug(text).replaceAll('-', ' ');
 }
 
 /**

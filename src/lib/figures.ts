@@ -1,7 +1,7 @@
 // Reading the figures: how a number is written, which shade it gets on the map, where a
 // place ranks. Pure functions over plain data; state/figures.svelte.ts loads the data.
-import { COUNTRY } from './data/countries';
-import type { Layer } from './data/layers';
+import { COUNTRY } from './data/countries.ts';
+import type { Layer } from './data/layers.ts';
 import type { Shade } from './state/map.svelte.ts';
 
 /** One layer's figures by country id. A place with no figure is simply absent. */

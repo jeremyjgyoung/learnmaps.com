@@ -3,7 +3,7 @@
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { quizPool } from '#lib/data/countries.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
-	import type { QuizType } from '#lib/quiz.ts';
+	import { roundLength, type QuizType } from '#lib/quiz.ts';
 
 	const TYPES: { id: QuizType; name: string; detail: string }[] = [
 		{ id: 'find', name: 'Find on the map', detail: '"Find Peru" — click the country' },
@@ -17,7 +17,7 @@
 	let length = $state('10');
 
 	const pool = $derived(quizPool(scope, territories));
-	const count = $derived(length === 'all' ? pool.length : Math.min(Number(length), pool.length));
+	const count = $derived(roundLength(length, pool.length));
 
 	$effect(() => {
 		setMap({ view: scope, scope: pool.map((c) => c.id), colour: 'plain', names: false });

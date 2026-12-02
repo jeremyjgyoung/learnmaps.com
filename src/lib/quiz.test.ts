@@ -8,6 +8,7 @@ import {
 	giveUp,
 	isFinished,
 	mulberry32,
+	roundLength,
 	REVEAL_AFTER,
 	shuffle,
 	startRound,
@@ -121,5 +122,21 @@ describe('answering', () => {
 		const done = answer(q, miss.state, q.target);
 		expect(answer(q, done.state, other(q.target)).state).toBe(done.state);
 		expect(advance(miss.state)).toBe(miss.state);
+	});
+});
+
+describe('roundLength', () => {
+	it('gives the number chosen, or the whole pool for "all"', () => {
+		expect(roundLength('20', 50)).toBe(20);
+		expect(roundLength('all', 50)).toBe(50);
+	});
+
+	it('never asks for more than there are', () => {
+		expect(roundLength('20', 3)).toBe(3);
+	});
+
+	it('falls back to ten when the address gives no number', () => {
+		expect(roundLength(null, 50)).toBe(10);
+		expect(roundLength('lots', 50)).toBe(10);
 	});
 });

@@ -230,7 +230,7 @@
 				{/each}
 			</ol>
 			{#if missing.length}
-				<p class="muted note">No figure for {missing.map((c) => c.name).join(', ')}.</p>
+				<p class="muted fine">No figure for {missing.map((c) => c.name).join(', ')}.</p>
 			{/if}
 		</div>
 
@@ -253,13 +253,13 @@
 				{/each}
 			</ul>
 			{#if middle !== null}
-				<p class="muted note">
+				<p class="muted fine">
 					Half are above {write(layer, middle)} and half are below.
 				</p>
 			{/if}
 		</div>
 
-		<p class="muted note">
+		<p class="muted fine">
 			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one. From
 			{layer.source}, by way of
 			<a href="https://ourworldindata.org/grapher/{layer.chart}" rel="external">
@@ -267,22 +267,11 @@
 			</a>.
 		</p>
 	{:else}
-		<p class="kicker" role="status">
-			{figures.failed
-				? 'Could not load the figures. Reload to try again.'
-				: 'Fetching the figures…'}
-		</p>
+		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}
 </div>
 
 <style>
-	.top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-	}
-
 	.turn {
 		line-height: 1.2;
 	}
@@ -325,15 +314,6 @@
 		height: 20px;
 		margin: 0;
 		accent-color: var(--primary);
-	}
-
-	.note {
-		font-size: 13px;
-	}
-
-	.note a {
-		color: var(--primary);
-		font-weight: 700;
 	}
 
 	/* How many places fall in each shade: the map's key, with a bar for the count. */

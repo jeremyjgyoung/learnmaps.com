@@ -67,13 +67,7 @@
 	{/each}
 
 	<p class="kicker" role="status">
-		{#if shown}
-			The map is showing {layer.name.toLowerCase()}
-		{:else if figures.failed}
-			Could not load the figures. Reload to try again.
-		{:else}
-			Fetching the figures…
-		{/if}
+		{shown ? `The map is showing ${layer.name.toLowerCase()}` : figures.waiting}
 	</p>
 </div>
 

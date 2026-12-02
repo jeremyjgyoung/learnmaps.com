@@ -131,11 +131,6 @@
 </div>
 
 <style>
-	.detail {
-		font-size: 15px;
-		font-weight: 600;
-	}
-
 	.btn.small:not(.seen) {
 		border-style: dashed;
 		color: var(--ink-2);

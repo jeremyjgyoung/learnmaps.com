@@ -2,23 +2,14 @@
 	import { onDestroy, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ProgressDots from '#lib/components/ProgressDots.svelte';
+	import Choices from '#lib/components/Choices.svelte';
+	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
-	import { COUNTRY, continentName, isContinent, quizPool } from '#lib/data/countries.ts';
-	import { nameOf, neighboursOf } from '#lib/geo.ts';
-	import {
-		advance,
-		answer,
-		buildRound,
-		REVEAL_AFTER,
-		startRound,
-		summarize,
-		type Question,
-		type QuizType,
-		type RoundState
-	} from '#lib/quiz.ts';
+	import { COUNTRY, isContinent, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { nameOf } from '#lib/geo.ts';
+	import { REVEAL_AFTER, roundLength, type QuizType } from '#lib/quiz.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
-	import { progress } from '#lib/state/progress.svelte.ts';
+	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 	import type { PageProps } from './$types';
 
 	// How long a correct answer stays on screen before the next question appears.
@@ -27,26 +18,17 @@
 	let { data }: PageProps = $props();
 
 	const scope = $derived(data.scope);
-	const title = $derived(isContinent(scope) ? continentName(scope) : 'Everywhere');
+	const title = $derived(scopeName(scope));
 	// `?t=1` adds territories and disputed areas to the countries.
 	const territories = $derived(page.url.searchParams.get('t') === '1');
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 	// Wrong answer choices come from the same kind of place the quiz is about.
 	const choices = $derived(quizPool('world', territories).map((c) => c.id));
 
-	let type = $state<QuizType>('find');
-	let questions = $state.raw<Question[]>([]);
-	let round = $state.raw<RoundState>(startRound());
-	let lastWrong = $state<string | null>(null);
-	let note = $state<{ tone: 'good' | 'bad'; text: string } | null>(null);
-	let seconds = $state(0);
-	let startedAt = 0;
+	const round = new Round();
+	const question = $derived(round.question);
+	let type: QuizType = 'find';
 	let timer: ReturnType<typeof setTimeout> | undefined;
-	let nextButton = $state<HTMLButtonElement>();
-
-	const question = $derived<Question | undefined>(questions[round.index]);
-	const finished = $derived(questions.length > 0 && round.index >= questions.length);
-	const summary = $derived(summarize(questions, round));
 
 	// (Re)start whenever the scope or the settings in the address change.
 	$effect(() => {
@@ -56,7 +38,7 @@
 		const ids = pool;
 		untrack(() => {
 			type = wanted === 'name' || wanted === 'mix' ? wanted : 'find';
-			begin(ids, n === 'all' ? ids.length : Number(n) || 10);
+			begin(ids, roundLength(n, ids.length));
 		});
 	});
 
@@ -64,40 +46,25 @@
 
 	function begin(ids: readonly string[], length: number) {
 		clearTimeout(timer);
-		questions = buildRound({
-			pool: ids,
-			type,
-			length,
-			rng: Math.random,
-			all: choices,
-			neighbours: neighboursOf,
-			group: (id) => COUNTRY[id].continent
-		});
-		round = startRound();
-		lastWrong = null;
-		note = null;
-		startedAt = Date.now();
+		round.begin(ids, type, length, choices);
 	}
 
 	function pick(id: string) {
 		if (!question) return;
-		const outcome = answer(question, round, id, neighboursOf);
-		if (outcome.state === round) return;
-		round = outcome.state;
-		const target = COUNTRY[question.target];
+		const { kind, target } = question;
+		const outcome = round.answer(id);
+		if (!outcome) return;
+		const { name, capital } = COUNTRY[target];
 		if (outcome.correct) {
-			progress.record(target.id, round.results[round.results.length - 1].wrong.length === 0);
-			lastWrong = null;
-			note = { tone: 'good', text: `Correct — ${target.name}. Capital: ${target.capital}.` };
+			round.note = { tone: 'good', text: `Correct — ${name}. Capital: ${capital}.` };
 			timer = setTimeout(next, ADVANCE_MS);
-		} else if (question.kind === 'name') {
-			note = { tone: 'bad', text: `Not ${nameOf(id)}. Try again.` };
+		} else if (kind === 'name') {
+			round.note = { tone: 'bad', text: `Not ${nameOf(id)}. Try again.` };
 		} else {
-			lastWrong = id;
 			const hint = outcome.neighbour
-				? `So close — that's ${nameOf(id)}. ${target.name} is right next door.`
+				? `So close — that's ${nameOf(id)}. ${name} is right next door.`
 				: `That's ${nameOf(id)}.`;
-			note = {
+			round.note = {
 				tone: 'bad',
 				text: outcome.reveal ? `${hint} Look for the pulsing outline.` : hint
 			};
@@ -106,28 +73,17 @@
 
 	function next() {
 		clearTimeout(timer);
-		round = advance(round);
-		lastWrong = null;
-		note = null;
-		if (round.index >= questions.length) seconds = Math.round((Date.now() - startedAt) / 1000);
+		round.next();
 	}
 
 	$effect(() => {
-		if (round.answered) nextButton?.focus();
-	});
-
-	$effect(() => {
+		const { answered: done, wrong } = round.state;
 		if (!question) {
 			// Before the round starts and on the results screen: show what was missed.
-			setMap({
-				view: scope,
-				scope: pool,
-				colour: 'plain',
-				outline: summary.missed.map((r) => r.target),
-				labels: summary.missed.length <= 6 ? summary.missed.map((r) => r.target) : []
-			});
+			setMap({ view: scope, scope: pool, colour: 'plain', ...round.missedOnMap });
 		} else if (question.kind === 'find') {
-			const done = round.answered;
+			// The last wrong pick stays marked, and named, until the next pick.
+			const last = done ? null : (wrong[wrong.length - 1] ?? null);
 			setMap({
 				view: scope,
 				scope: pool,
@@ -136,21 +92,16 @@
 				clickable: !done,
 				onpick: pick,
 				correct: done ? question.target : null,
-				wrong: lastWrong,
-				pulse: !done && round.wrong.length >= REVEAL_AFTER ? question.target : null,
-				labels: done ? [question.target] : lastWrong ? [lastWrong] : []
+				wrong: last,
+				pulse: !done && wrong.length >= REVEAL_AFTER ? question.target : null,
+				labels: done ? [question.target] : last ? [last] : []
 			});
 		} else {
-			// A highlighted country can be a speck on the world map, so zoom to its continent.
 			setMap({
-				view: scope === 'world' ? COUNTRY[question.target].continent : scope,
-				scope: scope === 'world' ? null : pool,
-				colour: 'plain',
-				names: false,
-				selected: round.answered ? null : question.target,
-				focus: question.target,
-				correct: round.answered ? question.target : null,
-				labels: round.answered ? [question.target] : []
+				...pointOut(scope, pool, question.target),
+				selected: done ? null : question.target,
+				correct: done ? question.target : null,
+				labels: done ? [question.target] : []
 			});
 		}
 	});
@@ -158,17 +109,13 @@
 
 <svelte:head><title>Quiz: {title} — Learn Maps</title></svelte:head>
 
-{#if finished}
+{#if round.finished}
 	<RoundResults
 		kicker="Quiz · {title} · done"
-		{summary}
-		{seconds}
-		onreview={() =>
-			begin(
-				summary.missed.map((r) => r.target),
-				summary.missed.length
-			)}
-		onagain={() => begin(pool, summary.total)}
+		summary={round.summary}
+		seconds={round.seconds}
+		onreview={() => begin(round.missed, round.missed.length)}
+		onagain={() => begin(pool, round.summary.total)}
 	>
 		{#if isContinent(scope)}
 			<a class="btn" href={resolve('/learn/[continent]', { continent: scope })}>Learn {title}</a>
@@ -176,10 +123,10 @@
 		<a class="btn" href={resolve('/quiz')}>Change quiz</a>
 	</RoundResults>
 {:else if question}
-	<div class="stack">
+	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
-			<div class="round-top">
-				<p class="kicker">Question {round.index + 1} of {questions.length} · {title}</p>
+			<div class="top">
+				<p class="kicker">Question {round.state.index + 1} of {round.questions.length} · {title}</p>
 				<a class="btn small" href={resolve('/quiz')}>Quit</a>
 			</div>
 			{#if question.kind === 'find'}
@@ -191,42 +138,9 @@
 		</div>
 
 		{#if question.kind === 'name'}
-			<div class="stack-s">
-				{#each question.options as option (option)}
-					{@const right = round.answered && option === question.target}
-					<button
-						class="btn choice"
-						class:right
-						class:struck={round.wrong.includes(option)}
-						disabled={round.wrong.includes(option) || (round.answered && !right)}
-						onclick={() => pick(option)}
-					>
-						{nameOf(option)}
-					</button>
-				{/each}
-			</div>
+			<Choices {round} onpick={pick} />
 		{/if}
-
-		<p
-			class="feedback"
-			class:good={note?.tone === 'good'}
-			class:bad={note?.tone === 'bad'}
-			role="status"
-		>
-			{note?.text ?? ''}
-		</p>
-
-		{#if round.answered}
-			<button class="btn primary" bind:this={nextButton} onclick={next}>
-				{round.index + 1 === questions.length ? 'See results' : 'Next ›'}
-			</button>
-		{/if}
-
-		<div class="round-foot">
-			<ProgressDots total={questions.length} results={round.results.map((r) => !r.wrong.length)} />
-			<span class="chip kicker">{summary.firstTry}/{round.results.length} first try</span>
-		</div>
-	</div>
+	</RoundPlay>
 {:else}
 	<p class="kicker" role="status">Setting up your quiz…</p>
 {/if}

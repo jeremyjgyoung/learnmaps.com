@@ -64,7 +64,7 @@
 			<div class="stack-s">
 				<div class="top">
 					<h2 class="kicker">{group.name}</h2>
-					{#if i === 0}<span class="muted hint">Pick one to see it in the Atlas</span>{/if}
+					{#if i === 0}<span class="muted fine">Pick one to see it in the Atlas</span>{/if}
 				</div>
 				<div class="grid-2">
 					{#each layersIn(group.id) as l (l.id)}
@@ -72,23 +72,19 @@
 						<a class="tile fact" href={resolve(`/atlas/[figure]?at=${id}`, { figure: l.id })}>
 							<span class="kicker">{l.name}</span>
 							<strong>{figure === undefined ? '—' : write(l, figure)}</strong>
-							<span class="muted hint">{rank(l)}</span>
+							<span class="muted fine">{rank(l)}</span>
 						</a>
 					{/each}
 				</div>
 			</div>
 		{/each}
-		<p class="muted hint">
+		<p class="muted fine">
 			The latest figures, {Math.min(...years)} to {Math.max(...years)}, by way of
 			<a href="https://ourworldindata.org" rel="external">Our World in Data</a>. Ranks count from
 			the highest.
 		</p>
 	{:else if country}
-		<p class="kicker" role="status">
-			{figures.failed
-				? 'Could not load the figures. Reload to try again.'
-				: 'Fetching the figures…'}
-		</p>
+		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}
 
 	<div class="stack-s">
@@ -127,27 +123,6 @@
 <style>
 	.wide {
 		grid-column: 1 / -1;
-	}
-
-	.detail {
-		font-size: 15px;
-		font-weight: 600;
-	}
-
-	.top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-	}
-
-	.hint {
-		font-size: 13px;
-	}
-
-	.hint a {
-		color: var(--primary);
-		font-weight: 700;
 	}
 
 	/* A figure is a link: it opens the Atlas on that figure, with this place picked. */

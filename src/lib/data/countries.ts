@@ -511,6 +511,11 @@ export function isContinent(value: string): value is ContinentId {
 	return CONTINENTS.some((c) => c.id === value);
 }
 
+/** What a round's "where" is called: a continent's name, or "Everywhere" for the world. */
+export function scopeName(scope: string): string {
+	return isContinent(scope) ? continentName(scope) : 'Everywhere';
+}
+
 /** Every place in a continent, territories included. */
 export function countriesIn(continent: ContinentId): Country[] {
 	return COUNTRIES.filter((c) => c.continent === continent);

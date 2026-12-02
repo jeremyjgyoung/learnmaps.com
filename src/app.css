@@ -18,6 +18,8 @@
 	--on-primary: #fbf8f0;
 	--on-primary-2: #dce3ec;
 	--lo: #d5dce3;
+	/* Half-way to known: a country that has been seen. */
+	--mid: color-mix(in oklab, var(--primary) 45%, var(--lo));
 	--select: #c2593a;
 	--good: #2f6b4f;
 	--bad: #a8322a;
@@ -133,6 +135,24 @@ h2 {
 	gap: 8px;
 }
 
+/* A row with something at each end: a kicker and a small button, say. */
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+/* Small print: a source, a rank, a note under a list. */
+.fine {
+	font-size: 13px;
+}
+
+.fine a {
+	color: var(--primary);
+	font-weight: 700;
+}
+
 .btn {
 	display: inline-flex;
 	align-items: center;
@@ -197,6 +217,12 @@ h2 {
 	font-weight: 900;
 	font-size: 17px;
 	line-height: 1.25;
+}
+
+/* A tile whose words run on, such as a list of borders: set smaller than a single fact. */
+.tile .detail {
+	font-size: 15px;
+	font-weight: 600;
 }
 
 .grid-2 {
@@ -311,48 +337,6 @@ legend {
 }
 
 /* ---------- playing a round (Quiz, Shapes) ---------- */
-.round-top {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-}
-
-.choice {
-	justify-content: flex-start;
-	font-size: 16px;
-}
-
-.choice.right {
-	background: var(--good);
-	border-color: var(--good);
-	color: #fff;
-	opacity: 1;
-}
-
-.choice.struck {
-	text-decoration: line-through;
-}
-
-.feedback {
-	min-height: 2.8em;
-	font-weight: 700;
-}
-
-.feedback.good {
-	color: var(--good);
-}
-
-.feedback.bad {
-	color: var(--bad);
-}
-
-.round-foot {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-
 .chip {
 	padding: 6px 10px;
 	border: var(--bw) solid var(--line);

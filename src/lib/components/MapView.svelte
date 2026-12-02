@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion, Tween } from 'svelte/motion';
+	import MapLegend from '#lib/components/MapLegend.svelte';
 	import Outline from '#lib/components/Outline.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
 	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
@@ -49,15 +50,34 @@
 		return [x - w * by, y - h * by, w * (1 + 2 * by), h * (1 + 2 * by)];
 	}
 
+	// Map units per screen pixel when `view` fills the frame ("meet" scaling).
+	function scaleOf(view: Box): number {
+		return Math.max(view[2] / (boxWidth || 1), view[3] / (boxHeight || 1));
+	}
+
+	// A country's area on screen, in square pixels, at `scale` map units per pixel.
+	function areaOf(id: string, scale: number): number {
+		return POINTS[id].a / (scale * scale);
+	}
+
+	// From a country's centre to a point on the map, in map units.
+	function distance(id: string, x: number, y: number): number {
+		return Math.hypot(POINTS[id].x - x, POINTS[id].y - y);
+	}
+
+	// The country an event landed on, if it landed on one.
+	function idAt(e: Event): string | null {
+		return (e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null;
+	}
+
 	// Where the map goes for a country that is a speck in `home`: in close enough to tell
 	// it from its nearest few neighbours. Null when the country is easy to see as it is.
 	function closeUp(id: string | null, home: Box): Box | null {
 		const at = id ? POINTS[id] : undefined;
-		if (!at) return null;
-		const homeUnit = Math.max(home[2] / (boxWidth || 1), home[3] / (boxHeight || 1));
-		if (at.a / (homeUnit * homeUnit) >= MARKER_AREA) return null;
+		if (!id || !at) return null;
+		if (areaOf(id, scaleOf(home)) >= MARKER_AREA) return null;
 		const distances = COUNTRIES.filter((c) => c.id !== id)
-			.map((c) => Math.hypot(POINTS[c.id].x - at.x, POINTS[c.id].y - at.y))
+			.map((c) => distance(c.id, at.x, at.y))
 			.sort((a, b) => a - b);
 		const reach = Math.max(distances[CLOSE_UP_NEIGHBOURS - 1] * 1.3, CLOSE_UP_MIN);
 		if (reach * 2 >= Math.min(home[2], home[3])) return null;
@@ -78,10 +98,8 @@
 		void box.set(user ?? closeUp(map.focus, home) ?? home, { duration: still ? 0 : 450 });
 	});
 
-	// Map units per screen pixel at the current zoom ("meet" scaling).
-	const unit = $derived(
-		Math.max(box.current[2] / (boxWidth || 1), box.current[3] / (boxHeight || 1))
-	);
+	// Map units per screen pixel at the current zoom.
+	const unit = $derived(scaleOf(box.current));
 	const ids = $derived(shapes ? Object.keys(shapes) : []);
 	const inPlay = $derived(map.scope ? new Set(map.scope) : null);
 	const strong = $derived([
@@ -96,7 +114,7 @@
 		const kept: string[] = [];
 		if (!map.clickable || map.shade) return kept;
 		const apart = (a: string, b: string) =>
-			Math.hypot(POINTS[a].x - POINTS[b].x, POINTS[a].y - POINTS[b].y) >= RING_GAP * unit;
+			distance(a, POINTS[b].x, POINTS[b].y) >= RING_GAP * unit;
 		for (const id of ids) {
 			if (isLive(id) && isSpeck(id) && kept.every((other) => apart(id, other))) kept.push(id);
 		}
@@ -105,7 +123,7 @@
 
 	// Too small on screen at the current zoom for its own outline or colour to show.
 	function isSpeck(id: string): boolean {
-		return POINTS[id].a / (unit * unit) < MARKER_AREA;
+		return areaOf(id, unit) < MARKER_AREA;
 	}
 
 	function isLive(id: string): boolean {
@@ -148,7 +166,7 @@
 		let bestDistance = radius;
 		for (const id of ids) {
 			if (!isLive(id) || !only(id)) continue;
-			const d = Math.hypot(POINTS[id].x - x, POINTS[id].y - y);
+			const d = distance(id, x, y);
 			if (d < bestDistance) [best, bestDistance] = [id, d];
 		}
 		return best;
@@ -158,14 +176,9 @@
 	// exactly, so a click close to one snaps to it; a click in open sea takes the nearest.
 	function pickAt(e: MouseEvent): string | null {
 		const [x, y] = toMap(e);
-		const small = nearest(
-			x,
-			y,
-			TINY_RADIUS * unit,
-			(id) => POINTS[id].a / (unit * unit) < TINY_AREA
-		);
+		const small = nearest(x, y, TINY_RADIUS * unit, (id) => areaOf(id, unit) < TINY_AREA);
 		if (small) return small;
-		const hit = (e.target as Element).closest('[data-id]')?.getAttribute('data-id');
+		const hit = idAt(e);
 		if (hit) return isLive(hit) ? hit : null;
 		return nearest(x, y, OCEAN_RADIUS * unit, () => true);
 	}
@@ -179,7 +192,7 @@
 
 	function onkeydown(e: KeyboardEvent) {
 		if (e.key !== 'Enter' && e.key !== ' ') return;
-		const id = (e.target as Element).getAttribute('data-id');
+		const id = idAt(e);
 		if (!id || !isLive(id) || !map.onpick) return;
 		e.preventDefault();
 		map.onpick(id);
@@ -226,7 +239,7 @@
 
 	function onhover(e: PointerEvent) {
 		if (e.pointerType !== 'mouse' || !map.names) return void (hover = null);
-		const id = (e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null;
+		const id = idAt(e);
 		hover = id && isLive(id) ? id : null;
 	}
 </script>
@@ -355,27 +368,11 @@
 			</div>
 		{/if}
 	</div>
-	{#if map.shade}
-		<ul class="legend kicker">
-			<li class="of">{map.shade.title}</li>
-			{#each map.shade.key as text, i (text)}
-				<li><i style:background="var(--shade-{i + 1})"></i>{text}</li>
-			{/each}
-			<li><i class="none"></i>No figure</li>
-		</ul>
-	{:else if map.colour === 'progress'}
-		<ul class="legend kicker">
-			<li><i style:background="var(--land)"></i>Not started</li>
-			<li><i style:background="var(--mid)"></i>Seen</li>
-			<li><i style:background="var(--primary)"></i>Known</li>
-			<li><i class="sel" style:background="var(--select)"></i>Selected</li>
-		</ul>
-	{/if}
+	<MapLegend />
 </div>
 
 <style>
 	.map {
-		--mid: color-mix(in oklab, var(--primary) 45%, var(--lo));
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
@@ -523,41 +520,6 @@
 		min-width: 44px;
 		background: var(--card);
 		font-size: 18px;
-	}
-
-	.legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 20px;
-		padding: 0 4px;
-		text-transform: none;
-		letter-spacing: 0;
-	}
-
-	.legend li {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.legend i {
-		width: 14px;
-		height: 14px;
-		border-radius: 3px;
-		border: 1px solid var(--stroke);
-	}
-
-	.legend .sel {
-		border: 2px solid var(--ink);
-	}
-
-	.legend .of {
-		color: var(--ink);
-		font-weight: 600;
-	}
-
-	.legend .none {
-		background: repeating-linear-gradient(45deg, var(--off) 0 3px, var(--hatch) 3px 4.5px);
 	}
 
 	@media (max-width: 720px) {

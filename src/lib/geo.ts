@@ -1,6 +1,6 @@
 // Typed access to the small, always-loaded half of the generated map data.
 // The country outlines themselves (shapes.json) are loaded lazily by MapView.
-import { COUNTRY } from './data/countries';
+import { COUNTRY } from './data/countries.ts';
 import meta from './data/generated/meta.json';
 
 export type Box = [x: number, y: number, width: number, height: number];
