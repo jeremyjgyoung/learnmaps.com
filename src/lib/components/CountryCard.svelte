@@ -81,7 +81,7 @@
 		<p class="muted fine">
 			The latest figures, {Math.min(...years)} to {Math.max(...years)}, by way of
 			<a href="https://ourworldindata.org" rel="external">Our World in Data</a>. Ranks count from
-			the highest.
+			the highest. <a href={resolve('/sources')}>Sources and licences</a>
 		</p>
 	{:else if country}
 		<p class="kicker" role="status">{figures.waiting}</p>

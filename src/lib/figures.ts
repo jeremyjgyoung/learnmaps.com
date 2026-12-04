@@ -15,6 +15,8 @@ export type Figures = {
 
 /** figures.json as scripts/build-data.ts writes it: one list of ids, values in that order. */
 export type Packed = {
+	/** The day they were downloaded: "2026-11-29". */
+	fetched: string;
 	ids: string[];
 	layers: Record<
 		string,

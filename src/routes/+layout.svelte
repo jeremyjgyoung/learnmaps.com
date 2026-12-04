@@ -48,6 +48,14 @@
 			<MapView />
 		</div>
 	</div>
+
+	<footer class="muted fine">
+		Made with Natural Earth. Figures from the UN, the FAO, the World Bank, Copernicus and others, by
+		way of Our World in Data.
+		<a href={resolve('/sources')} aria-current={section === 'sources' ? 'page' : undefined}>
+			Sources and licences
+		</a>
+	</footer>
 </div>
 
 <style>
@@ -114,6 +122,10 @@
 		border: var(--bw) solid var(--line);
 		border-radius: var(--r3);
 		padding: clamp(18px, 2vw, 28px);
+	}
+
+	footer {
+		padding-top: 24px;
 	}
 
 	.mapcol {

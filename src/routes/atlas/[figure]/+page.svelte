@@ -10,7 +10,9 @@
 		isContinent,
 		quizPool
 	} from '#lib/data/countries.ts';
+	import SourceList from '#lib/components/SourceList.svelte';
 	import { GROUPS, LAYER, LAYERS } from '#lib/data/layers.ts';
+	import { OWID, PROCESSING } from '#lib/data/sources.ts';
 	import {
 		keyOf,
 		middleOf,
@@ -260,12 +262,18 @@
 		</div>
 
 		<p class="muted fine">
-			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one. From
-			{layer.source}, by way of
-			<a href="https://ourworldindata.org/grapher/{layer.chart}" rel="external">
-				Our World in Data
-			</a>.
+			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one.
 		</p>
+
+		<div class="stack-s">
+			<h2 class="kicker">Source</h2>
+			<p class="fine">
+				{layer.cite} – {PROCESSING[layer.processing]}
+				<a href="{OWID.url}/grapher/{layer.chart}" rel="external">{OWID.name}</a>
+			</p>
+			<SourceList ids={layer.sources} />
+			<p class="fine"><a href={resolve('/sources')}>All sources and licences</a></p>
+		</div>
 	{:else}
 		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}

@@ -1,6 +1,8 @@
 // The figures the map can show, one layer each. The numbers themselves are fetched by
 // scripts/build-data.ts (`pnpm data`) into ./generated/figures.json.
-// Keep this file free of imports: the build script loads it directly with Node.
+// Keep this file free of imports, bar types: the build script loads it directly with Node.
+
+import type { Processing, SourceId } from './sources.ts';
 
 export const GROUPS = [
 	{ id: 'people', name: 'People' },
@@ -28,8 +30,12 @@ export type Layer = {
 	breaks: readonly [number, number, number, number];
 	/** The Our World in Data chart the figures come from. */
 	chart: string;
-	/** Who gathered the figures. */
-	source: string;
+	/** Who gathered the figures, as Our World in Data cites them. */
+	cite: string;
+	/** How much Our World in Data changed them. */
+	processing: Processing;
+	/** The works the figures on the map come from (./sources.ts), the main one first. */
+	sources: readonly SourceId[];
 	/** The chart runs on into forecasts after this year; leave them out. */
 	until?: number;
 	/** A figure outside this range stops `pnpm data`: something has changed at the source. */
@@ -49,7 +55,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [1e6, 1e7, 3e7, 1e8],
 		chart: 'population',
-		source: 'the UN World Population Prospects',
+		cite: 'HYDE (2023); Gapminder (2022); UN WPP (2024)',
+		processing: 'major',
+		sources: ['wpp'],
 		range: [10, 2e9]
 	},
 	{
@@ -64,7 +72,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [25, 75, 150, 400],
 		chart: 'population-density',
-		source: 'the UN World Population Prospects',
+		cite: 'HYDE (2023); Gapminder (2022); UN WPP (2024); UN FAO (2024)',
+		processing: 'major',
+		sources: ['wpp', 'faostat'],
 		until: 2023,
 		range: [0.01, 40000]
 	},
@@ -80,7 +90,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [40, 55, 70, 85],
 		chart: 'share-of-population-urban',
-		source: 'the UN World Urbanization Prospects',
+		cite: 'United Nations Department of Economic and Social Affairs, Population Division (2025)',
+		processing: 'minor',
+		sources: ['wup'],
 		range: [0, 100]
 	},
 	{
@@ -95,7 +107,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 1,
 		breaks: [20, 27, 34, 41],
 		chart: 'median-age',
-		source: 'the UN World Population Prospects',
+		cite: 'UN, World Population Prospects (2024)',
+		processing: 'some',
+		sources: ['wpp'],
 		range: [10, 65]
 	},
 	{
@@ -110,7 +124,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 1,
 		breaks: [1.5, 2.1, 3, 4.5],
 		chart: 'children-born-per-woman',
-		source: 'the UN World Population Prospects',
+		cite: 'Human Fertility Database (2026); UN, World Population Prospects (2024)',
+		processing: 'major',
+		sources: ['wpp'],
 		range: [0.5, 9]
 	},
 	{
@@ -125,7 +141,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 1,
 		breaks: [62, 68, 74, 80],
 		chart: 'life-expectancy',
-		source: 'the UN World Population Prospects and others',
+		cite: 'Riley (2005); Zijdeman et al. (2015); HMD (2025); UN WPP (2024)',
+		processing: 'major',
+		sources: ['wpp'],
 		range: [40, 95]
 	},
 	{
@@ -141,7 +159,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [1e4, 1e5, 5e5, 2e6],
 		chart: 'land-area-km',
-		source: 'this map, and for small places the FAO and the World Bank',
+		cite: 'Food and Agriculture Organization of the United Nations (FAO), via World Bank (2026)',
+		processing: 'some',
+		sources: ['natural-earth', 'faostat', 'wdi'],
 		range: [1, 2e7]
 	},
 	{
@@ -156,7 +176,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [15, 30, 45, 60],
 		chart: 'share-of-land-area-used-for-agriculture',
-		source: 'the FAO and the World Bank',
+		cite: 'Food and Agriculture Organization of the United Nations (FAO), via World Bank (2026)',
+		processing: 'some',
+		sources: ['faostat', 'wdi'],
 		range: [0, 100]
 	},
 	{
@@ -171,7 +193,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [10, 25, 40, 60],
 		chart: 'forest-area-as-share-of-land-area',
-		source: 'the FAO',
+		cite: 'Food and Agriculture Organization of the United Nations and historical sources',
+		processing: 'major',
+		sources: ['fra', 'faostat', 'chen'],
 		range: [0, 100]
 	},
 	{
@@ -186,7 +210,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [5, 12, 20, 30],
 		chart: 'terrestrial-protected-areas',
-		source: 'Protected Planet (UNEP-WCMC and IUCN) and the World Bank',
+		cite: 'Protected Planet WDPA and WD-OECM data, UNEP-WCMC and IUCN, via World Bank (2026)',
+		processing: 'some',
+		sources: ['protected-planet', 'wdi'],
 		range: [0, 100]
 	},
 	{
@@ -201,7 +227,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 1,
 		breaks: [8, 15, 22, 26],
 		chart: 'average-annual-surface-temperature',
-		source: 'the Copernicus Climate Change Service',
+		cite: 'Contains modified Copernicus Climate Change Service information (2026)',
+		processing: 'major',
+		sources: ['era5'],
 		range: [-30, 35]
 	},
 	{
@@ -216,7 +244,9 @@ export const LAYERS: readonly Layer[] = [
 		digits: 0,
 		breaks: [300, 700, 1200, 2000],
 		chart: 'average-precipitation-per-year',
-		source: 'the Copernicus Climate Change Service',
+		cite: 'Contains modified Copernicus Climate Change Service information (2026)',
+		processing: 'major',
+		sources: ['era5'],
 		range: [0, 12000]
 	}
 ];

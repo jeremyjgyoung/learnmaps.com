@@ -1,0 +1,106 @@
+// Who made the data the app shows, and the licence each shares it under. Checked against
+// each publisher's own terms on 3 December 2026; check again when `pnpm data` brings in a
+// new edition. Keep this file free of imports: the build script loads layers.ts with Node.
+
+/** The licences the data comes under, each with the page that sets it out. */
+export const LICENCES = {
+	'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+	'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
+	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/'
+} as const;
+
+export type Licence = keyof typeof LICENCES;
+
+export type Source = {
+	/** Who publishes it. */
+	by: string;
+	/** What it is called. */
+	work: string;
+	url: string;
+	/** Absent when the app takes the figures from another publisher's edition: see `note`. */
+	licence?: Licence;
+	/** The words the publisher asks to be shown wherever its data is used. */
+	notice?: string;
+	/** What the app takes from it, when that is not the whole story. */
+	note?: string;
+};
+
+export const SOURCES = {
+	'natural-earth': {
+		by: 'Natural Earth',
+		work: 'Admin 0 – Countries, version 4.1.0',
+		url: 'https://www.naturalearthdata.com',
+		licence: 'Public domain',
+		notice: 'Made with Natural Earth.',
+		note: 'The borders and coastlines, as packaged in world-atlas by Mike Bostock (ISC licence).'
+	},
+	wpp: {
+		by: 'United Nations, Department of Economic and Social Affairs, Population Division',
+		work: 'World Population Prospects 2024',
+		url: 'https://population.un.org/wpp/',
+		licence: 'CC BY 3.0 IGO'
+	},
+	wup: {
+		by: 'United Nations, Department of Economic and Social Affairs, Population Division',
+		work: 'World Urbanization Prospects: The 2025 Revision',
+		url: 'https://population.un.org/wup/',
+		licence: 'CC BY 3.0 IGO'
+	},
+	faostat: {
+		by: 'Food and Agriculture Organization of the United Nations',
+		work: 'FAOSTAT: Land Use',
+		url: 'https://www.fao.org/faostat/en/#data/RL',
+		licence: 'CC BY 4.0'
+	},
+	fra: {
+		by: 'Food and Agriculture Organization of the United Nations',
+		work: 'Global Forest Resources Assessment 2025',
+		url: 'https://www.fao.org/forest-resources-assessment/en',
+		licence: 'CC BY 4.0'
+	},
+	chen: {
+		by: 'Yi-Ying Chen and others, Scientific Reports 9 (2019)',
+		work: 'Reconstructing Taiwan’s land cover changes between 1904 and 2015 from historical maps and satellite images',
+		url: 'https://www.nature.com/articles/s41598-019-40063-1',
+		licence: 'CC BY 4.0',
+		note: 'Taiwan only, which the FAO does not report on.'
+	},
+	wdi: {
+		by: 'World Bank',
+		work: 'World Development Indicators',
+		url: 'https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators',
+		licence: 'CC BY 4.0'
+	},
+	'protected-planet': {
+		by: 'UNEP-WCMC and IUCN',
+		work: 'Protected Planet: the World Database on Protected Areas and the World Database on Other Effective Area-based Conservation Measures',
+		url: 'https://www.protectedplanet.net',
+		note: 'The share of each country’s land is worked out and published by the World Bank, under its licence.'
+	},
+	era5: {
+		by: 'Copernicus Climate Change Service',
+		work: 'ERA5 monthly averaged data on single levels from 1940 to present',
+		url: 'https://doi.org/10.24381/cds.f17050d7',
+		licence: 'CC BY 4.0',
+		notice:
+			'Contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.'
+	}
+} as const satisfies Record<string, Source>;
+
+export type SourceId = keyof typeof SOURCES;
+
+/** Our World in Data gathers the figures from the sources above; its own work is CC BY 4.0. */
+export const OWID = {
+	name: 'Our World in Data',
+	url: 'https://ourworldindata.org',
+	licence: 'CC BY 4.0'
+} as const satisfies { name: string; url: string; licence: Licence };
+
+/** How much Our World in Data changed the figures, in the words it asks to be credited with. */
+export const PROCESSING = {
+	some: 'processed by',
+	minor: 'with minor processing by',
+	major: 'with major processing by'
+} as const;
+
+export type Processing = keyof typeof PROCESSING;
