@@ -1,3 +1,7 @@
+<script lang="ts" module>
+	const LENGTHS = ['10', '20', 'all'];
+</script>
+
 <script lang="ts">
 	// The choices every round starts with: where, which places and how many. A page adds
 	// its own choice (question type, how to answer) as content, shown before "how many".
@@ -10,6 +14,8 @@
 		length = $bindable(),
 		many,
 		pool = quizPool,
+		lengths = LENGTHS,
+		kinds = true,
 		children
 	}: {
 		scope: string;
@@ -19,10 +25,12 @@
 		many: string;
 		/** The places a choice of "where" and "which places" gives, when not the whole quiz pool. */
 		pool?: (scope: string, territories: boolean) => Country[];
+		/** The round lengths on offer, when not 10, 20 or all. */
+		lengths?: readonly string[];
+		/** Whether to ask "countries only, or with territories". */
+		kinds?: boolean;
 		children?: Snippet;
 	} = $props();
-
-	const LENGTHS = ['10', '20', 'all'];
 
 	// Named first as examples of a territory, when they are among the ones on offer.
 	const KNOWN = ['greenland', 'hong-kong'];
@@ -56,36 +64,38 @@
 	</div>
 </fieldset>
 
-<fieldset>
-	<legend class="kicker">Which places</legend>
-	<div class="grid-2">
-		<label class="option">
-			<input type="radio" bind:group={territories} value={false} />
-			<strong>Countries only</strong>
-			<span class="muted">UN members and observers, Taiwan, Kosovo</span>
-		</label>
-		<label class="option">
-			<input type="radio" bind:group={territories} value={true} />
-			<strong>With territories</strong>
-			<span class="muted">
-				{#if extra.length > 2}
-					{extra.length} more, such as {examples}
-				{:else if extra.length}
-					{extra.length} more: {examples}
-				{:else}
-					None to add here
-				{/if}
-			</span>
-		</label>
-	</div>
-</fieldset>
+{#if kinds}
+	<fieldset>
+		<legend class="kicker">Which places</legend>
+		<div class="grid-2">
+			<label class="option">
+				<input type="radio" bind:group={territories} value={false} />
+				<strong>Countries only</strong>
+				<span class="muted">UN members and observers, Taiwan, Kosovo</span>
+			</label>
+			<label class="option">
+				<input type="radio" bind:group={territories} value={true} />
+				<strong>With territories</strong>
+				<span class="muted">
+					{#if extra.length > 2}
+						{extra.length} more, such as {examples}
+					{:else if extra.length}
+						{extra.length} more: {examples}
+					{:else}
+						None to add here
+					{/if}
+				</span>
+			</label>
+		</div>
+	</fieldset>
+{/if}
 
 {@render children?.()}
 
 <fieldset>
 	<legend class="kicker">{many}</legend>
 	<div class="grid-3">
-		{#each LENGTHS as l (l)}
+		{#each lengths as l (l)}
 			<label class="option center">
 				<input type="radio" bind:group={length} value={l} />
 				<strong>{l === 'all' ? 'All' : l}</strong>

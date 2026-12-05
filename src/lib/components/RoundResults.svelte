@@ -4,7 +4,7 @@
 	import type { Snippet } from 'svelte';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
 	import { nameOf } from '#lib/geo.ts';
-	import type { summarize } from '#lib/quiz.ts';
+	import type { Result, summarize } from '#lib/quiz.ts';
 
 	let {
 		kicker,
@@ -12,16 +12,27 @@
 		seconds,
 		onreview,
 		onagain,
+		label = nameOf,
+		said = picked,
 		children
 	}: {
 		kicker: string;
 		summary: ReturnType<typeof summarize>;
 		seconds: number;
-		/** Play again with only the missed ones. */
-		onreview: () => void;
+		/** Play again with only the missed ones. Left out when a game has no such round. */
+		onreview?: () => void;
 		onagain: () => void;
+		/** What an answer is called, when the answers are not places. */
+		label?: (id: string) => string;
+		/** The line under a missed answer, when "you picked…" does not fit the game. */
+		said?: (miss: Result) => string;
 		children?: Snippet;
 	} = $props();
+
+	function picked(miss: Result) {
+		if (miss.wrong.length) return `you picked ${miss.wrong.map((id) => label(id)).join(', ')}`;
+		return miss.shown ? 'you asked for the answer' : 'not right first time';
+	}
 
 	const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 </script>
@@ -49,14 +60,11 @@
 		<div class="stack-s">
 			<h2 class="kicker">Worth another look</h2>
 			<ul class="stack-s">
-				{#each summary.missed as miss (miss.target)}
+				<!-- Keyed by position: outside the Quiz the same answer can be missed twice. -->
+				{#each summary.missed as miss, i (i)}
 					<li class="tile miss">
-						<strong>{nameOf(miss.target)}</strong>
-						<span class="muted">
-							{miss.wrong.length
-								? `you picked ${miss.wrong.map((id) => nameOf(id)).join(', ')}`
-								: 'you asked for the answer'}
-						</span>
+						<strong>{label(miss.target)}</strong>
+						<span class="muted">{said(miss)}</span>
 					</li>
 				{/each}
 			</ul>
@@ -64,12 +72,12 @@
 	{/if}
 
 	<div class="stack-s">
-		{#if summary.missed.length}
+		{#if summary.missed.length && onreview}
 			<button class="btn primary" onclick={onreview}>
 				Review the {summary.missed.length} you missed
 			</button>
 		{/if}
-		<button class="btn" class:primary={!summary.missed.length} onclick={onagain}>
+		<button class="btn" class:primary={!summary.missed.length || !onreview} onclick={onagain}>
 			Play again
 		</button>
 		{@render children?.()}

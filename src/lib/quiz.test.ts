@@ -10,6 +10,7 @@ import {
 	mulberry32,
 	roundLength,
 	REVEAL_AFTER,
+	settle,
 	shuffle,
 	startRound,
 	summarize,
@@ -138,5 +139,35 @@ describe('roundLength', () => {
 	it('falls back to ten when the address gives no number', () => {
 		expect(roundLength(null, 50)).toBe(10);
 		expect(roundLength('lots', 50)).toBe(10);
+	});
+});
+
+describe('settle', () => {
+	const [q] = buildRound(base({ length: 1 }));
+
+	it('ends a question the game judged right, as a first try', () => {
+		const done = settle(q, startRound(), true);
+		expect(done.answered).toBe(true);
+		expect(summarize([q], done)).toMatchObject({ firstTry: 1, missed: [] });
+	});
+
+	it('counts a question the game judged wrong as missed, with what was tried', () => {
+		const done = settle(q, startRound(), false, ['peru']);
+		expect(summarize([q], done).missed).toEqual([
+			{ target: q.target, kind: q.kind, wrong: ['peru'], missed: true }
+		]);
+		expect(summarize([q], settle(q, startRound(), false)).firstTry).toBe(0);
+	});
+
+	it('changes nothing once the question has ended', () => {
+		const done = settle(q, startRound(), true);
+		expect(settle(q, done, false)).toBe(done);
+	});
+});
+
+describe('a seeded round', () => {
+	it('comes out the same every time', () => {
+		const make = () => buildRound(base({ type: 'mix', rng: mulberry32(2026) }));
+		expect(make()).toEqual(make());
 	});
 });

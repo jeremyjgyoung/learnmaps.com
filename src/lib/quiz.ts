@@ -3,20 +3,25 @@
 export type QuestionKind = 'find' | 'name';
 export type QuizType = QuestionKind | 'mix';
 
-export type Question = {
-	kind: QuestionKind;
-	/** Country id the question is about. */
+export type Question<D = unknown> = {
+	/** What sort of question it is. The Quiz asks 'find' and 'name'; other games name their own. */
+	kind: string;
+	/** Id of the right answer: a country in the Quiz, whatever a game picks from elsewhere. */
 	target: string;
-	/** Answer choices for a `name` question (includes the target); empty for `find`. */
+	/** Answer choices to pick from (includes the target); empty when there are none. */
 	options: string[];
+	/** Whatever else a game needs to ask the question, such as the two places to compare. */
+	data?: D;
 };
 
 export type Result = {
 	target: string;
-	kind: QuestionKind;
+	kind: string;
 	wrong: string[];
 	/** The learner asked for the answer, or ran out of guesses, instead of finding it. */
 	shown?: boolean;
+	/** The game judged the answer itself and it was not right first time. */
+	missed?: boolean;
 };
 
 export type RoundState = {
@@ -164,8 +169,24 @@ export function giveUp(question: Question, state: RoundState): RoundState {
 	return { ...state, answered: true, results: [...state.results, result] };
 }
 
+/**
+ * End a question the game has judged itself: an ordering, a route, a piece dropped on
+ * the map. `wrong` lists what was tried and turned out wrong, when there is such a list.
+ */
+export function settle(
+	question: Question,
+	state: RoundState,
+	firstTry: boolean,
+	wrong: readonly string[] = []
+): RoundState {
+	if (state.answered) return state;
+	const result: Result = { target: question.target, kind: question.kind, wrong: [...wrong] };
+	if (!firstTry) result.missed = true;
+	return { ...state, answered: true, results: [...state.results, result] };
+}
+
 export function isFirstTry(result: Result): boolean {
-	return !result.shown && result.wrong.length === 0;
+	return !result.shown && !result.missed && result.wrong.length === 0;
 }
 
 /** Move to the next question. Call only after the current one is answered. */

@@ -1,5 +1,5 @@
 // A round being played: its questions, how far the learner has got and what they are
-// told. The Quiz and the Shapes game each play one; the rules themselves are in quiz.ts.
+// told. Every game plays one; the rules themselves are in quiz.ts and in games/.
 import { COUNTRY } from '#lib/data/countries.ts';
 import { neighboursOf } from '#lib/geo.ts';
 import {
@@ -8,11 +8,13 @@ import {
 	buildRound,
 	giveUp,
 	isFirstTry,
+	settle,
 	startRound,
 	summarize,
 	type Outcome,
 	type Question,
 	type QuizType,
+	type Rng,
 	type RoundState
 } from '#lib/quiz.ts';
 import type { MapState } from './map.svelte.ts';
@@ -32,6 +34,8 @@ export class Round {
 	seconds = $state(0);
 
 	#startedAt = 0;
+	/** The place a question counts towards in the learner's progress, or null for none. */
+	#record: (question: Question) => string | null = () => null;
 
 	/** The question being asked. Undefined before a round starts and once it has ended. */
 	readonly question = $derived<Question | undefined>(this.questions[this.state.index]);
@@ -42,20 +46,42 @@ export class Round {
 	/** Ids of the places not answered first try, in the order they were asked. */
 	readonly missed = $derived(this.summary.missed.map((r) => r.target));
 
-	/** Start a round of `length` questions about `pool`. Wrong choices come from `choices`. */
-	begin(pool: readonly string[], type: QuizType, length: number, choices: readonly string[]) {
-		this.questions = buildRound({
+	/**
+	 * Start a round of questions a game has made itself. `record` names the place each
+	 * one counts towards in the learner's progress; left out, the round leaves no mark.
+	 */
+	start(
+		questions: Question[],
+		{ record }: { record?: (question: Question) => string | null } = {}
+	) {
+		this.questions = questions;
+		this.state = startRound();
+		this.note = null;
+		this.#record = record ?? (() => null);
+		this.#startedAt = Date.now();
+	}
+
+	/**
+	 * Start a round of `length` find-it and name-it questions about `pool`. Wrong choices
+	 * come from `choices`. A seeded `rng` gives the same round every time.
+	 */
+	begin(
+		pool: readonly string[],
+		type: QuizType,
+		length: number,
+		choices: readonly string[],
+		rng: Rng = Math.random
+	) {
+		const questions = buildRound({
 			pool,
 			type,
 			length,
-			rng: Math.random,
+			rng,
 			all: choices,
 			neighbours: neighboursOf,
 			group: (id) => COUNTRY[id].continent
 		});
-		this.state = startRound();
-		this.note = null;
-		this.#startedAt = Date.now();
+		this.start(questions, { record: (question) => question.target });
 	}
 
 	/** Drop the round: back to nothing being played. */
@@ -79,6 +105,11 @@ export class Round {
 		if (this.question) this.#set(giveUp(this.question, this.state));
 	}
 
+	/** End a question the game judged itself. `wrong` lists what was tried and was wrong. */
+	settle(firstTry: boolean, wrong: readonly string[] = []) {
+		if (this.question) this.#set(settle(this.question, this.state, firstTry, wrong));
+	}
+
 	next() {
 		this.state = advance(this.state);
 		this.note = null;
@@ -95,10 +126,12 @@ export class Round {
 
 	/** Move to a new state; a question that has just ended goes into the learner's progress. */
 	#set(state: RoundState) {
+		const question = this.question;
 		const ended = state.results.length > this.state.results.length;
 		this.state = state;
-		const result = state.results[state.results.length - 1];
-		if (ended) progress.record(result.target, isFirstTry(result));
+		if (!ended || !question) return;
+		const id = this.#record(question);
+		if (id) progress.record(id, isFirstTry(state.results[state.results.length - 1]));
 	}
 }
 
