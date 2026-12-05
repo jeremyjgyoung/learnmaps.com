@@ -10,7 +10,14 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 
-	let { id }: { id: string } = $props();
+	let {
+		id,
+		label = 'Outline of the country to name'
+	}: {
+		id: string;
+		/** What a screen reader is told, when the outline is not a secret. */
+		label?: string;
+	} = $props();
 
 	let outlines = $state.raw<Outlines | null>(null);
 	let failed = $state(false);
@@ -31,7 +38,7 @@
 		<svg
 			viewBox="0 0 {outlines.size} {outlines.size}"
 			role="img"
-			aria-label="Outline of the country to name"
+			aria-label={label}
 			in:fade={{ duration: 200 }}
 		>
 			<path d={outlines.paths[id]} />
