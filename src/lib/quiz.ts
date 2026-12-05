@@ -182,7 +182,7 @@ export function settle(
 	if (state.answered) return state;
 	const result: Result = { target: question.target, kind: question.kind, wrong: [...wrong] };
 	if (!firstTry) result.missed = true;
-	return { ...state, answered: true, results: [...state.results, result] };
+	return { ...state, wrong: [...wrong], answered: true, results: [...state.results, result] };
 }
 
 export function isFirstTry(result: Result): boolean {
