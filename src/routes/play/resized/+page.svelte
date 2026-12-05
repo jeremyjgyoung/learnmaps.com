@@ -1,0 +1,145 @@
+<script lang="ts">
+	// Resized: every country is redrawn as big as its share of a total (people, forest…)
+	// and the learner picks which total it is, from four.
+	import { onMount } from 'svelte';
+	import Choices from '#lib/components/Choices.svelte';
+	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import RoundResults from '#lib/components/RoundResults.svelte';
+	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { amountsOf, cartogram, TOTAL, TOTALS } from '#lib/cartogram.ts';
+	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
+	import { nameOf, POINTS } from '#lib/geo.ts';
+	import { figures } from '#lib/state/figures.svelte.ts';
+	import { setMap } from '#lib/state/map.svelte.ts';
+	import { Round } from '#lib/state/round.svelte.ts';
+
+	const SCOPES = ['world', ...CONTINENTS.map((c) => c.id)];
+	// A total has to cover most of a view, or too many countries simply vanish.
+	const COVERAGE = 0.7;
+
+	// "Where" and "which places" are not asked: the game moves around the world itself.
+	let scope = $state('world');
+	let territories = $state(false);
+	let length = $state('5');
+
+	const round = new Round();
+
+	onMount(() => figures.load());
+
+	const valuesOf = (layer: string) => figures.of(layer)?.values;
+	const name = (id: string) => TOTAL[id].name;
+
+	const question = $derived(round.question);
+	const shown = $derived(question?.data as Shown | undefined);
+	const total = $derived(question ? TOTAL[question.target] : undefined);
+	const places = $derived(shown ? quizPool(shown.scope, true).map((c) => c.id) : []);
+	const redrawn = $derived.by(() => {
+		const amounts = total && amountsOf(total, valuesOf);
+		return amounts ? cartogram(amounts, places, (id) => POINTS[id].a) : null;
+	});
+
+	function usable(id: string, where: string): boolean {
+		const amounts = amountsOf(TOTAL[id], valuesOf);
+		const countries = quizPool(where, false);
+		return (
+			!!amounts && countries.filter((c) => c.id in amounts).length >= COVERAGE * countries.length
+		);
+	}
+
+	function begin() {
+		round.start(
+			buildFigureRound({
+				figures: TOTALS.map((t) => ({ id: t.id, group: 'total' })),
+				scopes: SCOPES,
+				usable,
+				length: Number(length),
+				rng: Math.random,
+				kind: 'resized'
+			})
+		);
+		scrollTo(0, 0);
+	}
+
+	function pick(id: string) {
+		const outcome = round.answer(id);
+		if (!outcome || !total) return;
+		const kept = redrawn?.anchor ? ` ${nameOf(redrawn.anchor)} keeps its size.` : '';
+		round.note = outcome.correct
+			? {
+					tone: 'good',
+					text: `Correct — each place is drawn as big as its share of ${total.what}.${kept}`
+				}
+			: { tone: 'bad', text: `Not ${name(id).toLowerCase()}.` };
+	}
+
+	$effect(() => {
+		if (!shown || !redrawn) return setMap({ view: 'world', colour: 'plain' });
+		const done = round.state.answered;
+		setMap({
+			view: shown.scope,
+			scope: places,
+			colour: 'plain',
+			names: done,
+			resize: redrawn.scale,
+			labels: done && redrawn.anchor ? [redrawn.anchor] : []
+		});
+	});
+</script>
+
+<svelte:head><title>Resized — Learn Maps</title></svelte:head>
+
+{#if round.finished}
+	<RoundResults
+		kicker="Resized · done"
+		summary={round.summary}
+		seconds={round.seconds}
+		onagain={begin}
+		label={name}
+	>
+		<button class="btn" onclick={() => round.clear()}>Change game</button>
+	</RoundResults>
+{:else if question && shown && total}
+	<RoundPlay {round}>
+		<div class="stack-s">
+			<div class="top">
+				<p class="kicker">
+					Map {round.state.index + 1} of {round.questions.length} · {scopeName(shown.scope)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+			</div>
+			<h1>{round.state.answered ? total.name : 'What sets the sizes on this map?'}</h1>
+			<p class="muted">Each country has shrunk until its area matches its share of something.</p>
+		</div>
+
+		<Choices {round} onpick={pick} label={name} />
+	</RoundPlay>
+{:else}
+	<div class="stack">
+		<div class="stack-s">
+			<p class="kicker">Resized</p>
+			<h1>Read a map where size means something else</h1>
+			<p class="muted">
+				Every country is redrawn as big as its share of a total: people, forest, farmland and so on.
+				A country with a lot for its size stays large; one with little shrinks. Pick the total from
+				four.
+			</p>
+		</div>
+
+		<RoundSetup
+			bind:scope
+			bind:territories
+			bind:length
+			many="How many maps"
+			lengths={['5', '10', '20']}
+			where={false}
+			kinds={false}
+		/>
+
+		{#if figures.all}
+			<button class="btn primary" onclick={begin}>Start — {length} maps</button>
+		{:else}
+			<p class="kicker" role="status">{figures.waiting}</p>
+		{/if}
+	</div>
+{/if}

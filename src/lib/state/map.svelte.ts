@@ -31,6 +31,11 @@ export type MapState = {
 	shade: Shade | null;
 	/** Whether the key says what the shades stand for (off while a game asks which figure it is). */
 	key: boolean;
+	/**
+	 * Redraw each country bigger or smaller about its own middle: 1 leaves it as it is,
+	 * 0.5 halves its width. For a map where area stands for something else (a cartogram).
+	 */
+	resize: ((id: string) => number) | null;
 	/** Country shown in the accent colour. */
 	selected: string | null;
 	correct: string | null;
@@ -56,6 +61,7 @@ const defaults: MapState = {
 	colour: 'progress',
 	shade: null,
 	key: true,
+	resize: null,
 	selected: null,
 	correct: null,
 	wrong: null,

@@ -107,12 +107,15 @@
 	]);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
 	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read.
-	const specks = $derived(map.shade ? ids.filter((id) => isLive(id) && isSpeck(id)) : []);
+	// Not on a resized map, where size is the whole point and the dots would crowd it.
+	const specks = $derived(
+		map.shade && !map.resize ? ids.filter((id) => isLive(id) && isSpeck(id)) : []
+	);
 	// Rings round the specks that can be clicked. Where specks crowd together (the
 	// Caribbean has two dozen) one ring marks the spot instead of a pile of them.
 	const tiny = $derived.by(() => {
 		const kept: string[] = [];
-		if (!map.clickable || map.shade) return kept;
+		if (!map.clickable || map.shade || map.resize) return kept;
 		const apart = (a: string, b: string) =>
 			distance(a, POINTS[b].x, POINTS[b].y) >= RING_GAP * unit;
 		for (const id of ids) {
@@ -155,6 +158,17 @@
 			if (m > 0) return m === 1 ? 'var(--primary)' : 'var(--mid)';
 		}
 		return 'var(--land)';
+	}
+
+	// A country redrawn bigger or smaller about its own middle, for a cartogram. Every
+	// drawing of a country (its shape, its outline) is given the same two styles.
+	function pivot(id: string): string | undefined {
+		const at = POINTS[id];
+		return at ? `${at.x}px ${at.y}px` : undefined;
+	}
+
+	function resized(id: string): string {
+		return `scale(${map.resize?.(id) ?? 1})`;
 	}
 
 	function toMap(e: { clientX: number; clientY: number }): [number, number] {
@@ -286,6 +300,15 @@
 						<rect class="hatch-line" width={1.3 * unit} height={5 * unit} />
 					</pattern>
 				</defs>
+				{#if map.resize}
+					<!-- The land as it really is, faint, behind the countries redrawn to a new
+					     size: it shows how far each one has shrunk. -->
+					<g class="ghosts">
+						{#each ids as id (id)}
+							{#if !inPlay || inPlay.has(id)}<path d={shapes[id]} />{/if}
+						{/each}
+					</g>
+				{/if}
 				{#each ids as id (id)}
 					{@const live = isLive(id)}
 					<!-- A live country gets role="button" together with its tabindex; the
@@ -296,6 +319,8 @@
 						data-id={id}
 						class:live
 						style:fill={fill(id)}
+						style:transform-origin={pivot(id)}
+						style:transform={resized(id)}
 						tabindex={live ? 0 : undefined}
 						role={live ? 'button' : undefined}
 						aria-label={live ? (map.names ? label(id) : 'Country') : undefined}
@@ -303,7 +328,12 @@
 				{/each}
 				<g class="marks">
 					{#each map.outline as id (id)}
-						<path class="outline" d={shapes[id]} />
+						<path
+							class="outline"
+							d={shapes[id]}
+							style:transform-origin={pivot(id)}
+							style:transform={resized(id)}
+						/>
 					{/each}
 					{#each specks as id (id)}
 						<circle
@@ -316,8 +346,21 @@
 					{/each}
 					{#each strong as id (id)}
 						<!-- Ink is lost against the darkest shades, so the outline gets a pale edge. -->
-						{#if map.shade}<path class="halo" d={shapes[id]} />{/if}
-						<path class="strong" class:pulse={id === map.pulse} d={shapes[id]} />
+						{#if map.shade}
+							<path
+								class="halo"
+								d={shapes[id]}
+								style:transform-origin={pivot(id)}
+								style:transform={resized(id)}
+							/>
+						{/if}
+						<path
+							class="strong"
+							class:pulse={id === map.pulse}
+							d={shapes[id]}
+							style:transform-origin={pivot(id)}
+							style:transform={resized(id)}
+						/>
 					{/each}
 					{#each tiny as id (id)}
 						<circle class="tiny" cx={POINTS[id].x} cy={POINTS[id].y} r={7 * unit} />
@@ -411,7 +454,10 @@
 		stroke-width: 0.6px;
 		stroke-linejoin: round;
 		vector-effect: non-scaling-stroke;
-		transition: fill 0.2s;
+		/* The slow one is a country growing or shrinking as the map is resized. */
+		transition:
+			fill 0.2s,
+			transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
 	}
 
 	path.live {
@@ -433,8 +479,15 @@
 		stroke-width: 3px;
 	}
 
-	.marks {
+	.marks,
+	.ghosts {
 		pointer-events: none;
+	}
+
+	.ghosts path {
+		fill: var(--off);
+		stroke: none;
+		opacity: 0.55;
 	}
 
 	.outline,

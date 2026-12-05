@@ -10,6 +10,7 @@
 		isContinent,
 		quizPool
 	} from '#lib/data/countries.ts';
+	import { amountsOf, cartogram, totalFor } from '#lib/cartogram.ts';
 	import SourceList from '#lib/components/SourceList.svelte';
 	import { GROUPS, LAYER, LAYERS } from '#lib/data/layers.ts';
 	import { OWID, PROCESSING } from '#lib/data/sources.ts';
@@ -25,7 +26,7 @@
 		spreadOf,
 		write
 	} from '#lib/figures.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { nameOf, POINTS } from '#lib/geo.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import type { PageProps } from './$types';
@@ -41,6 +42,8 @@
 	let territories = $state(false);
 	let lowFirst = $state(false);
 	let selected = $state<string | null>(null);
+	// Redraw each country as big as its share of the figure's total, where it has one.
+	let resizing = $state(false);
 	// The row of the list under the pointer; the map names it.
 	let pointed = $state<string | null>(null);
 	let list = $state<HTMLOListElement>();
@@ -77,6 +80,19 @@
 		)
 	);
 	const key = $derived(keyOf(layer));
+
+	// The total this figure can resize the map by: people for population, forest for forest.
+	const total = $derived(totalFor(layer.id));
+	const redrawn = $derived.by(() => {
+		if (!total || !resizing) return null;
+		const amounts = amountsOf(total, (id) => figures.of(id)?.values);
+		if (!amounts) return null;
+		return cartogram(
+			amounts,
+			pool.map((c) => c.id),
+			(id) => POINTS[id].a
+		);
+	});
 	// "197 countries", "58 places in Africa".
 	const them = $derived(
 		`${rows.length} ${territories ? 'places' : 'countries'}` +
@@ -107,6 +123,8 @@
 			view: where,
 			colour: 'plain',
 			shade,
+			scope: redrawn ? pool.map((c) => c.id) : null,
+			resize: redrawn?.scale ?? null,
 			selected,
 			labels: [selected, pointed].filter((id) => id !== null),
 			outline: pointed && pointed !== selected ? [pointed] : [],
@@ -157,6 +175,22 @@
 	</div>
 
 	{#if shown}
+		{#if total}
+			<div class="stack-s">
+				<button class="btn small" aria-pressed={resizing} onclick={() => (resizing = !resizing)}>
+					Resize the map by {total.name.toLowerCase()}
+				</button>
+				{#if redrawn}
+					<p class="muted fine">
+						Each place is drawn as big as its share of {total.what}.
+						{#if redrawn.anchor}
+							{nameOf(redrawn.anchor)} has the most for its size, so it stays as it is and the rest shrink.
+						{/if}
+					</p>
+				{/if}
+			</div>
+		{/if}
+
 		{#if selected && chosen}
 			<div class="tile chosen">
 				<div class="top">

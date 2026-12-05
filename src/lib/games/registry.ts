@@ -61,6 +61,13 @@ export const GAMES = [
 		blurb: 'Put five outlines in order, smallest to largest.',
 		path: '/play/size-sort',
 		daily: true
+	},
+	{
+		id: 'resized',
+		name: 'Resized',
+		blurb: 'Countries are redrawn by a total. Work out which.',
+		path: '/play/resized',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 
