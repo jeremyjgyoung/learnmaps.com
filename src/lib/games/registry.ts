@@ -40,6 +40,13 @@ export const GAMES = [
 		blurb: 'The map is shaded by a figure. Work out which.',
 		path: '/play/which-figure',
 		daily: true
+	},
+	{
+		id: 'hot-and-cold',
+		name: 'Hot and cold',
+		blurb: 'Guess the place. Each miss says how far and which way.',
+		path: '/play/hot-and-cold',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 

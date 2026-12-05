@@ -31,3 +31,46 @@ export function coordsOf(id: string): string {
 		`${Math.abs(v).toFixed(1)}°${v >= 0 ? pos : neg}`;
 	return `${part(p.lat, 'N', 'S')} ${part(p.lon, 'E', 'W')}`;
 }
+
+/** A spot on the globe, in degrees. */
+export type Spot = { lat: number; lon: number };
+
+const EARTH_KM = 6371;
+const rad = (degrees: number) => (degrees * Math.PI) / 180;
+
+/** How far apart two spots are over the ground, in kilometres. */
+export function distanceKm(a: Spot, b: Spot): number {
+	const dLat = rad(b.lat - a.lat);
+	const dLon = rad(b.lon - a.lon);
+	const h =
+		Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+	return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/**
+ * The way `b` lies from `a` on the map as drawn, in degrees clockwise from up. Taken
+ * from the map and not from the globe on purpose: a learner told to "go east" looks to
+ * the right, and the islands drawn past the map's right-hand edge are to the right.
+ */
+export function directionOnMap(a: { x: number; y: number }, b: { x: number; y: number }): number {
+	const degrees = (Math.atan2(b.x - a.x, a.y - b.y) * 180) / Math.PI;
+	return (degrees + 360) % 360;
+}
+
+export type Heading = { name: string; arrow: string };
+
+const HEADINGS: readonly Heading[] = [
+	{ name: 'north', arrow: '↑' },
+	{ name: 'north-east', arrow: '↗' },
+	{ name: 'east', arrow: '→' },
+	{ name: 'south-east', arrow: '↘' },
+	{ name: 'south', arrow: '↓' },
+	{ name: 'south-west', arrow: '↙' },
+	{ name: 'west', arrow: '←' },
+	{ name: 'north-west', arrow: '↖' }
+];
+
+/** The nearest of the eight compass points to a bearing. */
+export function compass(degrees: number): Heading {
+	return HEADINGS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
+}

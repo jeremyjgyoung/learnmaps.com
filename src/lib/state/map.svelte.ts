@@ -11,6 +11,11 @@ export type Shade = {
 	shadeOf: (id: string) => number | null;
 	/** A country's figure as written beside its name: "84.7 years". Null when it has none. */
 	textOf: (id: string) => string | null;
+	/**
+	 * Leave a place with no shade as plain land instead of hatching it as "no figure":
+	 * for a game that shades only the places guessed so far.
+	 */
+	bare?: boolean;
 };
 
 export type MapState = {

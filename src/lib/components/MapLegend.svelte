@@ -11,7 +11,7 @@
 			<li><i style:background="var(--shade-{i + 1})"></i></li>
 		{/each}
 		<li class="of">More</li>
-		<li><i class="none"></i>No figure</li>
+		{#if !map.shade.bare}<li><i class="none"></i>No figure</li>{/if}
 	</ul>
 {:else if map.shade}
 	<ul class="kicker">
@@ -19,7 +19,7 @@
 		{#each map.shade.key as text, i (text)}
 			<li><i style:background="var(--shade-{i + 1})"></i>{text}</li>
 		{/each}
-		<li><i class="none"></i>No figure</li>
+		{#if !map.shade.bare}<li><i class="none"></i>No figure</li>{/if}
 	</ul>
 {:else if map.colour === 'progress'}
 	<ul class="kicker">

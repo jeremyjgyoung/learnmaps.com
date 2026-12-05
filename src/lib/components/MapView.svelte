@@ -139,7 +139,8 @@
 	// The name on the map and for screen readers; with a data layer on, the figure too.
 	function label(id: string): string {
 		if (!map.shade) return nameOf(id);
-		return `${nameOf(id)} · ${map.shade.textOf(id) ?? 'no figure'}`;
+		const text = map.shade.textOf(id) ?? (map.shade.bare ? null : 'no figure');
+		return text ? `${nameOf(id)} · ${text}` : nameOf(id);
 	}
 
 	function fill(id: string): string {
@@ -148,7 +149,7 @@
 		// A data layer keeps the selected country in its shade; the outline marks it.
 		if (id === map.selected && !map.shade) return 'var(--select)';
 		if ((inPlay && !inPlay.has(id)) || !COUNTRY[id]) return 'var(--off)';
-		if (map.shade) return tint(id) ?? 'url(#no-figure)';
+		if (map.shade) return tint(id) ?? (map.shade.bare ? 'var(--land)' : 'url(#no-figure)');
 		if (map.colour === 'progress') {
 			const m = progress.mastery(id);
 			if (m > 0) return m === 1 ? 'var(--primary)' : 'var(--mid)';
