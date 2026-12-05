@@ -265,11 +265,13 @@
 	<div
 		class="sea"
 		class:zoomed={user !== null}
-		class:blank={map.shape !== null}
+		class:blank={map.shape !== null && !map.stage}
 		bind:clientWidth={boxWidth}
 		bind:clientHeight={boxHeight}
 	>
-		{#if map.shape}
+		{#if map.stage}
+			{@render map.stage()}
+		{:else if map.shape}
 			<Outline id={map.shape} />
 		{:else if shapes}
 			<!-- One listener for all countries instead of one per path. Each live path is
@@ -400,7 +402,7 @@
 				{failed ? 'Could not load the map. Reload to try again.' : 'Plotting coordinates…'}
 			</p>
 		{/if}
-		{#if !map.shape}
+		{#if !map.shape && !map.stage}
 			<div class="tools">
 				<button class="btn small" aria-label="Zoom in" onclick={() => zoomBy(ZOOM_STEP)}>+</button>
 				<button class="btn small" aria-label="Zoom out" onclick={() => zoomBy(1 / ZOOM_STEP)}>

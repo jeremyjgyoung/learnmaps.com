@@ -68,6 +68,13 @@ export const GAMES = [
 		blurb: 'Countries are redrawn by a total. Work out which.',
 		path: '/play/resized',
 		daily: true
+	},
+	{
+		id: 'jigsaw',
+		name: 'Jigsaw',
+		blurb: 'Drag each country into its place on a blank map.',
+		path: '/play/jigsaw',
+		daily: false
 	}
 ] as const satisfies readonly Game[];
 

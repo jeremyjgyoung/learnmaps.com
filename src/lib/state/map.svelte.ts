@@ -1,3 +1,5 @@
+import type { Snippet } from 'svelte';
+
 // What the one persistent map shows. Each page describes the map it wants with
 // `setMap(...)` inside an `$effect`; MapView reads this and never knows about pages.
 
@@ -23,6 +25,11 @@ export type MapState = {
 	view: string;
 	/** Country drawn on its own, as a bare outline, in place of the map (the Shapes game). */
 	shape: string | null;
+	/**
+	 * A drawing of the page's own, shown in place of the map: a jigsaw board, a globe.
+	 * The page declares it as a snippet, so it stays part of the page and reads its state.
+	 */
+	stage: Snippet | null;
 	/** Country ids in play; everything else is dimmed and not clickable. null = all. */
 	scope: readonly string[] | null;
 	/** 'progress' tints countries by how well they are known; 'plain' gives nothing away. */
@@ -57,6 +64,7 @@ export type MapState = {
 const defaults: MapState = {
 	view: 'world',
 	shape: null,
+	stage: null,
 	scope: null,
 	colour: 'progress',
 	shade: null,
