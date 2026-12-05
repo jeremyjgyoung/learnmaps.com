@@ -5,7 +5,7 @@
 export type Shade = {
 	/** Heading of the key under the map, e.g. "years". */
 	title: string;
-	/** What each shade stands for, lightest first. */
+	/** What each shade stands for, lightest first. Empty for a shade that is not used. */
 	key: readonly string[];
 	/** A country's shade, 0 (lightest) to 4, or null when it has no figure. */
 	shadeOf: (id: string) => number | null;

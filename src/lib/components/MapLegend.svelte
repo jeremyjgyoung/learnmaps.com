@@ -7,7 +7,7 @@
 {#if map.shade && !map.key}
 	<ul class="kicker">
 		<li class="of">Less</li>
-		{#each map.shade.key as text, i (text)}
+		{#each map.shade.key, i (i)}
 			<li><i style:background="var(--shade-{i + 1})"></i></li>
 		{/each}
 		<li class="of">More</li>
@@ -16,8 +16,9 @@
 {:else if map.shade}
 	<ul class="kicker">
 		<li class="of">{map.shade.title}</li>
-		{#each map.shade.key as text, i (text)}
-			<li><i style:background="var(--shade-{i + 1})"></i>{text}</li>
+		<!-- A shade a game does not use has no words and is left out of the key. -->
+		{#each map.shade.key as text, i (i)}
+			{#if text}<li><i style:background="var(--shade-{i + 1})"></i>{text}</li>{/if}
 		{/each}
 		{#if !map.shade.bare}<li><i class="none"></i>No figure</li>{/if}
 	</ul>
