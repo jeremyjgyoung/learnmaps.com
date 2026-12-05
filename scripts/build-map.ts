@@ -17,6 +17,7 @@ import {
 import { feature, neighbors } from 'topojson-client';
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification';
 import { CONTINENTS, COUNTRY, slug } from '../src/lib/data/countries.ts';
+import { placer } from './projection.ts';
 
 // Width of the world from 180°W to 180°E. The finished map is a little wider: see `strip`.
 const WORLD_WIDTH = 1000;
@@ -188,12 +189,8 @@ const [tx, ty] = projection.translate();
 projection.translate([tx + PAD, ty - top + PAD]);
 const height = Math.ceil(bottom - top + PAD * 2);
 
-/** Map position of a longitude/latitude. Longitudes past 180° land in the strip. */
-function place(lon: number, lat: number): [number, number] {
-	if (lon <= 180) return projection([lon, lat])!;
-	const [x, y] = projection([lon - 360, lat])!;
-	return [x + projection([180, lat])![0] - projection([-180, lat])![0], y];
-}
+// Map position of a longitude/latitude. Longitudes past 180° land in the strip.
+const place = placer(projection);
 
 const path = geoPath(projection).digits(1);
 // Small states need finer coordinates to keep any shape at all.
@@ -519,6 +516,11 @@ mkdirSync(out, { recursive: true });
 writeFileSync(resolve(out, 'areas.json'), JSON.stringify(areas));
 writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
 writeFileSync(resolve(out, 'outlines.json'), JSON.stringify({ size: OUTLINE, paths: outlines }));
+// For the other build scripts (scripts/projection.ts); the browser never loads it.
+writeFileSync(
+	resolve(out, 'projection.json'),
+	JSON.stringify({ scale: projection.scale(), translate: projection.translate() })
+);
 writeFileSync(
 	resolve(out, 'meta.json'),
 	JSON.stringify({ width, height, views, points, extras, extraNames: names })

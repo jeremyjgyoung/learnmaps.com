@@ -18,6 +18,7 @@
 		"test": "vitest --run",
 		"geo": "node scripts/build-map.ts",
 		"data": "node scripts/build-data.ts",
+		"capitals": "node scripts/build-capitals.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {

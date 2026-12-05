@@ -395,6 +395,19 @@
 							{label(id)}
 						</text>
 					{/each}
+					{#each map.features as feature (feature.id)}
+						<circle class="spot" cx={feature.x} cy={feature.y} r={3.5 * unit} />
+						{#if feature.label}
+							<text
+								x={feature.x}
+								y={feature.y - 8 * unit}
+								font-size={13 * unit}
+								stroke-width={3.5 * unit}
+							>
+								{feature.label}
+							</text>
+						{/if}
+					{/each}
 				</g>
 			</svg>
 		{:else}
@@ -527,6 +540,14 @@
 	.strong,
 	.dot {
 		stroke-width: 2px;
+	}
+
+	/* A town: a dot of ink with a pale rim, so it shows on land of any shade. */
+	.spot {
+		fill: var(--ink);
+		stroke: var(--card);
+		stroke-width: 1.5px;
+		vector-effect: non-scaling-stroke;
 	}
 
 	.tiny {

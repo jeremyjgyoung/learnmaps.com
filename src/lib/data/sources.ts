@@ -34,6 +34,14 @@ export const SOURCES = {
 		notice: 'Made with Natural Earth.',
 		note: 'The borders and coastlines, as packaged in world-atlas by Mike Bostock (ISC licence).'
 	},
+	'natural-earth-places': {
+		by: 'Natural Earth',
+		work: 'Populated Places, version 5.1.2',
+		url: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/',
+		licence: 'Public domain',
+		notice: 'Made with Natural Earth.',
+		note: 'Where each capital is. The capitals of eighteen small territories it does not list were placed by hand.'
+	},
 	wpp: {
 		by: 'United Nations, Department of Economic and Social Affairs, Population Division',
 		work: 'World Population Prospects 2024',

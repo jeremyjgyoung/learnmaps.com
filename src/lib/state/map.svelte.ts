@@ -20,6 +20,16 @@ export type Shade = {
 	bare?: boolean;
 };
 
+/** Something drawn on top of the countries: a capital city, say. In map units. */
+export type Feature = {
+	id: string;
+	kind: 'point';
+	x: number;
+	y: number;
+	/** Written beside it, when it is to be named. */
+	label?: string;
+};
+
 export type MapState = {
 	/** 'world' or a continent id: where the map is zoomed. */
 	view: string;
@@ -55,6 +65,8 @@ export type MapState = {
 	outline: readonly string[];
 	/** Countries whose name is written on the map. */
 	labels: readonly string[];
+	/** Things drawn on top of the countries, such as capital cities. */
+	features: readonly Feature[];
 	/** Whether hovering or a screen reader may reveal names (off while being quizzed). */
 	names: boolean;
 	clickable: boolean;
@@ -77,6 +89,7 @@ const defaults: MapState = {
 	focus: null,
 	outline: [],
 	labels: [],
+	features: [],
 	names: true,
 	clickable: false,
 	onpick: null

@@ -46,7 +46,7 @@
 
 	<div class="stack-s">
 		<h2>The map</h2>
-		<SourceList ids={['natural-earth']} />
+		<SourceList ids={['natural-earth', 'natural-earth-places']} />
 		<p class="fine muted">
 			Learn Maps redraws it in one projection, leaves out Antarctica, and cuts a few territories out
 			of the country they are drawn in. Areas are measured from it.
