@@ -24,6 +24,8 @@ export type MapState = {
 	colour: 'progress' | 'plain';
 	/** Data layer to shade the map by (the Atlas). It takes the place of `colour` and of the accent fill. */
 	shade: Shade | null;
+	/** Whether the key says what the shades stand for (off while a game asks which figure it is). */
+	key: boolean;
 	/** Country shown in the accent colour. */
 	selected: string | null;
 	correct: string | null;
@@ -48,6 +50,7 @@ const defaults: MapState = {
 	scope: null,
 	colour: 'progress',
 	shade: null,
+	key: true,
 	selected: null,
 	correct: null,
 	wrong: null,

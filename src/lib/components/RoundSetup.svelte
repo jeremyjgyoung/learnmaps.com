@@ -15,6 +15,7 @@
 		many,
 		pool = quizPool,
 		lengths = LENGTHS,
+		where = true,
 		kinds = true,
 		children
 	}: {
@@ -27,6 +28,8 @@
 		pool?: (scope: string, territories: boolean) => Country[];
 		/** The round lengths on offer, when not 10, 20 or all. */
 		lengths?: readonly string[];
+		/** Whether to ask which part of the world. */
+		where?: boolean;
 		/** Whether to ask "countries only, or with territories". */
 		kinds?: boolean;
 		children?: Snippet;
@@ -46,23 +49,25 @@
 	);
 </script>
 
-<fieldset>
-	<legend class="kicker">Where</legend>
-	<div class="grid-2">
-		<label class="option wide">
-			<input type="radio" bind:group={scope} value="world" />
-			<strong>Everywhere</strong>
-			<span class="muted">{size('world')} places</span>
-		</label>
-		{#each CONTINENTS as c (c.id)}
-			<label class="option">
-				<input type="radio" bind:group={scope} value={c.id} />
-				<strong>{c.name}</strong>
-				<span class="muted">{size(c.id)} places</span>
+{#if where}
+	<fieldset>
+		<legend class="kicker">Where</legend>
+		<div class="grid-2">
+			<label class="option wide">
+				<input type="radio" bind:group={scope} value="world" />
+				<strong>Everywhere</strong>
+				<span class="muted">{size('world')} places</span>
 			</label>
-		{/each}
-	</div>
-</fieldset>
+			{#each CONTINENTS as c (c.id)}
+				<label class="option">
+					<input type="radio" bind:group={scope} value={c.id} />
+					<strong>{c.name}</strong>
+					<span class="muted">{size(c.id)} places</span>
+				</label>
+			{/each}
+		</div>
+	</fieldset>
+{/if}
 
 {#if kinds}
 	<fieldset>

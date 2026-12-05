@@ -4,7 +4,16 @@
 	import { map } from '#lib/state/map.svelte.ts';
 </script>
 
-{#if map.shade}
+{#if map.shade && !map.key}
+	<ul class="kicker">
+		<li class="of">Less</li>
+		{#each map.shade.key as text, i (text)}
+			<li><i style:background="var(--shade-{i + 1})"></i></li>
+		{/each}
+		<li class="of">More</li>
+		<li><i class="none"></i>No figure</li>
+	</ul>
+{:else if map.shade}
 	<ul class="kicker">
 		<li class="of">{map.shade.title}</li>
 		{#each map.shade.key as text, i (text)}
