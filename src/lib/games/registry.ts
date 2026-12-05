@@ -1,0 +1,32 @@
+// Every game, in the order the Play page lists them. The Play page, the home page and
+// the daily challenge all read this list, so a new game is added here and nowhere else.
+
+export type Game = {
+	id: string;
+	name: string;
+	/** One line on what you do, shown on the game's tile. */
+	blurb: string;
+	/** Where the game lives. */
+	path: string;
+	/** Whether it can be the game of the day. */
+	daily: boolean;
+};
+
+export const GAMES = [
+	{
+		id: 'quiz',
+		name: 'Quiz',
+		blurb: 'Find a country on the map, or name the one lit up.',
+		path: '/quiz',
+		daily: false
+	},
+	{
+		id: 'shapes',
+		name: 'Shapes',
+		blurb: 'Name a country from its bare outline.',
+		path: '/shapes',
+		daily: false
+	}
+] as const satisfies readonly Game[];
+
+export type GameId = (typeof GAMES)[number]['id'];

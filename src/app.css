@@ -225,6 +225,33 @@ h2 {
 	font-weight: 600;
 }
 
+/* A tile that is a link: a continent to learn, a game to play. */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	padding: 12px 14px;
+	border: var(--bw) solid var(--line);
+	border-radius: var(--r1);
+	background: var(--paper);
+	text-decoration: none;
+}
+
+.card:hover {
+	border-color: var(--ink);
+}
+
+.card strong {
+	font-weight: 900;
+	font-size: 16px;
+	line-height: 1.2;
+}
+
+.card .muted {
+	font-size: 13px;
+}
+
 .grid-2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -5,6 +5,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
 - **Explore** (`/`): click any country for its capital, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
 - **Atlas** (`/atlas`): pick one of the twelve figures to shade the whole map by it. Its page (`/atlas/median-age`) puts every country in order, for the world or one continent, shows how the countries spread across the five shades, and names the middle figure. Pick a place on the map or in the list to see where it comes.
 - **Learn** (`/learn`): pick a continent and step through its countries one by one.
+- **Play** (`/play`): every game, one tile each. The list is `src/lib/games/registry.ts`.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 - **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
 
@@ -33,12 +34,13 @@ pnpm data       # fetch the figures again from Our World in Data (needs the netw
 - `scripts/build-data.ts` — fetches each layer's chart from Our World in Data once and writes `generated/figures.json`. The browser never calls their API. It stops if a figure falls outside the range its layer allows.
 - `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked, and the Atlas's list, middle and spread; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore or the Atlas opens.
 - `src/routes/atlas/[figure]/` — one prerendered page for each layer. The continent, the order and the place picked are kept from one figure to the next; `?at=japan` picks a place on arrival (Explore and Learn take it too).
-- `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. The Shapes game runs on the same rules.
+- `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. Every game runs on the same rules: a question has a `kind`, a right answer (`target`), choices and whatever else the game needs (`data`). A game that judges an answer itself ends the question with `settle`.
+- `src/lib/games/` — one file of pure rules for each game, with its tests, and `registry.ts`, the list of games. Add a game to the list and the Play page shows it.
 - `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.
 - `src/lib/components/MapView.svelte` — the one map. It lives in the root layout, so it is not rebuilt between pages. When a page asks for a `shape`, it shows that country's outline instead of the map. `MapLegend.svelte` is the key under it.
-- `src/lib/state/round.svelte.ts` — a round being played: its questions, the answers so far and what the learner is told. Quiz and Shapes each play one.
-- `src/lib/components/RoundSetup.svelte`, `RoundPlay.svelte`, `Choices.svelte` and `RoundResults.svelte` — the start, question and end screens that Quiz and Shapes share.
+- `src/lib/state/round.svelte.ts` — a round being played: its questions, the answers so far and what the learner is told. Every game plays one: `begin` makes find-it and name-it questions, `start` takes questions a game has made itself.
+- `src/lib/components/RoundSetup.svelte`, `RoundPlay.svelte`, `Choices.svelte` and `RoundResults.svelte` — the start, question and end screens the games share.
 - `src/lib/state/progress.svelte.ts` — what has been seen and answered, saved to `localStorage`.
 - `src/app.css` — colours, fonts and corner radii as CSS variables.
 - `src/service-worker/` — caches the built files so the app works offline.

@@ -6,12 +6,17 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import MapView from '#lib/components/MapView.svelte';
+	import { GAMES } from '#lib/games/registry.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	const section = $derived(page.route.id?.split('/')[1] ?? '');
+
+	// Every game counts as Play, wherever it lives: the Quiz and Shapes kept their addresses.
+	const games: readonly string[] = GAMES.map((g) => g.path.split('/')[1]);
+	const playing = $derived(section === 'play' || games.includes(section));
 
 	onMount(() => progress.load());
 </script>
@@ -32,10 +37,7 @@
 			<a href={resolve('/')} aria-current={section === '' ? 'page' : undefined}>Explore</a>
 			<a href={resolve('/atlas')} aria-current={section === 'atlas' ? 'page' : undefined}>Atlas</a>
 			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
-			<a href={resolve('/quiz')} aria-current={section === 'quiz' ? 'page' : undefined}>Quiz</a>
-			<a href={resolve('/shapes')} aria-current={section === 'shapes' ? 'page' : undefined}>
-				Shapes
-			</a>
+			<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
 		</nav>
 	</header>
 
@@ -147,19 +149,6 @@
 			z-index: 2;
 			padding: 8px 0;
 			background: var(--paper);
-		}
-	}
-
-	/* Five modes only fit across a phone with less room round each. */
-	@media (max-width: 480px) {
-		nav {
-			width: 100%;
-			justify-content: space-between;
-			gap: 0;
-		}
-
-		nav a {
-			padding: 0 10px;
 		}
 	}
 </style>

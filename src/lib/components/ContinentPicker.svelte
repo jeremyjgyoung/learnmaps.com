@@ -28,32 +28,6 @@
 </ul>
 
 <style>
-	.card {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		height: 100%;
-		padding: 12px 14px;
-		border: var(--bw) solid var(--line);
-		border-radius: var(--r1);
-		background: var(--paper);
-		text-decoration: none;
-	}
-
-	.card:hover {
-		border-color: var(--ink);
-	}
-
-	strong {
-		font-weight: 900;
-		font-size: 16px;
-		line-height: 1.2;
-	}
-
-	.muted {
-		font-size: 13px;
-	}
-
 	.bar {
 		margin-top: auto;
 	}
