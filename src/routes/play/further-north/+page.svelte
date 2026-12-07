@@ -4,12 +4,14 @@
 	import { onMount } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFacings, sayDegrees, type Facing, type Level } from '#lib/games/north.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
+	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
@@ -25,6 +27,17 @@
 	let level = $state<Level>('medium');
 
 	const round = new Round();
+	// With `?daily` the setup is skipped: everyone gets the same round that day.
+	const daily = new DailyRound(
+		() => capitals.all !== null,
+		() => {
+			scope = 'world';
+			territories = false;
+			level = 'medium';
+			length = String(DAILY_LENGTH);
+			begin();
+		}
+	);
 
 	onMount(() => capitals.load());
 
@@ -48,7 +61,7 @@
 				group: (id) => COUNTRY[id].continent,
 				level,
 				length: Number(length),
-				rng: Math.random
+				rng: daily.rng()
 			})
 		);
 		scrollTo(0, 0);
@@ -98,6 +111,9 @@
 		onagain={begin}
 		{label}
 	>
+		{#if daily.day}
+			<DailyDone game="further-north" day={daily.day} results={round.state.results} />
+		{/if}
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && facing}
@@ -114,6 +130,8 @@
 
 		<Choices {round} onpick={pick} {label} />
 	</RoundPlay>
+{:else if daily.waiting}
+	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">

@@ -5,6 +5,7 @@
 	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
 	import CountryCard from '#lib/components/CountryCard.svelte';
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
+	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { COUNTRIES, COUNTRY, countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
@@ -73,6 +74,7 @@
 			{#each names as name (name)}<option value={name}></option>{/each}
 		</datalist>
 
+		<TodayCard />
 		<ReviewLink />
 
 		<div class="grid-3">

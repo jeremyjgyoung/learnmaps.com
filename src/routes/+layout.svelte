@@ -7,6 +7,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import MapView from '#lib/components/MapView.svelte';
 	import { GAMES } from '#lib/games/registry.ts';
+	import { daily } from '#lib/state/daily.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import type { LayoutProps } from './$types';
 
@@ -19,7 +20,10 @@
 	const games: readonly string[] = ['play', 'review', ...GAMES.map((g) => g.path.split('/')[1])];
 	const playing = $derived(games.includes(section));
 
-	onMount(() => progress.load());
+	onMount(() => {
+		progress.load();
+		daily.load();
+	});
 </script>
 
 <svelte:head>

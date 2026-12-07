@@ -3,6 +3,7 @@
 	// off it is and which way to go, and is shaded on the map by how close it came.
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
@@ -10,6 +11,7 @@
 	import { nameOf, neighboursOf, POINTS } from '#lib/geo.ts';
 	import { shapePool, type Level } from '#lib/guess.ts';
 	import { roundLength } from '#lib/quiz.ts';
+	import { DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 
@@ -26,6 +28,16 @@
 	let length = $state('5');
 
 	const round = new Round();
+	// With `?daily` the setup is skipped: everyone gets the same round that day.
+	const daily = new DailyRound(
+		() => true,
+		() => {
+			scope = 'world';
+			territories = false;
+			level = 'easy';
+			begin(pool, 3);
+		}
+	);
 
 	const title = $derived(scopeName(scope) + (level === 'all' ? '' : `, ${level}`));
 	const poolFor = (where: string, withTerritories: boolean) =>
@@ -48,7 +60,7 @@
 	);
 
 	function begin(ids: readonly string[], size: number) {
-		round.begin(ids, 'find', size, []);
+		round.begin(ids, 'find', size, [], daily.rng());
 		scrollTo(0, 0);
 	}
 
@@ -123,6 +135,9 @@
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
+		{#if daily.day}
+			<DailyDone game="hot-and-cold" day={daily.day} results={round.state.results} />
+		{/if}
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && target}
@@ -163,6 +178,8 @@
 			<button class="btn" onclick={reveal}>Show the answer</button>
 		{/snippet}
 	</RoundPlay>
+{:else if daily.waiting}
+	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">

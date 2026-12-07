@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { amountsOf, cartogram, TOTAL, TOTALS } from '#lib/cartogram.ts';
@@ -11,6 +12,7 @@
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
 	import { nameOf, POINTS } from '#lib/geo.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
+	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
@@ -24,6 +26,16 @@
 	let length = $state('5');
 
 	const round = new Round();
+	// With `?daily` the setup is skipped: everyone gets the same round that day.
+	const daily = new DailyRound(
+		() => figures.all !== null,
+		() => {
+			scope = 'world';
+			territories = false;
+			length = String(DAILY_LENGTH);
+			begin();
+		}
+	);
 
 	onMount(() => figures.load());
 
@@ -54,7 +66,7 @@
 				scopes: SCOPES,
 				usable,
 				length: Number(length),
-				rng: Math.random,
+				rng: daily.rng(),
 				kind: 'resized'
 			})
 		);
@@ -97,6 +109,9 @@
 		onagain={begin}
 		label={name}
 	>
+		{#if daily.day}
+			<DailyDone game="resized" day={daily.day} results={round.state.results} />
+		{/if}
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && shown && total}
@@ -114,6 +129,8 @@
 
 		<Choices {round} onpick={pick} label={name} />
 	</RoundPlay>
+{:else if daily.waiting}
+	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">

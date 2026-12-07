@@ -3,6 +3,7 @@
 	// land borders. The fewer the better.
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
@@ -17,6 +18,7 @@
 	} from '#lib/games/route.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import type { Result } from '#lib/quiz.ts';
+	import { DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
@@ -35,6 +37,17 @@
 	let chosen = $state<string[]>([]);
 
 	const round = new Round();
+	// With `?daily` the setup is skipped: everyone gets the same round that day.
+	const daily = new DailyRound(
+		() => true,
+		() => {
+			scope = 'world';
+			territories = false;
+			far = 'medium';
+			length = '3';
+			begin();
+		}
+	);
 
 	const title = $derived(`${scopeName(scope)}, ${far}`);
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
@@ -71,7 +84,7 @@
 				borders: neighboursOf,
 				length: far,
 				count: Number(length),
-				rng: Math.random
+				rng: daily.rng()
 			})
 		);
 		scrollTo(0, 0);
@@ -150,6 +163,9 @@
 		label={ends}
 		{said}
 	>
+		{#if daily.day}
+			<DailyDone game="border-route" day={daily.day} results={round.state.results} />
+		{/if}
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && route}
@@ -190,6 +206,8 @@
 			<button class="btn" onclick={reveal}>Show a route</button>
 		{/snippet}
 	</RoundPlay>
+{:else if daily.waiting}
+	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">

@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import Outline from '#lib/components/Outline.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
+	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { quizPool, scopeName } from '#lib/data/countries.ts';
@@ -13,6 +14,7 @@
 	import { nameOf } from '#lib/geo.ts';
 	import type { Result } from '#lib/quiz.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
+	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
@@ -34,6 +36,17 @@
 	let given = $state<string[]>([]);
 
 	const round = new Round();
+	// With `?daily` the setup is skipped: everyone gets the same round that day.
+	const daily = new DailyRound(
+		() => figures.all !== null,
+		() => {
+			scope = 'world';
+			territories = false;
+			by = 'area';
+			length = String(DAILY_LENGTH);
+			begin();
+		}
+	);
 
 	onMount(() => figures.load());
 
@@ -55,7 +68,7 @@
 		if (!all) return;
 		given = [];
 		round.start(
-			buildSorts({ pool, layer: by, values: all.values, length: Number(length), rng: Math.random })
+			buildSorts({ pool, layer: by, values: all.values, length: Number(length), rng: daily.rng() })
 		);
 		scrollTo(0, 0);
 	}
@@ -104,6 +117,9 @@
 		{label}
 		{said}
 	>
+		{#if daily.day}
+			<DailyDone game="size-sort" day={daily.day} results={round.state.results} />
+		{/if}
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && sorting && layer && values}
@@ -155,6 +171,8 @@
 			</button>
 		{/snippet}
 	</RoundPlay>
+{:else if daily.waiting}
+	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
