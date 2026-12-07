@@ -14,9 +14,10 @@
 
 	const section = $derived(page.route.id?.split('/')[1] ?? '');
 
-	// Every game counts as Play, wherever it lives: the Quiz and Shapes kept their addresses.
-	const games: readonly string[] = GAMES.map((g) => g.path.split('/')[1]);
-	const playing = $derived(section === 'play' || games.includes(section));
+	// Every game counts as Play, wherever it lives: the Quiz and Shapes kept their
+	// addresses. So does Review, which is played as a round.
+	const games: readonly string[] = ['play', 'review', ...GAMES.map((g) => g.path.split('/')[1])];
+	const playing = $derived(games.includes(section));
 
 	onMount(() => progress.load());
 </script>

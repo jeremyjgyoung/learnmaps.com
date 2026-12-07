@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 
@@ -15,6 +16,8 @@
 		<p class="kicker">{GAMES.length} games</p>
 		<h1>Pick a game</h1>
 	</div>
+
+	<ReviewLink />
 
 	<ul class="grid-2">
 		{#each GAMES as game (game.id)}

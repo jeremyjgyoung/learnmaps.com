@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
 	import CountryCard from '#lib/components/CountryCard.svelte';
+	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import { COUNTRIES, COUNTRY, countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
@@ -71,6 +72,8 @@
 		<datalist id="countries">
 			{#each names as name (name)}<option value={name}></option>{/each}
 		</datalist>
+
+		<ReviewLink />
 
 		<div class="grid-3">
 			<a class="btn primary" href={resolve('/atlas')}>Atlas</a>

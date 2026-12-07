@@ -16,6 +16,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
   - **Resized**: the countries are redrawn as big as their share of a total; pick the total.
   - **Jigsaw**: drag each country into place on a blank continent.
   - **Further north?**: pick which of two capitals lies further north, south, east or west.
+- **Review** (`/review`): the places missed in any game come back the next day, then after 2, 4, 8 and 16 days while they are answered right first time. The home page and the Play page say when some are due.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 - **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
 
@@ -46,6 +47,7 @@ pnpm capitals   # find where each capital is, from Natural Earth (needs the netw
 - `scripts/projection.ts` — the map's projection, saved by `pnpm geo` and read back by the other scripts, so that whatever they draw lands in the right place on the map.
 - `scripts/build-capitals.ts` — finds each capital in Natural Earth's list of towns and writes its place on the map to `generated/capitals.json`. It stops if a capital has no match, or matches a town of the same name on the wrong side of the world. `src/lib/state/capitals.svelte.ts` loads the file when a page asks.
 - `src/lib/world.ts` — the world as it is on the globe (`generated/world.json`, written by `pnpm geo`: the base map with the app's ids, Antarctica kept), with `d3-geo` and `topojson-client` to draw it. All three are fetched only when an Atlas tool that projects the world itself opens. `src/lib/sphere.ts` moves a shape over the globe for True size, and `src/lib/projections.ts` blends one projection into another for Projections; both have tests.
+- `src/lib/review.ts` — when each missed thing comes back: a card per skill and place (`place:chad`) in one of five boxes. `review.test.ts` covers it with fixed dates. The cards are saved with the rest of the progress (version 2; version 1 is carried over).
 - `src/lib/cartogram.ts` — the scale each country is redrawn at so that its area stands for a total (people, forest and so on). Countries only shrink, so none overlap. The Atlas offers it on the figures that have a total, and the Resized game is built on it.
 - `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked, and the Atlas's list, middle and spread; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore or the Atlas opens.
 - `src/routes/atlas/[figure]/` — one prerendered page for each layer. The continent, the order and the place picked are kept from one figure to the next; `?at=japan` picks a place on arrival (Explore and Learn take it too).

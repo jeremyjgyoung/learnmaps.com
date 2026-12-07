@@ -17,6 +17,7 @@ import {
 	type Rng,
 	type RoundState
 } from '#lib/quiz.ts';
+import type { Skill } from '#lib/review.ts';
 import type { MapState } from './map.svelte.ts';
 import { progress } from './progress.svelte.ts';
 
@@ -36,6 +37,8 @@ export class Round {
 	#startedAt = 0;
 	/** The place a question counts towards in the learner's progress, or null for none. */
 	#record: (question: Question) => string | null = () => null;
+	/** What the answers test: a place's whereabouts, its capital or its flag. */
+	#skill: Skill = 'place';
 
 	/** The question being asked. Undefined before a round starts and once it has ended. */
 	readonly question = $derived<Question | undefined>(this.questions[this.state.index]);
@@ -49,15 +52,18 @@ export class Round {
 	/**
 	 * Start a round of questions a game has made itself. `record` names the place each
 	 * one counts towards in the learner's progress; left out, the round leaves no mark.
+	 * `skill` says what about that place is tested; only places count towards how well
+	 * the map is known, while capitals and flags have review cards of their own.
 	 */
 	start(
 		questions: Question[],
-		{ record }: { record?: (question: Question) => string | null } = {}
+		{ record, skill }: { record?: (question: Question) => string | null; skill?: Skill } = {}
 	) {
 		this.questions = questions;
 		this.state = startRound();
 		this.note = null;
 		this.#record = record ?? (() => null);
+		this.#skill = skill ?? 'place';
 		this.#startedAt = Date.now();
 	}
 
@@ -131,7 +137,10 @@ export class Round {
 		this.state = state;
 		if (!ended || !question) return;
 		const id = this.#record(question);
-		if (id) progress.record(id, isFirstTry(state.results[state.results.length - 1]));
+		if (!id) return;
+		const firstTry = isFirstTry(state.results[state.results.length - 1]);
+		if (this.#skill === 'place') progress.record(id, firstTry);
+		else progress.review(this.#skill, id, firstTry);
 	}
 }
 
