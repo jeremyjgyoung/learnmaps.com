@@ -8,15 +8,19 @@
 	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { COUNTRIES, COUNTRY, countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { nameOf } from '#lib/geo.ts';
+	import { capitals } from '#lib/state/capitals.svelte.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
-	import { setMap } from '#lib/state/map.svelte.ts';
+	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let selected = $state<string | null>(null);
 	let hovered = $state<ContinentId | null>(null);
 
-	// The country card shows the figures.
-	onMount(() => figures.load());
+	// The country card shows the figures, and the map its capital.
+	onMount(() => {
+		figures.load();
+		capitals.load();
+	});
 
 	// Open the card of the place named in `?at=`, e.g. when arriving from the Atlas.
 	$effect(() => {
@@ -35,11 +39,19 @@
 			colour: 'progress',
 			selected,
 			labels: selected ? [selected] : [],
+			features: capitalOf(selected),
 			outline: outlined ? countriesIn(outlined).map((c) => c.id) : [],
 			clickable: true,
 			onpick: (id) => (selected = id)
 		});
 	});
+
+	function capitalOf(id: string | null): Feature[] {
+		const at = id ? capitals.all?.[id] : undefined;
+		// A dot without a name: the country's own name is written beside it, and the card
+		// names the capital.
+		return at ? [{ id: 'capital', kind: 'point', x: at.x, y: at.y }] : [];
+	}
 
 	function find(e: Event) {
 		const value = (e.currentTarget as HTMLInputElement).value.trim().toLowerCase();

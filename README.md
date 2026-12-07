@@ -2,7 +2,7 @@
 
 Learn the countries of the world on a map, one continent at a time, then quiz yourself.
 
-- **Explore** (`/`): click any country for its capital, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
+- **Explore** (`/`): click any country to mark its capital on the map and see it, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
 - **Atlas** (`/atlas`): pick one of the twelve figures to shade the whole map by it. Its page (`/atlas/median-age`) puts every country in order, for the world or one continent, shows how the countries spread across the five shades, and names the middle figure. Pick a place on the map or in the list to see where it comes.
   - **True size** (`/atlas/true-size`): lift a country off a Mercator map and drag it north or south to see how much the map stretches land far from the equator.
   - **Projections** (`/atlas/projections`): the same world in Mercator, Equal Earth, Natural Earth and on a globe that turns when dragged, with what each keeps true and what it stretches. The flat maps melt into each other; circles of equal size show where the land is stretched.
@@ -16,6 +16,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
   - **Resized**: the countries are redrawn as big as their share of a total; pick the total.
   - **Jigsaw**: drag each country into place on a blank continent.
   - **Further north?**: pick which of two capitals lies further north, south, east or west.
+  - **Capitals**: name a country's capital, name the country a capital belongs to, or pin the capital on the map (within 300 km counts). Missed capitals come back under Review.
 - **Daily challenge**: one game a day, the same short round for everyone that day. The games marked `daily` in the registry take turns. The home page opens with it and its tile on the Play page is marked Today; the results keep a streak and can be shared. A game page plays it when its address has `?daily`.
 - **Review** (`/review`): the places missed in any game come back the next day, then after 2, 4, 8 and 16 days while they are answered right first time. The home page and the Play page say when some are due.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.

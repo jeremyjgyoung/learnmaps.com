@@ -200,7 +200,9 @@
 
 	function onclick(e: MouseEvent) {
 		if (justDragged) return void (justDragged = false);
-		if (!map.clickable || !map.onpick) return;
+		if (!map.clickable) return;
+		if (map.onpoint) return map.onpoint(...toMap(e));
+		if (!map.onpick) return;
 		const id = pickAt(e);
 		if (id) map.onpick(id);
 	}
@@ -281,6 +283,7 @@
 				bind:this={svg}
 				viewBox={box.current.join(' ')}
 				role="group"
+				class:pinning={map.clickable && map.onpoint !== null}
 				aria-label={map.clickable ? 'World map. Choose a country.' : 'World map'}
 				{onclick}
 				{onkeydown}
@@ -396,7 +399,13 @@
 						</text>
 					{/each}
 					{#each map.features as feature (feature.id)}
-						<circle class="spot" cx={feature.x} cy={feature.y} r={3.5 * unit} />
+						<circle
+							class="spot"
+							class:pin={feature.tone === 'pin'}
+							cx={feature.x}
+							cy={feature.y}
+							r={(feature.tone === 'pin' ? 4.5 : 3.5) * unit}
+						/>
 						{#if feature.label}
 							<text
 								x={feature.x}
@@ -457,6 +466,11 @@
 		width: 100%;
 		height: 100%;
 		touch-action: pan-y;
+	}
+
+	svg.pinning,
+	svg.pinning :global(path) {
+		cursor: crosshair;
 	}
 
 	.zoomed svg {
@@ -548,6 +562,11 @@
 		stroke: var(--card);
 		stroke-width: 1.5px;
 		vector-effect: non-scaling-stroke;
+	}
+
+	.spot.pin {
+		fill: var(--select);
+		stroke: var(--ink);
 	}
 
 	.tiny {

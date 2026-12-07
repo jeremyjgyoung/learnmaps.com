@@ -82,6 +82,13 @@ export const GAMES = [
 		blurb: 'Pick which of two capitals lies further north or east.',
 		path: '/play/further-north',
 		daily: true
+	},
+	{
+		id: 'capitals',
+		name: 'Capitals',
+		blurb: 'Match countries and capitals, or pin a capital on the map.',
+		path: '/play/capitals',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 

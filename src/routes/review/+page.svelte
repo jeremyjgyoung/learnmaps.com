@@ -1,15 +1,18 @@
 <script lang="ts">
-	// Review: the places missed before, brought back on the day they are due. Each one
-	// is asked as in the Quiz, found on the map or named, and its card moves on or back.
-	import { onDestroy } from 'svelte';
+	// Review: what was missed before, brought back on the day it is due. Places are asked
+	// as in the Quiz, found on the map or named; capitals as in the Capitals game. Each
+	// answer moves the card on, or back to the start.
+	import { onDestroy, onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { buildCapitalRound } from '#lib/games/capitals.ts';
+	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import { REVEAL_AFTER } from '#lib/quiz.ts';
-	import { addDays, countOf, dayOf, GAPS, splitKey } from '#lib/review.ts';
+	import { addDays, countOf, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
+	import { capitals } from '#lib/state/capitals.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
@@ -17,27 +20,40 @@
 	// A review is kept short; what is left over stays due for the next one.
 	const MOST = 20;
 	const ADVANCE_MS = 1600;
+	// What each kind of card needs before it can be asked.
+	const READY: Record<Skill, () => boolean> = {
+		place: () => true,
+		capital: () => capitals.all !== null,
+		flag: () => true
+	};
 
 	const round = new Round();
 	const question = $derived(round.question);
-	const choices = COUNTRIES.map((c) => c.id);
+	const everywhere = COUNTRIES.map((c) => c.id);
 	let timer: ReturnType<typeof setTimeout> | undefined;
+	// What the round being played, or just ended, is about.
+	let playing = $state<Skill>('place');
 
-	const due = $derived(
+	onMount(() => capitals.load());
+	onDestroy(() => clearTimeout(timer));
+
+	const dueOf = (skill: Skill) =>
 		progress
-			.due('place')
+			.due(skill)
 			.map((key) => splitKey(key).id)
-			.filter((id) => COUNTRY[id])
+			.filter((id) => COUNTRY[id]);
+	const due = $derived(
+		SKILLS.map((s) => ({ ...s, ids: dueOf(s.id) })).filter((s) => s.ids.length > 0)
 	);
+	const total = $derived(due.reduce((n, s) => n + s.ids.length, 0));
 
 	// What comes up on the days ahead.
 	const ahead = $derived.by(() => {
 		const today = dayOf(new Date());
 		const tomorrow = addDays(today, 1);
 		const week = addDays(today, 7);
-		const days = Object.entries(progress.cards)
-			.filter(([key]) => splitKey(key).skill === 'place')
-			.map(([, card]) => card.due)
+		const days = Object.values(progress.cards)
+			.map((card) => card.due)
 			.filter((day) => day > today);
 		return {
 			tomorrow: days.filter((d) => d === tomorrow).length,
@@ -45,12 +61,33 @@
 			later: days.filter((d) => d > week).length
 		};
 	});
+	const things = (n: number) => (n === 1 ? '1 thing' : `${n} things`);
 
-	onDestroy(() => clearTimeout(timer));
+	const city = (id: string) => capitals.all?.[id]?.name ?? COUNTRY[id].capital;
+	const label = $derived(playing === 'capital' ? city : nameOf);
 
-	function begin(ids: readonly string[]) {
+	function begin(skill: Skill, ids: readonly string[]) {
 		clearTimeout(timer);
-		round.begin(ids, 'mix', Math.min(MOST, ids.length), choices);
+		const size = Math.min(MOST, ids.length);
+		playing = skill;
+		if (skill === 'place') round.begin(ids, 'mix', size, everywhere);
+		else if (skill === 'capital') {
+			const all = capitals.all;
+			if (!all) return;
+			round.start(
+				buildCapitalRound({
+					pool: ids,
+					mode: 'capital',
+					length: size,
+					rng: Math.random,
+					all: everywhere,
+					has: (id) => id in all,
+					neighbours: neighboursOf,
+					group: (id) => COUNTRY[id].continent
+				}),
+				{ record: (q) => q.target, skill: 'capital' }
+			);
+		}
 		scrollTo(0, 0);
 	}
 
@@ -60,10 +97,16 @@
 		if (!outcome) return;
 		const { name, capital } = COUNTRY[question.target];
 		if (outcome.correct) {
-			round.note = { tone: 'good', text: `Correct — ${name}. Capital: ${capital}.` };
+			round.note = {
+				tone: 'good',
+				text:
+					question.kind === 'capital'
+						? `Correct — ${city(question.target)} is the capital of ${name}.`
+						: `Correct — ${name}. Capital: ${capital}.`
+			};
 			timer = setTimeout(next, ADVANCE_MS);
-		} else if (question.kind === 'name') {
-			round.note = { tone: 'bad', text: `Not ${nameOf(id)}. Try again.` };
+		} else if (question.kind !== 'find') {
+			round.note = { tone: 'bad', text: `Not ${label(id)}. Try again.` };
 		} else {
 			const hint = outcome.neighbour
 				? `So close — that's ${nameOf(id)}. ${name} is right next door.`
@@ -82,7 +125,7 @@
 
 	$effect(() => {
 		if (!question) {
-			const shown = round.finished ? round.missed : due;
+			const shown = round.finished ? round.missed : (due[0]?.ids ?? []);
 			setMap({
 				view: 'world',
 				colour: 'plain',
@@ -92,12 +135,11 @@
 			return;
 		}
 		const { answered: done, wrong } = round.state;
-		const continent = COUNTRY[question.target].continent;
 		if (question.kind === 'find') {
 			const last = done ? null : (wrong[wrong.length - 1] ?? null);
 			// Found on its own continent: the whole world would make specks of too many places.
 			setMap({
-				view: continent,
+				view: COUNTRY[question.target].continent,
 				colour: 'plain',
 				names: false,
 				clickable: !done,
@@ -125,7 +167,8 @@
 		kicker="Review · done"
 		summary={round.summary}
 		seconds={round.seconds}
-		onagain={() => begin(due.length ? due : round.questions.map((q) => q.target))}
+		onagain={() => (due[0] ? begin(due[0].id, due[0].ids) : round.clear())}
+		{label}
 	>
 		<a class="btn" href={resolve('/play')}>Back to Play</a>
 	</RoundResults>
@@ -139,13 +182,15 @@
 			{#if question.kind === 'find'}
 				<h1>Find {nameOf(question.target)}</h1>
 				<p class="muted">Click the country on the map.</p>
+			{:else if question.kind === 'capital'}
+				<h1>What is the capital of {nameOf(question.target)}?</h1>
 			{:else}
 				<h1>Which country is highlighted?</h1>
 			{/if}
 		</div>
 
-		{#if question.kind === 'name'}
-			<Choices {round} onpick={pick} />
+		{#if question.kind !== 'find'}
+			<Choices {round} onpick={pick} {label} />
 		{/if}
 	</RoundPlay>
 {:else}
@@ -155,35 +200,38 @@
 			<h1>
 				{#if !progress.ready}
 					Looking for what is due…
-				{:else if due.length}
-					{countOf('place', due.length)} to look at again today
+				{:else if total}
+					{due.map((s) => countOf(s.id, s.ids.length)).join(', ')} to look at again today
 				{:else}
 					Nothing to look at again today
 				{/if}
 			</h1>
 			<p class="muted">
-				A place you miss in any game comes back the next day. Get it right first time and it comes
+				Whatever you miss in any game comes back the next day. Get it right first time and it comes
 				back after {GAPS.slice(1, -1).join(', ')} and then {GAPS[GAPS.length - 1]} days, until you know
 				it.
 			</p>
 		</div>
 
-		{#if due.length}
-			<button class="btn primary" onclick={() => begin(due)}>
-				Start — {Math.min(MOST, due.length)}
-				{due.length > MOST ? `of ${due.length}` : ''} places
+		{#each due as s (s.id)}
+			<button class="btn primary" disabled={!READY[s.id]()} onclick={() => begin(s.id, s.ids)}>
+				Start — {Math.min(MOST, s.ids.length)}
+				{s.ids.length > MOST ? `of ${s.ids.length}` : ''}
+				{s.ids.length === 1 ? s.one : s.many}
 			</button>
-		{:else if progress.ready}
-			<a class="btn primary" href={resolve('/play')}>Play a game</a>
-		{/if}
+		{:else}
+			{#if progress.ready}
+				<a class="btn primary" href={resolve('/play')}>Play a game</a>
+			{/if}
+		{/each}
 
 		{#if ahead.tomorrow || ahead.week || ahead.later}
 			<div class="stack-s">
 				<h2 class="kicker">Coming up</h2>
 				<ul class="stack-s">
-					{#if ahead.tomorrow}<li>{countOf('place', ahead.tomorrow)} tomorrow</li>{/if}
-					{#if ahead.week}<li>{countOf('place', ahead.week)} later this week</li>{/if}
-					{#if ahead.later}<li>{countOf('place', ahead.later)} after that</li>{/if}
+					{#if ahead.tomorrow}<li>{things(ahead.tomorrow)} tomorrow</li>{/if}
+					{#if ahead.week}<li>{things(ahead.week)} later this week</li>{/if}
+					{#if ahead.later}<li>{things(ahead.later)} after that</li>{/if}
 				</ul>
 			</div>
 		{/if}

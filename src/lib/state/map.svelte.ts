@@ -28,6 +28,8 @@ export type Feature = {
 	y: number;
 	/** Written beside it, when it is to be named. */
 	label?: string;
+	/** 'pin' for a spot the learner put down, drawn apart from the real places. */
+	tone?: 'pin';
 };
 
 export type MapState = {
@@ -71,6 +73,11 @@ export type MapState = {
 	names: boolean;
 	clickable: boolean;
 	onpick: ((id: string) => void) | null;
+	/**
+	 * Take a click as a spot on the map rather than as a country: where it landed, in map
+	 * units. Used in place of `onpick` when set (pinning a capital).
+	 */
+	onpoint: ((x: number, y: number) => void) | null;
 };
 
 const defaults: MapState = {
@@ -92,7 +99,8 @@ const defaults: MapState = {
 	features: [],
 	names: true,
 	clickable: false,
-	onpick: null
+	onpick: null,
+	onpoint: null
 };
 
 export const map = $state<MapState>({ ...defaults });
