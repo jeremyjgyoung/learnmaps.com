@@ -73,6 +73,10 @@
 				<strong>True size</strong>
 				<span class="muted">Drag a country north or south</span>
 			</a>
+			<a class="option" href={resolve('/atlas/projections')}>
+				<strong>Projections</strong>
+				<span class="muted">Four ways to flatten the world</span>
+			</a>
 		</div>
 	</div>
 
