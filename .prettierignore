@@ -7,3 +7,6 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# The world as it came, for the browser to project: one long line by design.
+/src/lib/data/generated/world.json

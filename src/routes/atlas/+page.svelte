@@ -66,6 +66,16 @@
 		</div>
 	{/each}
 
+	<div class="stack-s">
+		<h2 class="kicker">How maps bend the world</h2>
+		<div class="grid-2">
+			<a class="option" href={resolve('/atlas/true-size')}>
+				<strong>True size</strong>
+				<span class="muted">Drag a country north or south</span>
+			</a>
+		</div>
+	</div>
+
 	<p class="kicker" role="status">
 		{shown ? `The map is showing ${layer.name.toLowerCase()}` : figures.waiting}
 	</p>

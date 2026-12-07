@@ -516,6 +516,27 @@ mkdirSync(out, { recursive: true });
 writeFileSync(resolve(out, 'areas.json'), JSON.stringify(areas));
 writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
 writeFileSync(resolve(out, 'outlines.json'), JSON.stringify({ size: OUTLINE, paths: outlines }));
+// ---------- The world for the browser to project itself ----------
+// The Atlas's True size and Projections tools redraw the world as the learner drags it,
+// which ready-made paths cannot do. They get the base map as it came (shared borders
+// stored once, so it stays small), with the app's ids and the same territories cut out.
+// Antarctica is kept: how a projection treats it is half of what there is to see.
+const atlas = JSON.parse(readFileSync(require.resolve(`world-atlas/${BASE}`), 'utf8')) as Atlas;
+const world = {
+	type: 'Topology',
+	transform: atlas.transform,
+	arcs: atlas.arcs,
+	objects: {
+		countries: {
+			type: 'GeometryCollection',
+			geometries: carve(atlas, atlas.objects.countries.geometries as CountryGeometry[]).map(
+				(g) => ({ type: g.type, arcs: g.arcs, id: slug(nameOf(g.properties.name)) })
+			)
+		}
+	}
+};
+writeFileSync(resolve(out, 'world.json'), JSON.stringify(world));
+
 // For the other build scripts (scripts/projection.ts); the browser never loads it.
 writeFileSync(
 	resolve(out, 'projection.json'),
