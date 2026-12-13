@@ -406,13 +406,13 @@
 						</text>
 					{/each}
 					{#each map.features as feature (feature.id)}
-						{#if feature.kind === 'point' && feature.look !== 'ocean'}
+						<!-- An ocean is written, not drawn; until it is named a dot shows where it is. -->
+						{#if feature.kind === 'point' && (feature.look !== 'ocean' || !feature.label)}
 							<circle
-								class="spot"
-								class:pin={feature.tone === 'pin'}
+								class={['spot', feature.tone]}
 								cx={feature.x}
 								cy={feature.y}
-								r={(feature.tone === 'pin' ? 4.5 : 3.5) * unit}
+								r={(feature.look === 'ocean' ? 6 : feature.tone ? 4.5 : 3.5) * unit}
 							/>
 						{/if}
 						{#if feature.label}
@@ -598,9 +598,18 @@
 		vector-effect: non-scaling-stroke;
 	}
 
-	.spot.pin {
+	.spot.pin,
+	.spot.lit {
 		fill: var(--select);
 		stroke: var(--ink);
+	}
+
+	.spot.right {
+		fill: var(--good);
+	}
+
+	.spot.wrong {
+		fill: var(--bad);
 	}
 
 	.tiny {

@@ -96,6 +96,13 @@ export const GAMES = [
 		blurb: 'Name the country a flag belongs to, or pick its flag.',
 		path: '/play/flags',
 		daily: true
+	},
+	{
+		id: 'land-and-water',
+		name: 'Land and water',
+		blurb: 'Find or name rivers, lakes, mountains, deserts and seas.',
+		path: '/play/land-and-water',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 

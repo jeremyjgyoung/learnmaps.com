@@ -177,3 +177,11 @@ export const FEATURE: Record<string, Physical> = Object.fromEntries(PHYSICAL.map
 export function kindName(kind: PhysicalKind): string {
 	return KINDS.find((k) => k.id === kind)!.one;
 }
+
+// Names that take no "the": Lake Victoria, Great Bear Lake, Hudson Bay.
+const BARE = /^Lake |Lake$|^Hudson Bay$/;
+
+/** A feature's name as said in a sentence: "the Nile", but "Lake Victoria". */
+export function called(p: Physical): string {
+	return BARE.test(p.name) ? p.name : `the ${p.name}`;
+}

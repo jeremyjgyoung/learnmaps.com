@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import drawings from './generated/physical.json';
 import meta from './generated/meta.json';
-import { KINDS, PHYSICAL } from './physical.ts';
+import { called, FEATURE, KINDS, PHYSICAL } from './physical.ts';
 
 const drawn = drawings as Record<string, { d: string; x: number; y: number }>;
 
@@ -28,5 +28,13 @@ describe('land and water', () => {
 		for (const k of KINDS)
 			expect(PHYSICAL.filter((p) => p.kind === k.id).length).toBeGreaterThan(3);
 		expect(new Set(PHYSICAL.map((p) => p.id)).size).toBe(PHYSICAL.length);
+	});
+
+	it('says "the" before a name only where English does', () => {
+		expect(called(FEATURE['nile'])).toBe('the Nile');
+		expect(called(FEATURE['lake-victoria'])).toBe('Lake Victoria');
+		expect(called(FEATURE['great-bear-lake'])).toBe('Great Bear Lake');
+		expect(called(FEATURE['hudson-bay'])).toBe('Hudson Bay');
+		expect(called(FEATURE['gulf-of-mexico'])).toBe('the Gulf of Mexico');
 	});
 });

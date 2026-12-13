@@ -18,6 +18,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
   - **Further north?**: pick which of two capitals lies further north, south, east or west.
   - **Capitals**: name a country's capital, name the country a capital belongs to, or pin the capital on the map (within 300 km counts). Missed capitals come back under Review.
   - **Flags**: name the country a flag belongs to, or pick a country's flag from four of its neighbours'. Missed flags come back under Review.
+  - **Land and water**: find a river, lake, mountain range, desert, sea or ocean on the map from its name, or name the one lit up. Pick a continent and a kind, or play them all.
 - **Daily challenge**: one game a day, the same short round for everyone that day. The games marked `daily` in the registry take turns. The home page opens with it and its tile on the Play page is marked Today; the results keep a streak and can be shared. A game page plays it when its address has `?daily`.
 - **Review** (`/review`): the places missed in any game come back the next day, then after 2, 4, 8 and 16 days while they are answered right first time. The home page and the Play page say when some are due.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
