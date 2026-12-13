@@ -8,7 +8,9 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
+	import Flag from '#lib/components/Flag.svelte';
 	import { buildCapitalRound } from '#lib/games/capitals.ts';
+	import { buildFlagRound } from '#lib/games/flags.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import { REVEAL_AFTER } from '#lib/quiz.ts';
 	import { addDays, countOf, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
@@ -87,6 +89,19 @@
 				}),
 				{ record: (q) => q.target, skill: 'capital' }
 			);
+		} else {
+			round.start(
+				buildFlagRound({
+					pool: ids,
+					mode: 'flag',
+					length: size,
+					rng: Math.random,
+					all: everywhere,
+					neighbours: neighboursOf,
+					group: (id) => COUNTRY[id].continent
+				}),
+				{ record: (q) => q.target, skill: 'flag' }
+			);
 		}
 		scrollTo(0, 0);
 	}
@@ -102,7 +117,9 @@
 				text:
 					question.kind === 'capital'
 						? `Correct — ${city(question.target)} is the capital of ${name}.`
-						: `Correct — ${name}. Capital: ${capital}.`
+						: question.kind === 'flag'
+							? `Correct — the flag of ${name}.`
+							: `Correct — ${name}. Capital: ${capital}.`
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else if (question.kind !== 'find') {
@@ -149,6 +166,9 @@
 				pulse: !done && wrong.length >= REVEAL_AFTER ? question.target : null,
 				labels: done ? [question.target] : last ? [last] : []
 			});
+		} else if (question.kind === 'flag' && !done) {
+			// Naming the country from its flag: the map gives nothing away until then.
+			setMap({ view: 'world', colour: 'plain', names: false });
 		} else {
 			setMap({
 				...pointOut('world', [], question.target),
@@ -184,6 +204,11 @@
 				<p class="muted">Click the country on the map.</p>
 			{:else if question.kind === 'capital'}
 				<h1>What is the capital of {nameOf(question.target)}?</h1>
+			{:else if question.kind === 'flag'}
+				<h1>Whose flag is this?</h1>
+				<div class="shown">
+					<Flag id={question.target} width={240} alt="The flag to name" />
+				</div>
 			{:else}
 				<h1>Which country is highlighted?</h1>
 			{/if}
@@ -237,3 +262,9 @@
 		{/if}
 	</div>
 {/if}
+
+<style>
+	.shown {
+		max-width: 240px;
+	}
+</style>

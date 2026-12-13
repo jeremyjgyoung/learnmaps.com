@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Flag from '#lib/components/Flag.svelte';
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -64,7 +65,10 @@
 <div class="stack">
 	<div class="stack-s">
 		<p class="kicker">Learn {title} · {index + 1} of {list.length}</p>
-		<h1 aria-live="polite">{current.name}</h1>
+		<div class="named">
+			<h1 aria-live="polite">{current.name}</h1>
+			<Flag id={current.id} width={72} />
+		</div>
 		<p class="kicker">{current.region} · {coordsOf(current.id)}</p>
 	</div>
 
@@ -131,6 +135,13 @@
 </div>
 
 <style>
+	.named {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
 	.btn.small:not(.seen) {
 		border-style: dashed;
 		color: var(--ink-2);

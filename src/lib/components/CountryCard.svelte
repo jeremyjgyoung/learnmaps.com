@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Flag from '#lib/components/Flag.svelte';
 	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
 	import { GROUPS, layersIn, type Layer } from '#lib/data/layers.ts';
 	import { ordinal, rankOf, write } from '#lib/figures.ts';
@@ -31,7 +32,10 @@
 				{country?.kind === 'country' ? 'Country' : 'Territory'} · {coordsOf(id)}
 			</span>
 		</div>
-		<h1>{nameOf(id)}</h1>
+		<div class="named">
+			<h1>{nameOf(id)}</h1>
+			<Flag {id} width={72} />
+		</div>
 	</div>
 
 	{#if country}
@@ -121,6 +125,13 @@
 </div>
 
 <style>
+	.named {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
 	.wide {
 		grid-column: 1 / -1;
 	}

@@ -5,10 +5,16 @@ import { assets, immutable, prerendered } from '$app/manifest';
 import { self } from '$app/service-worker';
 
 const CACHE = `learn-maps-${version}`;
+// Flags are kept apart: each is cached the first time it is shown, not when the app is
+// installed, so installing does not fetch 239 flags. They outlast new versions of the
+// app, since a flag file does not change between them.
+const FLAGS = 'learn-maps-flags';
 
 // Manifest paths are relative to where the app is served from.
 const toUrl = (path: string) => new URL(path.replace(/^\//, ''), self.registration.scope).href;
-const FILES = [...immutable, ...assets, ...prerendered].map((file) => toUrl(file.path));
+const FILES = [...immutable, ...assets, ...prerendered]
+	.filter((file) => !file.path.includes('/flags/'))
+	.map((file) => toUrl(file.path));
 const PRECACHED = new Set(FILES);
 
 self.addEventListener('install', (event) => {
@@ -25,7 +31,9 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		caches
 			.keys()
-			.then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+			.then((keys) =>
+				Promise.all(keys.filter((k) => k !== CACHE && k !== FLAGS).map((k) => caches.delete(k)))
+			)
 			.then(() => self.clients.claim())
 	);
 });
@@ -37,6 +45,20 @@ self.addEventListener('fetch', (event) => {
 
 	// Quiz settings live in the query string, which the cached page does not depend on.
 	const page = url.origin + url.pathname;
+
+	if (url.pathname.includes('/flags/')) {
+		event.respondWith(
+			(async () => {
+				const cache = await caches.open(FLAGS);
+				const hit = await cache.match(page);
+				if (hit) return hit;
+				const response = await fetch(request);
+				if (response.ok) await cache.put(page, response.clone());
+				return response;
+			})()
+		);
+		return;
+	}
 
 	event.respondWith(
 		(async () => {

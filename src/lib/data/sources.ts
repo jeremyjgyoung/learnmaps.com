@@ -6,7 +6,8 @@
 export const LICENCES = {
 	'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
 	'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
-	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/'
+	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
+	MIT: 'https://opensource.org/license/mit'
 } as const;
 
 export type Licence = keyof typeof LICENCES;
@@ -41,6 +42,13 @@ export const SOURCES = {
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
 		note: 'Where each capital is. The capitals of eighteen small territories it does not list were placed by hand.'
+	},
+	'country-flag-icons': {
+		by: 'Nikolay Kuchumov and contributors',
+		work: 'country-flag-icons, version 1.6',
+		url: 'https://gitlab.com/catamphetamine/country-flag-icons',
+		licence: 'MIT',
+		note: 'The flags, drawn at 3:2. Somaliland and Northern Cyprus have none in it, so they are left out of the flag games.'
 	},
 	wpp: {
 		by: 'United Nations, Department of Economic and Social Affairs, Population Division',

@@ -89,6 +89,13 @@ export const GAMES = [
 		blurb: 'Match countries and capitals, or pin a capital on the map.',
 		path: '/play/capitals',
 		daily: true
+	},
+	{
+		id: 'flags',
+		name: 'Flags',
+		blurb: 'Name the country a flag belongs to, or pick its flag.',
+		path: '/play/flags',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 

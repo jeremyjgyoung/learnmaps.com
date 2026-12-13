@@ -19,6 +19,7 @@
 		"geo": "node scripts/build-map.ts",
 		"data": "node scripts/build-data.ts",
 		"capitals": "node scripts/build-capitals.ts",
+		"flags": "node scripts/build-flags.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {
@@ -31,6 +32,7 @@
 		"@types/node": "^24",
 		"@types/topojson-client": "^3.1.5",
 		"@types/topojson-specification": "^1.0.5",
+		"country-flag-icons": "^1.6.20",
 		"d3-geo": "^3.1.2",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",

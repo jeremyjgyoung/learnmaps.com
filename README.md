@@ -2,7 +2,7 @@
 
 Learn the countries of the world on a map, one continent at a time, then quiz yourself.
 
-- **Explore** (`/`): click any country to mark its capital on the map and see it, continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
+- **Explore** (`/`): click any country for its flag, its capital (marked on the map), continent and neighbours, and for twelve figures about its people and land (population, life expectancy, area, forest and so on). Each figure opens the Atlas.
 - **Atlas** (`/atlas`): pick one of the twelve figures to shade the whole map by it. Its page (`/atlas/median-age`) puts every country in order, for the world or one continent, shows how the countries spread across the five shades, and names the middle figure. Pick a place on the map or in the list to see where it comes.
   - **True size** (`/atlas/true-size`): lift a country off a Mercator map and drag it north or south to see how much the map stretches land far from the equator.
   - **Projections** (`/atlas/projections`): the same world in Mercator, Equal Earth, Natural Earth and on a globe that turns when dragged, with what each keeps true and what it stretches. The flat maps melt into each other; circles of equal size show where the land is stretched.
@@ -17,6 +17,7 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
   - **Jigsaw**: drag each country into place on a blank continent.
   - **Further north?**: pick which of two capitals lies further north, south, east or west.
   - **Capitals**: name a country's capital, name the country a capital belongs to, or pin the capital on the map (within 300 km counts). Missed capitals come back under Review.
+  - **Flags**: name the country a flag belongs to, or pick a country's flag from four of its neighbours'. Missed flags come back under Review.
 - **Daily challenge**: one game a day, the same short round for everyone that day. The games marked `daily` in the registry take turns. The home page opens with it and its tile on the Play page is marked Today; the results keep a streak and can be shared. A game page plays it when its address has `?daily`.
 - **Review** (`/review`): the places missed in any game come back the next day, then after 2, 4, 8 and 16 days while they are answered right first time. The home page and the Play page say when some are due.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
@@ -37,6 +38,7 @@ pnpm preview    # serve the built site (includes the offline service worker)
 pnpm geo        # regenerate the map shapes and outlines (only after changing the map or country data), then pnpm format
 pnpm data       # fetch the figures again from Our World in Data (needs the network; run after pnpm geo if both)
 pnpm capitals   # find where each capital is, from Natural Earth (needs the network; run after pnpm geo)
+pnpm flags      # copy each place's flag from country-flag-icons into static/flags
 ```
 
 ## How it fits together
@@ -51,6 +53,7 @@ pnpm capitals   # find where each capital is, from Natural Earth (needs the netw
 - `src/lib/world.ts` — the world as it is on the globe (`generated/world.json`, written by `pnpm geo`: the base map with the app's ids, Antarctica kept), with `d3-geo` and `topojson-client` to draw it. All three are fetched only when an Atlas tool that projects the world itself opens. `src/lib/sphere.ts` moves a shape over the globe for True size, and `src/lib/projections.ts` blends one projection into another for Projections; both have tests.
 - `src/lib/daily.ts` — the day's number, seed and game, and the streak; `daily.test.ts` covers it. `src/lib/state/daily.svelte.ts` keeps the days played in `localStorage` and gives each game page a `DailyRound`, which starts the day's round from `?daily` once the game's data is in.
 - `src/lib/review.ts` — when each missed thing comes back: a card per skill and place (`place:chad`) in one of five boxes. `review.test.ts` covers it with fixed dates. The cards are saved with the rest of the progress (version 2; version 1 is carried over).
+- `src/lib/data/codes.ts` — each place's two-letter code, which names its flag file; `codes.test.ts` checks every place has one (or is listed as having no flag) and that each file exists. `scripts/build-flags.ts` copies the flags to `static/flags/<id>.svg`; `Flag.svelte` shows one. The service worker leaves the flags out of what it downloads on install and keeps each one the first time it is shown.
 - `src/lib/cartogram.ts` — the scale each country is redrawn at so that its area stands for a total (people, forest and so on). Countries only shrink, so none overlap. The Atlas offers it on the figures that have a total, and the Resized game is built on it.
 - `src/lib/figures.ts` — how a figure is written ("55.3 million"), shaded and ranked, and the Atlas's list, middle and spread; `figures.test.ts` covers it. `src/lib/state/figures.svelte.ts` loads the figures as their own chunk when Explore or the Atlas opens.
 - `src/routes/atlas/[figure]/` — one prerendered page for each layer. The continent, the order and the place picked are kept from one figure to the next; `?at=japan` picks a place on arrival (Explore and Learn take it too).

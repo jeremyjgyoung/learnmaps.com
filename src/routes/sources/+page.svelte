@@ -54,6 +54,11 @@
 	</div>
 
 	<div class="stack-s">
+		<h2>Flags</h2>
+		<SourceList ids={['country-flag-icons']} />
+	</div>
+
+	<div class="stack-s">
 		<h2>The figures</h2>
 		<p class="fine">
 			All twelve were downloaded from
