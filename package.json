@@ -20,6 +20,7 @@
 		"data": "node scripts/build-data.ts",
 		"capitals": "node scripts/build-capitals.ts",
 		"flags": "node scripts/build-flags.ts",
+		"physical": "node scripts/build-physical.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {

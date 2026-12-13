@@ -8,7 +8,7 @@
 	import Outline from '#lib/components/Outline.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
 	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
-	import { map } from '#lib/state/map.svelte.ts';
+	import { map, type Feature } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	const WORLD: Box = [0, 0, WIDTH, HEIGHT];
@@ -200,6 +200,8 @@
 
 	function onclick(e: MouseEvent) {
 		if (justDragged) return void (justDragged = false);
+		const feature = (e.target as Element).closest('[data-feature]')?.getAttribute('data-feature');
+		if (feature && map.onfeature) return map.onfeature(feature);
 		if (!map.clickable) return;
 		if (map.onpoint) return map.onpoint(...toMap(e));
 		if (!map.onpick) return;
@@ -314,6 +316,8 @@
 						{/each}
 					</g>
 				{/if}
+				<!-- Seas lie under the land, so that the coast is the country's own edge. -->
+				{@render drawn(map.features.filter((f) => f.look === 'sea'))}
 				{#each ids as id (id)}
 					{@const live = isLive(id)}
 					<!-- A live country gets role="button" together with its tabindex; the
@@ -331,6 +335,9 @@
 						aria-label={live ? (map.names ? label(id) : 'Country') : undefined}
 					/>
 				{/each}
+				{@render drawn(
+					map.features.filter((f) => (f.kind !== 'point' || f.look === 'ocean') && f.look !== 'sea')
+				)}
 				<g class="marks">
 					{#each map.outline as id (id)}
 						<path
@@ -399,18 +406,22 @@
 						</text>
 					{/each}
 					{#each map.features as feature (feature.id)}
-						<circle
-							class="spot"
-							class:pin={feature.tone === 'pin'}
-							cx={feature.x}
-							cy={feature.y}
-							r={(feature.tone === 'pin' ? 4.5 : 3.5) * unit}
-						/>
+						{#if feature.kind === 'point' && feature.look !== 'ocean'}
+							<circle
+								class="spot"
+								class:pin={feature.tone === 'pin'}
+								cx={feature.x}
+								cy={feature.y}
+								r={(feature.tone === 'pin' ? 4.5 : 3.5) * unit}
+							/>
+						{/if}
 						{#if feature.label}
 							<text
+								class:water={feature.look === 'ocean' || feature.look === 'sea'}
 								x={feature.x}
-								y={feature.y - 8 * unit}
-								font-size={13 * unit}
+								y={feature.y -
+									(feature.kind === 'point' && feature.look !== 'ocean' ? 8 : 0) * unit}
+								font-size={(feature.look === 'ocean' ? 15 : 13) * unit}
 								stroke-width={3.5 * unit}
 							>
 								{feature.label}
@@ -438,6 +449,29 @@
 	</div>
 	<MapLegend />
 </div>
+
+<!-- Lines and areas among the features. Each can be picked when the page asks: a river
+     is hard to hit, so a wide clear stroke is laid along it to catch the pointer. An
+     ocean is a name only, with a clear disc to pick it by. -->
+{#snippet drawn(features: readonly Feature[])}
+	<g class="physical" class:picking={map.onfeature !== null}>
+		{#each features as f (f.id)}
+			{#if f.kind === 'point'}
+				<circle class="catch" data-feature={f.id} cx={f.x} cy={f.y} r={22 * unit} />
+			{:else}
+				<path
+					class={['shape', f.look, f.tone]}
+					class:line={f.kind === 'line'}
+					d={f.d}
+					data-feature={f.id}
+				/>
+				{#if f.kind === 'line'}
+					<path class="catch line" d={f.d} data-feature={f.id} stroke-width={12 * unit} />
+				{/if}
+			{/if}
+		{/each}
+	</g>
+{/snippet}
 
 <style>
 	.map {
@@ -622,5 +656,109 @@
 		.sea {
 			aspect-ratio: 4 / 3;
 		}
+	}
+	/* Land and water. Colours are mixed from the palette so they sit with the map. */
+	.physical .shape {
+		vector-effect: non-scaling-stroke;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+		transition:
+			fill 0.2s,
+			stroke 0.2s;
+	}
+
+	.physical .line {
+		fill: none;
+	}
+
+	.physical .river {
+		stroke: color-mix(in oklab, var(--primary) 55%, var(--ocean));
+		stroke-width: 1.4px;
+	}
+
+	.physical .lake {
+		fill: color-mix(in oklab, var(--primary) 25%, var(--ocean));
+		stroke: color-mix(in oklab, var(--primary) 45%, var(--ocean));
+		stroke-width: 0.6px;
+	}
+
+	.physical .range {
+		fill: color-mix(in oklab, #8a6a45 35%, transparent);
+		stroke: none;
+	}
+
+	.physical .desert {
+		fill: color-mix(in oklab, #d9b56c 45%, transparent);
+		stroke: none;
+	}
+
+	.physical .sea {
+		fill: color-mix(in oklab, var(--primary) 8%, var(--ocean));
+		stroke: color-mix(in oklab, var(--primary) 25%, var(--ocean));
+		stroke-width: 0.6px;
+		stroke-dasharray: 3 3;
+	}
+
+	.physical .lit {
+		fill: color-mix(in oklab, var(--select) 45%, transparent);
+		stroke: var(--select);
+		stroke-width: 2px;
+		stroke-dasharray: none;
+	}
+
+	.physical .line.lit {
+		fill: none;
+		stroke-width: 3px;
+	}
+
+	.physical .right {
+		fill: color-mix(in oklab, var(--good) 45%, transparent);
+		stroke: var(--good);
+		stroke-width: 2px;
+		stroke-dasharray: none;
+	}
+
+	.physical .line.right {
+		fill: none;
+		stroke-width: 3px;
+	}
+
+	.physical .wrong {
+		fill: color-mix(in oklab, var(--bad) 35%, transparent);
+		stroke: var(--bad);
+		stroke-width: 2px;
+		stroke-dasharray: none;
+	}
+
+	.physical .line.wrong {
+		fill: none;
+		stroke-width: 3px;
+	}
+
+	.physical .catch {
+		fill: transparent;
+		stroke: transparent;
+	}
+
+	.physical .catch.line {
+		fill: none;
+	}
+
+	.physical:not(.picking) {
+		pointer-events: none;
+	}
+
+	.physical.picking > * {
+		cursor: pointer;
+	}
+
+	.physical.picking .shape:hover {
+		stroke: var(--ink);
+		stroke-width: 1.5px;
+	}
+
+	text.water {
+		font-style: italic;
+		fill: color-mix(in oklab, var(--primary) 70%, var(--ink));
 	}
 </style>

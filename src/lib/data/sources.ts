@@ -43,6 +43,14 @@ export const SOURCES = {
 		notice: 'Made with Natural Earth.',
 		note: 'Where each capital is. The capitals of eighteen small territories it does not list were placed by hand.'
 	},
+	'natural-earth-physical': {
+		by: 'Natural Earth',
+		work: 'Physical vectors at 1:50m, version 5.1.2',
+		url: 'https://www.naturalearthdata.com/downloads/50m-physical-vectors/',
+		licence: 'Public domain',
+		notice: 'Made with Natural Earth.',
+		note: 'The rivers, lakes, mountain ranges, deserts and seas. The names of the oceans were placed by hand.'
+	},
 	'country-flag-icons': {
 		by: 'Nikolay Kuchumov and contributors',
 		work: 'country-flag-icons, version 1.6',

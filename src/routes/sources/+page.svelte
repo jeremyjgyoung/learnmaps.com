@@ -54,6 +54,15 @@
 	</div>
 
 	<div class="stack-s">
+		<h2>Land and water</h2>
+		<SourceList ids={['natural-earth-physical']} />
+		<p class="fine muted">
+			Learn Maps keeps a hundred or so of the best-known features, simplifies their outlines and
+			redraws them in the map’s projection.
+		</p>
+	</div>
+
+	<div class="stack-s">
 		<h2>Flags</h2>
 		<SourceList ids={['country-flag-icons']} />
 	</div>

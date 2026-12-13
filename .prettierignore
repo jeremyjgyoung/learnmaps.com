@@ -10,3 +10,6 @@ bun.lockb
 
 # The world as it came, for the browser to project: one long line by design.
 /src/lib/data/generated/world.json
+
+# Drawn paths, for the browser only: kept compact.
+/src/lib/data/generated/physical.json

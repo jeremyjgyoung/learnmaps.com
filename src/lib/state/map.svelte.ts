@@ -20,16 +20,26 @@ export type Shade = {
 	bare?: boolean;
 };
 
-/** Something drawn on top of the countries: a capital city, say. In map units. */
+/**
+ * Something drawn on the map besides the countries: a capital, a river, a sea. In map
+ * units. A point is a dot; a line or an area is drawn from `d`, and `x`, `y` is where its
+ * name goes.
+ */
 export type Feature = {
 	id: string;
-	kind: 'point';
+	kind: 'point' | 'line' | 'area';
 	x: number;
 	y: number;
+	/** The drawing of a line or an area, as an SVG path. */
+	d?: string;
 	/** Written beside it, when it is to be named. */
 	label?: string;
-	/** 'pin' for a spot the learner put down, drawn apart from the real places. */
-	tone?: 'pin';
+	/**
+	 * How it is drawn. 'pin' is a spot the learner put down. The physical kinds ('river',
+	 * 'sea' and so on) get colours of their own; 'lit', 'right' and 'wrong' stand out.
+	 */
+	tone?: 'pin' | 'lit' | 'right' | 'wrong';
+	look?: 'river' | 'lake' | 'range' | 'desert' | 'sea' | 'ocean';
 };
 
 export type MapState = {
@@ -78,6 +88,8 @@ export type MapState = {
 	 * units. Used in place of `onpick` when set (pinning a capital).
 	 */
 	onpoint: ((x: number, y: number) => void) | null;
+	/** Take a click on a line or an area among the features (a river, a sea) as a pick. */
+	onfeature: ((id: string) => void) | null;
 };
 
 const defaults: MapState = {
@@ -100,7 +112,8 @@ const defaults: MapState = {
 	names: true,
 	clickable: false,
 	onpick: null,
-	onpoint: null
+	onpoint: null,
+	onfeature: null
 };
 
 export const map = $state<MapState>({ ...defaults });
