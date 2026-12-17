@@ -6,9 +6,11 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import MapView from '#lib/components/MapView.svelte';
+	import Showing from '#lib/components/Showing.svelte';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { recent } from '#lib/state/recent.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -19,10 +21,15 @@
 	// addresses. So does Review, which is played as a round.
 	const games: readonly string[] = ['play', 'review', ...GAMES.map((g) => g.path.split('/')[1])];
 	const playing = $derived(games.includes(section));
+	// The home page is the Atlas: the map, and whatever it is asked to show.
+	const atlas = $derived(section === '' || section === 'atlas');
+	// The map's own menu, on the pages where the map is the subject.
+	const choosing = $derived(page.route.id === '/' || page.route.id === '/atlas/[figure]');
 
 	onMount(() => {
 		progress.load();
 		daily.load();
+		recent.load();
 	});
 </script>
 
@@ -39,8 +46,7 @@
 	<header>
 		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
 		<nav aria-label="Main">
-			<a href={resolve('/')} aria-current={section === '' ? 'page' : undefined}>Explore</a>
-			<a href={resolve('/atlas')} aria-current={section === 'atlas' ? 'page' : undefined}>Atlas</a>
+			<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>Atlas</a>
 			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
 			<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
 		</nav>
@@ -53,6 +59,7 @@
 		<!-- Outside the page content on purpose: the map survives every navigation. -->
 		<div class="mapcol">
 			<MapView />
+			{#if choosing}<Showing />{/if}
 		</div>
 	</div>
 

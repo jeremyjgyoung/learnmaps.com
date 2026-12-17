@@ -4,7 +4,10 @@
 	import Jigsaw from '#lib/components/Jigsaw.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { COUNTRY, quizPool, scopeName, type Country } from '#lib/data/countries.ts';
 	import { DROPS, HINT_AFTER, piecesFor, type Level } from '#lib/games/jigsaw.ts';
 	import { POINTS, VIEWS } from '#lib/geo.ts';
@@ -88,6 +91,17 @@
 				...round.missedOnMap
 			});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, length, level });
+	const summary = $derived(`${scopeName(scope)} · ${level}`);
+	recall(
+		'jigsaw',
+		() => settings,
+		(kept) => {
+			({ scope, length, level } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Jigsaw — Learn Maps</title></svelte:head>
@@ -137,16 +151,15 @@
 		{/snippet}
 	</RoundPlay>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Jigsaw</p>
-			<h1>Put the countries back</h1>
-			<p class="muted">
-				A continent is drawn blank. Its countries are dealt to you one at a time, each at its true
-				size, and you drag each to where it goes. Countries too small to pick up are left out.
-			</p>
-		</div>
-
+	<GameSetup
+		game="jigsaw"
+		about="A continent is drawn blank. Its countries are dealt to you one at a time, each at its true size, and you drag each to where it goes. Countries too small to pick up are left out."
+		label="Start — {count} {count === 1 ? 'piece' : 'pieces'}"
+		onstart={() => begin(pool, count)}
+		disabled={!count}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -155,23 +168,7 @@
 			pool={poolFor}
 			kinds={false}
 		>
-			<fieldset>
-				<legend class="kicker">How hard</legend>
-				<div class="grid-2">
-					{#each LEVELS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={level} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{l.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How hard" bind:value={level} options={LEVELS} />
 		</RoundSetup>
-
-		<button class="btn primary" disabled={!count} onclick={() => begin(pool, count)}>
-			Start — {count}
-			{count === 1 ? 'piece' : 'pieces'}
-		</button>
-	</div>
+	</GameSetup>
 {/if}

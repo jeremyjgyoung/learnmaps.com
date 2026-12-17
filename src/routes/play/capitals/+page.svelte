@@ -6,8 +6,11 @@
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildCapitalRound, NEAR_KM, pinKm, sayKm, type Mode } from '#lib/games/capitals.ts';
 	import { neighboursOf, nameOf } from '#lib/geo.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
@@ -166,6 +169,19 @@
 			});
 		}
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, mode });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
+	);
+	recall(
+		'capitals',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, mode } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Capitals — Learn Maps</title></svelte:head>
@@ -228,33 +244,17 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Capitals</p>
-			<h1>Which city runs the country?</h1>
-			<p class="muted">
-				Name a country's capital, name the country a capital belongs to, or pin the capital on the
-				map. Capitals you miss come back under Review.
-			</p>
-		</div>
-
+	<GameSetup
+		game="capitals"
+		about="Name a country's capital, name the country a capital belongs to, or pin the capital on the map. Capitals you miss come back under Review."
+		label="Start — {count} questions"
+		onstart={() => begin()}
+		waiting={capitals.all ? null : capitals.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-			<fieldset>
-				<legend class="kicker">How to answer</legend>
-				<div class="stack-s">
-					{#each MODES as m (m.id)}
-						<label class="option">
-							<input type="radio" bind:group={mode} value={m.id} />
-							<strong>{m.name}</strong>
-							<span class="muted">{m.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>
-
-		<button class="btn primary" disabled={!capitals.all} onclick={() => begin()}>
-			{capitals.all ? `Start — ${count} questions` : 'Fetching the capitals…'}
-		</button>
-	</div>
+	</GameSetup>
 {/if}

@@ -252,6 +252,25 @@ h2 {
 	font-size: 13px;
 }
 
+/* The card to go for first: today's game, the lesson to carry on with. */
+.card.strong {
+	padding: 14px 16px;
+	border-color: var(--primary);
+	border-radius: var(--r2);
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.card.strong:hover {
+	border-color: var(--primary);
+	filter: brightness(1.12);
+}
+
+.card.strong .kicker,
+.card.strong .muted {
+	color: var(--on-primary-2);
+}
+
 .grid-2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -7,6 +7,7 @@
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { recent } from '#lib/state/recent.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -28,6 +29,8 @@
 	});
 
 	$effect(() => progress.markSeen(current.id));
+	// The lesson to carry on with, from the home page and from Learn.
+	$effect(() => recent.learned(continent));
 
 	$effect(() => {
 		setMap({

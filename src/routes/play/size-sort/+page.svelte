@@ -6,8 +6,11 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { LAYER } from '#lib/data/layers.ts';
 	import { ordinal, write } from '#lib/figures.ts';
 	import { buildSorts, GROUP, misplaced, type Sorting } from '#lib/games/sort.ts';
@@ -104,6 +107,17 @@
 			labels: done ? sorting.ids : []
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, by });
+	const summary = $derived(`${placesName(scope, territories)} · by ${sortBy.name.toLowerCase()}`);
+	recall(
+		'size-sort',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, by } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Size sort — Learn Maps</title></svelte:head>
@@ -174,16 +188,15 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Size sort</p>
-			<h1>Put five places in order</h1>
-			<p class="muted">
-				You see five outlines, each drawn to fill its frame. Tap them from the smallest to the
-				largest, then check.
-			</p>
-		</div>
-
+	<GameSetup
+		game="size-sort"
+		about="You see five outlines, each drawn to fill its frame. Tap them from the smallest to the largest, then check."
+		label="Start — {length} sets"
+		onstart={begin}
+		waiting={figures.all ? null : figures.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -191,26 +204,9 @@
 			many="How many sets of five"
 			lengths={['3', '5', '10']}
 		>
-			<fieldset>
-				<legend class="kicker">Sort by</legend>
-				<div class="grid-2">
-					{#each BY as b (b.id)}
-						<label class="option">
-							<input type="radio" bind:group={by} value={b.id} />
-							<strong>{b.name}</strong>
-							<span class="muted">{b.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="Sort by" bind:value={by} options={BY} />
 		</RoundSetup>
-
-		{#if figures.all}
-			<button class="btn primary" onclick={begin}>Start — {length} sets</button>
-		{:else}
-			<p class="kicker" role="status">{figures.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}
 
 <style>

@@ -6,7 +6,10 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { GROUPS, LAYER, LAYERS, type GroupId } from '#lib/data/layers.ts';
 	import { shadeBy } from '#lib/figures.ts';
@@ -90,6 +93,19 @@
 			names: done
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ length, which });
+	const summary = $derived(
+		`${WHICH.find((w) => w.id === which)!.name} figures · the world and its continents`
+	);
+	recall(
+		'which-figure',
+		() => settings,
+		(kept) => {
+			({ length, which } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Which figure? — Learn Maps</title></svelte:head>
@@ -125,16 +141,15 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Which figure?</p>
-			<h1>Read the map without its key</h1>
-			<p class="muted">
-				The map is shaded by one figure, such as rain or median age, but does not say which. Pick it
-				from four. Each map is of the world or one continent.
-			</p>
-		</div>
-
+	<GameSetup
+		game="which-figure"
+		about="The map is shaded by one figure, such as rain or median age, but does not say which. Pick it from four. Each map is of the world or one continent."
+		label="Start — {length} maps"
+		onstart={begin}
+		waiting={figures.all ? null : figures.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -144,23 +159,7 @@
 			where={false}
 			kinds={false}
 		>
-			<fieldset>
-				<legend class="kicker">Which figures</legend>
-				<div class="grid-3">
-					{#each WHICH as w (w.id)}
-						<label class="option center">
-							<input type="radio" bind:group={which} value={w.id} />
-							<strong>{w.name}</strong>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="Which figures" bind:value={which} options={WHICH} />
 		</RoundSetup>
-
-		{#if figures.all}
-			<button class="btn primary" onclick={begin}>Start — {length} maps</button>
-		{:else}
-			<p class="kicker" role="status">{figures.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}

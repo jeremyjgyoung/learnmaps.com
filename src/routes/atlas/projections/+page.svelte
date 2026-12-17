@@ -40,7 +40,7 @@
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker"><a href={resolve('/atlas')}>Atlas</a> · Projections</p>
+		<p class="kicker"><a href={resolve('/')}>Atlas</a> · Projections</p>
 		<h1>Flattening the world</h1>
 		<p class="muted">
 			A round world cannot be laid flat without stretching it somewhere. Each projection chooses

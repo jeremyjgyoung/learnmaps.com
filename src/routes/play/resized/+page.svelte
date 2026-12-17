@@ -6,7 +6,9 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { amountsOf, cartogram, TOTAL, TOTALS } from '#lib/cartogram.ts';
 	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
@@ -97,6 +99,17 @@
 			labels: done && redrawn.anchor ? [redrawn.anchor] : []
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ length });
+	const summary = $derived(`${length} maps · the world and its continents`);
+	recall(
+		'resized',
+		() => settings,
+		(kept) => {
+			({ length } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Resized — Learn Maps</title></svelte:head>
@@ -132,17 +145,15 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Resized</p>
-			<h1>Read a map where size means something else</h1>
-			<p class="muted">
-				Every country is redrawn as big as its share of a total: people, forest, farmland and so on.
-				A country with a lot for its size stays large; one with little shrinks. Pick the total from
-				four.
-			</p>
-		</div>
-
+	<GameSetup
+		game="resized"
+		about="Every country is redrawn as big as its share of a total: people, forest, farmland and so on. A country with a lot for its size stays large; one with little shrinks. Pick the total from four."
+		label="Start — {length} maps"
+		onstart={begin}
+		waiting={figures.all ? null : figures.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -152,11 +163,5 @@
 			where={false}
 			kinds={false}
 		/>
-
-		{#if figures.all}
-			<button class="btn primary" onclick={begin}>Start — {length} maps</button>
-		{:else}
-			<p class="kicker" role="status">{figures.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}

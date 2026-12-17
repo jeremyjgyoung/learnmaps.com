@@ -6,8 +6,11 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { GROUPS, LAYER, LAYERS, type GroupId } from '#lib/data/layers.ts';
 	import { write } from '#lib/figures.ts';
 	import { buildPairs, type Level, type Pair } from '#lib/games/higher.ts';
@@ -104,6 +107,19 @@
 			correct: round.state.answered ? question.target : null
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, which, level });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${WHICH.find((w) => w.id === which)!.name.toLowerCase()} figures · ${level}`
+	);
+	recall(
+		'higher-or-lower',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, which, level } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Higher or lower — Learn Maps</title></svelte:head>
@@ -138,16 +154,15 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Higher or lower</p>
-			<h1>Which place has more?</h1>
-			<p class="muted">
-				You get two places and one figure, such as population or forest. Pick the place where it is
-				higher.
-			</p>
-		</div>
-
+	<GameSetup
+		game="higher-or-lower"
+		about="You get two places and one figure, such as population or forest. Pick the place where it is higher."
+		label="Start — {length} pairs"
+		onstart={begin}
+		waiting={figures.all ? null : figures.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -155,37 +170,9 @@
 			many="How many pairs"
 			lengths={['5', '10', '20']}
 		>
-			<fieldset>
-				<legend class="kicker">Which figures</legend>
-				<div class="grid-3">
-					{#each WHICH as w (w.id)}
-						<label class="option">
-							<input type="radio" bind:group={which} value={w.id} />
-							<strong>{w.name}</strong>
-							<span class="muted">{w.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="Which figures" bind:value={which} options={WHICH} />
 
-			<fieldset>
-				<legend class="kicker">How hard</legend>
-				<div class="grid-3">
-					{#each LEVELS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={level} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{l.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How hard" bind:value={level} options={LEVELS} />
 		</RoundSetup>
-
-		{#if figures.all}
-			<button class="btn primary" onclick={begin}>Start — {length} pairs</button>
-		{:else}
-			<p class="kicker" role="status">{figures.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}

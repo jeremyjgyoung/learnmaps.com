@@ -6,8 +6,11 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFacings, sayDegrees, type Facing, type Level } from '#lib/games/north.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
@@ -99,6 +102,17 @@
 			}))
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, level });
+	const summary = $derived(`${placesName(scope, territories)} · ${level}`);
+	recall(
+		'further-north',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, level } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Further north? — Learn Maps</title></svelte:head>
@@ -133,17 +147,15 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Further north?</p>
-			<h1>Which capital lies further?</h1>
-			<p class="muted">
-				You get two capital cities and a direction. Pick the one that lies further that way. The map
-				shows both once you have answered. East and west are only asked of two capitals in the same
-				continent.
-			</p>
-		</div>
-
+	<GameSetup
+		game="further-north"
+		about="You get two capital cities and a direction. Pick the one that lies further that way. The map shows both once you have answered. East and west are only asked of two capitals in the same continent."
+		label="Start — {length} pairs"
+		onstart={begin}
+		waiting={capitals.all ? null : capitals.waiting}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -151,24 +163,7 @@
 			many="How many pairs"
 			lengths={['5', '10', '20']}
 		>
-			<fieldset>
-				<legend class="kicker">How hard</legend>
-				<div class="grid-3">
-					{#each LEVELS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={level} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{l.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How hard" bind:value={level} options={LEVELS} />
 		</RoundSetup>
-
-		{#if capitals.all}
-			<button class="btn primary" onclick={begin}>Start — {length} pairs</button>
-		{:else}
-			<p class="kicker" role="status">{capitals.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}

@@ -7,9 +7,12 @@
 	import Flag from '#lib/components/Flag.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { hasFlag } from '#lib/data/codes.ts';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFlagRound, type FlagMode } from '#lib/games/flags.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import { roundLength } from '#lib/quiz.ts';
@@ -111,6 +114,19 @@
 			setMap({ view: scope, scope: pool, colour: 'plain', names: false });
 		}
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, mode });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
+	);
+	recall(
+		'flags',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, mode } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Flags — Learn Maps</title></svelte:head>
@@ -160,34 +176,18 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Flags</p>
-			<h1>Know them by their colours</h1>
-			<p class="muted">
-				Name the country a flag belongs to, or pick a country's flag from four. The wrong choices
-				come from its neighbours, so expect some that look alike. Flags you miss come back under
-				Review.
-			</p>
-		</div>
-
+	<GameSetup
+		game="flags"
+		about="Name the country a flag belongs to, or pick a country's flag from four. The wrong choices come from its neighbours, so expect some that look alike. Flags you miss come back under Review."
+		label="Start — {count} questions"
+		onstart={() => begin()}
+		{summary}
+		{settings}
+	>
 		<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-			<fieldset>
-				<legend class="kicker">How to answer</legend>
-				<div class="stack-s">
-					{#each MODES as m (m.id)}
-						<label class="option">
-							<input type="radio" bind:group={mode} value={m.id} />
-							<strong>{m.name}</strong>
-							<span class="muted">{m.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>
-
-		<button class="btn primary" onclick={() => begin()}>Start — {count} questions</button>
-	</div>
+	</GameSetup>
 {/if}
 
 <style>

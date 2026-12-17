@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import ReviewLink from '#lib/components/ReviewLink.svelte';
-	import { GAMES } from '#lib/games/registry.ts';
+	import TodayCard from '#lib/components/TodayCard.svelte';
+	import { GAME_GROUPS, GAMES } from '#lib/games/registry.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
+	import { recent } from '#lib/state/recent.svelte.ts';
 
 	$effect(() => {
 		setMap({ view: 'world', colour: 'progress' });
 	});
+
+	// The game last started from its setup. It opens on that setup, as it was left.
+	const again = $derived(GAMES.find((g) => g.id === recent.game?.id));
 </script>
 
 <svelte:head><title>Play — Learn Maps</title></svelte:head>
@@ -18,32 +22,111 @@
 		<h1>Pick a game</h1>
 	</div>
 
-	<ReviewLink />
-
-	<ul class="grid-2">
-		{#each GAMES as game (game.id)}
-			{@const today = daily.ready && daily.game.id === game.id}
-			<li>
-				<!-- Today's game opens straight on the day's round. -->
-				<a class="card" class:today href="{resolve(game.path)}{today ? '?daily' : ''}">
-					{#if today}
-						<span class="chip kicker mark">{daily.done ? 'Today · done' : 'Today'}</span>
-					{/if}
-					<strong>{game.name}</strong>
-					<span class="muted">{game.blurb}</span>
+	<!-- The two games most likely wanted, before the list. -->
+	{#if daily.ready || again}
+		<div class="first">
+			<TodayCard strong />
+			{#if again && recent.game}
+				<a class="card again" href={resolve(again.path)}>
+					<span class="kicker">Play again</span>
+					<strong>{again.name}</strong>
+					<span class="muted">{recent.game.summary}</span>
 				</a>
-			</li>
-		{/each}
-	</ul>
+			{/if}
+		</div>
+	{/if}
+
+	{#each GAME_GROUPS as group (group.id)}
+		<section class="stack-s">
+			<h2 class="kicker">{group.name}</h2>
+			<ul class="games">
+				{#each GAMES.filter((g) => g.group === group.id) as game (game.id)}
+					{@const today = daily.ready && daily.game.id === game.id}
+					<li>
+						<!-- Today's game opens straight on the day's round. -->
+						<a href="{resolve(game.path)}{today ? '?daily' : ''}">
+							<span class="words">
+								<strong>{game.name}</strong>
+								<span class="muted">{game.blurb}</span>
+							</span>
+							{#if today}
+								<span class="chip kicker mark">{daily.done ? 'Today · done' : 'Today'}</span>
+							{/if}
+							<span class="go" aria-hidden="true">›</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
 </div>
 
 <style>
-	.today {
-		border-color: var(--primary);
+	.first {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+		gap: 10px;
+	}
+
+	.again {
+		padding: 14px 16px;
+		border-radius: var(--r2);
+	}
+
+	/* One group of games: a list in a single frame, a rule between one game and the next. */
+	.games {
+		border: var(--bw) solid var(--line);
+		border-radius: var(--r1);
+		background: var(--paper);
+		overflow: hidden;
+	}
+
+	.games li + li {
+		border-top: 1px solid var(--off);
+	}
+
+	.games a {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 58px;
+		padding: 10px 14px;
+		text-decoration: none;
+	}
+
+	.games a:hover {
+		background: var(--land);
+	}
+
+	.games a:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.words {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.words strong {
+		font-weight: 900;
+		font-size: 16px;
+		line-height: 1.2;
+	}
+
+	.words .muted {
+		font-size: 13px;
 	}
 
 	.mark {
-		align-self: flex-start;
-		margin-bottom: 4px;
+		border-color: var(--primary);
+		color: var(--primary);
+	}
+
+	.go {
+		color: var(--ink-2);
+		font-weight: 900;
 	}
 </style>

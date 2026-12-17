@@ -5,8 +5,11 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { clueFor, GUESSES, KEY, sayClue } from '#lib/games/hot.ts';
 	import { nameOf, neighboursOf, POINTS } from '#lib/geo.ts';
 	import { shapePool, type Level } from '#lib/guess.ts';
@@ -123,6 +126,19 @@
 			});
 		}
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, level, length });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${level === 'all' ? 'every level' : level}`
+	);
+	recall(
+		'hot-and-cold',
+		() => settings,
+		(kept) => {
+			({ scope, territories, level, length } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Hot and cold — Learn Maps</title></svelte:head>
@@ -181,16 +197,17 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Hot and cold</p>
-			<h1>Close in on a hidden place</h1>
-			<p class="muted">
-				Guess any country. If it is wrong you are told how far it is from the answer and which way
-				to go, and the map shades it by how close it came. You get {GUESSES} guesses.
-			</p>
-		</div>
-
+	<GameSetup
+		game="hot-and-cold"
+		about="Guess any country. If it is wrong you are told how far it is from the answer and which way to go, and the map shades it by how close it came. You get {GUESSES} guesses."
+		label={count
+			? `Start — ${count} ${count === 1 ? 'place' : 'places'}`
+			: 'No places in this choice'}
+		onstart={() => begin(pool, count)}
+		disabled={!count}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -199,24 +216,9 @@
 			pool={poolFor}
 			lengths={['3', '5', '10']}
 		>
-			<fieldset>
-				<legend class="kicker">How hard</legend>
-				<div class="grid-2">
-					{#each LEVELS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={level} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{l.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How hard" bind:value={level} options={LEVELS} />
 		</RoundSetup>
-
-		<button class="btn primary" disabled={!count} onclick={() => begin(pool, count)}>
-			{count ? `Start — ${count} ${count === 1 ? 'place' : 'places'}` : 'No places in this choice'}
-		</button>
-	</div>
+	</GameSetup>
 {/if}
 
 <style>

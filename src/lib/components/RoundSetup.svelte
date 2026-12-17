@@ -6,6 +6,7 @@
 	// The choices every round starts with: where, which places and how many. A page adds
 	// its own choice (question type, how to answer) as content, shown before "how many".
 	import type { Snippet } from 'svelte';
+	import Choice from '#lib/components/Choice.svelte';
 	import { CONTINENTS, quizPool, type Country } from '#lib/data/countries.ts';
 
 	let {
@@ -38,7 +39,11 @@
 	// Named first as examples of a territory, when they are among the ones on offer.
 	const KNOWN = ['greenland', 'hong-kong'];
 
-	const size = (where: string) => pool(where, territories).length;
+	const places = (where: string) => `${pool(where, territories).length} places`;
+	const wheres = $derived([
+		{ id: 'world', name: 'Everywhere', detail: places('world') },
+		...CONTINENTS.map((c) => ({ id: c.id, name: c.name, detail: places(c.id) }))
+	]);
 	const extra = $derived(pool(scope, true).filter((c) => c.kind === 'territory'));
 	const examples = $derived(
 		[...extra]
@@ -47,64 +52,33 @@
 			.map((c) => c.name)
 			.join(' and ')
 	);
+	const which = $derived([
+		{ id: false, name: 'Countries only', detail: 'UN members and observers, Taiwan, Kosovo' },
+		{
+			id: true,
+			name: 'With territories',
+			detail:
+				extra.length > 2
+					? `${extra.length} more, such as ${examples}`
+					: extra.length
+						? `${extra.length} more: ${examples}`
+						: 'None to add here'
+		}
+	]);
 </script>
 
 {#if where}
-	<fieldset>
-		<legend class="kicker">Where</legend>
-		<div class="grid-2">
-			<label class="option wide">
-				<input type="radio" bind:group={scope} value="world" />
-				<strong>Everywhere</strong>
-				<span class="muted">{size('world')} places</span>
-			</label>
-			{#each CONTINENTS as c (c.id)}
-				<label class="option">
-					<input type="radio" bind:group={scope} value={c.id} />
-					<strong>{c.name}</strong>
-					<span class="muted">{size(c.id)} places</span>
-				</label>
-			{/each}
-		</div>
-	</fieldset>
+	<Choice legend="Where" bind:value={scope} options={wheres} />
 {/if}
 
 {#if kinds}
-	<fieldset>
-		<legend class="kicker">Which places</legend>
-		<div class="grid-2">
-			<label class="option">
-				<input type="radio" bind:group={territories} value={false} />
-				<strong>Countries only</strong>
-				<span class="muted">UN members and observers, Taiwan, Kosovo</span>
-			</label>
-			<label class="option">
-				<input type="radio" bind:group={territories} value={true} />
-				<strong>With territories</strong>
-				<span class="muted">
-					{#if extra.length > 2}
-						{extra.length} more, such as {examples}
-					{:else if extra.length}
-						{extra.length} more: {examples}
-					{:else}
-						None to add here
-					{/if}
-				</span>
-			</label>
-		</div>
-	</fieldset>
+	<Choice legend="Which places" bind:value={territories} options={which} />
 {/if}
 
 {@render children?.()}
 
-<fieldset>
-	<legend class="kicker">{many}</legend>
-	<div class="grid-3">
-		{#each lengths as l (l)}
-			<label class="option center">
-				<input type="radio" bind:group={length} value={l} />
-				<strong>{l === 'all' ? 'All' : l}</strong>
-			</label>
-		{/each}
-	</div>
-</fieldset>
+<Choice
+	legend={many}
+	bind:value={length}
+	options={lengths.map((l) => ({ id: l, name: l === 'all' ? 'All' : l }))}
+/>

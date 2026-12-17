@@ -5,8 +5,11 @@
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import { hintsFor, shapePool, type Level } from '#lib/guess.ts';
 	import { roundLength } from '#lib/quiz.ts';
@@ -110,6 +113,19 @@
 			});
 		}
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, level, mode, length });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${level === 'all' ? 'every level' : level} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
+	);
+	recall(
+		'shapes',
+		() => settings,
+		(kept) => {
+			({ scope, territories, level, mode, length } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Shapes — Learn Maps</title></svelte:head>
@@ -172,48 +188,23 @@
 		{/snippet}
 	</RoundPlay>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Shapes</p>
-			<h1>Name the country from its shape</h1>
-			<p class="muted">
-				You see one outline, with no map around it and nothing to show how big it is. Name it, then
-				see where it is.
-			</p>
-		</div>
-
+	<GameSetup
+		game="shapes"
+		about="You see one outline, with no map around it and nothing to show how big it is. Name it, then see where it is."
+		label={count
+			? `Start — ${count} ${count === 1 ? 'shape' : 'shapes'}`
+			: 'No shapes in this choice'}
+		onstart={() => begin(pool, count)}
+		disabled={!count}
+		{summary}
+		{settings}
+	>
 		<RoundSetup bind:scope bind:territories bind:length many="How many shapes" pool={poolFor}>
-			<fieldset>
-				<legend class="kicker">How hard</legend>
-				<div class="grid-2">
-					{#each LEVELS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={level} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{l.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How hard" bind:value={level} options={LEVELS} />
 
-			<fieldset>
-				<legend class="kicker">How to answer</legend>
-				<div class="grid-2">
-					{#each MODES as m (m.id)}
-						<label class="option">
-							<input type="radio" bind:group={mode} value={m.id} />
-							<strong>{m.name}</strong>
-							<span class="muted">{m.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>
-
-		<button class="btn primary" disabled={!count} onclick={() => begin(pool, count)}>
-			{count ? `Start — ${count} ${count === 1 ? 'shape' : 'shapes'}` : 'No shapes in this choice'}
-		</button>
-	</div>
+	</GameSetup>
 {/if}
 
 <style>

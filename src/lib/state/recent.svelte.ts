@@ -1,0 +1,93 @@
+// What the learner last opened, kept in this browser only: the lesson to carry on with,
+// the game to play again, and how each game's round was last set up.
+import { onMount } from 'svelte';
+import { page } from '$app/state';
+import { isContinent, type ContinentId } from '#lib/data/countries.ts';
+import { GAMES, type GameId } from '#lib/games/registry.ts';
+
+/** The choices a game's setup offers, by name: where, how hard, how many. */
+export type Setup = Record<string, string | boolean>;
+
+type Played = { id: GameId; summary: string };
+type Saved = {
+	v: 1;
+	lesson: ContinentId | null;
+	game: Played | null;
+	setups: Partial<Record<GameId, Setup>>;
+};
+
+// Bump the version if a game's choices are ever renamed: what was kept would no longer fit.
+const KEY = 'learn-maps:recent';
+
+class Recent {
+	/** The continent whose lesson was last opened. */
+	lesson = $state<ContinentId | null>(null);
+	/** The game last started from its setup, with its choices in words. */
+	game = $state<Played | null>(null);
+	setups = $state<Partial<Record<GameId, Setup>>>({});
+
+	#loaded = false;
+
+	/** Read what was kept. Safe to call more than once; every write calls it first. */
+	load() {
+		if (this.#loaded) return;
+		this.#loaded = true;
+		try {
+			const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Saved | null;
+			if (saved?.v !== 1) return;
+			this.lesson = saved.lesson && isContinent(saved.lesson) ? saved.lesson : null;
+			this.game = GAMES.some((g) => g.id === saved.game?.id) ? saved.game : null;
+			this.setups = saved.setups ?? {};
+		} catch {
+			// Private mode or corrupt data: nothing is remembered, and nothing breaks.
+		}
+	}
+
+	#save() {
+		try {
+			const saved: Saved = { v: 1, lesson: this.lesson, game: this.game, setups: this.setups };
+			localStorage.setItem(KEY, JSON.stringify(saved));
+		} catch {
+			// Storage full or unavailable: it is remembered for this visit only.
+		}
+	}
+
+	/** A continent's lesson was opened. */
+	learned(continent: ContinentId) {
+		this.load();
+		if (this.lesson === continent) return;
+		this.lesson = continent;
+		this.#save();
+	}
+
+	/** A round was started from a game's setup: keep the choices, and what they say. */
+	played(id: GameId, setup: Setup, summary: string) {
+		this.load();
+		this.game = { id, summary };
+		this.setups[id] = { ...setup };
+		this.#save();
+	}
+}
+
+export const recent = new Recent();
+
+/**
+ * A game page's link to its last setup. Call it while the page is set up, with the
+ * choices as they stand and a way to set them: once the page is in the browser, `apply`
+ * is given the choices kept from last time. A choice that was never kept, or was kept as
+ * something else, stays as it is. Today's game sets its own choices, so nothing is
+ * recalled for it.
+ */
+export function recall<T extends Setup>(game: GameId, now: () => T, apply: (kept: T) => void) {
+	onMount(() => {
+		if (page.url.searchParams.has('daily')) return;
+		recent.load();
+		const saved = recent.setups[game];
+		if (!saved) return;
+		const next: Setup = { ...now() };
+		for (const key of Object.keys(next)) {
+			if (typeof saved[key] === typeof next[key]) next[key] = saved[key];
+		}
+		apply(next as T);
+	});
+}

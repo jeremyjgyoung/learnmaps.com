@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { quizPool } from '#lib/data/countries.ts';
+	import { placesName, quizPool } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { roundLength, type QuizType } from '#lib/quiz.ts';
 
@@ -22,35 +25,32 @@
 	$effect(() => {
 		setMap({ view: scope, scope: pool.map((c) => c.id), colour: 'plain', names: false });
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, type, length });
+	const summary = $derived(
+		`${placesName(scope, territories)} · ${TYPES.find((t) => t.id === type)!.name.toLowerCase()}`
+	);
+	recall(
+		'quiz',
+		() => settings,
+		(kept) => {
+			({ scope, territories, type, length } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Quiz — Learn Maps</title></svelte:head>
 
-<div class="stack">
-	<div class="stack-s">
-		<p class="kicker">Quiz mode</p>
-		<h1>Set up your quiz</h1>
-	</div>
-
+<GameSetup
+	game="quiz"
+	about="Find each country on the map, or name the one that lights up. Countries you miss come back under Review."
+	label="Start — {count} questions"
+	href={resolve(`/quiz/[scope]?type=${type}&n=${length}${territories ? '&t=1' : ''}`, { scope })}
+	{summary}
+	{settings}
+>
 	<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-		<fieldset>
-			<legend class="kicker">Question type</legend>
-			<div class="stack-s">
-				{#each TYPES as t (t.id)}
-					<label class="option">
-						<input type="radio" bind:group={type} value={t.id} />
-						<strong>{t.name}</strong>
-						<span class="muted">{t.detail}</span>
-					</label>
-				{/each}
-			</div>
-		</fieldset>
+		<Choice legend="Question type" bind:value={type} options={TYPES} />
 	</RoundSetup>
-
-	<a
-		class="btn primary"
-		href={resolve(`/quiz/[scope]?type=${type}&n=${length}${territories ? '&t=1' : ''}`, { scope })}
-	>
-		Start — {count} questions
-	</a>
-</div>
+</GameSetup>

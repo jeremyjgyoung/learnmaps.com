@@ -6,6 +6,9 @@
 	import { dayNumber } from '#lib/daily.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 
+	/** Drawn as the thing to do first (on Play). Once the day is done it steps back. */
+	let { strong = false }: { strong?: boolean } = $props();
+
 	const game = $derived(daily.game);
 	const done = $derived(daily.done);
 	const right = $derived(done ? done.marks.filter(Boolean).length : 0);
@@ -13,7 +16,7 @@
 </script>
 
 {#if daily.ready}
-	<a class="card today" class:done href="{resolve(game.path)}?daily">
+	<a class="card today" class:strong={strong && !done} class:done href="{resolve(game.path)}?daily">
 		<span class="kicker">Today’s game · day {dayNumber(daily.today)}</span>
 		<strong>{game.name}</strong>
 		<span class="muted">
@@ -31,7 +34,6 @@
 <style>
 	.today {
 		border-color: var(--primary);
-		background: var(--paper);
 	}
 
 	.today.done {

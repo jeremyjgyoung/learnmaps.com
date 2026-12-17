@@ -96,7 +96,7 @@
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker"><a href={resolve('/atlas')}>Atlas</a> · True size</p>
+		<p class="kicker"><a href={resolve('/')}>Atlas</a> · True size</p>
 		<h1>How big is it really?</h1>
 		<p class="muted">
 			This map uses the Mercator projection. It keeps the shapes of small places true, but it

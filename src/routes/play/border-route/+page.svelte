@@ -5,8 +5,11 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { recall } from '#lib/state/recent.svelte.ts';
+	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import {
 		BETWEEN,
 		buildRoutes,
@@ -150,6 +153,17 @@
 			}
 		});
 	});
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ scope, territories, length, far });
+	const summary = $derived(`${placesName(scope, territories)} · ${far} routes`);
+	recall(
+		'border-route',
+		() => settings,
+		(kept) => {
+			({ scope, territories, length, far } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Border route — Learn Maps</title></svelte:head>
@@ -209,16 +223,14 @@
 {:else if daily.waiting}
 	<p class="kicker" role="status">Setting up today’s game…</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Border route</p>
-			<h1>Join two countries over land</h1>
-			<p class="muted">
-				You are given two countries that do not touch. Name the countries between them, each one
-				bordering the next, in as few as you can. Any order will do.
-			</p>
-		</div>
-
+	<GameSetup
+		game="border-route"
+		about="You are given two countries that do not touch. Name the countries between them, each one bordering the next, in as few as you can. Any order will do."
+		label="Start — {length} routes"
+		onstart={begin}
+		{summary}
+		{settings}
+	>
 		<RoundSetup
 			bind:scope
 			bind:territories
@@ -226,22 +238,13 @@
 			many="How many routes"
 			lengths={['3', '5', '10']}
 		>
-			<fieldset>
-				<legend class="kicker">How far apart</legend>
-				<div class="grid-3">
-					{#each LENGTHS as l (l.id)}
-						<label class="option">
-							<input type="radio" bind:group={far} value={l.id} />
-							<strong>{l.name}</strong>
-							<span class="muted">{between(l.id)}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice
+				legend="How far apart"
+				bind:value={far}
+				options={LENGTHS.map((l) => ({ ...l, detail: between(l.id) }))}
+			/>
 		</RoundSetup>
-
-		<button class="btn primary" onclick={begin}>Start — {length} routes</button>
-	</div>
+	</GameSetup>
 {/if}
 
 <style>

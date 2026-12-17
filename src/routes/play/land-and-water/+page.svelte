@@ -6,7 +6,10 @@
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
+	import Choice from '#lib/components/Choice.svelte';
+	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
+	import { recall } from '#lib/state/recent.svelte.ts';
 	import { CONTINENTS } from '#lib/data/countries.ts';
 	import { called, FEATURE, KINDS, kindName, type PhysicalKind } from '#lib/data/physical.ts';
 	import { buildPhysicalRound, physicalPool, type PhysicalMode } from '#lib/games/physical.ts';
@@ -129,6 +132,44 @@
 			onfeature: question.kind === 'find' && !round.state.answered ? pick : null
 		});
 	});
+
+	const features = (n: number) => (n ? `${n} features` : 'None here');
+	const wheres = $derived([
+		{
+			id: 'world',
+			name: 'Everywhere',
+			detail: features(physicalPool({ kind, region: 'world' }).length)
+		},
+		...CONTINENTS.map((c) => ({
+			id: c.id,
+			name: c.name,
+			detail: features(physicalPool({ kind, region: c.id }).length)
+		}))
+	]);
+	const whats = $derived([
+		{
+			id: 'all' as const,
+			name: 'Everything',
+			detail: features(physicalPool({ kind: 'all', region }).length)
+		},
+		...KINDS.map((k) => {
+			const n = physicalPool({ kind: k.id, region }).length;
+			return { id: k.id, name: k.many, detail: features(n), disabled: n === 0 };
+		})
+	]);
+
+	// The choices as they stand: kept for next time, and said in a line under Start.
+	const settings = $derived({ region, kind, length, mode });
+	const summary = $derived(
+		`${where} · ${what.toLowerCase()} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
+	);
+	recall(
+		'land-and-water',
+		() => settings,
+		(kept) => {
+			({ region, kind, length, mode } = kept);
+		}
+	);
 </script>
 
 <svelte:head><title>Land and water — Learn Maps</title></svelte:head>
@@ -173,52 +214,18 @@
 		{physical.failed ? physical.waiting : 'Setting up today’s game…'}
 	</p>
 {:else}
-	<div class="stack">
-		<div class="stack-s">
-			<p class="kicker">Land and water</p>
-			<h1>Rivers, mountains, deserts and seas</h1>
-			<p class="muted">
-				Find a feature on the map from its name, or name the one lit up. Each is shown among the
-				others of its kind, so a river is told from the rivers around it.
-			</p>
-		</div>
-
-		<fieldset>
-			<legend class="kicker">Where</legend>
-			<div class="grid-2">
-				<label class="option wide">
-					<input type="radio" bind:group={region} value="world" />
-					<strong>Everywhere</strong>
-					<span class="muted">{physicalPool({ kind, region: 'world' }).length} features</span>
-				</label>
-				{#each CONTINENTS as c (c.id)}
-					<label class="option">
-						<input type="radio" bind:group={region} value={c.id} />
-						<strong>{c.name}</strong>
-						<span class="muted">{physicalPool({ kind, region: c.id }).length} features</span>
-					</label>
-				{/each}
-			</div>
-		</fieldset>
-
-		<fieldset>
-			<legend class="kicker">What</legend>
-			<div class="grid-2">
-				<label class="option wide">
-					<input type="radio" bind:group={kind} value="all" />
-					<strong>Everything</strong>
-					<span class="muted">{physicalPool({ kind: 'all', region }).length} features</span>
-				</label>
-				{#each KINDS as k (k.id)}
-					{@const n = physicalPool({ kind: k.id, region }).length}
-					<label class="option" class:empty={n === 0}>
-						<input type="radio" bind:group={kind} value={k.id} disabled={n === 0} />
-						<strong>{k.many}</strong>
-						<span class="muted">{n ? `${n} features` : 'None here'}</span>
-					</label>
-				{/each}
-			</div>
-		</fieldset>
+	<GameSetup
+		game="land-and-water"
+		about="Find a feature on the map from its name, or name the one lit up. Each is shown among the others of its kind, so a river is told from the rivers around it."
+		label="Start — {count} questions"
+		onstart={() => begin()}
+		disabled={count === 0}
+		waiting={physical.all ? null : physical.waiting}
+		{summary}
+		{settings}
+	>
+		<Choice legend="Where" bind:value={region} options={wheres} />
+		<Choice legend="What" bind:value={kind} options={whats} />
 
 		<RoundSetup
 			bind:scope
@@ -228,32 +235,7 @@
 			kinds={false}
 			many="How many questions"
 		>
-			<fieldset>
-				<legend class="kicker">How to answer</legend>
-				<div class="stack-s">
-					{#each MODES as m (m.id)}
-						<label class="option">
-							<input type="radio" bind:group={mode} value={m.id} />
-							<strong>{m.name}</strong>
-							<span class="muted">{m.detail}</span>
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>
-
-		{#if physical.all}
-			<button class="btn primary" onclick={() => begin()} disabled={count === 0}>
-				Start — {count} questions
-			</button>
-		{:else}
-			<p class="muted fine" role="status">{physical.waiting}</p>
-		{/if}
-	</div>
+	</GameSetup>
 {/if}
-
-<style>
-	.empty {
-		opacity: 0.5;
-	}
-</style>

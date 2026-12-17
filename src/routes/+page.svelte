@@ -2,17 +2,11 @@
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
+	import CarryOn from '#lib/components/CarryOn.svelte';
 	import CountryCard from '#lib/components/CountryCard.svelte';
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import TodayCard from '#lib/components/TodayCard.svelte';
-	import {
-		COUNTRIES,
-		COUNTRY,
-		continentName,
-		countriesIn,
-		type ContinentId
-	} from '#lib/data/countries.ts';
+	import { COUNTRIES, COUNTRY, continentName, countriesIn } from '#lib/data/countries.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import { FEATURE, kindName, PHYSICAL } from '#lib/data/physical.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
@@ -22,10 +16,12 @@
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	let selected = $state<string | null>(null);
-	let hovered = $state<ContinentId | null>(null);
 	// The rivers, lakes, ranges, deserts and seas drawn over the map, and the one picked.
+	// The map's Showing menu turns them on, with `?show=water`.
 	let water = $state(false);
 	let picked = $state<string | null>(null);
+
+	const oceans = PHYSICAL.filter((p) => p.kind === 'ocean').length;
 
 	// The country card shows the figures, and the map its capital.
 	onMount(() => {
@@ -39,10 +35,23 @@
 		if (at && COUNTRY[at]) untrack(() => (selected = at));
 	});
 
+	$effect(() => {
+		const on = page.url.searchParams.get('show') === 'water';
+		untrack(() => {
+			if (on === water) return;
+			water = on;
+			picked = null;
+			if (on) {
+				selected = null;
+				physical.load();
+			}
+		});
+	});
+
 	const names = COUNTRIES.map((c) => c.name).sort();
 
-	// Outline the continent the selected country (or hovered card) belongs to.
-	const outlined = $derived(hovered ?? (selected ? COUNTRY[selected]?.continent : null) ?? null);
+	// Outline the continent the selected country belongs to.
+	const outlined = $derived(selected ? (COUNTRY[selected]?.continent ?? null) : null);
 
 	$effect(() => {
 		setMap({
@@ -81,12 +90,6 @@
 		selected = null;
 	}
 
-	function showWater() {
-		water = !water;
-		picked = null;
-		if (water) physical.load();
-	}
-
 	function capitalOf(id: string | null): Feature[] {
 		const at = id ? capitals.all?.[id] : undefined;
 		// A dot without a name: the country's own name is written beside it, and the card
@@ -106,6 +109,33 @@
 {#if selected}
 	<CountryCard id={selected} onpick={pickCountry} onclose={() => (selected = null)} />
 	<p class="visually-hidden" role="status">{nameOf(selected)} selected</p>
+{:else if water}
+	<div class="stack">
+		<div class="stack-s">
+			<div class="top">
+				<a class="btn small" href={resolve('/')} data-sveltekit-noscroll>‹ Countries</a>
+				<span class="kicker">{PHYSICAL.length - oceans} to find · {oceans} oceans</span>
+			</div>
+			<h1>Rivers and mountains</h1>
+			<p class="muted" role="status">
+				{physical.all
+					? 'Tap a river, lake, mountain range, desert or sea on the map to name it.'
+					: physical.waiting}
+			</p>
+		</div>
+
+		{#if picked}
+			{@const p = FEATURE[picked]}
+			<div class="tile" role="status">
+				<span class="kicker">
+					{kindName(p.kind)} · {p.region === 'oceans' ? 'The oceans' : continentName(p.region)}
+				</span>
+				<strong>{p.name}</strong>
+			</div>
+		{/if}
+
+		<a class="btn" href={resolve('/play/land-and-water')}>Test yourself: Land and water</a>
+	</div>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
@@ -124,40 +154,10 @@
 		</datalist>
 
 		<div class="stack-s">
-			<button class="btn" aria-pressed={water} onclick={showWater}>
-				{water ? 'Hide land and water' : 'Show land and water'}
-			</button>
-			{#if water && picked}
-				{@const p = FEATURE[picked]}
-				<div class="tile" role="status">
-					<span class="kicker">
-						{kindName(p.kind)} · {p.region === 'oceans' ? 'The oceans' : continentName(p.region)}
-					</span>
-					<strong>{p.name}</strong>
-				</div>
-			{:else if water}
-				<p class="muted fine" role="status">
-					{physical.all
-						? 'Tap a river, lake, mountain range, desert or sea on the map to name it.'
-						: physical.waiting}
-				</p>
-			{/if}
-		</div>
-
-		<TodayCard />
-		<ReviewLink />
-
-		<div class="grid-3">
-			<a class="btn primary" href={resolve('/atlas')}>Atlas</a>
-			<a class="btn primary" href={resolve('/learn')}>Learn</a>
-			<a class="btn primary" href={resolve('/play')}>Play</a>
-		</div>
-
-		<hr class="rule" />
-
-		<div class="stack-s">
-			<h2 class="kicker">Learn a continent</h2>
-			<ContinentPicker onhover={(c: ContinentId | null) => (hovered = c)} />
+			<h2 class="kicker">Or start here</h2>
+			<TodayCard />
+			<CarryOn />
+			<ReviewLink />
 		</div>
 	</div>
 {/if}

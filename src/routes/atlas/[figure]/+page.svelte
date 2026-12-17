@@ -151,7 +151,7 @@
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve('/atlas')}>‹ Atlas</a>
+			<a class="btn small" href={resolve('/')}>‹ Countries</a>
 			<span class="kicker">{group}{shown?.year ? ` · ${shown.year}` : ''}</span>
 		</div>
 		<h1>{layer.name}</h1>
@@ -298,6 +298,8 @@
 		<p class="muted fine">
 			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one.
 		</p>
+
+		<a class="btn" href={resolve('/play/higher-or-lower')}>Test yourself: Higher or lower</a>
 
 		<div class="stack-s">
 			<h2 class="kicker">Source</h2>
