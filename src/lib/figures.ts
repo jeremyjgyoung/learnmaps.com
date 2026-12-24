@@ -53,9 +53,39 @@ export function say(n: number, digits = 0): string {
 	return text.replace('-', '−');
 }
 
-/** A figure with its unit: "63.6 years", "46%". */
+/** A figure with its unit: "63.6 years", "46%", "$17,100". */
 export function write(layer: Layer, n: number): string {
-	return say(n, layer.digits) + layer.suffix;
+	return (layer.prefix ?? '') + say(n, layer.digits) + layer.suffix;
+}
+
+/** A share of a whole, as a percentage: "30%", "0.4%", "under 0.1%". */
+export function sayShare(share: number): string {
+	const percent = share * 100;
+	if (percent > 0 && percent < 0.1) return 'under 0.1%';
+	return `${percent.toLocaleString('en-GB', { maximumFractionDigits: percent < 10 ? 1 : 0 })}%`;
+}
+
+/** What every place on the map has between them, for a figure that adds up. */
+export function totalOf(values: Readonly<Record<string, number>>): number {
+	return Object.values(values).reduce((sum, n) => sum + n, 0);
+}
+
+/**
+ * How few places hold half of the total between them, biggest first: two for coffee.
+ * Empty when there is nothing to share out.
+ */
+export function halfOf(values: Readonly<Record<string, number>>): string[] {
+	const total = totalOf(values);
+	if (total <= 0) return [];
+	const ids = Object.keys(values).sort((a, b) => values[b] - values[a]);
+	let sum = 0;
+	const holders: string[] = [];
+	for (const id of ids) {
+		holders.push(id);
+		sum += values[id];
+		if (sum >= total / 2) break;
+	}
+	return holders;
 }
 
 /** Which of the five shades a figure gets: 0 is the lightest, 4 the darkest. */
@@ -79,7 +109,9 @@ export function shadeBy(layer: Layer, { values }: Figures): Shade {
 		title: layer.unit,
 		key: keyOf(layer),
 		shadeOf: (id) => (id in values ? shadeOf(layer, values[id]) : null),
-		textOf: (id) => (id in values ? write(layer, values[id]) : null)
+		textOf: (id) => (id in values ? write(layer, values[id]) : null),
+		// A crop lists only its growers: the rest are plain land, not gaps in the data.
+		bare: layer.sparse
 	};
 }
 

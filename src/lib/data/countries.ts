@@ -27,6 +27,8 @@ export type Country = {
 	status: string;
 	/** The name a state that others dispute uses for itself, e.g. "Republic of Kosovo". */
 	ownName: string | null;
+	/** It has no coast on the open sea. The Caspian Sea counts as a lake. */
+	landlocked: boolean;
 };
 
 type RegionDef = [continent: ContinentId, region: string, capitals: Record<string, string>];
@@ -56,6 +58,56 @@ const OWN_NAMES: Record<string, string> = {
 	Somaliland: 'Republic of Somaliland',
 	'Western Sahara': 'Sahrawi Arab Democratic Republic'
 };
+
+// The places with no coast on the open sea. Azerbaijan, Kazakhstan and Turkmenistan have
+// shores on the Caspian Sea only, which is a lake. countries.test.ts checks the names.
+export const LANDLOCKED: readonly string[] = [
+	'Afghanistan',
+	'Andorra',
+	'Armenia',
+	'Austria',
+	'Azerbaijan',
+	'Belarus',
+	'Bhutan',
+	'Bolivia',
+	'Botswana',
+	'Burkina Faso',
+	'Burundi',
+	'Central African Republic',
+	'Chad',
+	'Czechia',
+	'Eswatini',
+	'Ethiopia',
+	'Hungary',
+	'Kazakhstan',
+	'Kosovo',
+	'Kyrgyzstan',
+	'Laos',
+	'Lesotho',
+	'Liechtenstein',
+	'Luxembourg',
+	'Malawi',
+	'Mali',
+	'Moldova',
+	'Mongolia',
+	'Nepal',
+	'Niger',
+	'North Macedonia',
+	'Paraguay',
+	'Rwanda',
+	'San Marino',
+	'Serbia',
+	'Slovakia',
+	'South Sudan',
+	'Switzerland',
+	'Tajikistan',
+	'Turkmenistan',
+	'Uganda',
+	'Uzbekistan',
+	'Vatican City',
+	'Zambia',
+	'Zimbabwe'
+];
 
 // Transcontinental countries follow one convention: Russia is listed under Europe;
 // Turkey, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan under Asia.
@@ -484,7 +536,8 @@ export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) => [
 			region,
 			kind: 'country',
 			status: OTHER_STATES[name] ?? MEMBER,
-			ownName: OWN_NAMES[name] ?? null
+			ownName: OWN_NAMES[name] ?? null,
+			landlocked: LANDLOCKED.includes(name)
 		}))
 	),
 	...TERRITORIES.filter(([c]) => c === continent.id).flatMap(([, region, places]) =>
@@ -496,7 +549,8 @@ export const COUNTRIES: Country[] = CONTINENTS.flatMap((continent) => [
 			region,
 			kind: 'territory',
 			status,
-			ownName: OWN_NAMES[name] ?? null
+			ownName: OWN_NAMES[name] ?? null,
+			landlocked: LANDLOCKED.includes(name)
 		}))
 	)
 ]);

@@ -15,15 +15,18 @@
 	import { GROUPS, LAYER, LAYERS } from '#lib/data/layers.ts';
 	import { OWID, PROCESSING } from '#lib/data/sources.ts';
 	import {
+		halfOf,
 		keyOf,
 		middleOf,
 		ordinal,
 		ranked,
 		rankOf,
 		say,
+		sayShare,
 		shadeBy,
 		shadeOf,
 		spreadOf,
+		totalOf,
 		write
 	} from '#lib/figures.ts';
 	import { nameOf, POINTS } from '#lib/geo.ts';
@@ -99,6 +102,20 @@
 			(isContinent(where) ? ` in ${continentName(where)}` : '')
 	);
 
+	// For a figure that adds up: what every place has between them, and how few places
+	// hold half of it.
+	const whole = $derived(shown && layer.sum ? totalOf(shown.values) : 0);
+	const half = $derived(shown && layer.sum ? halfOf(shown.values) : []);
+	const holders = $derived.by(() => {
+		if (!half.length || half.length > 5) return null;
+		const names = half.map(nameOf);
+		const listed =
+			names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+		return `${listed} ${names.length > 1 ? 'have' : 'has'} half of the total ${names.length > 1 ? 'between them' : 'alone'}.`;
+	});
+	// The figure to set this one against: income, or life expectancy for income itself.
+	const against = $derived(layer.id === 'income' ? 'life-expectancy' : 'income');
+
 	const chosen = $derived.by(() => {
 		if (!selected || !shown) return null;
 		const at = rankOf(shown.values, selected);
@@ -108,7 +125,11 @@
 			figure: selected in shown.values ? write(layer, shown.values[selected]) : null,
 			rank: at ? `${ordinal(at.place)} of ${at.of} ${country ? 'countries' : 'places'}` : null,
 			// Said only when it is not the year most of the figures are for.
-			year: shown.years[selected] ?? null
+			year: shown.years[selected] ?? null,
+			share:
+				layer.sum && selected in shown.values && whole
+					? sayShare(shown.values[selected] / whole)
+					: null
 		};
 	});
 
@@ -207,6 +228,7 @@
 				<p class="figure">
 					{chosen.figure ?? 'No figure'}
 					{#if chosen.year}<span class="muted">in {chosen.year}</span>{/if}
+					{#if chosen.share}<span class="muted">· {chosen.share} of the total</span>{/if}
 				</p>
 				<a class="btn small" href={resolve(`/?at=${selected}`)}>All its figures</a>
 			</div>
@@ -265,7 +287,11 @@
 					</li>
 				{/each}
 			</ol>
-			{#if missing.length}
+			{#if missing.length && layer.sparse}
+				<p class="muted fine">
+					The other {missing.length} are not listed as producing any, and are left plain on the map.
+				</p>
+			{:else if missing.length}
 				<p class="muted fine">No figure for {missing.map((c) => c.name).join(', ')}.</p>
 			{/if}
 		</div>
@@ -295,11 +321,30 @@
 			{/if}
 		</div>
 
+		{#if layer.sum}
+			<div class="stack-s">
+				<h2 class="kicker">Who has the most</h2>
+				<p>
+					{#if holders}
+						{holders}
+					{:else}
+						It takes the {half.length} biggest to make up half of the total.
+					{/if}
+					Every place on the map has {write(layer, whole)} between them.
+				</p>
+			</div>
+		{/if}
+
 		<p class="muted fine">
 			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one.
 		</p>
 
-		<a class="btn" href={resolve('/play/higher-or-lower')}>Test yourself: Higher or lower</a>
+		<div class="stack-s">
+			<a class="btn" href={resolve(`/atlas/compare?y=${layer.id}&x=${against}`)}>
+				Set it against another figure
+			</a>
+			<a class="btn" href={resolve('/play/higher-or-lower')}>Test yourself: Higher or lower</a>
+		</div>
 
 		<div class="stack-s">
 			<h2 class="kicker">Source</h2>

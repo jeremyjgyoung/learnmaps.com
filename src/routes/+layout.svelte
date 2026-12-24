@@ -24,7 +24,9 @@
 	// The home page is the Atlas: the map, and whatever it is asked to show.
 	const atlas = $derived(section === '' || section === 'atlas');
 	// The map's own menu, on the pages where the map is the subject.
-	const choosing = $derived(page.route.id === '/' || page.route.id === '/atlas/[figure]');
+	const choosing = $derived(
+		['/', '/atlas/[figure]', '/atlas/compare'].includes(page.route.id ?? '')
+	);
 
 	onMount(() => {
 		progress.load();

@@ -32,7 +32,8 @@ describe('higher or lower', () => {
 	});
 
 	it('goes through the figures in turn, so a mixed round uses them all', () => {
-		const used = new Set(buildPairs(base()).map((q) => q.data!.layer));
+		const round = buildPairs(base({ length: LAYERS.length }));
+		const used = new Set(round.map((q) => q.data!.layer));
 		expect(used.size).toBe(LAYERS.length);
 	});
 

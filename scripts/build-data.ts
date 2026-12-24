@@ -145,7 +145,10 @@ for (const layer of LAYERS) {
 	const without = COUNTRIES.filter((c, i) => !figures[i] && c.kind === 'country');
 	console.log(
 		`${layer.id.padEnd(16)} ${year ?? 'map '}  ${count('country')} countries, ${count('territory')} territories` +
-			(without.length ? `  (none for ${without.map((c) => c.name).join(', ')})` : '')
+			// A crop lists its growers only, so the places without one are not worth naming.
+			(without.length && !layer.sparse
+				? `  (none for ${without.map((c) => c.name).join(', ')})`
+				: '')
 	);
 }
 

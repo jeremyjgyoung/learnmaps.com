@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Which figure is this? The map is shaded by one of the twelve figures, with the key
+	// Which figure is this? The map is shaded by one of the figures, with the key
 	// taken away, and the learner picks the figure from four.
 	import { onMount } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
@@ -20,12 +20,14 @@
 	import { Round } from '#lib/state/round.svelte.ts';
 
 	const WHICH: { id: 'all' | GroupId; name: string }[] = [
-		{ id: 'all', name: 'All twelve' },
+		{ id: 'all', name: `All ${LAYERS.length}` },
 		...GROUPS.map((g) => ({ id: g.id, name: g.name }))
 	];
 	const SCOPES = ['world', ...CONTINENTS.map((c) => c.id)];
 	// A figure has to cover most of a view, or the map is more hatching than shading.
 	const COVERAGE = 0.7;
+	// A crop shades only its growers, and a view needs this many of them to be read.
+	const GROWERS = 8;
 
 	// "Where" and "which places" are not asked: the game moves around the world itself.
 	let scope = $state('world');
@@ -56,7 +58,8 @@
 	function usable(id: string, where: string): boolean {
 		const values = figures.of(id)?.values;
 		const places = quizPool(where, false);
-		return !!values && places.filter((c) => c.id in values).length >= COVERAGE * places.length;
+		const have = values ? places.filter((c) => c.id in values).length : 0;
+		return have >= (LAYER[id].sparse ? GROWERS : COVERAGE * places.length);
 	}
 
 	function begin() {

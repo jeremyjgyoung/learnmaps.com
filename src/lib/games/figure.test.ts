@@ -25,7 +25,10 @@ describe('which figure is this', () => {
 	it('prefers wrong answers from the same group as the right one', () => {
 		const group = (id: string) => LAYERS.find((l) => l.id === id)!.group;
 		for (const q of buildFigureRound(base())) {
-			expect(q.options.every((id) => group(id) === group(q.target))).toBe(true);
+			// As many as the group can give: a group of three has two wrong answers to offer.
+			const size = LAYERS.filter((l) => l.group === group(q.target)).length;
+			const same = q.options.filter((id) => group(id) === group(q.target));
+			expect(same).toHaveLength(Math.min(4, size));
 		}
 	});
 
@@ -40,7 +43,9 @@ describe('which figure is this', () => {
 	});
 
 	it('only uses a view the figure can be shown in, and stops when they run out', () => {
-		const round = buildFigureRound(base({ usable: (_, scope) => scope === 'africa' }));
+		const round = buildFigureRound(
+			base({ length: LAYERS.length + 5, usable: (_, scope) => scope === 'africa' })
+		);
 		expect(round).toHaveLength(LAYERS.length);
 		expect(round.every((q) => q.data!.scope === 'africa')).toBe(true);
 	});

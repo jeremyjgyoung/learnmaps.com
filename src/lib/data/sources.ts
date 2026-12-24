@@ -1,11 +1,13 @@
 // Who made the data the app shows, and the licence each shares it under. Checked against
-// each publisher's own terms on 3 December 2026; check again when `pnpm data` brings in a
-// new edition. Keep this file free of imports: the build script loads layers.ts with Node.
+// each publisher's own terms on 3 December 2026 (the works added on 23 December 2026:
+// against the licence Our World in Data records for each); check again when `pnpm data`
+// brings in a new edition. Keep this file free of imports: the build script loads layers.ts with Node.
 
 /** The licences the data comes under, each with the page that sets it out. */
 export const LICENCES = {
 	'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
 	'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
+	CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
 	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
 	MIT: 'https://opensource.org/license/mit'
 } as const;
@@ -100,6 +102,48 @@ export const SOURCES = {
 		work: 'Protected Planet: the World Database on Protected Areas and the World Database on Other Effective Area-based Conservation Measures',
 		url: 'https://www.protectedplanet.net',
 		note: 'The share of each country’s land is worked out and published by the World Bank, under its licence.'
+	},
+	'faostat-crops': {
+		by: 'Food and Agriculture Organization of the United Nations',
+		work: 'FAOSTAT: Crops and livestock products',
+		url: 'https://www.fao.org/faostat/en/#data/QCL',
+		licence: 'CC BY 4.0'
+	},
+	'faostat-food': {
+		by: 'Food and Agriculture Organization of the United Nations',
+		work: 'FAOSTAT: Food Balances',
+		url: 'https://www.fao.org/faostat/en/#data/FBS',
+		licence: 'CC BY 4.0'
+	},
+	'fao-sdg': {
+		by: 'Food and Agriculture Organization of the United Nations',
+		work: 'FAOSTAT: SDG Indicators',
+		url: 'https://www.fao.org/faostat/en/#data/SDGB',
+		licence: 'CC BY 4.0'
+	},
+	pip: {
+		by: 'World Bank',
+		work: 'Poverty and Inequality Platform',
+		url: 'https://pip.worldbank.org',
+		licence: 'CC0'
+	},
+	hdr: {
+		by: 'United Nations Development Programme',
+		work: 'Human Development Report',
+		url: 'https://hdr.undp.org',
+		licence: 'CC BY 3.0 IGO'
+	},
+	gcb: {
+		by: 'Global Carbon Project',
+		work: 'Global Carbon Budget',
+		url: 'https://globalcarbonbudget.org',
+		licence: 'CC BY 4.0'
+	},
+	satpm: {
+		by: 'Atmospheric Composition Analysis Group, Washington University in St. Louis',
+		work: 'SatPM: Global Annual PM2.5 Concentration, by country',
+		url: 'https://www.satpm.org/v5-gl-06',
+		licence: 'CC BY 4.0'
 	},
 	era5: {
 		by: 'Copernicus Climate Change Service',

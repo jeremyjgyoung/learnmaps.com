@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import SourceList from '#lib/components/SourceList.svelte';
-	import { GROUPS, layersIn } from '#lib/data/layers.ts';
+	import { GROUPS, LAYERS, layersIn } from '#lib/data/layers.ts';
 	import { LICENCES, OWID, PROCESSING, SOURCES, type SourceId } from '#lib/data/sources.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
@@ -70,7 +70,7 @@
 	<div class="stack-s">
 		<h2>The figures</h2>
 		<p class="fine">
-			All twelve were downloaded from
+			All {LAYERS.length} were downloaded from
 			<a href={OWID.url} rel="external">{OWID.name}</a>{fetched ? ` on ${fetched}` : ''}. It gathers
 			them from the publishers below and shares its own work under
 			<a href={LICENCES[OWID.licence]} rel="external license">{OWID.licence}</a>.

@@ -21,6 +21,8 @@
 	const SCOPES = ['world', ...CONTINENTS.map((c) => c.id)];
 	// A total has to cover most of a view, or too many countries simply vanish.
 	const COVERAGE = 0.7;
+	// A crop is grown in few places, and a view needs this many of them to be read.
+	const GROWERS = 8;
 
 	// "Where" and "which places" are not asked: the game moves around the world itself.
 	let scope = $state('world');
@@ -56,9 +58,8 @@
 	function usable(id: string, where: string): boolean {
 		const amounts = amountsOf(TOTAL[id], valuesOf);
 		const countries = quizPool(where, false);
-		return (
-			!!amounts && countries.filter((c) => c.id in amounts).length >= COVERAGE * countries.length
-		);
+		const have = amounts ? countries.filter((c) => c.id in amounts).length : 0;
+		return have >= (TOTAL[id].sparse ? GROWERS : COVERAGE * countries.length);
 	}
 
 	function begin() {

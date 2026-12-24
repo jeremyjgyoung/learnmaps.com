@@ -26,7 +26,7 @@
 		{ id: 'hard', name: 'Hard', detail: 'Neck and neck' }
 	];
 	const WHICH: { id: 'all' | GroupId; name: string; detail: string }[] = [
-		{ id: 'all', name: 'All twelve', detail: 'People and land' },
+		{ id: 'all', name: `All ${LAYERS.length}`, detail: 'Every kind of figure' },
 		...GROUPS.map((g) => ({
 			id: g.id,
 			name: g.name,

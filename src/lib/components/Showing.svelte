@@ -22,8 +22,15 @@
 
 	const figure = $derived(page.route.id === '/atlas/[figure]' ? page.params.figure : undefined);
 	const countries = $derived(page.route.id === '/' && !water);
+	const two = $derived(page.route.id === '/atlas/compare');
 	const current = $derived(
-		figure ? (LAYER[figure]?.name ?? 'Countries') : water ? 'Rivers and mountains' : 'Countries'
+		two
+			? 'Two figures'
+			: figure
+				? (LAYER[figure]?.name ?? 'Countries')
+				: water
+					? 'Rivers and mountains'
+					: 'Countries'
 	);
 
 	function onclick(e: MouseEvent) {
@@ -95,6 +102,13 @@
 			<div class="line">
 				<span class="kicker">Tools</span>
 				<div class="row">
+					<a
+						class="btn small"
+						href={resolve('/atlas/compare')}
+						aria-current={two ? 'true' : undefined}
+					>
+						Two figures ›
+					</a>
 					<a class="btn small" href={resolve('/atlas/true-size')}>True size ›</a>
 					<a class="btn small" href={resolve('/atlas/projections')}>Projections ›</a>
 				</div>

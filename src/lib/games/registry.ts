@@ -129,6 +129,14 @@ export const GAMES = [
 		blurb: 'Find or name rivers, mountains and seas.',
 		path: '/play/land-and-water',
 		daily: true
+	},
+	{
+		id: 'mystery-place',
+		name: 'Mystery place',
+		group: 'figures',
+		blurb: 'Name a place from clues about its figures.',
+		path: '/play/mystery-place',
+		daily: true
 	}
 ] as const satisfies readonly Game[];
 

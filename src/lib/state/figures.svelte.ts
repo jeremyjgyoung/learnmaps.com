@@ -1,6 +1,7 @@
 // The figures behind the data layers. They are their own chunk, fetched the first time
 // Explore or the Atlas asks, so the other pages never pay for them.
 import { unpack, type Figures, type Packed } from '#lib/figures.ts';
+import { buildWorld, type Profile, type World } from '#lib/profile.ts';
 
 class FiguresStore {
 	all = $state.raw<Record<string, Figures> | null>(null);
@@ -32,6 +33,14 @@ class FiguresStore {
 
 	of(layer: string): Figures | null {
 		return this.all?.[layer] ?? null;
+	}
+
+	/** The model of every place, built from the figures once they are here. */
+	readonly world = $derived<World | null>(this.all ? buildWorld(this.all) : null);
+
+	/** Everything known about one place; null until the figures are here. */
+	profile(id: string): Profile | null {
+		return this.world?.profile(id) ?? null;
 	}
 }
 
