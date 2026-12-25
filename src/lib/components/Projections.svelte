@@ -4,6 +4,7 @@
 	// It takes the map's place while the tool is open (the page hands it to the map).
 	import { onDestroy, untrack } from 'svelte';
 	import { blend, clamp, ease, type ProjectionId, type Raw } from '#lib/projections.ts';
+	import { motion } from '#lib/state/motion.svelte.ts';
 	import type { World } from '#lib/world.ts';
 
 	let {
@@ -50,14 +51,12 @@
 
 	const raw = $derived(from ? blend(from, rawOf(to), ease(t)) : rawOf(to));
 
-	const reduced =
-		typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 	$effect(() => {
 		const next = shown;
 		if (next === 'globe' || next === to) return;
 		cancelAnimationFrame(frame);
-		if (reduced) {
+		const ms = MELT_MS * untrack(() => motion.scale);
+		if (ms === 0) {
 			to = next;
 			from = null;
 			return;
@@ -68,7 +67,7 @@
 		t = 0;
 		const start = performance.now();
 		const step = (now: number) => {
-			t = Math.min(1, (now - start) / MELT_MS);
+			t = Math.min(1, (now - start) / ms);
 			if (t < 1) frame = requestAnimationFrame(step);
 			else from = null;
 		};
@@ -210,7 +209,7 @@
 	}
 
 	.layer {
-		transition: opacity 0.5s;
+		transition: opacity calc(0.5s * var(--slow, 1));
 	}
 
 	.layer.hidden {

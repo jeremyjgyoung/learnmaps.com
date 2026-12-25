@@ -393,12 +393,26 @@ legend {
 	white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* No motion. The layout writes the learner's choice on the root (state/motion.svelte.ts);
+   until it has, the device's own setting stands. */
+:root[data-motion='off'] {
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 }

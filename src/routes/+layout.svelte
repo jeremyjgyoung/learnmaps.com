@@ -10,6 +10,7 @@
 	import Showing from '#lib/components/Showing.svelte';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
+	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
 	import type { LayoutProps } from './$types';
@@ -37,7 +38,15 @@
 		if (route) countView(route, path);
 	});
 
+	// Written on the root for the stylesheet: no motion at all, or all of it slowed.
+	$effect(() => {
+		const root = document.documentElement;
+		root.dataset.motion = motion.level;
+		root.style.setProperty('--slow', String(motion.scale || 1));
+	});
+
 	onMount(() => {
+		motion.load();
 		progress.load();
 		daily.load();
 		recent.load();

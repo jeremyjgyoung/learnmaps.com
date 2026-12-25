@@ -3,13 +3,34 @@
 	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
+	import { onDestroy } from 'svelte';
 	import { setMap } from '#lib/state/map.svelte.ts';
+	import { motion } from '#lib/state/motion.svelte.ts';
 
+	// The pointer has to rest on a continent before the map goes there, so that crossing
+	// the list on the way to one does not send the map after each. And the map stays a
+	// while after the pointer leaves: from one continent to the next it goes straight
+	// there, not out to the world and in again.
+	const DWELL_MS = 140;
+	const LINGER_MS = 450;
+
+	// The continent pointed at is outlined at once; the map follows it when it has settled.
 	let hovered = $state<ContinentId | null>(null);
+	let shown = $state<ContinentId | null>(null);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	function onhover(continent: ContinentId | null) {
+		hovered = continent;
+		clearTimeout(timer);
+		timer = setTimeout(() => (shown = continent), continent ? DWELL_MS : LINGER_MS);
+	}
+
+	onDestroy(() => clearTimeout(timer));
 
 	$effect(() => {
 		setMap({
-			view: hovered ?? 'world',
+			// With motion off the map stays put: pointing at a continent only outlines it.
+			view: motion.level === 'off' ? 'world' : (shown ?? 'world'),
 			colour: 'progress',
 			outline: hovered ? countriesIn(hovered).map((c) => c.id) : []
 		});
@@ -34,6 +55,6 @@
 
 	<div class="stack-s">
 		<h2 class="kicker">Every continent</h2>
-		<ContinentPicker onhover={(c: ContinentId | null) => (hovered = c)} />
+		<ContinentPicker {onhover} />
 	</div>
 </div>

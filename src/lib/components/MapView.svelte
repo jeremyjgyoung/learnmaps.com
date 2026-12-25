@@ -1,14 +1,17 @@
 <script lang="ts">
 	// The one map in the app. It lives in the root layout and is never rebuilt on
 	// navigation: pages only change what it shows through `map` (state/map.svelte.ts).
-	import { onMount } from 'svelte';
-	import { cubicOut } from 'svelte/easing';
-	import { prefersReducedMotion, Tween } from 'svelte/motion';
+	import { onMount, untrack } from 'svelte';
+	import { sineInOut, sineOut } from 'svelte/easing';
+	import { Tween } from 'svelte/motion';
 	import MapLegend from '#lib/components/MapLegend.svelte';
+	import MotionChoice from '#lib/components/MotionChoice.svelte';
 	import Outline from '#lib/components/Outline.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
 	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
+	import { glide, type View } from '#lib/glide.ts';
 	import { map, type Feature } from '#lib/state/map.svelte.ts';
+	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	const WORLD: Box = [0, 0, WIDTH, HEIGHT];
@@ -25,6 +28,11 @@
 	const RING_GAP = 10; // rings closer together than this are drawn as one
 	const OCEAN_RADIUS = 16;
 	const DRAG_THRESHOLD = 4;
+	// How long the map takes over a move, in milliseconds: by how far it has to go, but
+	// never so short as to jolt nor so long as to drag. A very slow map multiplies these.
+	const MOVE_MS = 1200; // from the world in to a continent is about one of these
+	const MOVE_MIN = 500;
+	const MOVE_MAX = 1800;
 
 	let shapes = $state.raw<Record<string, string> | null>(null);
 	let failed = $state(false);
@@ -84,7 +92,28 @@
 		return [at.x - reach, at.y - reach, reach * 2, reach * 2];
 	}
 
-	const box = new Tween<Box>(WORLD, { easing: cubicOut });
+	// What of the map a box shows once it is fitted into the frame, and back again.
+	function viewOf(b: Box): View {
+		return [b[0] + b[2] / 2, b[1] + b[3] / 2, scaleOf(b) * (boxWidth || 1)];
+	}
+
+	function boxOf([x, y, w]: View): Box {
+		const h = (w * (boxHeight || 1)) / (boxWidth || 1);
+		return [x - w / 2, y - h / 2, w, h];
+	}
+
+	// The map glides from one place to the next rather than sliding in a straight line:
+	// see glide.ts. A longer way takes longer.
+	const box = new Tween<Box>(WORLD, {
+		interpolate: (a, b) => {
+			const path = glide(viewOf(a), viewOf(b));
+			return (t) => boxOf(path.at(t));
+		},
+		duration: (a, b) => {
+			const ms = glide(viewOf(a), viewOf(b)).length * MOVE_MS;
+			return Math.min(Math.max(ms, MOVE_MIN), MOVE_MAX) * motion.scale;
+		}
+	});
 
 	$effect(() => {
 		// A new page view always wins over the learner's own pan/zoom.
@@ -93,9 +122,16 @@
 			user = null;
 		}
 		const home = map.view === 'world' ? WORLD : padded(VIEWS[map.view] ?? WORLD);
-		const still = instant || prefersReducedMotion.current;
-		instant = false;
-		void box.set(user ?? closeUp(map.focus, home) ?? home, { duration: still ? 0 : 450 });
+		const next = user ?? closeUp(map.focus, home) ?? home;
+		if (instant || motion.scale === 0) {
+			instant = false;
+			return void box.set(next, { duration: 0 });
+		}
+		// From rest the map sets off gently, and never goes much faster than its average
+		// speed. Sent somewhere new while still on its way, it keeps moving and only slows
+		// to a stop, so a change of mind is not a jolt.
+		const moving = untrack(() => box.current.some((n, i) => n !== box.target[i]));
+		void box.set(next, { easing: moving ? sineOut : sineInOut });
 	});
 
 	// Map units per screen pixel at the current zoom.
@@ -447,7 +483,10 @@
 			</div>
 		{/if}
 	</div>
-	<MapLegend />
+	<div class="under">
+		<MapLegend />
+		<MotionChoice />
+	</div>
 </div>
 
 <!-- Lines and areas among the features. Each can be picked when the page asks: a river
@@ -520,7 +559,7 @@
 		/* The slow one is a country growing or shrinking as the map is resized. */
 		transition:
 			fill 0.2s,
-			transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+			transform calc(0.7s * var(--slow, 1)) cubic-bezier(0.33, 1, 0.68, 1);
 	}
 
 	path.live {
@@ -583,6 +622,13 @@
 
 	.outline {
 		stroke-width: 1px;
+		animation: appear 0.3s;
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
 	}
 
 	.strong,
@@ -659,6 +705,14 @@
 		min-width: 44px;
 		background: var(--card);
 		font-size: 18px;
+	}
+
+	.under {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 20px;
 	}
 
 	@media (max-width: 720px) {
