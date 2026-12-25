@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { countView } from '#lib/analytics.ts';
 	import favicon from '#lib/assets/favicon.svg';
 	import MapView from '#lib/components/MapView.svelte';
 	import Showing from '#lib/components/Showing.svelte';
@@ -27,6 +28,14 @@
 	const choosing = $derived(
 		['/', '/atlas/[figure]', '/atlas/compare'].includes(page.route.id ?? '')
 	);
+
+	// A page is counted once per address: setting up a quiz only changes the query, and
+	// that is neither counted again nor sent.
+	const route = $derived(page.route.id);
+	const path = $derived(page.url.pathname);
+	$effect(() => {
+		if (route) countView(route, path);
+	});
 
 	onMount(() => {
 		progress.load();
