@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import CarryOn from '#lib/components/CarryOn.svelte';
 	import CountryCard from '#lib/components/CountryCard.svelte';
+	import FindBox from '#lib/components/FindBox.svelte';
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { COUNTRIES, COUNTRY, continentName, countriesIn } from '#lib/data/countries.ts';
@@ -48,7 +49,12 @@
 		});
 	});
 
-	const names = COUNTRIES.map((c) => c.name).sort();
+	// Every place by name, with its continent beside it, for the Find box.
+	const places = COUNTRIES.map((c) => ({
+		id: c.id,
+		name: c.name,
+		note: continentName(c.continent)
+	})).sort((a, b) => a.name.localeCompare(b.name));
 
 	// Outline the continent the selected country belongs to.
 	const outlined = $derived(selected ? (COUNTRY[selected]?.continent ?? null) : null);
@@ -96,12 +102,6 @@
 		// names the capital.
 		return at ? [{ id: 'capital', kind: 'point', x: at.x, y: at.y }] : [];
 	}
-
-	function find(e: Event) {
-		const value = (e.currentTarget as HTMLInputElement).value.trim().toLowerCase();
-		const match = COUNTRIES.find((c) => c.name.toLowerCase() === value);
-		if (match) pickCountry(match.id);
-	}
 </script>
 
 <svelte:head><title>Learn Maps — explore the world</title></svelte:head>
@@ -145,13 +145,10 @@
 			<h1>Click any country to start learning it</h1>
 		</div>
 
-		<label class="find kicker">
-			Find
-			<input type="search" list="countries" placeholder="Type a country" oninput={find} />
-		</label>
-		<datalist id="countries">
-			{#each names as name (name)}<option value={name}></option>{/each}
-		</datalist>
+		<div class="find">
+			<label class="kicker" for="find">Find</label>
+			<FindBox id="find" {places} onpick={pickCountry} />
+		</div>
 
 		<div class="stack-s">
 			<h2 class="kicker">Or start here</h2>
@@ -167,20 +164,5 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
-	}
-
-	input {
-		flex: 1;
-		min-width: 0;
-		height: 44px;
-		padding: 0 14px;
-		border: var(--bw) solid var(--line);
-		border-radius: var(--r1);
-		background: var(--paper);
-		font-family: var(--font);
-		font-size: 15px;
-		font-weight: 600;
-		letter-spacing: 0;
-		text-transform: none;
 	}
 </style>
