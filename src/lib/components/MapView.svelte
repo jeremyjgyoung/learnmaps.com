@@ -30,9 +30,9 @@
 	const DRAG_THRESHOLD = 4;
 	// How long the map takes over a move, in milliseconds: by how far it has to go, but
 	// never so short as to jolt nor so long as to drag. A very slow map multiplies these.
-	const MOVE_MS = 1200; // from the world in to a continent is about one of these
+	const MOVE_MS = 1500; // from the world in to a continent is about one of these
 	const MOVE_MIN = 500;
-	const MOVE_MAX = 1800;
+	const MOVE_MAX = 2200;
 
 	let shapes = $state.raw<Record<string, string> | null>(null);
 	let failed = $state(false);
