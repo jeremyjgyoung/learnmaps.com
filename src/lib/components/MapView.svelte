@@ -2,7 +2,7 @@
 	// The one map in the app. It lives in the root layout and is never rebuilt on
 	// navigation: pages only change what it shows through `map` (state/map.svelte.ts).
 	import { onMount, untrack } from 'svelte';
-	import { sineInOut, sineOut } from 'svelte/easing';
+	import { cubicInOut, cubicOut, sineInOut, sineOut } from 'svelte/easing';
 	import { Tween } from 'svelte/motion';
 	import MapLegend from '#lib/components/MapLegend.svelte';
 	import MotionChoice from '#lib/components/MotionChoice.svelte';
@@ -28,11 +28,15 @@
 	const RING_GAP = 10; // rings closer together than this are drawn as one
 	const OCEAN_RADIUS = 16;
 	const DRAG_THRESHOLD = 4;
-	// How long the map takes over a move, in milliseconds: by how far it has to go, but
-	// never so short as to jolt nor so long as to drag. A very slow map multiplies these.
-	const MOVE_MS = 1500; // from the world in to a continent is about one of these
-	const MOVE_MIN = 500;
-	const MOVE_MAX = 2200;
+	// How long the map takes over a move, in milliseconds: by how far it has to go (`per`:
+	// from the world in to a continent is about one of these), but never so short as to
+	// jolt nor so long as to drag. And how it gathers and loses speed. A smooth map lingers
+	// at each end and is quick between; a very slow one never goes much faster than its
+	// average speed, since it is speed that unsettles.
+	const MOVES = {
+		smooth: { per: 1350, min: 500, max: 2000, rest: cubicInOut, moving: cubicOut },
+		slow: { per: 12000, min: 4000, max: 17600, rest: sineInOut, moving: sineOut }
+	};
 
 	let shapes = $state.raw<Record<string, string> | null>(null);
 	let failed = $state(false);
@@ -110,10 +114,14 @@
 			return (t) => boxOf(path.at(t));
 		},
 		duration: (a, b) => {
-			const ms = glide(viewOf(a), viewOf(b)).length * MOVE_MS;
-			return Math.min(Math.max(ms, MOVE_MIN), MOVE_MAX) * motion.scale;
+			const { per, min, max } = move();
+			return Math.min(Math.max(glide(viewOf(a), viewOf(b)).length * per, min), max);
 		}
 	});
+
+	function move() {
+		return MOVES[motion.level === 'slow' ? 'slow' : 'smooth'];
+	}
 
 	$effect(() => {
 		// A new page view always wins over the learner's own pan/zoom.
@@ -127,11 +135,10 @@
 			instant = false;
 			return void box.set(next, { duration: 0 });
 		}
-		// From rest the map sets off gently, and never goes much faster than its average
-		// speed. Sent somewhere new while still on its way, it keeps moving and only slows
-		// to a stop, so a change of mind is not a jolt.
+		// From rest the map sets off gently. Sent somewhere new while still on its way, it
+		// keeps moving and only slows to a stop, so a change of mind is not a jolt.
 		const moving = untrack(() => box.current.some((n, i) => n !== box.target[i]));
-		void box.set(next, { easing: moving ? sineOut : sineInOut });
+		void box.set(next, { easing: moving ? move().moving : move().rest });
 	});
 
 	// Map units per screen pixel at the current zoom.
