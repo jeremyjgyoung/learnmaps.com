@@ -78,6 +78,7 @@ pnpm physical   # draw the rivers, lakes, ranges, deserts and seas from Natural 
 - `src/lib/state/progress.svelte.ts` — what has been seen and answered, saved to `localStorage`.
 - `src/app.css` — colours, fonts and corner radii as CSS variables.
 - `src/service-worker/` — caches the built files so the app works offline.
+- `src/lib/sitemap.ts` — lists every page for `/sitemap.xml`, read from the route files, so a new page is in it without being added. `src/lib/site.ts` holds the site's address, which every page gives as its canonical link. `static/robots.txt` points search engines at the sitemap.
 
 ## Conventions
 

@@ -9,6 +9,7 @@
 	import MapView from '#lib/components/MapView.svelte';
 	import Showing from '#lib/components/Showing.svelte';
 	import { GAMES } from '#lib/games/registry.ts';
+	import { canonical } from '#lib/site.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -56,6 +57,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
+	<!-- One address per page for search engines: a quiz's settings in the query are left off. -->
+	<link rel="canonical" href={canonical(path)} />
 	<meta
 		name="description"
 		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself, name them from their shapes or compare them in the atlas."
