@@ -1,0 +1,167 @@
+{
+	"width": 1000,
+	"height": 1322,
+	"views": {
+		"italy": [0, 0, 1000, 1322],
+		"it-north-west": [6, 55.5, 383.3, 311.6],
+		"it-north-east": [210.7, 6, 374.9, 377.4],
+		"it-centre": [248.8, 296.7, 354, 371.9],
+		"it-south": [518.3, 477.4, 475.7, 556.7],
+		"it-islands": [101.5, 657.8, 653.4, 657.6]
+	},
+	"points": {
+		"it-aosta-valley": {
+			"x": 71.3,
+			"y": 147.1,
+			"a": 3399.9,
+			"lat": 45.7,
+			"lon": 7.4,
+			"nb": ["it-piedmont"]
+		},
+		"it-piedmont": {
+			"x": 109.5,
+			"y": 225.1,
+			"a": 26226.4,
+			"lat": 45.1,
+			"lon": 7.9,
+			"nb": ["it-aosta-valley", "it-emilia-romagna", "it-liguria", "it-lombardy"]
+		},
+		"it-liguria": {
+			"x": 166.4,
+			"y": 317.6,
+			"a": 5639.3,
+			"lat": 44.3,
+			"lon": 8.7,
+			"nb": ["it-emilia-romagna", "it-piedmont", "it-tuscany"]
+		},
+		"it-lombardy": {
+			"x": 260.1,
+			"y": 168.1,
+			"a": 24675.2,
+			"lat": 45.6,
+			"lon": 9.8,
+			"nb": ["it-emilia-romagna", "it-piedmont", "it-trentino-alto-adige", "it-veneto"]
+		},
+		"it-trentino-alto-adige": {
+			"x": 380.4,
+			"y": 78,
+			"a": 13940.3,
+			"lat": 46.4,
+			"lon": 11.3,
+			"nb": ["it-lombardy", "it-veneto"]
+		},
+		"it-veneto": {
+			"x": 424.2,
+			"y": 167,
+			"a": 18564.4,
+			"lat": 45.7,
+			"lon": 11.9,
+			"nb": [
+				"it-emilia-romagna",
+				"it-friuli-venezia-giulia",
+				"it-lombardy",
+				"it-trentino-alto-adige"
+			]
+		},
+		"it-friuli-venezia-giulia": {
+			"x": 518.5,
+			"y": 110.5,
+			"a": 7564.2,
+			"lat": 46.2,
+			"lon": 13.1,
+			"nb": ["it-veneto"]
+		},
+		"it-emilia-romagna": {
+			"x": 357.9,
+			"y": 293.6,
+			"a": 23121.9,
+			"lat": 44.5,
+			"lon": 11,
+			"nb": ["it-liguria", "it-lombardy", "it-marche", "it-piedmont", "it-tuscany", "it-veneto"]
+		},
+		"it-tuscany": {
+			"x": 364,
+			"y": 414.5,
+			"a": 23559.9,
+			"lat": 43.5,
+			"lon": 11.1,
+			"nb": ["it-emilia-romagna", "it-lazio", "it-liguria", "it-marche", "it-umbria"]
+		},
+		"it-umbria": {
+			"x": 474.6,
+			"y": 471.3,
+			"a": 8719.2,
+			"lat": 43,
+			"lon": 12.5,
+			"nb": ["it-lazio", "it-marche", "it-tuscany"]
+		},
+		"it-marche": {
+			"x": 527.8,
+			"y": 427.4,
+			"a": 9702.1,
+			"lat": 43.4,
+			"lon": 13.1,
+			"nb": ["it-abruzzo", "it-emilia-romagna", "it-lazio", "it-tuscany", "it-umbria"]
+		},
+		"it-lazio": {
+			"x": 497.5,
+			"y": 582.2,
+			"a": 17480.2,
+			"lat": 42,
+			"lon": 12.8,
+			"nb": ["it-abruzzo", "it-campania", "it-marche", "it-molise", "it-tuscany", "it-umbria"]
+		},
+		"it-abruzzo": {
+			"x": 588,
+			"y": 553.2,
+			"a": 11173.2,
+			"lat": 42.2,
+			"lon": 13.8,
+			"nb": ["it-lazio", "it-marche", "it-molise"]
+		},
+		"it-molise": {
+			"x": 651.6,
+			"y": 613.1,
+			"a": 4643.9,
+			"lat": 41.7,
+			"lon": 14.6,
+			"nb": ["it-abruzzo", "it-apulia", "it-campania", "it-lazio"]
+		},
+		"it-campania": {
+			"x": 675.1,
+			"y": 705.5,
+			"a": 13872.2,
+			"lat": 40.9,
+			"lon": 14.8,
+			"nb": ["it-apulia", "it-basilicata", "it-lazio", "it-molise"]
+		},
+		"it-apulia": {
+			"x": 827.3,
+			"y": 685.8,
+			"a": 19967.7,
+			"lat": 41,
+			"lon": 16.6,
+			"nb": ["it-basilicata", "it-campania", "it-molise"]
+		},
+		"it-basilicata": {
+			"x": 782,
+			"y": 742.6,
+			"a": 10333.5,
+			"lat": 40.5,
+			"lon": 16.1,
+			"nb": ["it-apulia", "it-calabria", "it-campania"]
+		},
+		"it-calabria": {
+			"x": 812.3,
+			"y": 903,
+			"a": 15565.1,
+			"lat": 39.1,
+			"lon": 16.3,
+			"nb": ["it-basilicata"]
+		},
+		"it-sicily": { "x": 623.9, "y": 1076, "a": 26719.5, "lat": 37.6, "lon": 14.2, "nb": [] },
+		"it-sardinia": { "x": 176.5, "y": 789.4, "a": 24780.6, "lat": 40.1, "lon": 9, "nb": [] }
+	},
+	"extras": [],
+	"extraNames": {}
+}

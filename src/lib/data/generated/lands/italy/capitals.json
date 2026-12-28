@@ -1,0 +1,43 @@
+{
+	"it-aosta-valley": { "name": "Aosta", "x": 67.4, "y": 145.8, "lat": 45.74, "lon": 7.32, "k": 1 },
+	"it-piedmont": { "name": "Turin", "x": 92.2, "y": 223, "lat": 45.07, "lon": 7.69, "k": 1 },
+	"it-liguria": { "name": "Genoa", "x": 187.9, "y": 302.2, "lat": 44.41, "lon": 8.93, "k": 1 },
+	"it-lombardy": { "name": "Milan", "x": 213.4, "y": 184.7, "lat": 45.46, "lon": 9.19, "k": 1 },
+	"it-trentino-alto-adige": {
+		"name": "Trento",
+		"x": 367.3,
+		"y": 120,
+		"lat": 46.07,
+		"lon": 11.12,
+		"k": 1
+	},
+	"it-veneto": { "name": "Venice", "x": 462, "y": 192, "lat": 45.44, "lon": 12.33, "k": 1 },
+	"it-friuli-venezia-giulia": {
+		"name": "Trieste",
+		"x": 575.7,
+		"y": 167.5,
+		"lat": 45.65,
+		"lon": 13.77,
+		"k": 1
+	},
+	"it-emilia-romagna": {
+		"name": "Bologna",
+		"x": 382.1,
+		"y": 298.6,
+		"lat": 44.49,
+		"lon": 11.34,
+		"k": 1
+	},
+	"it-tuscany": { "name": "Florence", "x": 373.7, "y": 379.7, "lat": 43.77, "lon": 11.25, "k": 1 },
+	"it-umbria": { "name": "Perugia", "x": 466.4, "y": 454.8, "lat": 43.11, "lon": 12.39, "k": 1 },
+	"it-marche": { "name": "Ancona", "x": 558.7, "y": 396.8, "lat": 43.62, "lon": 13.52, "k": 1 },
+	"it-lazio": { "name": "Rome", "x": 475.5, "y": 591.2, "lat": 41.9, "lon": 12.5, "k": 1 },
+	"it-abruzzo": { "name": "L’Aquila", "x": 550.4, "y": 540.1, "lat": 42.35, "lon": 13.4, "k": 1 },
+	"it-molise": { "name": "Campobasso", "x": 657.6, "y": 627.2, "lat": 41.56, "lon": 14.66, "k": 1 },
+	"it-campania": { "name": "Naples", "x": 626.4, "y": 708, "lat": 40.85, "lon": 14.27, "k": 1 },
+	"it-apulia": { "name": "Bari", "x": 846.4, "y": 669.7, "lat": 41.12, "lon": 16.87, "k": 1 },
+	"it-basilicata": { "name": "Potenza", "x": 757.7, "y": 727.8, "lat": 40.64, "lon": 15.8, "k": 1 },
+	"it-calabria": { "name": "Catanzaro", "x": 835.4, "y": 919.8, "lat": 38.91, "lon": 16.6, "k": 1 },
+	"it-sicily": { "name": "Palermo", "x": 551.9, "y": 1017.2, "lat": 38.12, "lon": 13.36, "k": 1 },
+	"it-sardinia": { "name": "Cagliari", "x": 179.2, "y": 887.5, "lat": 39.22, "lon": 9.11, "k": 1 }
+}

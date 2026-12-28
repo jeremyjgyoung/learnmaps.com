@@ -131,7 +131,7 @@
 
 		{#if land.regions.length}
 			<section class="stack-s">
-				<h2 class="kicker">Region by region</h2>
+				<h2 class="kicker">{land.regionLabel} by {land.regionLabel.toLowerCase()}</h2>
 				<ul class="grid-2">
 					{#each regions as r (r.region.id)}
 						{@const done = progress.seenOf(r.units.map((u) => u.id))}

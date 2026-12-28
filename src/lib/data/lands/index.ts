@@ -109,6 +109,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Germany’s shapes', blurb: 'Name a state from its bare outline.' },
 			jigsaw: { name: 'Germany jigsaw', blurb: 'Drag the states into place on a blank map.' }
 		}
+	},
+	{
+		id: 'italy',
+		prefix: 'it',
+		country: 'italy',
+		name: 'Italy',
+		the: 'Italy',
+		one: 'region',
+		many: 'regions',
+		count: 20,
+		title: 'Map of Italy',
+		tagline: 'Its 20 regions',
+		games: {
+			states: { name: 'Italy’s regions', blurb: 'Find a region, or name the one lit up.' },
+			capitals: { name: 'Italy’s capitals', blurb: 'Match regions and capitals, or pin one.' },
+			shapes: { name: 'Italy’s shapes', blurb: 'Name a region from its bare outline.' },
+			jigsaw: { name: 'Italy jigsaw', blurb: 'Drag the regions into place on a blank map.' }
+		}
 	}
 ];
 
