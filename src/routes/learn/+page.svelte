@@ -3,12 +3,44 @@
 	import ContinentPicker from '#lib/components/ContinentPicker.svelte';
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { LANDS } from '#lib/data/lands/index.ts';
+	import { LAYER } from '#lib/data/layers.ts';
+	import { shadeBy } from '#lib/figures.ts';
+	import { isFigureTopic, PLACES, topicOf, TOPICS, type Topic } from '#lib/learn.ts';
+	import { figures } from '#lib/state/figures.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
+
+	// What to learn. It is kept in the address (`?topic=population`), so coming back from
+	// a lesson finds Learn on the topic it was left on.
+	// Held as it is, not as a copy: the page tells one topic from another by which it is.
+	let topic = $state.raw<Topic>(PLACES);
+
+	$effect(() => {
+		const named = topicOf(page.url.searchParams.get('topic')) ?? PLACES;
+		untrack(() => (topic = named));
+	});
+
+	function choose(next: Topic) {
+		topic = next;
+		void goto(resolve(next === PLACES ? '/learn' : `/learn?topic=${next.id}`), {
+			replace: true,
+			reset: false
+		});
+	}
+
+	// A topic taught from a figure shades the map by it, once the figures are here.
+	const layer = $derived(isFigureTopic(topic) ? LAYER[topic.layer] : null);
+	const numbers = $derived(layer ? figures.of(layer.id) : null);
+
+	$effect(() => {
+		if (layer) figures.load();
+	});
 
 	// The pointer has to rest on a continent before the map goes there, so that crossing
 	// the list on the way to one does not send the map after each. And the map stays a
@@ -37,21 +69,31 @@
 		setMap({
 			// With motion off the map stays put: pointing at a continent only outlines it.
 			view: motion.level === 'off' ? 'world' : (shown ?? 'world'),
-			colour: 'progress',
+			colour: layer ? 'plain' : 'progress',
+			shade: layer && numbers ? shadeBy(layer, numbers) : null,
 			outline: near ? [near] : hovered ? countriesIn(hovered).map((c) => c.id) : []
 		});
 	});
 </script>
 
-<svelte:head><title>Learn a continent — Learn Maps</title></svelte:head>
+<svelte:head><title>Learn — Learn Maps</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
 		<p class="kicker">Learn · no scores here</p>
-		<h1>Which continent?</h1>
+		<h1>What do you want to learn?</h1>
+		<div class="row" role="group" aria-label="Topic">
+			{#each TOPICS as t (t.id)}
+				<button class="btn small" aria-pressed={t === topic} onclick={() => choose(t)}>
+					{t.name}
+				</button>
+			{/each}
+		</div>
 		<p class="muted">
-			You'll go through its countries one at a time: where each one is, its capital and who it
-			borders.
+			{topic.about}
+			{isFigureTopic(topic)
+				? 'You’ll go through the countries in order, the highest first.'
+				: 'You’ll go through the countries one at a time.'}
 		</p>
 	</div>
 
@@ -60,31 +102,35 @@
 	<ReviewLink />
 
 	<div class="stack-s">
-		<h2 class="kicker">Every continent</h2>
-		<ContinentPicker {onhover} />
+		<h2 class="kicker">
+			{isFigureTopic(topic) ? 'The world, or a continent' : 'Which continent?'}
+		</h2>
+		<ContinentPicker {topic} {onhover} />
 	</div>
 
 	<!-- Some countries have a map of their own, with a lesson and games about their states. -->
-	<div class="stack-s">
-		<h2 class="kicker">One country, closer in</h2>
-		<ul class={LANDS.length > 1 ? 'grid-2' : undefined}>
-			{#each LANDS as land (land.id)}
-				{@const seen = progress.seenInLand(land.prefix)}
-				<li>
-					<a
-						class="card"
-						href={resolve(`/[land]`, { land: land.id })}
-						onpointerenter={() => (near = land.country)}
-						onpointerleave={() => (near = null)}
-						onfocus={() => (near = land.country)}
-						onblur={() => (near = null)}
-					>
-						<strong>{land.name}</strong>
-						<span class="muted">{land.tagline} · {seen} of {land.count} seen</span>
-						<span class="bar"><span style:width="{(seen / land.count) * 100}%"></span></span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</div>
+	{#if topic === PLACES}
+		<div class="stack-s">
+			<h2 class="kicker">One country, closer in</h2>
+			<ul class={LANDS.length > 1 ? 'grid-2' : undefined}>
+				{#each LANDS as land (land.id)}
+					{@const seen = progress.seenInLand(land.prefix)}
+					<li>
+						<a
+							class="card"
+							href={resolve(`/[land]`, { land: land.id })}
+							onpointerenter={() => (near = land.country)}
+							onpointerleave={() => (near = null)}
+							onfocus={() => (near = land.country)}
+							onblur={() => (near = null)}
+						>
+							<strong>{land.name}</strong>
+							<span class="muted">{land.tagline} · {seen} of {land.count} seen</span>
+							<span class="bar"><span style:width="{(seen / land.count) * 100}%"></span></span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	{/if}
 </div>

@@ -4,24 +4,34 @@ import { onMount } from 'svelte';
 import { page } from '$app/state';
 import { isContinent, type ContinentId } from '#lib/data/countries.ts';
 import { ALL_GAMES, type GameId } from '#lib/games/registry.ts';
+import { lessonKey, PLACES } from '#lib/learn.ts';
 
 /** The choices a game's setup offers, by name: where, how hard, how many. */
 export type Setup = Record<string, string | boolean>;
 
 type Played = { id: GameId; summary: string };
+/** How far a figure's lesson has got: how many of its countries have been shown. */
+type Studied = { seen: number; of: number };
 type Saved = {
 	v: 1;
 	lesson: ContinentId | null;
 	game: Played | null;
 	setups: Partial<Record<GameId, Setup>>;
+	// Added with the lessons on figures; what was kept before them has neither.
+	last?: string | null;
+	lessons?: Record<string, Studied>;
 };
 
 // Bump the version if a game's choices are ever renamed: what was kept would no longer fit.
 const KEY = 'learn-maps:recent';
 
 class Recent {
-	/** The continent whose lesson was last opened. */
+	/** The continent whose lesson on places was last opened. */
 	lesson = $state<ContinentId | null>(null);
+	/** The lesson last opened, of any topic, as `lessonKey` names it: "population:africa". */
+	last = $state<string | null>(null);
+	/** How far each figure's lesson has got, by its key. */
+	lessons = $state<Record<string, Studied>>({});
 	/** The game last started from its setup, with its choices in words. */
 	game = $state<Played | null>(null);
 	setups = $state<Partial<Record<GameId, Setup>>>({});
@@ -38,6 +48,8 @@ class Recent {
 			this.lesson = saved.lesson && isContinent(saved.lesson) ? saved.lesson : null;
 			this.game = ALL_GAMES.some((g) => g.id === saved.game?.id) ? saved.game : null;
 			this.setups = saved.setups ?? {};
+			this.last = typeof saved.last === 'string' ? saved.last : null;
+			this.lessons = saved.lessons ?? {};
 		} catch {
 			// Private mode or corrupt data: nothing is remembered, and nothing breaks.
 		}
@@ -45,18 +57,41 @@ class Recent {
 
 	#save() {
 		try {
-			const saved: Saved = { v: 1, lesson: this.lesson, game: this.game, setups: this.setups };
+			const saved: Saved = {
+				v: 1,
+				lesson: this.lesson,
+				game: this.game,
+				setups: this.setups,
+				last: this.last,
+				lessons: this.lessons
+			};
 			localStorage.setItem(KEY, JSON.stringify(saved));
 		} catch {
 			// Storage full or unavailable: it is remembered for this visit only.
 		}
 	}
 
-	/** A continent's lesson was opened. */
+	/** A continent's lesson on places was opened. */
 	learned(continent: ContinentId) {
 		this.load();
-		if (this.lesson === continent) return;
+		const key = lessonKey(PLACES.id, continent);
+		if (this.lesson === continent && this.last === key) return;
 		this.lesson = continent;
+		this.last = key;
+		this.#save();
+	}
+
+	/**
+	 * A figure's lesson has shown this many of its countries. The most it has ever shown
+	 * is what is kept, so going back over the first few loses nothing.
+	 */
+	studied(key: string, seen: number, of: number) {
+		this.load();
+		const kept = this.lessons[key];
+		const most = Math.min(of, Math.max(seen, kept?.seen ?? 0));
+		if (this.last === key && kept?.seen === most && kept.of === of) return;
+		this.last = key;
+		this.lessons[key] = { seen: most, of };
 		this.#save();
 	}
 

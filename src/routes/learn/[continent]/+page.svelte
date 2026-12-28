@@ -1,10 +1,12 @@
 <script lang="ts">
 	import Flag from '#lib/components/Flag.svelte';
+	import RelatedGames from '#lib/components/RelatedGames.svelte';
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { continentName, countriesIn, MEMBER, regionsIn } from '#lib/data/countries.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { PLACES, relatedGames } from '#lib/learn.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
@@ -20,12 +22,17 @@
 	let index = $state(0);
 	const current = $derived(list[Math.min(index, list.length - 1)]);
 	const last = $derived(index >= list.length - 1);
+	// After the last country comes the ending: what to play next.
+	let done = $state(false);
 
 	// Start at the country named in `?at=`, e.g. when arriving from a country card.
 	$effect(() => {
 		const at = page.url.searchParams.get('at');
 		const start = list.findIndex((c) => c.id === at);
-		untrack(() => (index = Math.max(0, start)));
+		untrack(() => {
+			index = Math.max(0, start);
+			done = false;
+		});
 	});
 
 	$effect(() => progress.markSeen(current.id));
@@ -37,9 +44,9 @@
 			view: continent,
 			scope: list.map((c) => c.id),
 			colour: 'progress',
-			selected: current.id,
-			focus: current.id,
-			labels: [current.id],
+			selected: done ? null : current.id,
+			focus: done ? null : current.id,
+			labels: done ? [] : [current.id],
 			clickable: true,
 			onpick: go
 		});
@@ -47,11 +54,16 @@
 
 	function go(id: string) {
 		const i = list.findIndex((c) => c.id === id);
-		if (i >= 0) index = i;
+		if (i < 0) return;
+		index = i;
+		done = false;
 	}
 
 	function step(by: number) {
-		index = Math.min(Math.max(index + by, 0), list.length - 1);
+		// Back from the ending is the last country again; on from the last country is the ending.
+		if (done) done = by > 0;
+		else if (last && by > 0) done = true;
+		else index = Math.min(Math.max(index + by, 0), list.length - 1);
 	}
 
 	function onkeydown(e: KeyboardEvent) {
@@ -66,50 +78,64 @@
 <svelte:window {onkeydown} />
 
 <div class="stack">
-	<div class="stack-s">
-		<p class="kicker">Learn {title} · {index + 1} of {list.length}</p>
-		<div class="named">
-			<h1 aria-live="polite">{current.name}</h1>
-			<Flag id={current.id} width={72} />
+	{#if done}
+		<div class="stack-s">
+			<p class="kicker">Learn {title} · done</p>
+			<h1>That’s all {list.length}</h1>
+			<p class="muted">
+				Every place in {title}: where it is, its capital and who it borders. A game will show how
+				much of it has stuck.
+			</p>
 		</div>
-		<p class="kicker">{current.region} · {coordsOf(current.id)}</p>
-	</div>
 
-	<dl class="stack-s">
-		<div class="tile">
-			<dt class="kicker">Capital</dt>
-			<dd>{current.capital}</dd>
-		</div>
-		{#if current.status !== MEMBER}
-			<div class="tile">
-				<dt class="kicker">Status</dt>
-				<dd class="detail">{current.status}</dd>
-			</div>
-		{/if}
-		{#if current.ownName}
-			<div class="tile">
-				<dt class="kicker">Calls itself</dt>
-				<dd class="detail">{current.ownName}</dd>
-			</div>
-		{/if}
-		<div class="tile">
-			<dt class="kicker">Borders</dt>
-			<dd class="detail">
-				{neighboursOf(current.id)
-					.map((id) => nameOf(id))
-					.join(', ') || 'No land borders'}
-			</dd>
-		</div>
-	</dl>
+		<RelatedGames games={relatedGames(PLACES, continent)} />
 
-	<div class="grid-2">
-		<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
-		{#if last}
-			<a class="btn primary" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me</a>
-		{:else}
-			<button class="btn primary" onclick={() => step(1)}>Next ›</button>
-		{/if}
-	</div>
+		<div class="grid-2">
+			<button class="btn" onclick={() => step(-1)}>‹ Back</button>
+			<a class="btn" href={resolve('/learn')}>Another lesson</a>
+		</div>
+	{:else}
+		<div class="stack-s">
+			<p class="kicker">Learn {title} · {index + 1} of {list.length}</p>
+			<div class="named">
+				<h1 aria-live="polite">{current.name}</h1>
+				<Flag id={current.id} width={72} />
+			</div>
+			<p class="kicker">{current.region} · {coordsOf(current.id)}</p>
+		</div>
+
+		<dl class="stack-s">
+			<div class="tile">
+				<dt class="kicker">Capital</dt>
+				<dd>{current.capital}</dd>
+			</div>
+			{#if current.status !== MEMBER}
+				<div class="tile">
+					<dt class="kicker">Status</dt>
+					<dd class="detail">{current.status}</dd>
+				</div>
+			{/if}
+			{#if current.ownName}
+				<div class="tile">
+					<dt class="kicker">Calls itself</dt>
+					<dd class="detail">{current.ownName}</dd>
+				</div>
+			{/if}
+			<div class="tile">
+				<dt class="kicker">Borders</dt>
+				<dd class="detail">
+					{neighboursOf(current.id)
+						.map((id) => nameOf(id))
+						.join(', ') || 'No land borders'}
+				</dd>
+			</div>
+		</dl>
+
+		<div class="grid-2">
+			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
+			<button class="btn primary" onclick={() => step(1)}>{last ? 'Finish ›' : 'Next ›'}</button>
+		</div>
+	{/if}
 
 	<hr class="rule" />
 
@@ -123,7 +149,7 @@
 						<button
 							class="btn small"
 							class:seen={progress.get(c.id).seen}
-							aria-current={c.id === current.id ? 'step' : undefined}
+							aria-current={!done && c.id === current.id ? 'step' : undefined}
 							onclick={() => go(c.id)}
 						>
 							{c.name}
@@ -134,7 +160,9 @@
 		{/each}
 	</nav>
 
-	<a class="btn" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me on {title}</a>
+	{#if !done}
+		<a class="btn" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me on {title}</a>
+	{/if}
 </div>
 
 <style>
