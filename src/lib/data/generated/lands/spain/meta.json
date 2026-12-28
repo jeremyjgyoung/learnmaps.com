@@ -1,0 +1,165 @@
+{
+	"width": 1000,
+	"height": 1014,
+	"views": { "spain": [0, 0, 1000, 1014] },
+	"points": {
+		"es-galicia": {
+			"x": 102.9,
+			"y": 105.4,
+			"a": 22258.9,
+			"lat": 42.8,
+			"lon": -7.9,
+			"nb": ["es-asturias", "es-castile-and-leon"]
+		},
+		"es-asturias": {
+			"x": 240.2,
+			"y": 58.2,
+			"a": 8036,
+			"lat": 43.3,
+			"lon": -6,
+			"nb": ["es-cantabria", "es-castile-and-leon", "es-galicia"]
+		},
+		"es-cantabria": {
+			"x": 377.4,
+			"y": 70.1,
+			"a": 4026.3,
+			"lat": 43.2,
+			"lon": -4,
+			"nb": ["es-asturias", "es-basque-country", "es-castile-and-leon"]
+		},
+		"es-basque-country": {
+			"x": 477.6,
+			"y": 84,
+			"a": 5316.6,
+			"lat": 43.1,
+			"lon": -2.6,
+			"nb": ["es-cantabria", "es-castile-and-leon", "es-la-rioja", "es-navarre"]
+		},
+		"es-navarre": {
+			"x": 546.8,
+			"y": 120,
+			"a": 7589.7,
+			"lat": 42.7,
+			"lon": -1.6,
+			"nb": ["es-aragon", "es-basque-country", "es-la-rioja"]
+		},
+		"es-la-rioja": {
+			"x": 486.9,
+			"y": 158.4,
+			"a": 4006.4,
+			"lat": 42.3,
+			"lon": -2.5,
+			"nb": ["es-aragon", "es-basque-country", "es-castile-and-leon", "es-navarre"]
+		},
+		"es-aragon": {
+			"x": 619.8,
+			"y": 229.9,
+			"a": 35758.9,
+			"lat": 41.5,
+			"lon": -0.7,
+			"nb": [
+				"es-castile-and-leon",
+				"es-castilla-la-mancha",
+				"es-catalonia",
+				"es-la-rioja",
+				"es-navarre",
+				"es-valencian-community"
+			]
+		},
+		"es-catalonia": {
+			"x": 776.3,
+			"y": 195.7,
+			"a": 24013.4,
+			"lat": 41.8,
+			"lon": 1.5,
+			"nb": ["es-aragon", "es-valencian-community"]
+		},
+		"es-castile-and-leon": {
+			"x": 321.9,
+			"y": 209.3,
+			"a": 71185.1,
+			"lat": 41.7,
+			"lon": -4.8,
+			"nb": [
+				"es-aragon",
+				"es-asturias",
+				"es-basque-country",
+				"es-cantabria",
+				"es-castilla-la-mancha",
+				"es-extremadura",
+				"es-galicia",
+				"es-la-rioja",
+				"es-madrid"
+			]
+		},
+		"es-madrid": {
+			"x": 399.3,
+			"y": 331.1,
+			"a": 6001.7,
+			"lat": 40.5,
+			"lon": -3.7,
+			"nb": ["es-castile-and-leon", "es-castilla-la-mancha"]
+		},
+		"es-extremadura": {
+			"x": 216.3,
+			"y": 454.1,
+			"a": 31594.2,
+			"lat": 39.2,
+			"lon": -6.2,
+			"nb": ["es-andalusia", "es-castile-and-leon", "es-castilla-la-mancha"]
+		},
+		"es-castilla-la-mancha": {
+			"x": 451.9,
+			"y": 419.1,
+			"a": 59581.5,
+			"lat": 39.6,
+			"lon": -3,
+			"nb": [
+				"es-andalusia",
+				"es-aragon",
+				"es-castile-and-leon",
+				"es-extremadura",
+				"es-madrid",
+				"es-murcia",
+				"es-valencian-community"
+			]
+		},
+		"es-valencian-community": {
+			"x": 635.3,
+			"y": 434.2,
+			"a": 17455.5,
+			"lat": 39.4,
+			"lon": -0.5,
+			"nb": ["es-aragon", "es-castilla-la-mancha", "es-catalonia", "es-murcia"]
+		},
+		"es-murcia": {
+			"x": 568.2,
+			"y": 569.4,
+			"a": 8495.4,
+			"lat": 38,
+			"lon": -1.5,
+			"nb": ["es-andalusia", "es-castilla-la-mancha", "es-valencian-community"]
+		},
+		"es-andalusia": {
+			"x": 332.7,
+			"y": 622.1,
+			"a": 65905,
+			"lat": 37.5,
+			"lon": -4.6,
+			"nb": ["es-castilla-la-mancha", "es-extremadura", "es-murcia"]
+		},
+		"es-balearic-islands": { "x": 894.2, "y": 398.1, "a": 3836.1, "lat": 39.6, "lon": 3, "nb": [] },
+		"es-canary-islands": {
+			"x": 165.5,
+			"y": 942.3,
+			"a": 5795.8,
+			"lat": 28.3,
+			"lon": -16.6,
+			"nb": []
+		},
+		"es-ceuta": { "x": 270.7, "y": 773.3, "a": 31.5, "lat": 35.9, "lon": -5.3, "nb": [] },
+		"es-melilla": { "x": 458.9, "y": 832.2, "a": 13.7, "lat": 35.3, "lon": -2.9, "nb": [] }
+	},
+	"extras": [],
+	"extraNames": {}
+}

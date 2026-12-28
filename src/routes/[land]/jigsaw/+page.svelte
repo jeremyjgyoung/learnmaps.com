@@ -93,7 +93,7 @@
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		round.note = { tone: 'bad', text: `${target.name} goes here.` };
+		round.note = { tone: 'bad', text: `${target.name} ${target.plural ? 'go' : 'goes'} here.` };
 	}
 
 	const said = (miss: Result) => (miss.shown ? 'it was placed for you' : 'not placed first time');
@@ -157,7 +157,11 @@
 				<p class="kicker">Piece {round.state.index + 1} of {round.questions.length} · {title}</p>
 				<button class="btn small" onclick={() => round.clear()}>Quit</button>
 			</div>
-			<h1>{round.state.answered ? target.name : `Where does ${nameInSentence(target.id)} go?`}</h1>
+			<h1>
+				{round.state.answered
+					? target.name
+					: `Where ${target.plural ? 'do' : 'does'} ${nameInSentence(target.id)} go?`}
+			</h1>
 			{#if !round.state.answered}
 				<p class="muted">
 					Drag the piece into place on the board. From the keyboard, move it with the arrow keys and

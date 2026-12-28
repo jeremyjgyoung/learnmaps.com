@@ -19,7 +19,7 @@ type RegionId = (typeof REGIONS)[number]['id'];
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-type More = Partial<Pick<Unit, 'city' | 'also' | 'the'>>;
+type More = Partial<Pick<Unit, 'city' | 'also' | 'the' | 'plural'>>;
 
 /**
  * A province or territory: its name, its postal code, its capital, the year it joined
@@ -97,7 +97,8 @@ const UNITS: readonly Unit[] = [
 	}),
 	unit('ca-north', 'Northwest Territories', 'NT', 'Yellowknife', 1870, 'Mount Nirvana', 2773, {
 		also: ['NWT'],
-		the: true
+		the: true,
+		plural: true
 	}),
 	unit('ca-north', 'Nunavut', 'NU', 'Iqaluit', 1999, 'Barbeau Peak', 2616)
 ];

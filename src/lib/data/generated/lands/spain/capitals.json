@@ -1,0 +1,110 @@
+{
+	"es-galicia": {
+		"name": "Santiago de Compostela",
+		"x": 58.8,
+		"y": 91,
+		"lat": 42.88,
+		"lon": -8.54,
+		"k": 1.2
+	},
+	"es-asturias": { "name": "Oviedo", "x": 250.1, "y": 52.5, "lat": 43.36, "lon": -5.85, "k": 1.2 },
+	"es-cantabria": {
+		"name": "Santander",
+		"x": 393.4,
+		"y": 45,
+		"lat": 43.46,
+		"lon": -3.81,
+		"k": 1.2
+	},
+	"es-basque-country": {
+		"name": "Vitoria-Gasteiz",
+		"x": 473.9,
+		"y": 103.6,
+		"lat": 42.85,
+		"lon": -2.67,
+		"k": 1.2
+	},
+	"es-navarre": {
+		"name": "Pamplona",
+		"x": 546.8,
+		"y": 105.4,
+		"lat": 42.82,
+		"lon": -1.64,
+		"k": 1.2
+	},
+	"es-la-rioja": {
+		"name": "Logroño",
+		"x": 489.9,
+		"y": 140.1,
+		"lat": 42.47,
+		"lon": -2.45,
+		"k": 1.2
+	},
+	"es-aragon": { "name": "Zaragoza", "x": 603.9, "y": 216.9, "lat": 41.65, "lon": -0.88, "k": 1.2 },
+	"es-catalonia": {
+		"name": "Barcelona",
+		"x": 824.9,
+		"y": 231.8,
+		"lat": 41.39,
+		"lon": 2.17,
+		"k": 1.2
+	},
+	"es-castile-and-leon": {
+		"name": "Valladolid",
+		"x": 327.2,
+		"y": 219.1,
+		"lat": 41.65,
+		"lon": -4.72,
+		"k": 1.2
+	},
+	"es-madrid": { "name": "Madrid", "x": 400.5, "y": 338.2, "lat": 40.42, "lon": -3.7, "k": 1.2 },
+	"es-extremadura": {
+		"name": "Mérida",
+		"x": 202.2,
+		"y": 479.4,
+		"lat": 38.92,
+		"lon": -6.34,
+		"k": 1.2
+	},
+	"es-castilla-la-mancha": {
+		"name": "Toledo",
+		"x": 376.7,
+		"y": 392.1,
+		"lat": 39.86,
+		"lon": -4.02,
+		"k": 1.2
+	},
+	"es-valencian-community": {
+		"name": "Valencia",
+		"x": 647.2,
+		"y": 425.7,
+		"lat": 39.47,
+		"lon": -0.38,
+		"k": 1.2
+	},
+	"es-murcia": { "name": "Murcia", "x": 595.1, "y": 570, "lat": 37.99, "lon": -1.13, "k": 1.2 },
+	"es-andalusia": {
+		"name": "Seville",
+		"x": 225.2,
+		"y": 627.6,
+		"lat": 37.39,
+		"lon": -5.98,
+		"k": 1.2
+	},
+	"es-balearic-islands": {
+		"name": "Palma",
+		"x": 871.6,
+		"y": 404.5,
+		"lat": 39.57,
+		"lon": 2.65,
+		"k": 1.2
+	},
+	"es-canary-islands": {
+		"name": "Las Palmas de Gran Canaria",
+		"x": 259.9,
+		"y": 972.1,
+		"lat": 28.12,
+		"lon": -15.43,
+		"k": 1.1
+	}
+}

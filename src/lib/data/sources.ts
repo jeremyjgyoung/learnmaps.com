@@ -185,7 +185,7 @@ export const SOURCES = {
 		licence: 'CC BY 4.0',
 		notice:
 			'Source: Eurostat, the datasets named here. Learn Maps has rounded the figures and worked some out from them; Eurostat is not responsible for those.',
-		note: 'The people, land, economy and living standards of the regions of the European Union’s countries: the states of Germany and the regions of Italy.'
+		note: 'The people, land, economy and living standards of the regions of the European Union’s countries: the states of Germany, the regions of Italy and the communities of Spain.'
 	},
 	'dwd-regional': {
 		by: 'Deutscher Wetterdienst, the weather service of Germany',

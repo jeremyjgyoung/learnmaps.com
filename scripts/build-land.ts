@@ -43,7 +43,7 @@ const fitted: GeoJSON.GeometryCollection = {
 const projection = build.projection().fitWidth(WIDTH - PAD * 2, fitted);
 const [tx, ty] = projection.translate();
 projection.translate([tx + PAD, ty + PAD]);
-const height = Math.ceil(geoPath(projection).bounds(fitted)[1][1] + PAD);
+let height = Math.ceil(geoPath(projection).bounds(fitted)[1][1] + PAD);
 
 /** Where a spot on the globe is on the sheet, for a unit: an inset is moved from its place. */
 function placer(code: string) {
@@ -67,6 +67,12 @@ for (const unit of units) {
 				polygon.map((ring) => ring.map((spot) => place(spot as [number, number])))
 			)
 	};
+}
+// An inset put under the rest makes the sheet as much taller.
+for (const unit of units) {
+	if (!insetOf(unit.code)) continue;
+	const bottom = geoPath(null).bounds(flat[unit.code])[1][1];
+	height = Math.max(height, Math.ceil(bottom + PAD));
 }
 const drawing = simplify(
 	presimplify(topology(flat, 1e5) as unknown as Topology<Objects<object>>),

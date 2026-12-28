@@ -1,0 +1,15 @@
+{
+	"es-galicia": [480, 320],
+	"es-asturias": [480, 320],
+	"es-navarre": [480, 320],
+	"es-la-rioja": [480, 320],
+	"es-aragon": [480, 320],
+	"es-catalonia": [480, 320],
+	"es-madrid": [480, 305],
+	"es-extremadura": [480, 320],
+	"es-castilla-la-mancha": [480, 320],
+	"es-valencian-community": [480, 319],
+	"es-murcia": [480, 320],
+	"es-balearic-islands": [480, 320],
+	"es-canary-islands": [480, 320]
+}

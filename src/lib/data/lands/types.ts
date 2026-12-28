@@ -16,6 +16,8 @@ export type Unit = {
 	name: string;
 	/** Its name takes "the" in a sentence: the Northwest Territories. */
 	the?: true;
+	/** Its name is of more than one: the Canary Islands go here. */
+	plural?: true;
 	/** The short code it goes by: "NY". */
 	code: string;
 	region: string;

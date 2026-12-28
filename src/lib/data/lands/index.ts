@@ -127,6 +127,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Italy’s shapes', blurb: 'Name a region from its bare outline.' },
 			jigsaw: { name: 'Italy jigsaw', blurb: 'Drag the regions into place on a blank map.' }
 		}
+	},
+	{
+		id: 'spain',
+		prefix: 'es',
+		country: 'spain',
+		name: 'Spain',
+		the: 'Spain',
+		one: 'community or city',
+		many: 'communities and cities',
+		count: 19,
+		title: 'Map of Spain',
+		tagline: 'Its 17 communities and two cities',
+		games: {
+			states: { name: 'Spain’s communities', blurb: 'Find a community, or name the one lit up.' },
+			capitals: { name: 'Spain’s capitals', blurb: 'Match communities and capitals.' },
+			shapes: { name: 'Spain’s shapes', blurb: 'Name a community from its bare outline.' },
+			jigsaw: { name: 'Spain jigsaw', blurb: 'Drag the communities into place.' }
+		}
 	}
 ];
 

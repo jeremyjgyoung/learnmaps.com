@@ -8,7 +8,7 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { pool as poolOf, regionName, scopeName } from '#lib/lands.ts';
 	import { roundLength } from '#lib/quiz.ts';
 	import { here } from '#lib/state/land.svelte.ts';
@@ -106,7 +106,7 @@
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		finish('bad', `It is ${target.name}.`);
+		finish('bad', `It is ${nameInSentence(target.id)}.`);
 	}
 
 	$effect(() => {

@@ -132,7 +132,7 @@
 				href={onMap}
 				{onpick}
 				bind:open
-				nearby="in the {profile.continentName}"
+				nearby={land.regions.length ? `in the ${profile.continentName}` : `in ${land.the}`}
 			/>
 
 			<p class="muted fine">
