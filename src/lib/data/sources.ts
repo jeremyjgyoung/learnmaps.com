@@ -178,6 +178,23 @@ export const SOURCES = {
 		notice: 'Fonte: IBGE, Produto Interno Bruto dos Municípios.',
 		note: 'The size of the economy of each state, at the prices of the year.'
 	},
+	'eurostat-regions': {
+		by: 'Eurostat, the statistics office of the European Union',
+		work: 'Regional statistics by NUTS classification: datasets demo_r_d2jan, demo_r_pjanind2, demo_r_mlifexp, reg_area3, nama_10r_2gdp, nama_10r_2hhinc, lfst_r_lfu3rt, lfst_r_lfu3pers, lfst_r_lfp2act, edat_lfse_04 and isoc_r_iacc_h',
+		url: 'https://ec.europa.eu/eurostat/web/regions/database',
+		licence: 'CC BY 4.0',
+		notice:
+			'Source: Eurostat, the datasets named here. Learn Maps has rounded the figures and worked some out from them; Eurostat is not responsible for those.',
+		note: 'The people, land, economy and living standards of the regions of the European Union’s countries: in Germany, its states.'
+	},
+	'dwd-regional': {
+		by: 'Deutscher Wetterdienst, the weather service of Germany',
+		work: 'Regional averages for Germany: yearly air temperature, precipitation and sunshine duration',
+		url: 'https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/',
+		licence: 'CC BY 4.0',
+		notice: 'Based on data from Deutscher Wetterdienst, averaged over individual values.',
+		note: 'The weather of each year averaged over each state of Germany. Learn Maps averages the years 1991 to 2020.'
+	},
 	'bea-gdp': {
 		by: 'United States Bureau of Economic Analysis',
 		work: 'Gross Domestic Product by State',

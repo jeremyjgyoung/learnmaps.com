@@ -10,6 +10,7 @@ export type NaturalEarth = {
 	iso_a2: string;
 	iso_3166_2: string;
 	region: string | null;
+	region_cod: string | null;
 	type_en: string | null;
 };
 
@@ -34,6 +35,11 @@ export type LandBuild = {
 	 * with none here has no flag.
 	 */
 	flags?: Record<string, string>;
+	/**
+	 * True where a unit is several of Natural Earth's shapes side by side (a region of
+	 * provinces): they are joined into one, with no borders inside it.
+	 */
+	merged?: true;
 	/** Units drawn away from where they are, in a corner of the sheet. */
 	insets?: readonly {
 		units: readonly string[];

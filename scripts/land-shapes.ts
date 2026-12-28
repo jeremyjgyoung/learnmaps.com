@@ -5,6 +5,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { geoArea, geoCentroid, geoDistance } from 'd3-geo';
+import { merge } from 'topojson-client';
+import { topology } from 'topojson-server';
+import type { MultiPolygon, Objects, Polygon, Topology } from 'topojson-specification';
 import { LAND } from '../src/lib/data/lands/index.ts';
 import type { LandTable } from '../src/lib/data/lands/types.ts';
 import { bytes } from './fetching.ts';
@@ -23,6 +26,23 @@ export const km = (a: [number, number], b: [number, number]) => geoDistance(a, b
 type Shape = GeoJSON.Polygon | GeoJSON.MultiPolygon;
 const polygonsOf = (shape: Shape | null): GeoJSON.Position[][][] =>
 	!shape ? [] : shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
+
+/**
+ * Several shapes that share borders, as one: the provinces of a region. Corners the
+ * shapes share are the same numbers in Natural Earth, so the borders between them drop
+ * out exactly.
+ */
+function joined(polygons: GeoJSON.Position[][][]): GeoJSON.Position[][][] {
+	const whole: GeoJSON.MultiPolygon = { type: 'MultiPolygon', coordinates: polygons };
+	const drawing = topology({ whole }) as unknown as Topology<Objects<object>>;
+	const one = merge(drawing, [drawing.objects.whole as Polygon | MultiPolygon]);
+	// A ring wound the wrong way is the rest of the globe to d3.
+	return one.coordinates.map((rings) =>
+		geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI
+			? rings.map((ring) => [...ring].reverse())
+			: rings
+	);
+}
 
 /** The whole file: fetched once, then kept in a folder git does not track. */
 async function naturalEarth(): Promise<GeoJSON.Feature<Shape | null, NaturalEarth>[]> {
@@ -70,7 +90,8 @@ export async function onGlobe(table: LandTable, build: LandBuild): Promise<Map<s
 	if (stray.length) throw new Error(`Shapes that are no unit's: ${stray.join(', ')}`);
 
 	const found = new Map<string, OnGlobe>();
-	for (const [code, all] of pieces) {
+	for (const [code, every] of pieces) {
+		const all = build.merged ? joined(every) : every;
 		const polygons = all.map((coordinates): GeoJSON.Polygon => ({ type: 'Polygon', coordinates }));
 		const main = polygons.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
 		// A far-off island would shrink everything else on the sheet, so it is left off.

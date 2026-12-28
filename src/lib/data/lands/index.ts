@@ -91,6 +91,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Brazil’s shapes', blurb: 'Name a state from its bare outline.' },
 			jigsaw: { name: 'Brazil jigsaw', blurb: 'Drag the states into place on a blank map.' }
 		}
+	},
+	{
+		id: 'germany',
+		prefix: 'de',
+		country: 'germany',
+		name: 'Germany',
+		the: 'Germany',
+		one: 'state',
+		many: 'states',
+		count: 16,
+		title: 'Map of Germany',
+		tagline: 'Its 16 states',
+		games: {
+			states: { name: 'Germany’s states', blurb: 'Find a state, or name the one lit up.' },
+			capitals: { name: 'Germany’s capitals', blurb: 'Match states and capitals, or pin one.' },
+			shapes: { name: 'Germany’s shapes', blurb: 'Name a state from its bare outline.' },
+			jigsaw: { name: 'Germany jigsaw', blurb: 'Drag the states into place on a blank map.' }
+		}
 	}
 ];
 

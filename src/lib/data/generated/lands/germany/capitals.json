@@ -1,0 +1,79 @@
+{
+	"de-schleswig-holstein": {
+		"name": "Kiel",
+		"x": 470.6,
+		"y": 137.1,
+		"lat": 54.32,
+		"lon": 10.13,
+		"k": 0.6
+	},
+	"de-mecklenburg-vorpommern": {
+		"name": "Schwerin",
+		"x": 600.6,
+		"y": 255.4,
+		"lat": 53.63,
+		"lon": 11.41,
+		"k": 0.6
+	},
+	"de-bremen": { "name": "Bremen", "x": 333.3, "y": 348.5, "lat": 53.08, "lon": 8.81, "k": 0.6 },
+	"de-lower-saxony": {
+		"name": "Hanover",
+		"x": 427,
+		"y": 472.2,
+		"lat": 52.37,
+		"lon": 9.73,
+		"k": 0.6
+	},
+	"de-brandenburg": {
+		"name": "Potsdam",
+		"x": 776.2,
+		"y": 462.7,
+		"lat": 52.4,
+		"lon": 13.06,
+		"k": 0.6
+	},
+	"de-saxony-anhalt": {
+		"name": "Magdeburg",
+		"x": 627,
+		"y": 512.9,
+		"lat": 52.13,
+		"lon": 11.63,
+		"k": 0.6
+	},
+	"de-north-rhine-westphalia": {
+		"name": "Düsseldorf",
+		"x": 107.7,
+		"y": 658.4,
+		"lat": 51.23,
+		"lon": 6.78,
+		"k": 0.6
+	},
+	"de-hesse": { "name": "Wiesbaden", "x": 258.6, "y": 862.3, "lat": 50.08, "lon": 8.24, "k": 0.6 },
+	"de-thuringia": {
+		"name": "Erfurt",
+		"x": 565.1,
+		"y": 711.2,
+		"lat": 50.98,
+		"lon": 11.03,
+		"k": 0.6
+	},
+	"de-saxony": { "name": "Dresden", "x": 857.7, "y": 691.7, "lat": 51.05, "lon": 13.74, "k": 0.6 },
+	"de-rhineland-palatinate": {
+		"name": "Mainz",
+		"x": 261.5,
+		"y": 876.1,
+		"lat": 50,
+		"lon": 8.27,
+		"k": 0.6
+	},
+	"de-saarland": { "name": "Saarbrücken", "x": 115, "y": 1001.2, "lat": 49.24, "lon": 7, "k": 0.6 },
+	"de-baden-wurttemberg": {
+		"name": "Stuttgart",
+		"x": 358.2,
+		"y": 1088.3,
+		"lat": 48.78,
+		"lon": 9.18,
+		"k": 0.6
+	},
+	"de-bavaria": { "name": "Munich", "x": 631.8, "y": 1198.8, "lat": 48.14, "lon": 11.58, "k": 0.6 }
+}

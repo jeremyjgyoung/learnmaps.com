@@ -27,8 +27,12 @@
 	const name = land.games.jigsaw?.name ?? 'Jigsaw';
 	const sheet = sheetFor(land.id);
 
-	// A round opens on one region, where the land has regions: a board of a few pieces.
-	let scope = $state<string>(land.regions.at(-1)?.id ?? land.id);
+	// A round opens on one region, where the land has regions: a board of a few pieces,
+	// though not of two or three.
+	let scope = $state<string>(
+		land.regions.findLast((r) => poolOf(land, r.id).filter((u) => u.jigsaw).length >= 4)?.id ??
+			land.id
+	);
 	let length = $state('10');
 	let level = $state<Level>('easy');
 	// Wrong drops of the piece in hand.

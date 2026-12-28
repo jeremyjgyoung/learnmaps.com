@@ -1,0 +1,160 @@
+{
+	"width": 1000,
+	"height": 1356,
+	"views": { "germany": [0, 0, 1000, 1356] },
+	"points": {
+		"de-schleswig-holstein": {
+			"x": 442,
+			"y": 163.2,
+			"a": 36808.9,
+			"lat": 54.2,
+			"lon": 9.8,
+			"nb": ["de-hamburg", "de-lower-saxony", "de-mecklenburg-vorpommern"]
+		},
+		"de-hamburg": {
+			"x": 459.8,
+			"y": 270.6,
+			"a": 1843.1,
+			"lat": 53.5,
+			"lon": 10,
+			"nb": ["de-lower-saxony", "de-schleswig-holstein"]
+		},
+		"de-mecklenburg-vorpommern": {
+			"x": 706.4,
+			"y": 238.3,
+			"a": 55304.8,
+			"lat": 53.7,
+			"lon": 12.5,
+			"nb": ["de-brandenburg", "de-lower-saxony", "de-schleswig-holstein"]
+		},
+		"de-bremen": {
+			"x": 331,
+			"y": 341.9,
+			"a": 917.1,
+			"lat": 53.1,
+			"lon": 8.8,
+			"nb": ["de-lower-saxony"]
+		},
+		"de-lower-saxony": {
+			"x": 368.6,
+			"y": 404.3,
+			"a": 113304,
+			"lat": 52.8,
+			"lon": 9.2,
+			"nb": [
+				"de-brandenburg",
+				"de-bremen",
+				"de-hamburg",
+				"de-hesse",
+				"de-mecklenburg-vorpommern",
+				"de-north-rhine-westphalia",
+				"de-saxony-anhalt",
+				"de-schleswig-holstein",
+				"de-thuringia"
+			]
+		},
+		"de-berlin": {
+			"x": 811.6,
+			"y": 444.2,
+			"a": 2117,
+			"lat": 52.5,
+			"lon": 13.4,
+			"nb": ["de-brandenburg"]
+		},
+		"de-brandenburg": {
+			"x": 811.2,
+			"y": 450.2,
+			"a": 71488.4,
+			"lat": 52.5,
+			"lon": 13.4,
+			"nb": [
+				"de-berlin",
+				"de-lower-saxony",
+				"de-mecklenburg-vorpommern",
+				"de-saxony",
+				"de-saxony-anhalt"
+			]
+		},
+		"de-saxony-anhalt": {
+			"x": 634.6,
+			"y": 535.7,
+			"a": 49176.9,
+			"lat": 52,
+			"lon": 11.7,
+			"nb": ["de-brandenburg", "de-lower-saxony", "de-saxony", "de-thuringia"]
+		},
+		"de-north-rhine-westphalia": {
+			"x": 191.6,
+			"y": 620.6,
+			"a": 82181.6,
+			"lat": 51.5,
+			"lon": 7.5,
+			"nb": ["de-hesse", "de-lower-saxony", "de-rhineland-palatinate"]
+		},
+		"de-hesse": {
+			"x": 347.6,
+			"y": 775.6,
+			"a": 50014.2,
+			"lat": 50.6,
+			"lon": 9,
+			"nb": [
+				"de-baden-wurttemberg",
+				"de-bavaria",
+				"de-lower-saxony",
+				"de-north-rhine-westphalia",
+				"de-rhineland-palatinate",
+				"de-thuringia"
+			]
+		},
+		"de-thuringia": {
+			"x": 564.8,
+			"y": 725.6,
+			"a": 38236.5,
+			"lat": 50.9,
+			"lon": 11,
+			"nb": ["de-bavaria", "de-hesse", "de-lower-saxony", "de-saxony", "de-saxony-anhalt"]
+		},
+		"de-saxony": {
+			"x": 814.7,
+			"y": 694.3,
+			"a": 43231.2,
+			"lat": 51,
+			"lon": 13.3,
+			"nb": ["de-bavaria", "de-brandenburg", "de-saxony-anhalt", "de-thuringia"]
+		},
+		"de-rhineland-palatinate": {
+			"x": 169.9,
+			"y": 889.4,
+			"a": 47860.2,
+			"lat": 49.9,
+			"lon": 7.4,
+			"nb": ["de-baden-wurttemberg", "de-hesse", "de-north-rhine-westphalia", "de-saarland"]
+		},
+		"de-saarland": {
+			"x": 109.6,
+			"y": 977.3,
+			"a": 6322.9,
+			"lat": 49.4,
+			"lon": 6.9,
+			"nb": ["de-rhineland-palatinate"]
+		},
+		"de-baden-wurttemberg": {
+			"x": 342.4,
+			"y": 1129.6,
+			"a": 86194,
+			"lat": 48.5,
+			"lon": 9,
+			"nb": ["de-bavaria", "de-hesse", "de-rhineland-palatinate"]
+		},
+		"de-bavaria": {
+			"x": 611.6,
+			"y": 1063,
+			"a": 166996.7,
+			"lat": 48.9,
+			"lon": 11.4,
+			"nb": ["de-baden-wurttemberg", "de-hesse", "de-saxony", "de-thuringia"]
+		}
+	},
+	"extras": [],
+	"extraNames": {}
+}
