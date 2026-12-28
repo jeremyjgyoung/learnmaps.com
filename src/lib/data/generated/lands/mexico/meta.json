@@ -1,0 +1,338 @@
+{
+	"width": 1000,
+	"height": 679,
+	"views": {
+		"mexico": [0, 0, 1000, 679],
+		"mx-north": [10.3, 6, 625, 397.3],
+		"mx-centre-north": [57.6, 179.2, 541.8, 382.2],
+		"mx-centre": [473.6, 417.8, 185.1, 142.9],
+		"mx-south": [470.8, 394.2, 523.2, 278.5]
+	},
+	"points": {
+		"mx-baja-california": {
+			"x": 66.4,
+			"y": 83.5,
+			"a": 7829.9,
+			"lat": 30.6,
+			"lon": -115.1,
+			"nb": ["mx-baja-california-sur", "mx-sonora"]
+		},
+		"mx-sonora": {
+			"x": 199.2,
+			"y": 125.8,
+			"a": 19245,
+			"lat": 29.7,
+			"lon": -110.8,
+			"nb": ["mx-baja-california", "mx-chihuahua", "mx-sinaloa"]
+		},
+		"mx-chihuahua": {
+			"x": 335.2,
+			"y": 164.2,
+			"a": 26564.7,
+			"lat": 28.8,
+			"lon": -106.5,
+			"nb": ["mx-coahuila", "mx-durango", "mx-sinaloa", "mx-sonora"]
+		},
+		"mx-coahuila": {
+			"x": 475.8,
+			"y": 221.1,
+			"a": 16110.4,
+			"lat": 27.3,
+			"lon": -102,
+			"nb": ["mx-chihuahua", "mx-durango", "mx-nuevo-leon", "mx-zacatecas"]
+		},
+		"mx-nuevo-leon": {
+			"x": 543.6,
+			"y": 283.7,
+			"a": 6911.8,
+			"lat": 25.6,
+			"lon": -100,
+			"nb": ["mx-coahuila", "mx-san-luis-potosi", "mx-tamaulipas"]
+		},
+		"mx-tamaulipas": {
+			"x": 588.5,
+			"y": 329,
+			"a": 8456.4,
+			"lat": 24.3,
+			"lon": -98.6,
+			"nb": ["mx-nuevo-leon", "mx-san-luis-potosi", "mx-veracruz"]
+		},
+		"mx-baja-california-sur": {
+			"x": 150.3,
+			"y": 259.5,
+			"a": 7669.4,
+			"lat": 25.9,
+			"lon": -112,
+			"nb": ["mx-baja-california"]
+		},
+		"mx-sinaloa": {
+			"x": 297.6,
+			"y": 300.6,
+			"a": 6135.7,
+			"lat": 25,
+			"lon": -107.5,
+			"nb": ["mx-chihuahua", "mx-durango", "mx-nayarit", "mx-sonora"]
+		},
+		"mx-durango": {
+			"x": 381.2,
+			"y": 306.2,
+			"a": 12861.2,
+			"lat": 24.9,
+			"lon": -104.9,
+			"nb": ["mx-chihuahua", "mx-coahuila", "mx-nayarit", "mx-sinaloa", "mx-zacatecas"]
+		},
+		"mx-zacatecas": {
+			"x": 453.7,
+			"y": 365.9,
+			"a": 7943.6,
+			"lat": 23.3,
+			"lon": -102.7,
+			"nb": [
+				"mx-aguascalientes",
+				"mx-coahuila",
+				"mx-durango",
+				"mx-jalisco",
+				"mx-nayarit",
+				"mx-san-luis-potosi"
+			]
+		},
+		"mx-san-luis-potosi": {
+			"x": 529.6,
+			"y": 391.3,
+			"a": 6826,
+			"lat": 22.6,
+			"lon": -100.4,
+			"nb": [
+				"mx-guanajuato",
+				"mx-hidalgo",
+				"mx-nuevo-leon",
+				"mx-queretaro",
+				"mx-tamaulipas",
+				"mx-veracruz",
+				"mx-zacatecas"
+			]
+		},
+		"mx-aguascalientes": {
+			"x": 464.9,
+			"y": 412.4,
+			"a": 588.8,
+			"lat": 22,
+			"lon": -102.4,
+			"nb": ["mx-jalisco", "mx-zacatecas"]
+		},
+		"mx-nayarit": {
+			"x": 379.8,
+			"y": 417.9,
+			"a": 2889.2,
+			"lat": 21.8,
+			"lon": -104.9,
+			"nb": ["mx-durango", "mx-jalisco", "mx-sinaloa", "mx-zacatecas"]
+		},
+		"mx-jalisco": {
+			"x": 422,
+			"y": 463.8,
+			"a": 8526.3,
+			"lat": 20.6,
+			"lon": -103.6,
+			"nb": [
+				"mx-aguascalientes",
+				"mx-colima",
+				"mx-guanajuato",
+				"mx-michoacan",
+				"mx-nayarit",
+				"mx-zacatecas"
+			]
+		},
+		"mx-colima": {
+			"x": 411.1,
+			"y": 516.4,
+			"a": 606.6,
+			"lat": 19.1,
+			"lon": -103.9,
+			"nb": ["mx-jalisco", "mx-michoacan"]
+		},
+		"mx-michoacan": {
+			"x": 480.8,
+			"y": 514.5,
+			"a": 6296.2,
+			"lat": 19.2,
+			"lon": -101.9,
+			"nb": [
+				"mx-colima",
+				"mx-guanajuato",
+				"mx-guerrero",
+				"mx-jalisco",
+				"mx-queretaro",
+				"mx-state-of-mexico"
+			]
+		},
+		"mx-guanajuato": {
+			"x": 510,
+			"y": 453.2,
+			"a": 3238.4,
+			"lat": 20.9,
+			"lon": -101,
+			"nb": ["mx-jalisco", "mx-michoacan", "mx-queretaro", "mx-san-luis-potosi"]
+		},
+		"mx-queretaro": {
+			"x": 549.3,
+			"y": 455.3,
+			"a": 1245.5,
+			"lat": 20.8,
+			"lon": -99.9,
+			"nb": [
+				"mx-guanajuato",
+				"mx-hidalgo",
+				"mx-michoacan",
+				"mx-san-luis-potosi",
+				"mx-state-of-mexico"
+			]
+		},
+		"mx-hidalgo": {
+			"x": 583.3,
+			"y": 467.3,
+			"a": 2270.7,
+			"lat": 20.5,
+			"lon": -98.9,
+			"nb": [
+				"mx-puebla",
+				"mx-queretaro",
+				"mx-san-luis-potosi",
+				"mx-state-of-mexico",
+				"mx-tlaxcala",
+				"mx-veracruz"
+			]
+		},
+		"mx-state-of-mexico": {
+			"x": 557.9,
+			"y": 508.1,
+			"a": 2331,
+			"lat": 19.4,
+			"lon": -99.6,
+			"nb": [
+				"mx-guerrero",
+				"mx-hidalgo",
+				"mx-mexico-city",
+				"mx-michoacan",
+				"mx-morelos",
+				"mx-puebla",
+				"mx-queretaro",
+				"mx-tlaxcala"
+			]
+		},
+		"mx-mexico-city": {
+			"x": 575.2,
+			"y": 511.2,
+			"a": 146.8,
+			"lat": 19.3,
+			"lon": -99.1,
+			"nb": ["mx-morelos", "mx-state-of-mexico"]
+		},
+		"mx-tlaxcala": {
+			"x": 608.4,
+			"y": 504.8,
+			"a": 413,
+			"lat": 19.4,
+			"lon": -98.2,
+			"nb": ["mx-hidalgo", "mx-puebla", "mx-state-of-mexico"]
+		},
+		"mx-morelos": {
+			"x": 577.9,
+			"y": 529.9,
+			"a": 543.2,
+			"lat": 18.8,
+			"lon": -99.1,
+			"nb": ["mx-guerrero", "mx-mexico-city", "mx-puebla", "mx-state-of-mexico"]
+		},
+		"mx-puebla": {
+			"x": 618.2,
+			"y": 519.7,
+			"a": 3701.1,
+			"lat": 19,
+			"lon": -97.9,
+			"nb": [
+				"mx-guerrero",
+				"mx-hidalgo",
+				"mx-morelos",
+				"mx-oaxaca",
+				"mx-state-of-mexico",
+				"mx-tlaxcala",
+				"mx-veracruz"
+			]
+		},
+		"mx-guerrero": {
+			"x": 549.9,
+			"y": 569.9,
+			"a": 6951.1,
+			"lat": 17.7,
+			"lon": -99.9,
+			"nb": ["mx-michoacan", "mx-morelos", "mx-oaxaca", "mx-puebla", "mx-state-of-mexico"]
+		},
+		"mx-oaxaca": {
+			"x": 671.1,
+			"y": 592.3,
+			"a": 9931.9,
+			"lat": 17,
+			"lon": -96.4,
+			"nb": ["mx-chiapas", "mx-guerrero", "mx-puebla", "mx-veracruz"]
+		},
+		"mx-veracruz": {
+			"x": 670,
+			"y": 505.4,
+			"a": 7587.3,
+			"lat": 19.4,
+			"lon": -96.4,
+			"nb": [
+				"mx-chiapas",
+				"mx-hidalgo",
+				"mx-oaxaca",
+				"mx-puebla",
+				"mx-san-luis-potosi",
+				"mx-tabasco",
+				"mx-tamaulipas"
+			]
+		},
+		"mx-tabasco": {
+			"x": 802.7,
+			"y": 549.5,
+			"a": 2582.8,
+			"lat": 17.9,
+			"lon": -92.6,
+			"nb": ["mx-campeche", "mx-chiapas", "mx-veracruz"]
+		},
+		"mx-chiapas": {
+			"x": 810.2,
+			"y": 602,
+			"a": 7920.8,
+			"lat": 16.5,
+			"lon": -92.5,
+			"nb": ["mx-oaxaca", "mx-tabasco", "mx-veracruz"]
+		},
+		"mx-campeche": {
+			"x": 879,
+			"y": 511.4,
+			"a": 6115.7,
+			"lat": 18.8,
+			"lon": -90.3,
+			"nb": ["mx-quintana-roo", "mx-tabasco", "mx-yucatan"]
+		},
+		"mx-yucatan": {
+			"x": 919.2,
+			"y": 437,
+			"a": 4088.5,
+			"lat": 20.8,
+			"lon": -88.9,
+			"nb": ["mx-campeche", "mx-quintana-roo"]
+		},
+		"mx-quintana-roo": {
+			"x": 950.1,
+			"y": 474.7,
+			"a": 4682.7,
+			"lat": 19.7,
+			"lon": -88.1,
+			"nb": ["mx-campeche", "mx-yucatan"]
+		}
+	},
+	"extras": [],
+	"extraNames": {}
+}

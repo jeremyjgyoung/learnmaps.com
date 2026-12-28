@@ -10,6 +10,7 @@ export const LICENCES = {
 	CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
 	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
 	'US government work': 'https://www.usa.gov/government-copyright',
+	'INEGI free use': 'https://www.inegi.org.mx/inegi/terminos.html',
 	'Public domain (Wikimedia Commons)':
 		'https://commons.wikimedia.org/wiki/Category:SVG_flags_of_states_of_the_United_States',
 	MIT: 'https://opensource.org/license/mit'
@@ -89,6 +90,30 @@ export const SOURCES = {
 		work: '2020 Census Urban and Rural Classification',
 		url: 'https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html',
 		licence: 'US government work'
+	},
+	'natural-earth-states': {
+		by: 'Natural Earth',
+		work: 'Admin 1 – States, Provinces, 1:10m, version 5.1.2',
+		url: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/',
+		licence: 'Public domain',
+		notice: 'Made with Natural Earth.',
+		note: 'The borders of the states and provinces of every country with a map of its own, bar the United States. Learn Maps measures each one’s area on them, and placed the capitals by hand.'
+	},
+	'inegi-census': {
+		by: 'INEGI, the National Institute of Statistics and Geography of Mexico',
+		work: 'Population and Housing Census 2020 and 2010: main results by locality (ITER)',
+		url: 'https://www.inegi.org.mx/programas/ccpv/2020/',
+		licence: 'INEGI free use',
+		notice: 'Fuente: INEGI, Censo de Población y Vivienda 2020 y 2010.',
+		note: 'How many people each state of Mexico has, their ages, where they were born, their schooling and their homes. Learn Maps works some figures out of these counts; INEGI did not make those and does not endorse them.'
+	},
+	'inegi-gdp': {
+		by: 'INEGI, the National Institute of Statistics and Geography of Mexico',
+		work: 'System of National Accounts of Mexico: Gross Domestic Product by State, base 2018',
+		url: 'https://www.inegi.org.mx/programas/pibent/2018/',
+		licence: 'INEGI free use',
+		notice: 'Fuente: INEGI, Producto Interno Bruto por Entidad Federativa.',
+		note: 'The size of each state’s economy at the prices of the year. The newest year is a first, preliminary count.'
 	},
 	'bea-gdp': {
 		by: 'United States Bureau of Economic Analysis',

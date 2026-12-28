@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { blurbsOfLand } from './data/blurbs.ts';
 import { COUNTRY } from './data/countries.ts';
+import world from './data/generated/figures.json';
 import { gamesOf, landOf, landOfCountry, LANDS } from './data/lands/index.ts';
 import { SOURCES } from './data/sources.ts';
 import { capitalOf, groupOf, nameOf, neighboursOf, pointOf } from './geo.ts';
@@ -114,8 +116,23 @@ describe.each(LANDS.map((l) => [l.id, l] as const))('the land %s', (id, info) =>
 		}
 	});
 
+	it('counts about as many people in its units as the world map does in the country', async () => {
+		const figures = await landFile(id, 'figures');
+		const people = figures.layers.population.values.reduce<number>((sum, n) => sum + (n ?? 0), 0);
+		const whole = world.layers.population.values[world.ids.indexOf(info.country)] ?? 0;
+		// A census can be some years older than the world's figure, so not to the last person.
+		expect(Math.abs(people / whole - 1)).toBeLessThan(0.05);
+	});
+
+	it('describes every unit, and nothing else', async () => {
+		const land = await loadLand(id);
+		expect(Object.keys(await blurbsOfLand(id)).sort()).toEqual(land.units.map((u) => u.id).sort());
+	});
+
 	it('has a picture for every flag it lists, and lists none it should not', async () => {
 		const land = await loadLand(id);
+		// A land may have no flags at all: Mexico's states have few official ones.
+		expect(Object.keys(land.flags).length).toBeLessThanOrEqual(land.units.length);
 		for (const flag of Object.keys(land.flags)) {
 			expect(land.unit[flag], flag).toBeDefined();
 			expect(existsSync(`static/state-flags/${flag}.webp`), flag).toBe(true);

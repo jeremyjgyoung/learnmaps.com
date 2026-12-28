@@ -36,6 +36,8 @@ export type Unit = {
 	kind?: string;
 	/** The language it speaks beside the land's own. */
 	languages?: string;
+	/** Other names a typed answer may give it: "CDMX". Its code always counts. */
+	also?: readonly string[];
 	/** Something the card should say about its capital: a second seat, a winter one. */
 	note?: string;
 	/** Whether the Shapes and Jigsaw games use it. Not a speck, or scattered enclaves. */

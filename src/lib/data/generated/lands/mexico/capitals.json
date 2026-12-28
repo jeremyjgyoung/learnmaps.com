@@ -1,0 +1,215 @@
+{
+	"mx-baja-california": {
+		"name": "Mexicali",
+		"x": 61.6,
+		"y": 7.9,
+		"lat": 32.62,
+		"lon": -115.47,
+		"k": 3
+	},
+	"mx-sonora": {
+		"name": "Hermosillo",
+		"x": 192.4,
+		"y": 148.1,
+		"lat": 29.07,
+		"lon": -110.96,
+		"k": 3.1
+	},
+	"mx-chihuahua": {
+		"name": "Chihuahua",
+		"x": 346.9,
+		"y": 170.8,
+		"lat": 28.64,
+		"lon": -106.08,
+		"k": 3.1
+	},
+	"mx-coahuila": {
+		"name": "Saltillo",
+		"x": 509.7,
+		"y": 289.3,
+		"lat": 25.42,
+		"lon": -101,
+		"k": 3.1
+	},
+	"mx-nuevo-leon": {
+		"name": "Monterrey",
+		"x": 531.9,
+		"y": 280,
+		"lat": 25.67,
+		"lon": -100.32,
+		"k": 3.1
+	},
+	"mx-tamaulipas": {
+		"name": "Ciudad Victoria",
+		"x": 571.8,
+		"y": 349.3,
+		"lat": 23.74,
+		"lon": -99.14,
+		"k": 3.1
+	},
+	"mx-baja-california-sur": {
+		"name": "La Paz",
+		"x": 202.6,
+		"y": 327.8,
+		"lat": 24.14,
+		"lon": -110.31,
+		"k": 3.1
+	},
+	"mx-sinaloa": {
+		"name": "Culiacán",
+		"x": 299.9,
+		"y": 308.2,
+		"lat": 24.81,
+		"lon": -107.39,
+		"k": 3.1
+	},
+	"mx-durango": {
+		"name": "Durango",
+		"x": 388.7,
+		"y": 339.3,
+		"lat": 24.02,
+		"lon": -104.67,
+		"k": 3.1
+	},
+	"mx-zacatecas": {
+		"name": "Zacatecas",
+		"x": 458,
+		"y": 385.3,
+		"lat": 22.77,
+		"lon": -102.57,
+		"k": 3.1
+	},
+	"mx-san-luis-potosi": {
+		"name": "San Luis Potosí",
+		"x": 511.2,
+		"y": 407.7,
+		"lat": 22.15,
+		"lon": -100.98,
+		"k": 3.1
+	},
+	"mx-aguascalientes": {
+		"name": "Aguascalientes",
+		"x": 467.3,
+		"y": 417.6,
+		"lat": 21.88,
+		"lon": -102.29,
+		"k": 3.1
+	},
+	"mx-nayarit": { "name": "Tepic", "x": 379.6, "y": 430, "lat": 21.51, "lon": -104.89, "k": 3.1 },
+	"mx-jalisco": {
+		"name": "Guadalajara",
+		"x": 431.2,
+		"y": 461.2,
+		"lat": 20.67,
+		"lon": -103.35,
+		"k": 3.1
+	},
+	"mx-colima": { "name": "Colima", "x": 418.1, "y": 512.9, "lat": 19.24, "lon": -103.72, "k": 3.1 },
+	"mx-michoacan": {
+		"name": "Morelia",
+		"x": 504.7,
+		"y": 496.5,
+		"lat": 19.7,
+		"lon": -101.19,
+		"k": 3.1
+	},
+	"mx-guanajuato": {
+		"name": "Guanajuato",
+		"x": 502,
+		"y": 448.7,
+		"lat": 21.02,
+		"lon": -101.26,
+		"k": 3.1
+	},
+	"mx-queretaro": {
+		"name": "Querétaro",
+		"x": 531.6,
+		"y": 464,
+		"lat": 20.59,
+		"lon": -100.39,
+		"k": 3.1
+	},
+	"mx-hidalgo": {
+		"name": "Pachuca",
+		"x": 588.3,
+		"y": 480.1,
+		"lat": 20.12,
+		"lon": -98.73,
+		"k": 3.1
+	},
+	"mx-state-of-mexico": {
+		"name": "Toluca",
+		"x": 557.2,
+		"y": 510.8,
+		"lat": 19.29,
+		"lon": -99.66,
+		"k": 3.1
+	},
+	"mx-tlaxcala": {
+		"name": "Tlaxcala",
+		"x": 605.8,
+		"y": 508.7,
+		"lat": 19.32,
+		"lon": -98.24,
+		"k": 3.1
+	},
+	"mx-morelos": {
+		"name": "Cuernavaca",
+		"x": 572.2,
+		"y": 524,
+		"lat": 18.92,
+		"lon": -99.23,
+		"k": 3.1
+	},
+	"mx-puebla": { "name": "Puebla", "x": 607.4, "y": 518.8, "lat": 19.04, "lon": -98.2, "k": 3.1 },
+	"mx-guerrero": {
+		"name": "Chilpancingo",
+		"x": 563.8,
+		"y": 574,
+		"lat": 17.55,
+		"lon": -99.5,
+		"k": 3.1
+	},
+	"mx-oaxaca": { "name": "Oaxaca", "x": 660.5, "y": 589.2, "lat": 17.06, "lon": -96.73, "k": 3.1 },
+	"mx-veracruz": {
+		"name": "Xalapa",
+		"x": 650.7,
+		"y": 499.3,
+		"lat": 19.54,
+		"lon": -96.92,
+		"k": 3.1
+	},
+	"mx-tabasco": {
+		"name": "Villahermosa",
+		"x": 790.5,
+		"y": 548.8,
+		"lat": 17.99,
+		"lon": -92.93,
+		"k": 3.1
+	},
+	"mx-chiapas": {
+		"name": "Tuxtla Gutiérrez",
+		"x": 786.8,
+		"y": 594.3,
+		"lat": 16.75,
+		"lon": -93.12,
+		"k": 3.1
+	},
+	"mx-campeche": {
+		"name": "Campeche",
+		"x": 867.9,
+		"y": 475.5,
+		"lat": 19.85,
+		"lon": -90.53,
+		"k": 3.1
+	},
+	"mx-yucatan": { "name": "Mérida", "x": 895.4, "y": 432.5, "lat": 20.97, "lon": -89.62, "k": 3.1 },
+	"mx-quintana-roo": {
+		"name": "Chetumal",
+		"x": 948.4,
+		"y": 517.6,
+		"lat": 18.5,
+		"lon": -88.3,
+		"k": 3.1
+	}
+}

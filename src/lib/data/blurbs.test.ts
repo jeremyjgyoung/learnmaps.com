@@ -20,7 +20,15 @@ function wordsOf(text: string): string[] {
 
 const BLURBS: Record<string, string> = { ...AFRICA, ...ASIA, ...EUROPE, ...AMERICAS, ...OCEANIA };
 // The states' blurbs are held to the same rules as the countries'.
-const entries = [...Object.entries(BLURBS), ...Object.entries(UNITED_STATES)];
+// Every land's text is held to the same rules as the countries'.
+const LAND_BLURBS = import.meta.glob<Record<string, string>>('./blurbs/lands/*.ts', {
+	import: 'BLURBS',
+	eager: true
+});
+const entries = [
+	...Object.entries(BLURBS),
+	...Object.values(LAND_BLURBS).flatMap((blurbs) => Object.entries(blurbs))
+];
 
 describe('blurbs', () => {
 	it('has one for every place and for nothing else', () => {

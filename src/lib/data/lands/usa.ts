@@ -13,7 +13,7 @@ export const TABLE: LandTable = {
 	regionLabel: 'Region',
 	joinedLabel: 'Became a state',
 	figuresFrom: 'the Census Bureau and other agencies of the United States',
-	figuresTitle: 'The figures of the states',
+	figuresTitle: 'The figures of the states of the United States',
 	figuresIntro: 'were downloaded from the agencies of the United States that publish them',
 	figuresLicence: 'Works of the national government are in the public domain.',
 	figuresNote:

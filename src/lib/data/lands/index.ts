@@ -25,6 +25,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'State shapes', blurb: 'Name a state from its bare outline.' },
 			jigsaw: { name: 'State jigsaw', blurb: 'Drag the states into place on a blank map.' }
 		}
+	},
+	{
+		id: 'mexico',
+		prefix: 'mx',
+		country: 'mexico',
+		name: 'Mexico',
+		the: 'Mexico',
+		one: 'state',
+		many: 'states',
+		count: 32,
+		title: 'Map of Mexico',
+		tagline: 'Its 31 states and Mexico City',
+		games: {
+			states: { name: 'Mexico’s states', blurb: 'Find a state, or name the one lit up.' },
+			capitals: { name: 'Mexico’s capitals', blurb: 'Match states and capitals, or pin one.' },
+			shapes: { name: 'Mexico’s shapes', blurb: 'Name a state from its bare outline.' },
+			jigsaw: { name: 'Mexico jigsaw', blurb: 'Drag the states into place on a blank map.' }
+		}
 	}
 ];
 

@@ -27,7 +27,11 @@
 	const game = `${land.prefix}-shapes` as const;
 	const name = land.games.shapes?.name ?? 'Shapes';
 	// Any unit can be guessed, wherever the round is set. Its code counts as its name.
-	const places = land.units.map((u) => ({ id: u.id, name: u.name, also: [u.code] }));
+	const places = land.units.map((u) => ({
+		id: u.id,
+		name: u.name,
+		also: [u.code, ...(u.also ?? [])]
+	}));
 	const everywhere = land.units.map((u) => u.id);
 
 	let scope = $state<string>(land.id);
