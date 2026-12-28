@@ -1,7 +1,7 @@
 // Reading the figures: how a number is written, which shade it gets on the map, where a
 // place ranks. Pure functions over plain data; state/figures.svelte.ts loads the data.
 import { COUNTRY } from './data/countries.ts';
-import type { Layer } from './data/layers.ts';
+import type { Measure } from './data/layers.ts';
 import type { Shade } from './state/map.svelte.ts';
 
 /** One layer's figures by country id. A place with no figure is simply absent. */
@@ -41,9 +41,10 @@ export function unpack({ ids, layers }: Packed): Record<string, Figures> {
 
 const rounded = new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 3 });
 
-/** A number as people say it: "55.3 million", "580,876", "63.6". */
+/** A number as people say it: "4.1 trillion", "55.3 million", "580,876", "63.6". */
 export function say(n: number, digits = 0): string {
 	const size = Math.abs(n);
+	if (size >= 1e12) return `${rounded.format(n / 1e12)} trillion`;
 	if (size >= 1e9) return `${rounded.format(n / 1e9)} billion`;
 	if (size >= 1e6) return `${rounded.format(n / 1e6)} million`;
 	// Below ten a whole number says too little: 2.2 people per km² is not "2".
@@ -54,7 +55,7 @@ export function say(n: number, digits = 0): string {
 }
 
 /** A figure with its unit: "63.6 years", "46%", "$17,100". */
-export function write(layer: Layer, n: number): string {
+export function write(layer: Measure, n: number): string {
 	return (layer.prefix ?? '') + say(n, layer.digits) + layer.suffix;
 }
 
@@ -89,12 +90,12 @@ export function halfOf(values: Readonly<Record<string, number>>): string[] {
 }
 
 /** Which of the five shades a figure gets: 0 is the lightest, 4 the darkest. */
-export function shadeOf(layer: Layer, n: number): number {
+export function shadeOf(layer: Measure, n: number): number {
 	return layer.breaks.filter((b) => n >= b).length;
 }
 
 /** What each shade stands for, lightest first: "Under 62", "62 to 68", ... "80 and over". */
-export function keyOf(layer: Layer): string[] {
+export function keyOf(layer: Measure): string[] {
 	const at = layer.breaks.map((b) => say(b, layer.digits));
 	return [
 		`Under ${at[0]}`,
@@ -104,7 +105,7 @@ export function keyOf(layer: Layer): string[] {
 }
 
 /** A layer as the map draws it: each place's shade and its figure in words. */
-export function shadeBy(layer: Layer, { values }: Figures): Shade {
+export function shadeBy(layer: Measure, { values }: Figures): Shade {
 	return {
 		title: layer.unit,
 		key: keyOf(layer),
@@ -169,7 +170,7 @@ export function middleOf(numbers: readonly number[]): number | null {
 }
 
 /** How many of the figures fall in each of the five shades, lightest first. */
-export function spreadOf(layer: Layer, numbers: readonly number[]): number[] {
+export function spreadOf(layer: Measure, numbers: readonly number[]): number[] {
 	const counts = [0, 0, 0, 0, 0];
 	for (const n of numbers) counts[shadeOf(layer, n)]++;
 	return counts;

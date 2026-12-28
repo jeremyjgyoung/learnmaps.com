@@ -27,6 +27,17 @@ describe('the 50 states', () => {
 		for (const s of STATES) expect(s.code, s.name).toMatch(/^[A-Z]{2}$/);
 	});
 
+	it('names the biggest city and the highest point of each', () => {
+		for (const s of STATES) {
+			expect(s.city, s.name).toBeTruthy();
+			expect(s.peak, s.name).toBeTruthy();
+			expect(s.height, s.name).toBeGreaterThan(100);
+		}
+		// The capital is the biggest city in 17 states.
+		expect(STATES.filter((s) => s.city === s.capital)).toHaveLength(17);
+		expect(STATE['us-california']).toMatchObject({ city: 'Los Angeles', peak: 'Mount Whitney' });
+	});
+
 	it('never shares an id with a country', () => {
 		expect(STATES.filter((s) => COUNTRY[s.id])).toEqual([]);
 		expect(stateId('Georgia')).toBe('us-georgia');

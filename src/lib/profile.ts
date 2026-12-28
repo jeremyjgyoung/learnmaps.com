@@ -3,10 +3,16 @@
 // puts it among the others, what share of the whole it holds, what it stands out for and
 // which places it is most like. Pure functions over plain data: the figures are handed
 // in, so this is easy to test and nothing here loads anything.
-import { CONTINENTS, COUNTRIES, type ContinentId, type Country } from './data/countries.ts';
-import { LAYERS, type Layer } from './data/layers.ts';
+import { CONTINENTS, COUNTRIES, type Country } from './data/countries.ts';
+import { LAYERS, type Measure } from './data/layers.ts';
 import { shadeOf, totalOf, type Figures } from './figures.ts';
-import { neighboursOf, POINTS } from './geo.ts';
+import { neighboursOf, pointOf } from './geo.ts';
+
+/**
+ * What the model needs to know of a place. A country is one as it stands; a state of the
+ * United States is made into one, with its region for a continent (see `ofStates`).
+ */
+export type Place = Omit<Country, 'continent'> & { continent: string };
 
 /** Where a place comes among others: 3rd of 197. Places with the same figure share a place. */
 export type Standing = { place: number; of: number };
@@ -58,7 +64,8 @@ export type Profile = {
 	status: string;
 	ownName: string | null;
 	capital: string;
-	continent: ContinentId;
+	/** The group it is compared within: a country's continent, a state's region. */
+	continent: string;
 	continentName: string;
 	region: string;
 	/** The middle of its main landmass, in degrees. */
@@ -122,14 +129,18 @@ export function percentileOf(pool: readonly number[], n: number): number {
 	return (below + (level - 1) / 2) / (pool.length - 1);
 }
 
+const continentName = (id: string) => CONTINENTS.find((c) => c.id === id)?.name ?? id;
+
 /**
- * Build the model from the figures. `layers` and `places` are the app's own unless a test
- * says otherwise. Profiles are worked out when first asked for and kept.
+ * Build the model from the figures. `layers` and `places` are the world's own unless a
+ * test says otherwise, or the places are the states: then `groupName` names their
+ * regions. Profiles are worked out when first asked for and kept.
  */
 export function buildWorld(
 	figures: Readonly<Record<string, Figures>>,
-	layers: readonly Layer[] = LAYERS,
-	places: readonly Country[] = COUNTRIES
+	layers: readonly Measure[] = LAYERS,
+	places: readonly Place[] = COUNTRIES,
+	groupName: (id: string) => string = continentName
 ): World {
 	const byId = new Map(places.map((p) => [p.id, p]));
 	const valuesOf = (layer: string): Values => figures[layer]?.values ?? {};
@@ -137,7 +148,7 @@ export function buildWorld(
 	// A country is placed among the countries; a territory among every place, since the
 	// question for it is where it would fit in.
 	const pools = new Map<string, number[]>();
-	function pool(layer: string, who: 'country' | 'all', continent?: ContinentId): number[] {
+	function pool(layer: string, who: 'country' | 'all', continent?: string): number[] {
 		const key = `${layer}:${who}:${continent ?? ''}`;
 		let numbers = pools.get(key);
 		if (!numbers) {
@@ -161,7 +172,7 @@ export function buildWorld(
 		return totals.get(layer) ?? null;
 	}
 
-	function factOf(place: Country, layer: Layer): Fact | null {
+	function factOf(place: Place, layer: Measure): Fact | null {
 		const data = figures[layer.id];
 		const value = data?.values[place.id];
 		if (value === undefined) return null;
@@ -183,7 +194,7 @@ export function buildWorld(
 		};
 	}
 
-	function standoutsOf(place: Country, facts: Record<string, Fact>): Standout[] {
+	function standoutsOf(place: Place, facts: Record<string, Fact>): Standout[] {
 		const who = place.kind === 'country' ? 'country' : 'all';
 		const found: (Standout & { reach: number })[] = [];
 		for (const layer of layers) {
@@ -263,7 +274,7 @@ export function buildWorld(
 		return at;
 	}
 
-	function peersOf(place: Country): string[] {
+	function peersOf(place: Place): string[] {
 		const mine = standing(place.id);
 		const scored: { id: string; apart: number }[] = [];
 		for (const other of places) {
@@ -298,7 +309,7 @@ export function buildWorld(
 				const fact = factOf(place, layer);
 				if (fact) facts[layer.id] = fact;
 			}
-			const point = POINTS[id];
+			const point = pointOf(id);
 			const neighbours = neighboursOf(id);
 			built = {
 				id,
@@ -308,7 +319,7 @@ export function buildWorld(
 				ownName: place.ownName,
 				capital: place.capital,
 				continent: place.continent,
-				continentName: CONTINENTS.find((c) => c.id === place.continent)!.name,
+				continentName: groupName(place.continent),
 				region: place.region,
 				lat: point?.lat ?? 0,
 				lon: point?.lon ?? 0,

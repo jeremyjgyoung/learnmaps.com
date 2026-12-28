@@ -15,7 +15,8 @@ export const GROUPS = [
 
 export type GroupId = (typeof GROUPS)[number]['id'];
 
-export type Layer = {
+/** A figure a map can show: what it is called, how it is written and how it is shaded. */
+export type Measure = {
 	id: string;
 	group: GroupId;
 	name: string;
@@ -27,24 +28,14 @@ export type Layer = {
 	prefix?: string;
 	/** One plain sentence on what the figure means. */
 	about: string;
-	/** Headings for the countries at the top and bottom: "Longest" and "Shortest". */
+	/** Headings for the places at the top and bottom: "Longest" and "Shortest". */
 	most: string;
 	least: string;
 	/** Decimal places shown. */
 	digits: number;
 	/** Splits the map into five shades. A figure equal to a break takes the darker shade. */
 	breaks: readonly [number, number, number, number];
-	/** The Our World in Data chart the figures come from. */
-	chart: string;
-	/** Who gathered the figures, as Our World in Data cites them. */
-	cite: string;
-	/** How much Our World in Data changed them. */
-	processing: Processing;
-	/** The works the figures on the map come from (./sources.ts), the main one first. */
-	sources: readonly SourceId[];
-	/** The chart runs on into forecasts after this year; leave them out. */
-	until?: number;
-	/** A figure outside this range stops `pnpm data`: something has changed at the source. */
+	/** A figure outside this range stops the build: something has changed at the source. */
 	range: readonly [number, number];
 	/**
 	 * The figures are amounts that add up (people, km², tonnes), so a place has a share of
@@ -56,6 +47,20 @@ export type Layer = {
 	 * as plain land and not hatched, and coming last is nothing to remark on.
 	 */
 	sparse?: true;
+};
+
+/** A figure of the world's countries, with the Our World in Data chart it comes from. */
+export type Layer = Measure & {
+	/** The Our World in Data chart the figures come from. */
+	chart: string;
+	/** Who gathered the figures, as Our World in Data cites them. */
+	cite: string;
+	/** How much Our World in Data changed them. */
+	processing: Processing;
+	/** The works the figures on the map come from (./sources.ts), the main one first. */
+	sources: readonly SourceId[];
+	/** The chart runs on into forecasts after this year; leave them out. */
+	until?: number;
 };
 
 export const LAYERS: readonly Layer[] = [

@@ -27,6 +27,11 @@ export type State = {
 	joined: number;
 	/** Its place in the order the states joined: 1 for Delaware, 50 for Hawaii. */
 	order: number;
+	/** The city with the most people, which is often not the capital. */
+	city: string;
+	/** Its highest point, and how high that is above the sea in metres. */
+	peak: string;
+	height: number;
 };
 
 type Def = [name: string, code: string, capital: string, joined: number, order: number];
@@ -94,6 +99,62 @@ const STATES_BY_REGION: Record<UsRegionId, Def[]> = {
 	]
 };
 
+// Each state's biggest city (the city itself, not the towns around it, at the 2020
+// census) and its highest point, by the state's two letters. The heights are the U.S.
+// Geological Survey's, in metres. states.test.ts checks every state has a row.
+const MORE: Record<string, [city: string, peak: string, height: number]> = {
+	ME: ['Portland', 'Mount Katahdin', 1606],
+	NH: ['Manchester', 'Mount Washington', 1917],
+	VT: ['Burlington', 'Mount Mansfield', 1340],
+	MA: ['Boston', 'Mount Greylock', 1063],
+	RI: ['Providence', 'Jerimoth Hill', 247],
+	CT: ['Bridgeport', 'The south slope of Mount Frissell', 725],
+	NY: ['New York City', 'Mount Marcy', 1629],
+	NJ: ['Newark', 'High Point', 550],
+	PA: ['Philadelphia', 'Mount Davis', 979],
+	OH: ['Columbus', 'Campbell Hill', 472],
+	MI: ['Detroit', 'Mount Arvon', 603],
+	IN: ['Indianapolis', 'Hoosier Hill', 383],
+	IL: ['Chicago', 'Charles Mound', 376],
+	WI: ['Milwaukee', 'Timms Hill', 595],
+	MN: ['Minneapolis', 'Eagle Mountain', 701],
+	IA: ['Des Moines', 'Hawkeye Point', 509],
+	MO: ['Kansas City', 'Taum Sauk Mountain', 540],
+	ND: ['Fargo', 'White Butte', 1069],
+	SD: ['Sioux Falls', 'Black Elk Peak', 2208],
+	NE: ['Omaha', 'Panorama Point', 1654],
+	KS: ['Wichita', 'Mount Sunflower', 1231],
+	DE: ['Wilmington', 'Ebright Azimuth', 137],
+	MD: ['Baltimore', 'Hoye-Crest on Backbone Mountain', 1024],
+	VA: ['Virginia Beach', 'Mount Rogers', 1746],
+	WV: ['Charleston', 'Spruce Knob', 1482],
+	KY: ['Louisville', 'Black Mountain', 1263],
+	NC: ['Charlotte', 'Mount Mitchell', 2037],
+	SC: ['Charleston', 'Sassafras Mountain', 1085],
+	TN: ['Nashville', 'Kuwohi (Clingmans Dome)', 2025],
+	GA: ['Atlanta', 'Brasstown Bald', 1458],
+	FL: ['Jacksonville', 'Britton Hill', 105],
+	AL: ['Huntsville', 'Cheaha Mountain', 735],
+	MS: ['Jackson', 'Woodall Mountain', 246],
+	AR: ['Little Rock', 'Mount Magazine', 839],
+	LA: ['New Orleans', 'Driskill Mountain', 163],
+	OK: ['Oklahoma City', 'Black Mesa', 1516],
+	TX: ['Houston', 'Guadalupe Peak', 2667],
+	MT: ['Billings', 'Granite Peak', 3904],
+	ID: ['Boise', 'Borah Peak', 3859],
+	WY: ['Cheyenne', 'Gannett Peak', 4209],
+	CO: ['Denver', 'Mount Elbert', 4401],
+	NM: ['Albuquerque', 'Wheeler Peak', 4013],
+	AZ: ['Phoenix', 'Humphreys Peak', 3852],
+	UT: ['Salt Lake City', 'Kings Peak', 4123],
+	NV: ['Las Vegas', 'Boundary Peak', 4007],
+	WA: ['Seattle', 'Mount Rainier', 4392],
+	OR: ['Portland', 'Mount Hood', 3429],
+	CA: ['Los Angeles', 'Mount Whitney', 4421],
+	AK: ['Anchorage', 'Denali (Mount McKinley)', 6190],
+	HI: ['Honolulu', 'Mauna Kea', 4207]
+};
+
 /** "New York" -> "us-new-york". */
 export function stateId(name: string): string {
 	return `us-${name.toLowerCase().replaceAll(' ', '-')}`;
@@ -108,7 +169,10 @@ export const STATES: State[] = US_REGIONS.flatMap((region) =>
 		capital,
 		region: region.id,
 		joined,
-		order
+		order,
+		city: MORE[code][0],
+		peak: MORE[code][1],
+		height: MORE[code][2]
 	}))
 );
 

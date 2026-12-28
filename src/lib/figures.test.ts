@@ -22,6 +22,7 @@ const countries = COUNTRIES.filter((c) => c.kind === 'country');
 
 describe('writing a figure', () => {
 	it('says big numbers in words', () => {
+		expect(say(4297449800000)).toBe('4.3 trillion');
 		expect(say(1438069597)).toBe('1.44 billion');
 		expect(say(55339007)).toBe('55.3 million');
 		expect(say(1e6)).toBe('1 million');

@@ -4,6 +4,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Flag from '#lib/components/Flag.svelte';
 	import { STATES, statesByRegion, usRegionName } from '#lib/data/states.ts';
 	import { ordinal } from '#lib/figures.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
@@ -78,15 +79,23 @@
 		</div>
 		<div class="named">
 			<h1 aria-live="polite">{current.name}</h1>
-			<span class="chip kicker">{current.code}</span>
+			<Flag id={current.id} width={72} />
 		</div>
-		<p class="kicker">{usRegionName(current.region)} · {coordsOf(current.id)}</p>
+		<p class="kicker">
+			{usRegionName(current.region)} · {current.code} · {coordsOf(current.id)}
+		</p>
 	</div>
 
 	<dl class="stack-s">
 		<div class="tile">
 			<dt class="kicker">Capital</dt>
 			<dd>{current.capital}</dd>
+		</div>
+		<div class="tile">
+			<dt class="kicker">Biggest city</dt>
+			<dd class="detail">
+				{current.city === current.capital ? `${current.city}, the capital` : current.city}
+			</dd>
 		</div>
 		<div class="tile">
 			<dt class="kicker">Became a state</dt>
@@ -101,6 +110,8 @@
 			</dd>
 		</div>
 	</dl>
+
+	<a class="btn" href={resolve(`/usa?at=${current.id}`)}>More about {current.name} ›</a>
 
 	<div class="grid-2">
 		<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>

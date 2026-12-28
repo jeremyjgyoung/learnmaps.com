@@ -6,14 +6,16 @@ import { self } from '$app/service-worker';
 
 const CACHE = `learn-maps-${version}`;
 // Flags are kept apart: each is cached the first time it is shown, not when the app is
-// installed, so installing does not fetch 239 flags. They outlast new versions of the
-// app, since a flag file does not change between them.
+// installed, so installing does not fetch 239 flags of countries and 50 of states. They
+// outlast new versions of the app, since a flag file does not change between them.
 const FLAGS = 'learn-maps-flags';
+// A country's flag is under /flags/, a state's under /state-flags/.
+const isFlag = (path: string) => /\/(state-)?flags\//.test(path);
 
 // Manifest paths are relative to where the app is served from.
 const toUrl = (path: string) => new URL(path.replace(/^\//, ''), self.registration.scope).href;
 const FILES = [...immutable, ...assets, ...prerendered]
-	.filter((file) => !file.path.includes('/flags/'))
+	.filter((file) => !isFlag(file.path))
 	.map((file) => toUrl(file.path));
 const PRECACHED = new Set(FILES);
 
@@ -46,7 +48,7 @@ self.addEventListener('fetch', (event) => {
 	// Quiz settings live in the query string, which the cached page does not depend on.
 	const page = url.origin + url.pathname;
 
-	if (url.pathname.includes('/flags/')) {
+	if (isFlag(url.pathname)) {
 		event.respondWith(
 			(async () => {
 				const cache = await caches.open(FLAGS);

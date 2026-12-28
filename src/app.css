@@ -225,6 +225,53 @@ h2 {
 	font-weight: 600;
 }
 
+/* A fold: a heading that opens onto more, such as a card's description or its figures. */
+.fold {
+	border: var(--bw) solid var(--line);
+	border-radius: var(--r1);
+	background: var(--paper);
+}
+
+.fold > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 44px;
+	padding: 0 14px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+	display: none;
+}
+
+.fold > summary strong::before {
+	content: '›';
+	display: inline-block;
+	width: 1em;
+	transition: rotate 0.15s;
+}
+
+.fold[open] > summary strong::before {
+	rotate: 90deg;
+}
+
+/* A few sentences about a place, set to be read. */
+.fold > .about {
+	padding: 10px 14px 14px;
+	border-top: 1px solid var(--off);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fold > summary strong::before {
+		transition: none;
+	}
+}
+
 /* A tile that is a link: a continent to learn, a game to play. */
 .card {
 	display: flex;

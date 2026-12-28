@@ -1,21 +1,18 @@
 <script lang="ts">
 	// The United States, closer in: its own map of the 50 states. Click a state for its
-	// capital and neighbours, or go on to the lesson and the games about the states.
+	// flag, capital and figures, colour the map by a figure, or go on to the lesson and
+	// the games about the states.
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import {
-		STATE,
-		STATES,
-		statesByRegion,
-		USA,
-		usRegionName,
-		type UsRegionId
-	} from '#lib/data/states.ts';
-	import { ordinal } from '#lib/figures.ts';
+	import StateCard from '#lib/components/StateCard.svelte';
+	import { STATE_GROUPS, STATE_LAYER, stateLayersIn } from '#lib/data/state-layers.ts';
+	import { STATE, STATES, statesByRegion, USA, type UsRegionId } from '#lib/data/states.ts';
+	import { ranked, shadeBy, write } from '#lib/figures.ts';
 	import { GAMES } from '#lib/games/registry.ts';
-	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { nameOf } from '#lib/geo.ts';
 	import { stateCapitals } from '#lib/state/capitals.svelte.ts';
+	import { stateFigures } from '#lib/state/figures.svelte.ts';
 	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
@@ -32,7 +29,25 @@
 	// The lesson opens on the first state not yet seen.
 	const next = $derived(STATES.find((s) => !progress.get(s.id).seen));
 
+	// The figure the map is coloured by, named in `?show=`: none for the plain map.
+	// Set by an effect, so it is read in the browser only: a page built ahead of time has
+	// no query to read, and reading one there stops the build.
+	// eslint-disable-next-line svelte/prefer-writable-derived
+	let show = $state<string | null>(null);
+	$effect(() => {
+		show = page.url.searchParams.get('show');
+	});
+	const layer = $derived(show ? STATE_LAYER[show] : undefined);
+	const shown = $derived(layer ? stateFigures.of(layer.id) : null);
+	// The states at each end of that figure, the most extreme first.
+	const ENDS = 3;
+	const rows = $derived(shown ? ranked(shown.values, ids) : []);
+
 	onMount(() => stateCapitals.load());
+
+	$effect(() => {
+		if (layer) stateFigures.load();
+	});
 
 	// Open the state named in `?at=`, e.g. when arriving from a lesson.
 	$effect(() => {
@@ -50,6 +65,9 @@
 			sheet: 'usa',
 			view: USA,
 			colour: 'progress',
+			// A figure takes the place of the colours of progress, and the key says what its shades mean.
+			shade: layer && shown ? shadeBy(layer, shown) : null,
+			key: true,
 			selected,
 			// The heading names the state, so the map can name its capital instead: the two
 			// names would sit on top of each other in a small state.
@@ -57,9 +75,13 @@
 			features: capitalOf(selected),
 			outline: outlined ? regions.find((r) => r.region === outlined)!.states.map((s) => s.id) : [],
 			clickable: true,
-			onpick: (id) => (selected = id)
+			onpick: pick
 		});
 	});
+
+	function pick(id: string) {
+		selected = id;
+	}
 
 	// The capital is named on the map: where it is in the state is half of knowing it.
 	function capitalOf(id: string | null): Feature[] {
@@ -71,55 +93,7 @@
 <svelte:head><title>The United States: its 50 states — Learn Maps</title></svelte:head>
 
 {#if place}
-	{@const neighbours = neighboursOf(place.id)}
-	<div class="stack">
-		<div class="stack-s">
-			<div class="top">
-				<button class="btn small" onclick={() => (selected = null)}>‹ All states</button>
-				<span class="kicker">State · {coordsOf(place.id)}</span>
-			</div>
-			<div class="named">
-				<h1>{place.name}</h1>
-				<span class="chip kicker">{place.code}</span>
-			</div>
-		</div>
-
-		<dl class="grid-2">
-			<div class="tile">
-				<dt class="kicker">Capital</dt>
-				<dd>{place.capital}</dd>
-			</div>
-			<div class="tile">
-				<dt class="kicker">Region</dt>
-				<dd>{usRegionName(place.region)}</dd>
-			</div>
-			<div class="tile wide">
-				<dt class="kicker">Became a state</dt>
-				<dd class="detail">In {place.joined}, the {ordinal(place.order)} of the 50</dd>
-			</div>
-		</dl>
-
-		<div class="stack-s">
-			<h2 class="kicker">Borders</h2>
-			{#if neighbours.length}
-				<ul class="row">
-					{#each neighbours as id (id)}
-						<li>
-							{#if STATE[id]}
-								<button class="btn small" onclick={() => (selected = id)}>{nameOf(id)}</button>
-							{:else}
-								<span class="chip">{nameOf(id)}</span>
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="muted">No other state</p>
-			{/if}
-		</div>
-
-		<a class="btn primary" href={resolve(`/usa/learn?at=${place.id}`)}>Learn from here ›</a>
-	</div>
+	<StateCard id={place.id} onpick={pick} onclose={() => (selected = null)} shown={layer?.id} />
 	<p class="visually-hidden" role="status">{place.name} selected</p>
 {:else}
 	<div class="stack">
@@ -168,6 +142,65 @@
 		</section>
 
 		<section class="stack-s">
+			<div class="top">
+				<h2 class="kicker">The states in figures</h2>
+				<span class="muted fine">Pick one to colour the map</span>
+			</div>
+			{#if layer}
+				<div class="tile">
+					<div class="top">
+						<span class="kicker">On the map · {layer.unit}</span>
+						<a class="btn small" href={resolve('/usa')} data-sveltekit-noscroll>Plain map</a>
+					</div>
+					<strong>{layer.name}</strong>
+					<p class="muted fine">{layer.about}</p>
+					{#if shown}
+						<div class="grid-2 ends">
+							{#each [{ title: layer.most, list: rows.slice(0, ENDS) }, { title: layer.least, list: rows
+										.slice(-ENDS)
+										.reverse() }] as end (end.title)}
+								<div>
+									<h3 class="kicker">{end.title}</h3>
+									<ol>
+										{#each end.list as row (row.id)}
+											<li>
+												<button class="plain" onclick={() => (selected = row.id)}>
+													{nameOf(row.id)}
+												</button>
+												<span class="number">{write(layer, row.value)}</span>
+											</li>
+										{/each}
+									</ol>
+								</div>
+							{/each}
+						</div>
+					{:else}
+						<p class="kicker" role="status">{stateFigures.waiting}</p>
+					{/if}
+				</div>
+			{/if}
+			{#each STATE_GROUPS as group (group.id)}
+				<div class="figures">
+					<span class="kicker">{group.name}</span>
+					<ul class="row">
+						{#each stateLayersIn(group.id) as l (l.id)}
+							<li>
+								<a
+									class="btn small"
+									href={resolve(`/usa?show=${l.id}`)}
+									aria-current={l.id === layer?.id ? 'true' : undefined}
+									data-sveltekit-noscroll
+								>
+									{l.name}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</section>
+
+		<section class="stack-s">
 			<h2 class="kicker">Test yourself</h2>
 			<ul class="games">
 				{#each games as game (game.id)}
@@ -187,15 +220,63 @@
 {/if}
 
 <style>
-	.named {
+	/* The figures of one kind: its name, then a button for each. */
+	.figures {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
+		flex-direction: column;
+		gap: 6px;
 	}
 
-	.wide {
-		grid-column: 1 / -1;
+	.figures .btn[aria-current] {
+		background: var(--select);
+		border-color: var(--ink);
+		color: #fff;
+	}
+
+	/* The states at the top and at the bottom of the figure on the map. */
+	.ends {
+		column-gap: 24px;
+		margin-top: 10px;
+	}
+
+	.ends ol {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin-top: 4px;
+		font-size: 14px;
+	}
+
+	.ends li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0 8px;
+	}
+
+	.plain {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 700;
+		text-align: left;
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.plain:hover {
+		text-decoration-color: var(--ink);
+	}
+
+	.number {
+		font-family: var(--mono);
+		font-size: 13px;
+		white-space: nowrap;
 	}
 
 	.bar {

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { blurbsIn } from '#lib/data/blurbs.ts';
+import { blurbsIn, blurbsOfStates } from '#lib/data/blurbs.ts';
 import { AFRICA } from '#lib/data/blurbs/africa.ts';
 import { AMERICAS } from '#lib/data/blurbs/americas.ts';
 import { ASIA } from '#lib/data/blurbs/asia.ts';
 import { EUROPE } from '#lib/data/blurbs/europe.ts';
 import { OCEANIA } from '#lib/data/blurbs/oceania.ts';
+import { UNITED_STATES } from '#lib/data/blurbs/usa.ts';
 import { CONTINENTS, COUNTRIES, countriesIn, type ContinentId } from '#lib/data/countries.ts';
+import { STATES } from '#lib/data/states.ts';
 
 // The sentences of a blurb. The full stops in "U.S." do not end one.
 function sentencesOf(blurb: string): string[] {
@@ -17,11 +19,17 @@ function wordsOf(text: string): string[] {
 }
 
 const BLURBS: Record<string, string> = { ...AFRICA, ...ASIA, ...EUROPE, ...AMERICAS, ...OCEANIA };
-const entries = Object.entries(BLURBS);
+// The states' blurbs are held to the same rules as the countries'.
+const entries = [...Object.entries(BLURBS), ...Object.entries(UNITED_STATES)];
 
 describe('blurbs', () => {
 	it('has one for every place and for nothing else', () => {
 		expect(Object.keys(BLURBS).sort()).toEqual(COUNTRIES.map((c) => c.id).sort());
+	});
+
+	it('has one for every state of the United States and for nothing else', async () => {
+		expect(Object.keys(UNITED_STATES).sort()).toEqual(STATES.map((s) => s.id).sort());
+		expect(await blurbsOfStates()).toBe(UNITED_STATES);
 	});
 
 	it('keeps each place in the file of its continent', () => {

@@ -22,6 +22,8 @@
 		"flags": "node scripts/build-flags.ts",
 		"physical": "node scripts/build-physical.ts",
 		"usa": "node scripts/build-usa.ts",
+		"usa:data": "node scripts/build-usa-data.ts",
+		"usa:flags": "node scripts/build-usa-flags.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {
@@ -42,6 +44,7 @@
 		"globals": "^17.14.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
+		"sharp": "^0.35.6",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"topojson-client": "^3.1.0",

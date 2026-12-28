@@ -10,6 +10,8 @@ export const LICENCES = {
 	CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
 	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
 	'US government work': 'https://www.usa.gov/government-copyright',
+	'Public domain (Wikimedia Commons)':
+		'https://commons.wikimedia.org/wiki/Category:SVG_flags_of_states_of_the_United_States',
 	MIT: 'https://opensource.org/license/mit'
 } as const;
 
@@ -60,6 +62,66 @@ export const SOURCES = {
 		url: 'https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html',
 		licence: 'US government work',
 		note: 'The borders of the 50 states, as packaged in us-atlas by Mike Bostock (ISC licence). The state capitals were placed by hand.'
+	},
+	'us-popest': {
+		by: 'United States Census Bureau',
+		work: 'Population Estimates, Vintage 2026: state totals',
+		url: 'https://www.census.gov/programs-surveys/popest.html',
+		licence: 'US government work',
+		note: 'How many people live in each state, and how many did at the 2020 Census.'
+	},
+	'us-gazetteer': {
+		by: 'United States Census Bureau',
+		work: 'Gazetteer Files: States, 2025',
+		url: 'https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html',
+		licence: 'US government work',
+		note: 'The land and the water of each state.'
+	},
+	'us-acs': {
+		by: 'United States Census Bureau',
+		work: 'American Community Survey, 1-year estimates, 2025',
+		url: 'https://www.census.gov/programs-surveys/acs',
+		licence: 'US government work',
+		note: 'A survey of a sample of households, so each figure is an estimate with a margin of error.'
+	},
+	'us-urban': {
+		by: 'United States Census Bureau',
+		work: '2020 Census Urban and Rural Classification',
+		url: 'https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html',
+		licence: 'US government work'
+	},
+	'bea-gdp': {
+		by: 'United States Bureau of Economic Analysis',
+		work: 'Gross Domestic Product by State',
+		url: 'https://www.bea.gov/data/gdp/gdp-state',
+		licence: 'US government work'
+	},
+	'noaa-climate': {
+		by: 'NOAA National Centers for Environmental Information',
+		work: 'Climate at a Glance: Statewide Time Series',
+		url: 'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series',
+		licence: 'US government work',
+		note: 'Each year’s average temperature and precipitation for each state. Learn Maps averages the last 30 years.'
+	},
+	'nchs-life': {
+		by: 'National Center for Health Statistics',
+		work: 'U.S. State Life Tables, 2021',
+		url: 'https://www.cdc.gov/nchs/nvss/life-expectancy.htm',
+		licence: 'US government work'
+	},
+	'usgs-elevations': {
+		by: 'United States Geological Survey',
+		work: 'Elevations and Distances in the United States',
+		url: 'https://pubs.usgs.gov/gip/Elevations-Distances/elvadist.html',
+		licence: 'US government work',
+		note: 'The highest point of each state, with later surveys of Denali and a few other summits.'
+	},
+	'commons-state-flags': {
+		by: 'Wikimedia Commons contributors',
+		work: 'Flags of the states of the United States',
+		url: 'https://commons.wikimedia.org/wiki/Flags_of_the_U.S._states',
+		licence: 'Public domain (Wikimedia Commons)',
+		note: 'The flags of the 50 states, each in its own shape. Learn Maps redraws them as small pictures.'
 	},
 	'country-flag-icons': {
 		by: 'Nikolay Kuchumov and contributors',

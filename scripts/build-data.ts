@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COUNTRIES } from '../src/lib/data/countries.ts';
 import { LAYERS, type Layer } from '../src/lib/data/layers.ts';
+import { parse } from './csv.ts';
 
 const API = 'https://ourworldindata.org/grapher';
 // A figure older than this is not "the latest": the place counts as having none.
@@ -41,32 +42,6 @@ const MEASURABLE = 5000;
 const ROUGH = 1000;
 
 type Row = { place: string; year: number; value: number };
-
-function parse(csv: string): string[][] {
-	const rows: string[][] = [];
-	let row: string[] = [];
-	let field = '';
-	let quoted = false;
-	for (let i = 0; i < csv.length; i++) {
-		const c = csv[i];
-		if (quoted) {
-			if (c !== '"') field += c;
-			else if (csv[i + 1] === '"') field += csv[i++];
-			else quoted = false;
-		} else if (c === '"') quoted = true;
-		else if (c === ',') {
-			row.push(field);
-			field = '';
-		} else if (c === '\n') {
-			row.push(field);
-			rows.push(row);
-			row = [];
-			field = '';
-		} else if (c !== '\r') field += c;
-	}
-	if (field || row.length) rows.push([...row, field]);
-	return rows;
-}
 
 /** Every row of a chart: columns are entity, code, year, then the figure. */
 async function chart(slug: string): Promise<Row[]> {
