@@ -1,6 +1,6 @@
 <script lang="ts">
-	// State shapes: a state is shown as a bare outline and has to be named. Once it is
-	// named (or given up on), the map comes back and shows where it is.
+	// Shapes of a land's units: one is shown as a bare outline and has to be named. Once
+	// it is named (or given up on), the map comes back and shows where it is.
 	import Choice from '#lib/components/Choice.svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
@@ -8,17 +8,10 @@
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import {
-		STATE,
-		STATES,
-		statePool,
-		US_SCOPES,
-		USA,
-		usRegionName,
-		usScopeName
-	} from '#lib/data/states.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { pool as poolOf, regionName, scopeName } from '#lib/lands.ts';
 	import { roundLength } from '#lib/quiz.ts';
+	import { here } from '#lib/state/land.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
@@ -30,39 +23,50 @@
 		{ id: 'type', name: 'Type the name', detail: 'A hint after each wrong guess' },
 		{ id: 'pick', name: 'Pick from four', detail: 'Easier: one of four names is right' }
 	];
-	// Any state can be guessed, wherever the round is set. Its two letters count as its name.
-	const places = STATES.map((s) => ({ id: s.id, name: s.name, also: [s.code] }));
-	const everywhere = STATES.map((s) => s.id);
+	const land = here();
+	const game = `${land.prefix}-shapes` as const;
+	const name = land.games.shapes?.name ?? 'Shapes';
+	// Any unit can be guessed, wherever the round is set. Its code counts as its name.
+	const places = land.units.map((u) => ({ id: u.id, name: u.name, also: [u.code] }));
+	const everywhere = land.units.map((u) => u.id);
 
-	let scope = $state<string>(USA);
+	let scope = $state<string>(land.id);
 	let mode = $state<Mode>('type');
 	let length = $state('10');
 
 	// No round means the game is being set up.
 	const round = new Round();
-	const title = $derived(usScopeName(scope));
-	const pool = $derived(statePool(scope).map((s) => s.id));
+	const title = $derived(scopeName(land, scope));
+	// A speck, or a unit in scattered pieces, has no outline worth naming.
+	const pool = $derived(
+		poolOf(land, scope)
+			.filter((u) => u.shapes)
+			.map((u) => u.id)
+	);
 	const count = $derived(roundLength(length, pool.length));
 
 	const question = $derived(round.question);
-	const target = $derived(question ? STATE[question.target] : undefined);
+	const target = $derived(question ? land.unit[question.target] : undefined);
 	// Hints, vaguest first; each wrong guess shows the next one. The region is no hint
 	// when the round is about one region.
 	const hints = $derived.by<Hint[]>(() => {
 		if (!target) return [];
 		const borders = neighboursOf(target.id)
-			.filter((id) => STATE[id])
+			.filter((id) => land.unit[id])
 			.map(nameOf);
 		const more = borders.length - 3;
 		return [
-			...(scope === USA ? [{ label: 'Region', value: usRegionName(target.region) }] : []),
+			...(scope === land.id && land.regions.length
+				? [{ label: land.regionLabel, value: regionName(land, target.region) }]
+				: []),
 			{
 				label: 'Borders',
 				value: !borders.length
-					? 'No other state'
+					? `No other ${land.one}`
 					: borders.slice(0, 3).join(', ') + (more > 0 ? ` and ${more} more` : '')
 			},
-			{ label: 'Capital', value: target.capital }
+			// A capital with the unit's own name would give the answer away.
+			...(target.capital && target.askCapital ? [{ label: 'Capital', value: target.capital }] : [])
 		];
 	});
 	// One guess per hint, and a last one after the final hint.
@@ -80,7 +84,8 @@
 
 	// The question is over: say so, and what the capital is.
 	function finish(tone: 'good' | 'bad', lead: string) {
-		if (target) round.note = { tone, text: `${lead} Capital: ${target.capital}.` };
+		if (target)
+			round.note = { tone, text: target.capital ? `${lead} Capital: ${target.capital}.` : lead };
 	}
 
 	function pick(id: string) {
@@ -104,7 +109,7 @@
 		if (!question) {
 			// Setting up, or the results: the plain map, with what was missed marked.
 			setMap({
-				sheet: 'usa',
+				sheet: land.id,
 				view: scope,
 				scope: pool,
 				colour: 'plain',
@@ -113,7 +118,7 @@
 			});
 		} else if (!round.state.answered) {
 			setMap({
-				sheet: 'usa',
+				sheet: land.id,
 				view: scope,
 				shape: question.target,
 				colour: 'plain',
@@ -134,7 +139,7 @@
 	const settings = $derived({ scope, mode, length });
 	const summary = $derived(`${title} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`);
 	recall(
-		'us-shapes',
+		game,
 		() => settings,
 		(kept) => {
 			({ scope, mode, length } = kept);
@@ -142,11 +147,11 @@
 	);
 </script>
 
-<svelte:head><title>State shapes — Learn Maps</title></svelte:head>
+<svelte:head><title>{name} — Learn Maps</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="State shapes · {title} · done"
+		kicker="{name} · {title} · done"
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
@@ -161,14 +166,19 @@
 				<p class="kicker">Shape {round.state.index + 1} of {round.questions.length} · {title}</p>
 				<button class="btn small" onclick={() => round.clear()}>Quit</button>
 			</div>
-			<h1>{round.state.answered ? target.name : 'Which state is this?'}</h1>
+			<h1>{round.state.answered ? target.name : `Which ${land.one} is this?`}</h1>
 		</div>
 
 		{#if mode === 'pick'}
 			<Choices {round} onpick={pick} />
 		{:else if !round.state.answered}
 			<div class="stack-s">
-				<GuessBox {places} tried={round.state.wrong} onpick={pick} placeholder="Type a state" />
+				<GuessBox
+					{places}
+					tried={round.state.wrong}
+					onpick={pick}
+					placeholder="Type a {land.one}"
+				/>
 				<p class="kicker">
 					{guessesLeft === 1 ? 'Last guess' : `${guessesLeft} guesses left`}
 				</p>
@@ -201,8 +211,8 @@
 	</RoundPlay>
 {:else}
 	<GameSetup
-		game="us-shapes"
-		about="You see one state's outline, with no map around it and nothing to show how big it is. Name it, then see where it is."
+		{game}
+		about="You see the outline of one {land.one}, with no map around it and nothing to show how big it is. Name it, then see where it is."
 		label="Start — {count} {count === 1 ? 'shape' : 'shapes'}"
 		onstart={() => begin(pool, count)}
 		{summary}
@@ -216,7 +226,9 @@
 			where={false}
 			kinds={false}
 		>
-			<Choice legend="Where" bind:value={scope} options={US_SCOPES} />
+			{#if land.scopes.length > 1}
+				<Choice legend="Where" bind:value={scope} options={land.scopes} />
+			{/if}
 			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>
 	</GameSetup>

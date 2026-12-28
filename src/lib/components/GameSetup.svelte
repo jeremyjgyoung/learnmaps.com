@@ -4,7 +4,7 @@
 	// playing again is one press.
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { GAME_GROUPS, GAMES, type GameId } from '#lib/games/registry.ts';
+	import { ALL_GAMES, GAME_GROUPS, type GameId } from '#lib/games/registry.ts';
 	import { recent, type Setup } from '#lib/state/recent.svelte.ts';
 
 	let {
@@ -37,8 +37,9 @@
 		children: Snippet;
 	} = $props();
 
-	const info = $derived(GAMES.find((g) => g.id === game)!);
-	const group = $derived(GAME_GROUPS.find((g) => g.id === info.group)!.name);
+	const info = $derived(ALL_GAMES.find((g) => g.id === game)!);
+	// A game about a land's units is filed under the land.
+	const group = $derived(info.land ?? GAME_GROUPS.find((g) => g.id === info.group)!.name);
 
 	function keep() {
 		recent.played(game, settings, summary);

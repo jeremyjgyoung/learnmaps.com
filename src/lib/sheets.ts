@@ -1,22 +1,13 @@
 // The maps the app can draw. The one map on the page (MapView) shows a sheet at a time:
-// the world, or the United States. A sheet has its own units, its own places and its
-// own drawing, fetched the first time it is shown.
+// the world, or a land such as the United States. A sheet has its own units, its own
+// places and its own drawing, fetched the first time it is shown.
 import { COUNTRIES } from './data/countries.ts';
-import { STATES, USA } from './data/states.ts';
-import {
-	HEIGHT,
-	POINTS,
-	USA_HEIGHT,
-	USA_POINTS,
-	USA_VIEWS,
-	USA_WIDTH,
-	VIEWS,
-	WIDTH,
-	type Box,
-	type Point
-} from './geo.ts';
+import { isLand, landOf } from './data/lands/index.ts';
+import { HEIGHT, POINTS, VIEWS, WIDTH, type Box, type Point } from './geo.ts';
+import { land, landFile } from './lands.ts';
 
-export type SheetId = 'world' | 'usa';
+/** "world", or a land's id: "usa". */
+export type SheetId = string;
 
 export type Outlines = { size: number; paths: Record<string, string> };
 
@@ -40,34 +31,44 @@ export type Sheet = {
 	outlines: () => Promise<Outlines>;
 };
 
-export const SHEETS: Record<SheetId, Sheet> = {
-	world: {
-		id: 'world',
-		width: WIDTH,
-		height: HEIGHT,
-		views: VIEWS,
-		points: POINTS,
-		places: COUNTRIES.map((c) => c.id),
-		title: 'World map',
-		one: 'country',
-		shapes: () => import('./data/generated/shapes.json').then((m) => m.default),
-		outlines: () => import('./data/generated/outlines.json').then((m) => m.default)
-	},
-	usa: {
-		id: USA,
-		width: USA_WIDTH,
-		height: USA_HEIGHT,
-		views: USA_VIEWS,
-		points: USA_POINTS,
-		places: STATES.map((s) => s.id),
-		title: 'Map of the United States',
-		one: 'state',
-		shapes: () => import('./data/generated/usa-shapes.json').then((m) => m.default),
-		outlines: () => import('./data/generated/usa-outlines.json').then((m) => m.default)
-	}
+const WORLD: Sheet = {
+	id: 'world',
+	width: WIDTH,
+	height: HEIGHT,
+	views: VIEWS,
+	points: POINTS,
+	places: COUNTRIES.map((c) => c.id),
+	title: 'World map',
+	one: 'country',
+	shapes: () => import('./data/generated/shapes.json').then((m) => m.default),
+	outlines: () => import('./data/generated/outlines.json').then((m) => m.default)
 };
+
+const made: Record<SheetId, Sheet> = { world: WORLD };
+
+/** A sheet. A land's is there once the land is opened, which its pages wait for. */
+export function sheetFor(id: SheetId): Sheet {
+	if (made[id]) return made[id];
+	const l = land(id);
+	return (made[id] = {
+		id,
+		width: l.width,
+		height: l.height,
+		views: l.views,
+		points: l.points,
+		places: l.units.map((u) => u.id),
+		title: l.title,
+		one: l.one,
+		shapes: () => landFile(id, 'shapes'),
+		outlines: () => landFile(id, 'outlines')
+	});
+}
+
+export function isSheet(id: string): boolean {
+	return id === 'world' || isLand(id);
+}
 
 /** The sheet a place is drawn on. */
 export function sheetOf(id: string): SheetId {
-	return id in USA_POINTS ? 'usa' : 'world';
+	return id in POINTS ? 'world' : (landOf(id)?.id ?? 'world');
 }

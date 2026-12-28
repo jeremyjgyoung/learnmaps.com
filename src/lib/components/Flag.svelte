@@ -1,12 +1,12 @@
 <script lang="ts">
 	// A place's flag. A country's comes from static/flags (copied there by `pnpm flags`)
-	// and is 3:2; a state's comes from static/state-flags (`pnpm usa:flags`) and keeps its
-	// own shape. Nothing is drawn for the few places with no flag file. The file is fetched
+	// and is 3:2; a state's or a province's comes from static/state-flags (`pnpm
+	// usa:flags`, `pnpm land:flags`) and keeps its own shape. Nothing is drawn for the few places with no flag file. The file is fetched
 	// only when the flag is shown.
 	import { asset } from '$app/paths';
 	import { flagPath, hasFlag } from '#lib/data/codes.ts';
-	import stateFlags from '#lib/data/generated/usa-flags.json';
 	import { nameOf } from '#lib/geo.ts';
+	import { landHolding } from '#lib/lands.ts';
 
 	let {
 		id,
@@ -20,8 +20,8 @@
 		alt?: string;
 	} = $props();
 
-	// A state's flag, by how wide and high its picture is.
-	const own = $derived((stateFlags as unknown as Record<string, [number, number]>)[id]);
+	// The flag of a land's unit, by how wide and high its picture is.
+	const own = $derived(landHolding(id)?.flags[id]);
 	const path = $derived(own ? `/state-flags/${id}.webp` : hasFlag(id) ? flagPath(id) : null);
 	const [across, up] = $derived(own ?? [3, 2]);
 </script>

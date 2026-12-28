@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { COUNTRY } from './countries';
-import capitals from './generated/usa-capitals.json';
-import outlines from './generated/usa-outlines.json';
-import shapes from './generated/usa-shapes.json';
-import usa from './generated/usa.json';
+import capitals from './generated/lands/usa/capitals.json';
+import outlines from './generated/lands/usa/outlines.json';
+import shapes from './generated/lands/usa/shapes.json';
+import usa from './generated/lands/usa/meta.json';
 import {
 	STATE,
 	STATES,

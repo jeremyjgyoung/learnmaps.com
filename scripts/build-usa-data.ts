@@ -434,7 +434,7 @@ if (extra.length) throw new Error(`Fetched but not a layer: ${extra.join(', ')}`
 
 const out = resolve(
 	dirname(fileURLToPath(import.meta.url)),
-	'../src/lib/data/generated/usa-figures.json'
+	'../src/lib/data/generated/lands/usa/figures.json'
 );
 writeFileSync(
 	out,

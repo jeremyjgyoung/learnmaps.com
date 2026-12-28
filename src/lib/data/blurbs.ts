@@ -10,8 +10,9 @@
 // the continent or the ranked figures. Facts that change from year to year have "about".
 //
 // The text of each continent is a file of its own in blurbs/, and each file is its own chunk:
-// a page fetches only the continents whose places it shows. The 50 states of the United
-// States have a file of their own, written to the same rules.
+// a page fetches only the continents whose places it shows. Each land's units (the 50
+// states of the United States) have a file of their own in blurbs/lands/, written to the
+// same rules.
 
 import type { ContinentId } from '#lib/data/countries.ts';
 
@@ -34,7 +35,11 @@ export function blurbsIn(continent: ContinentId): Promise<Blurbs> {
 	}
 }
 
-/** The blurbs of the 50 states of the United States. */
-export function blurbsOfStates(): Promise<Blurbs> {
-	return import('#lib/data/blurbs/usa.ts').then((m) => m.UNITED_STATES);
+// Each land's text is a file of its own in blurbs/lands/, named for the land.
+const lands = import.meta.glob<Blurbs>('./blurbs/lands/*.ts', { import: 'BLURBS' });
+
+/** The blurbs of a land's units: the 50 states of the United States, say. */
+export function blurbsOfLand(id: string): Promise<Blurbs> {
+	const read = lands[`./blurbs/lands/${id}.ts`];
+	return read ? read() : Promise.resolve({});
 }

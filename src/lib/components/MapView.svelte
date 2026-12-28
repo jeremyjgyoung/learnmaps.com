@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The one map in the app. It lives in the root layout and is never rebuilt on
 	// navigation: pages only change what it shows through `map` (state/map.svelte.ts).
-	// It draws one sheet at a time (sheets.ts): the world, or the United States.
+	// It draws one sheet at a time (sheets.ts): the world, or a land such as the United States.
 	import { untrack } from 'svelte';
 	import { cubicInOut, cubicOut, sineInOut, sineOut } from 'svelte/easing';
 	import { Tween } from 'svelte/motion';
@@ -13,7 +13,7 @@
 	import { map, type Feature } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
-	import { SHEETS, type SheetId } from '#lib/sheets.ts';
+	import { sheetFor, type SheetId } from '#lib/sheets.ts';
 
 	const ZOOM_STEP = 0.6;
 	// Closest zoom, in map units across. Close enough to tell apart the two halves of
@@ -53,7 +53,7 @@
 	let drag: { x: number; y: number; box: Box; moved: boolean } | null = null;
 	let justDragged = false;
 
-	const sheet = $derived(SHEETS[map.sheet]);
+	const sheet = $derived(sheetFor(map.sheet));
 	const points = $derived(sheet.points);
 	const whole = $derived<Box>([0, 0, sheet.width, sheet.height]);
 	const shapes = $derived(drawings[map.sheet] ?? null);
@@ -64,7 +64,7 @@
 		// space. A sheet is fetched the first time a page asks for it.
 		const id = map.sheet;
 		if (untrack(() => drawings[id])) return;
-		void SHEETS[id]
+		void sheetFor(id)
 			.shapes()
 			.then((paths) => {
 				drawings = { ...drawings, [id]: paths };
@@ -124,7 +124,7 @@
 
 	// The map glides from one place to the next rather than sliding in a straight line:
 	// see glide.ts. A longer way takes longer.
-	const first = SHEETS[map.sheet];
+	const first = sheetFor(map.sheet);
 	const box = new Tween<Box>([0, 0, first.width, first.height], {
 		interpolate: (a, b) => {
 			const path = glide(viewOf(a), viewOf(b));

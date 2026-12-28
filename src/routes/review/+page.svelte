@@ -1,34 +1,35 @@
 <script lang="ts">
 	// Review: what was missed before, brought back on the day it is due. Places are asked
 	// as in the Quiz, found on the map or named; capitals as in the Capitals game. Each
-	// answer moves the card on, or back to the start. The states of the United States
-	// come back with the countries, each asked on its own map.
-	import { onDestroy, onMount } from 'svelte';
+	// answer moves the card on, or back to the start. The units of a land (the states of
+	// the United States) come back with the countries, each asked on its own map.
+	import { onDestroy, onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
-	import { STATE, STATES } from '#lib/data/states.ts';
+	import { landOf } from '#lib/data/lands/index.ts';
 	import Flag from '#lib/components/Flag.svelte';
 	import { buildCapitalRound } from '#lib/games/capitals.ts';
 	import { buildFlagRound } from '#lib/games/flags.ts';
 	import { capitalOf, groupOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { land, loadLand } from '#lib/lands.ts';
 	import { REVEAL_AFTER } from '#lib/quiz.ts';
 	import { addDays, countOf, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
-	import { capitals, stateCapitals } from '#lib/state/capitals.svelte.ts';
+	import { capitals, landCapitals } from '#lib/state/capitals.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
-	import { SHEETS, sheetOf } from '#lib/sheets.ts';
+	import { sheetFor, sheetOf } from '#lib/sheets.ts';
 
 	// A review is kept short; what is left over stays due for the next one.
 	const MOST = 20;
 	const ADVANCE_MS = 1600;
 	// What each kind of card needs before it can be asked.
 	const READY: Record<Skill, () => boolean> = {
-		place: () => true,
-		capital: () => capitals.all !== null && stateCapitals.all !== null,
+		place: () => landsHere,
+		capital: () => capitals.all !== null && landsHere && landCapitalsHere,
 		flag: () => true
 	};
 
@@ -37,14 +38,16 @@
 	const countries = COUNTRIES.map((c) => c.id);
 	// Wrong choices come from next door and then from the same continent or region, so a
 	// state is only ever offered beside other states.
-	const everywhere = [...countries, ...STATES.map((s) => s.id)];
+	const everywhere = () => [
+		...countries,
+		...wanted.flatMap((id) => land(id).units.map((u) => u.id))
+	];
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	// What the round being played, or just ended, is about.
 	let playing = $state<Skill>('place');
 
 	onMount(() => {
 		capitals.load();
-		stateCapitals.load();
 	});
 	onDestroy(() => clearTimeout(timer));
 
@@ -52,11 +55,28 @@
 		progress
 			.due(skill)
 			.map((key) => splitKey(key).id)
-			.filter((id) => COUNTRY[id] || STATE[id]);
+			.filter((id) => COUNTRY[id] || landOf(id));
 	const due = $derived(
 		SKILLS.map((s) => ({ ...s, ids: dueOf(s.id) })).filter((s) => s.ids.length > 0)
 	);
 	const total = $derived(due.reduce((n, s) => n + s.ids.length, 0));
+
+	// The lands of what is due. Each is fetched, with its capitals, before any of it is asked.
+	const wanted = $derived([
+		...new Set(due.flatMap((s) => s.ids).flatMap((id) => landOf(id)?.id ?? []))
+	]);
+	let opened = $state<string[]>([]);
+	$effect(() => {
+		for (const id of wanted) {
+			if (untrack(() => opened).includes(id)) continue;
+			void loadLand(id).then(() => {
+				landCapitals(id).load();
+				opened = [...opened, id];
+			});
+		}
+	});
+	const landsHere = $derived(wanted.every((id) => opened.includes(id)));
+	const landCapitalsHere = $derived(wanted.every((id) => landCapitals(id).all !== null));
 
 	// What comes up on the days ahead.
 	const ahead = $derived.by(() => {
@@ -74,27 +94,29 @@
 	});
 	const things = (n: number) => (n === 1 ? '1 thing' : `${n} things`);
 
-	const city = (id: string) =>
-		(capitals.all?.[id] ?? stateCapitals.all?.[id])?.name ?? capitalOf(id);
+	const city = (id: string) => {
+		const from = landOf(id);
+		return (from ? landCapitals(from.id).all : capitals.all)?.[id]?.name ?? capitalOf(id);
+	};
 	// What the place asked about is: a country or a state.
-	const one = $derived(question ? SHEETS[sheetOf(question.target)].one : 'country');
+	const one = $derived(question ? sheetFor(sheetOf(question.target)).one : 'country');
 	const label = $derived(playing === 'capital' ? city : nameOf);
 
 	function begin(skill: Skill, ids: readonly string[]) {
 		clearTimeout(timer);
 		const size = Math.min(MOST, ids.length);
 		playing = skill;
-		if (skill === 'place') round.begin(ids, 'mix', size, everywhere);
+		if (skill === 'place') round.begin(ids, 'mix', size, everywhere());
 		else if (skill === 'capital') {
-			if (!capitals.all || !stateCapitals.all) return;
-			const all = { ...capitals.all, ...stateCapitals.all };
+			if (!capitals.all || !landCapitalsHere) return;
+			const all = wanted.reduce((all, id) => ({ ...all, ...landCapitals(id).all }), capitals.all);
 			round.start(
 				buildCapitalRound({
 					pool: ids,
 					mode: 'capital',
 					length: size,
 					rng: Math.random,
-					all: everywhere,
+					all: everywhere(),
 					has: (id) => id in all,
 					neighbours: neighboursOf,
 					group: groupOf
@@ -132,7 +154,9 @@
 						? `Correct — ${city(question.target)} is the capital of ${name}.`
 						: question.kind === 'flag'
 							? `Correct — the flag of ${name}.`
-							: `Correct — ${name}. Capital: ${capital}.`
+							: capital
+								? `Correct — ${name}. Capital: ${capital}.`
+								: `Correct — ${name}.`
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else if (question.kind !== 'find') {

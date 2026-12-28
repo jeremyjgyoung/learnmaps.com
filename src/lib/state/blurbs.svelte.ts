@@ -1,7 +1,7 @@
 // The short description of each place, shown on its card. A continent's descriptions are
-// fetched the first time one of its places is opened, and the states' the first time a
-// state is, so no page pays for text it does not show.
-import { blurbsIn, blurbsOfStates, type Blurbs } from '#lib/data/blurbs.ts';
+// fetched the first time one of its places is opened, and a land's the first time one
+// of its units is, so no page pays for text it does not show.
+import { blurbsIn, blurbsOfLand, type Blurbs } from '#lib/data/blurbs.ts';
 import type { ContinentId } from '#lib/data/countries.ts';
 
 class BlurbsStore {
@@ -9,19 +9,19 @@ class BlurbsStore {
 	all = $state.raw<Blurbs>({});
 	failed = $state(false);
 
-	#asked = new Set<ContinentId | 'states'>();
+	#asked = new Set<string>();
 
 	/** The descriptions of one continent's places. Safe to call more than once. */
 	load(continent: ContinentId) {
 		this.#fetch(continent, () => blurbsIn(continent));
 	}
 
-	/** The descriptions of the 50 states. Safe to call more than once. */
-	loadStates() {
-		this.#fetch('states', blurbsOfStates);
+	/** The descriptions of a land's units. Safe to call more than once. */
+	loadLand(id: string) {
+		this.#fetch(`land:${id}`, () => blurbsOfLand(id));
 	}
 
-	#fetch(what: ContinentId | 'states', read: () => Promise<Blurbs>) {
+	#fetch(what: string, read: () => Promise<Blurbs>) {
 		if (this.#asked.has(what)) return;
 		this.#asked.add(what);
 		void read()

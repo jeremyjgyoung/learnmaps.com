@@ -5,7 +5,7 @@
 	import { onMount } from 'svelte';
 	import { isHome, tolerance, type Level } from '#lib/games/jigsaw.ts';
 	import { nameOf, type Box } from '#lib/geo.ts';
-	import { SHEETS, type SheetId } from '#lib/sheets.ts';
+	import { sheetFor, type SheetId } from '#lib/sheets.ts';
 
 	let {
 		sheet = 'world',
@@ -47,11 +47,11 @@
 	let dragging = $state(false);
 	let grip: { x: number; y: number; from: { x: number; y: number } } | null = null;
 
-	const POINTS = $derived(SHEETS[sheet].points);
+	const POINTS = $derived(sheetFor(sheet).points);
 
 	onMount(() => {
 		// The same file the map draws from, so it is already here.
-		void SHEETS[sheet]
+		void sheetFor(sheet)
 			.shapes()
 			.then((paths) => (shapes = paths))
 			.catch(() => (failed = true));
@@ -59,7 +59,7 @@
 
 	// The board, with a margin for a piece to rest in.
 	const box = $derived.by<Box>(() => {
-		const on = SHEETS[sheet];
+		const on = sheetFor(sheet);
 		const [x, y, w, h] = on.views[view] ?? [0, 0, on.width, on.height];
 		return [x - w * 0.1, y - h * 0.1, w * 1.2, h * 1.2];
 	});

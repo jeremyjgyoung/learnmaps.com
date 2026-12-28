@@ -3,7 +3,7 @@
 import { onMount } from 'svelte';
 import { page } from '$app/state';
 import { isContinent, type ContinentId } from '#lib/data/countries.ts';
-import { GAMES, type GameId } from '#lib/games/registry.ts';
+import { ALL_GAMES, type GameId } from '#lib/games/registry.ts';
 
 /** The choices a game's setup offers, by name: where, how hard, how many. */
 export type Setup = Record<string, string | boolean>;
@@ -36,7 +36,7 @@ class Recent {
 			const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Saved | null;
 			if (saved?.v !== 1) return;
 			this.lesson = saved.lesson && isContinent(saved.lesson) ? saved.lesson : null;
-			this.game = GAMES.some((g) => g.id === saved.game?.id) ? saved.game : null;
+			this.game = ALL_GAMES.some((g) => g.id === saved.game?.id) ? saved.game : null;
 			this.setups = saved.setups ?? {};
 		} catch {
 			// Private mode or corrupt data: nothing is remembered, and nothing breaks.

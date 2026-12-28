@@ -296,18 +296,15 @@ const outlines: Record<string, string> = {};
 for (const state of STATES)
 	outlines[state.id] = outline(unwrapped(onGlobe.get(state.id)!.geometry));
 
-const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/generated');
+const out = resolve(dirname(fileURLToPath(import.meta.url)), '../src/lib/data/generated/lands/usa');
 mkdirSync(out, { recursive: true });
 writeFileSync(
-	resolve(out, 'usa.json'),
+	resolve(out, 'meta.json'),
 	JSON.stringify({ width, height, views, points, extras, extraNames })
 );
-writeFileSync(resolve(out, 'usa-shapes.json'), JSON.stringify(shapes));
-writeFileSync(resolve(out, 'usa-capitals.json'), JSON.stringify(capitals));
-writeFileSync(
-	resolve(out, 'usa-outlines.json'),
-	JSON.stringify({ size: OUTLINE, paths: outlines })
-);
+writeFileSync(resolve(out, 'shapes.json'), JSON.stringify(shapes));
+writeFileSync(resolve(out, 'capitals.json'), JSON.stringify(capitals));
+writeFileSync(resolve(out, 'outlines.json'), JSON.stringify({ size: OUTLINE, paths: outlines }));
 const kB = (value: unknown) => `${Math.round(JSON.stringify(value).length / 1024)} kB`;
 console.log(
 	`${Object.keys(shapes).length} shapes (${kB(shapes)}), ${width}x${height}, ${Object.keys(capitals).length} capitals, ${Object.keys(outlines).length} outlines (${kB(outlines)})`

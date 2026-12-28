@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TodayCard from '#lib/components/TodayCard.svelte';
-	import { GAME_GROUPS, GAMES } from '#lib/games/registry.ts';
+	import { gamesOf, LANDS } from '#lib/data/lands/index.ts';
+	import { ALL_GAMES, GAME_GROUPS, GAMES } from '#lib/games/registry.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
@@ -11,14 +12,14 @@
 	});
 
 	// The game last started from its setup. It opens on that setup, as it was left.
-	const again = $derived(GAMES.find((g) => g.id === recent.game?.id));
+	const again = $derived(ALL_GAMES.find((g) => g.id === recent.game?.id));
 </script>
 
 <svelte:head><title>Play — Learn Maps</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker">{GAMES.length} games</p>
+		<p class="kicker">{ALL_GAMES.length} games</p>
 		<h1>Pick a game</h1>
 	</div>
 
@@ -27,7 +28,8 @@
 		<div class="first">
 			<TodayCard strong />
 			{#if again && recent.game}
-				<a class="card again" href={resolve(again.path)}>
+				<!-- A land's game has its land in its address, which the list of pages cannot name. -->
+				<a class="card again" href={resolve(again.path as '/play')}>
 					<span class="kicker">Play again</span>
 					<strong>{again.name}</strong>
 					<span class="muted">{recent.game.summary}</span>
@@ -40,6 +42,23 @@
 		<section class="stack-s">
 			<h2 class="kicker">{group.name}</h2>
 			<ul class="games">
+				<!-- A land's games are listed on the land's own page: here is the way there. -->
+				{#if group.id === 'lands'}
+					{#each LANDS as land (land.id)}
+						<li>
+							<a href={resolve(`/[land]`, { land: land.id })}>
+								<span class="words">
+									<strong>{land.name}</strong>
+									<span class="muted">
+										{land.count}
+										{land.many} · {gamesOf(land).length} games
+									</span>
+								</span>
+								<span class="go" aria-hidden="true">›</span>
+							</a>
+						</li>
+					{/each}
+				{/if}
 				{#each GAMES.filter((g) => g.group === group.id) as game (game.id)}
 					{@const today = daily.ready && daily.game.id === game.id}
 					<li>

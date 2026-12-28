@@ -1,8 +1,8 @@
-// The 50 states of the United States. See ../blurbs.ts for the rules the text follows.
+// The 50 states of the United States. See ../../blurbs.ts for the rules the text follows.
 // A state's card already shows its capital, biggest city, region, highest point and the
 // year it became a state, so the text says something else.
 
-export const UNITED_STATES: Record<string, string> = {
+export const BLURBS: Record<string, string> = {
 	// Northeast
 	'us-maine':
 		'Maine is in the far north-east corner of the country. Forest covers about 90% of it, a larger share than in any other state. Its long coast has rocky bays and thousands of small islands. Fishers there catch most of the lobster of the United States. West Quoddy Head is the most eastern point of the 48 connected states. Maine was part of Massachusetts until 1820. It touches only one other state, New Hampshire.',

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { blurbsIn, blurbsOfStates } from '#lib/data/blurbs.ts';
+import { blurbsIn, blurbsOfLand } from '#lib/data/blurbs.ts';
 import { AFRICA } from '#lib/data/blurbs/africa.ts';
 import { AMERICAS } from '#lib/data/blurbs/americas.ts';
 import { ASIA } from '#lib/data/blurbs/asia.ts';
 import { EUROPE } from '#lib/data/blurbs/europe.ts';
 import { OCEANIA } from '#lib/data/blurbs/oceania.ts';
-import { UNITED_STATES } from '#lib/data/blurbs/usa.ts';
+import { BLURBS as UNITED_STATES } from '#lib/data/blurbs/lands/usa.ts';
 import { CONTINENTS, COUNTRIES, countriesIn, type ContinentId } from '#lib/data/countries.ts';
 import { STATES } from '#lib/data/states.ts';
 
@@ -29,7 +29,7 @@ describe('blurbs', () => {
 
 	it('has one for every state of the United States and for nothing else', async () => {
 		expect(Object.keys(UNITED_STATES).sort()).toEqual(STATES.map((s) => s.id).sort());
-		expect(await blurbsOfStates()).toBe(UNITED_STATES);
+		expect(await blurbsOfLand('usa')).toBe(UNITED_STATES);
 	});
 
 	it('keeps each place in the file of its continent', () => {

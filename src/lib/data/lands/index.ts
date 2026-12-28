@@ -1,0 +1,69 @@
+// Every land: a country with a map, a lesson and games of its own. Each page knows this
+// short list; a land's table, map and figures are fetched when the land is opened
+// (../../lands.ts). A new land is added here, with a file of its own beside this one.
+// Keep this file free of imports, bar types and ./types.ts: the build scripts load it.
+
+import { GAME_KINDS, GAME_PAGE, type GameKind, type LandInfo } from './types.ts';
+
+export type { LandInfo };
+
+export const LANDS: readonly LandInfo[] = [
+	{
+		id: 'usa',
+		prefix: 'us',
+		country: 'united-states',
+		name: 'United States',
+		the: 'the United States',
+		one: 'state',
+		many: 'states',
+		count: 50,
+		title: 'Map of the United States',
+		tagline: 'Its 50 states and their capitals',
+		games: {
+			states: { name: 'US states', blurb: 'Find a state, or name the one lit up.' },
+			capitals: { name: 'State capitals', blurb: 'Match states and capitals, or pin one.' },
+			shapes: { name: 'State shapes', blurb: 'Name a state from its bare outline.' },
+			jigsaw: { name: 'State jigsaw', blurb: 'Drag the states into place on a blank map.' }
+		}
+	}
+];
+
+export const LAND: Record<string, LandInfo> = Object.fromEntries(LANDS.map((l) => [l.id, l]));
+
+export function isLand(value: string): boolean {
+	return value in LAND;
+}
+
+/** The land a place belongs to, told by the start of its id: "us-ohio" is in "usa". */
+export function landOf(id: string): LandInfo | undefined {
+	const prefix = id.slice(0, id.indexOf('-'));
+	return LANDS.find((l) => l.prefix === prefix && id.length > prefix.length + 1);
+}
+
+/** The land a country of the world's map has, if it has one. */
+export function landOfCountry(country: string): LandInfo | undefined {
+	return LANDS.find((l) => l.country === country);
+}
+
+/** The lands that have a game of one kind, for the pages that list them. */
+export function landsWith(kind: GameKind): LandInfo[] {
+	return LANDS.filter((l) => l.games[kind]);
+}
+
+/** A land's games, in the order the lists show them, each with its id and address. */
+export function gamesOf(land: LandInfo) {
+	return GAME_KINDS.flatMap((kind) => {
+		const game = land.games[kind];
+		return game
+			? [
+					{
+						...game,
+						kind,
+						id: `${land.prefix}-${kind}`,
+						page: GAME_PAGE[kind],
+						path: `/${land.id}/${GAME_PAGE[kind]}`
+					}
+				]
+			: [];
+	});
+}

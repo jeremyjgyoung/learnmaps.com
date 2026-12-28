@@ -1,9 +1,8 @@
 // The figures behind the data layers. They are their own chunk, fetched the first time
 // Explore or the Atlas asks, so the other pages never pay for them. The states of the
-// United States have figures of their own, in a chunk of their own.
-import { STATE_LAYERS } from '#lib/data/state-layers.ts';
-import { STATES, usRegionName, type UsRegionId } from '#lib/data/states.ts';
+// lands have figures of their own, each land's in a chunk of its own.
 import { unpack, type Figures, type Packed } from '#lib/figures.ts';
+import { land, landFile, regionName } from '#lib/lands.ts';
 import { buildWorld, type Place, type Profile, type World } from '#lib/profile.ts';
 
 class FiguresStore {
@@ -65,21 +64,30 @@ export const figures = new FiguresStore(
 	(all) => buildWorld(all)
 );
 
-// A state as the model knows a place: one of 50 equals, with its region for a continent.
-const STATES_AS_PLACES: Place[] = STATES.map((s) => ({
-	id: s.id,
-	name: s.name,
-	kind: 'country',
-	status: '',
-	ownName: null,
-	capital: s.capital,
-	continent: s.region,
-	region: usRegionName(s.region),
-	landlocked: false
-}));
+const ofLands: Record<string, FiguresStore> = {};
 
-/** The figures of the 50 states: each state is placed among the states. */
-export const stateFigures = new FiguresStore(
-	() => import('#lib/data/generated/usa-figures.json').then((m) => m.default as unknown as Packed),
-	(all) => buildWorld(all, STATE_LAYERS, STATES_AS_PLACES, (id) => usRegionName(id as UsRegionId))
-);
+/**
+ * The figures of a land's units: each unit is placed among the others of its land. The
+ * land must be opened first, as it is on its own pages.
+ */
+export function landFigures(id: string): FiguresStore {
+	return (ofLands[id] ??= new FiguresStore(
+		() => landFile(id, 'figures'),
+		(all) => {
+			const l = land(id);
+			// A unit as the model knows a place: one of equals, with its region for a continent.
+			const places: Place[] = l.units.map((u) => ({
+				id: u.id,
+				name: u.name,
+				kind: 'country',
+				status: '',
+				ownName: null,
+				capital: u.capital ?? '',
+				continent: u.region,
+				region: regionName(l, u.region),
+				landlocked: false
+			}));
+			return buildWorld(all, l.layers, places, (region) => regionName(l, region));
+		}
+	));
+}

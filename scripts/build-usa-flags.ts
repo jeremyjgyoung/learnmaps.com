@@ -118,7 +118,7 @@ for (const state of STATES) {
 }
 
 writeFileSync(
-	join(root, 'src/lib/data/generated/usa-flags.json'),
+	join(root, 'src/lib/data/generated/lands/usa/flags.json'),
 	JSON.stringify(sizes, null, '\t') + '\n'
 );
 console.log(`${STATES.length} flags, ${Math.round(bytes / 1024)} kB`);

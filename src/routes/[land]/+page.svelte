@@ -1,33 +1,36 @@
 <script lang="ts">
-	// The United States, closer in: its own map of the 50 states. Click a state for its
-	// flag, capital and figures, colour the map by a figure, or go on to the lesson and
-	// the games about the states.
+	// A land, closer in: its own map of its states or provinces. Click one for its flag,
+	// capital and figures, colour the map by a figure, or go on to the lesson and the
+	// games about them.
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import StateCard from '#lib/components/StateCard.svelte';
-	import { STATE_GROUPS, STATE_LAYER, stateLayersIn } from '#lib/data/state-layers.ts';
-	import { STATE, STATES, statesByRegion, USA, type UsRegionId } from '#lib/data/states.ts';
+	import UnitCard from '#lib/components/UnitCard.svelte';
+	import { gamesOf } from '#lib/data/lands/index.ts';
 	import { ranked, shadeBy, write } from '#lib/figures.ts';
-	import { GAMES } from '#lib/games/registry.ts';
 	import { nameOf } from '#lib/geo.ts';
-	import { stateCapitals } from '#lib/state/capitals.svelte.ts';
-	import { stateFigures } from '#lib/state/figures.svelte.ts';
+	import { byRegion, capitalised, layersIn } from '#lib/lands.ts';
+	import { landCapitals } from '#lib/state/capitals.svelte.ts';
+	import { landFigures } from '#lib/state/figures.svelte.ts';
+	import { here } from '#lib/state/land.svelte.ts';
 	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
-	const ids = STATES.map((s) => s.id);
-	const regions = statesByRegion();
-	const games = GAMES.filter((g) => g.group === 'usa');
+	const land = here();
+	const ids = land.units.map((u) => u.id);
+	const regions = byRegion(land);
+	const games = gamesOf(land);
+	const capitals = landCapitals(land.id);
+	const figures = landFigures(land.id);
 
 	let selected = $state<string | null>(null);
-	// The region pointed at in the list: its states are outlined.
-	let hovered = $state<UsRegionId | null>(null);
+	// The region pointed at in the list: its units are outlined.
+	let hovered = $state<string | null>(null);
 
-	const place = $derived(selected ? STATE[selected] : undefined);
+	const place = $derived(selected ? land.unit[selected] : undefined);
 	const seen = $derived(progress.seenOf(ids));
-	// The lesson opens on the first state not yet seen.
-	const next = $derived(STATES.find((s) => !progress.get(s.id).seen));
+	// The lesson opens on the first unit not yet seen.
+	const next = $derived(land.units.find((u) => !progress.get(u.id).seen));
 
 	// The figure the map is coloured by, named in `?show=`: none for the plain map.
 	// Set by an effect, so it is read in the browser only: a page built ahead of time has
@@ -37,22 +40,22 @@
 	$effect(() => {
 		show = page.url.searchParams.get('show');
 	});
-	const layer = $derived(show ? STATE_LAYER[show] : undefined);
-	const shown = $derived(layer ? stateFigures.of(layer.id) : null);
-	// The states at each end of that figure, the most extreme first.
+	const layer = $derived(show ? land.layer[show] : undefined);
+	const shown = $derived(layer ? figures.of(layer.id) : null);
+	// The units at each end of that figure, the most extreme first.
 	const ENDS = 3;
 	const rows = $derived(shown ? ranked(shown.values, ids) : []);
 
-	onMount(() => stateCapitals.load());
+	onMount(() => capitals.load());
 
 	$effect(() => {
-		if (layer) stateFigures.load();
+		if (layer) figures.load();
 	});
 
-	// Open the state named in `?at=`, e.g. when arriving from a lesson.
+	// Open the unit named in `?at=`, e.g. when arriving from a lesson.
 	$effect(() => {
 		const at = page.url.searchParams.get('at');
-		if (at && STATE[at]) untrack(() => (selected = at));
+		if (at && land.unit[at]) untrack(() => (selected = at));
 	});
 
 	$effect(() => {
@@ -62,18 +65,19 @@
 	$effect(() => {
 		const outlined = place?.region ?? hovered;
 		setMap({
-			sheet: 'usa',
-			view: USA,
+			sheet: land.id,
+			view: land.id,
 			colour: 'progress',
 			// A figure takes the place of the colours of progress, and the key says what its shades mean.
 			shade: layer && shown ? shadeBy(layer, shown) : null,
 			key: true,
 			selected,
-			// The heading names the state, so the map can name its capital instead: the two
-			// names would sit on top of each other in a small state.
-			labels: selected && !stateCapitals.all ? [selected] : [],
+			// The heading names the unit, so the map can name its capital instead: the two
+			// names would sit on top of each other in a small one.
+			labels: selected && !capitals.all?.[selected] ? [selected] : [],
 			features: capitalOf(selected),
-			outline: outlined ? regions.find((r) => r.region === outlined)!.states.map((s) => s.id) : [],
+			outline:
+				(outlined && regions.find((r) => r.region.id === outlined)?.units.map((u) => u.id)) || [],
 			clickable: true,
 			onpick: pick
 		});
@@ -83,74 +87,91 @@
 		selected = id;
 	}
 
-	// The capital is named on the map: where it is in the state is half of knowing it.
+	// The capital is named on the map: where it is in the unit is half of knowing it.
 	function capitalOf(id: string | null): Feature[] {
-		const at = id ? stateCapitals.all?.[id] : undefined;
+		const at = id ? capitals.all?.[id] : undefined;
 		return at ? [{ id: 'capital', kind: 'point', x: at.x, y: at.y, label: at.name }] : [];
 	}
 </script>
 
-<svelte:head><title>The United States: its 50 states — Learn Maps</title></svelte:head>
+<svelte:head>
+	<title>{capitalised(land.the)}: its {land.count} {land.many} — Learn Maps</title>
+</svelte:head>
 
 {#if place}
-	<StateCard id={place.id} onpick={pick} onclose={() => (selected = null)} shown={layer?.id} />
+	<UnitCard id={place.id} onpick={pick} onclose={() => (selected = null)} shown={layer?.id} />
 	<p class="visually-hidden" role="status">{place.name} selected</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
 			<div class="top">
 				<a class="btn small" href={resolve('/learn')}>‹ Learn</a>
-				<span class="kicker">{seen} of {STATES.length} states seen</span>
+				<span class="kicker">{seen} of {land.count} {land.many} seen</span>
 			</div>
-			<h1>The United States</h1>
+			<h1>{capitalised(land.the)}</h1>
 			<p class="muted">
-				Its 50 states and their capitals. Click any state on the map, take the lesson, or test
-				yourself.
+				{land.tagline}. Click any {land.one} on the map, take the lesson, or test yourself.
 			</p>
 		</div>
 
 		<a
 			class="card strong"
-			href={seen && next ? resolve(`/usa/learn?at=${next.id}`) : resolve('/usa/learn')}
+			href={seen && next
+				? resolve(`/[land]/learn?at=${next.id}`, { land: land.id })
+				: resolve(`/[land]/learn`, { land: land.id })}
 		>
 			<span class="kicker">{seen && next ? 'Where you left off' : 'Learn · no scores here'}</span>
-			<strong>{seen && next ? `Carry on with ${next.name}` : 'Learn the 50 states'}</strong>
-			<span class="muted">One at a time: where each is, its capital and who it borders.</span>
+			<strong>
+				{seen && next ? `Carry on with ${next.name}` : `Learn the ${land.count} ${land.many}`}
+			</strong>
+			<span class="muted">
+				One at a time: where each is{land.games.capitals ? ', its capital' : ''} and who it borders.
+			</span>
 		</a>
 
-		<section class="stack-s">
-			<h2 class="kicker">Region by region</h2>
-			<ul class="grid-2">
-				{#each regions as r (r.region)}
-					{@const done = progress.seenOf(r.states.map((s) => s.id))}
-					<li>
-						<a
-							class="card"
-							href={resolve(`/usa/learn?at=${r.states[0].id}`)}
-							onpointerenter={() => (hovered = r.region)}
-							onpointerleave={() => (hovered = null)}
-							onfocus={() => (hovered = r.region)}
-							onblur={() => (hovered = null)}
-						>
-							<strong>{r.name}</strong>
-							<span class="muted">{done} of {r.states.length} seen</span>
-							<span class="bar"><span style:width="{(done / r.states.length) * 100}%"></span></span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</section>
+		{#if land.regions.length}
+			<section class="stack-s">
+				<h2 class="kicker">Region by region</h2>
+				<ul class="grid-2">
+					{#each regions as r (r.region.id)}
+						{@const done = progress.seenOf(r.units.map((u) => u.id))}
+						<li>
+							<a
+								class="card"
+								href={resolve(`/[land]/learn?at=${r.units[0].id}`, { land: land.id })}
+								onpointerenter={() => (hovered = r.region.id)}
+								onpointerleave={() => (hovered = null)}
+								onfocus={() => (hovered = r.region.id)}
+								onblur={() => (hovered = null)}
+							>
+								<strong>{r.region.name}</strong>
+								<span class="muted">{done} of {r.units.length} seen</span>
+								<span class="bar">
+									<span style:width="{(done / r.units.length) * 100}%"></span>
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
 
 		<section class="stack-s">
 			<div class="top">
-				<h2 class="kicker">The states in figures</h2>
+				<h2 class="kicker">The {land.many} in figures</h2>
 				<span class="muted fine">Pick one to colour the map</span>
 			</div>
 			{#if layer}
 				<div class="tile">
 					<div class="top">
 						<span class="kicker">On the map · {layer.unit}</span>
-						<a class="btn small" href={resolve('/usa')} data-sveltekit-noscroll>Plain map</a>
+						<a
+							class="btn small"
+							href={resolve(`/[land]`, { land: land.id })}
+							data-sveltekit-noscroll
+						>
+							Plain map
+						</a>
 					</div>
 					<strong>{layer.name}</strong>
 					<p class="muted fine">{layer.about}</p>
@@ -175,19 +196,19 @@
 							{/each}
 						</div>
 					{:else}
-						<p class="kicker" role="status">{stateFigures.waiting}</p>
+						<p class="kicker" role="status">{figures.waiting}</p>
 					{/if}
 				</div>
 			{/if}
-			{#each STATE_GROUPS as group (group.id)}
+			{#each land.groups as group (group.id)}
 				<div class="figures">
 					<span class="kicker">{group.name}</span>
 					<ul class="row">
-						{#each stateLayersIn(group.id) as l (l.id)}
+						{#each layersIn(land, group.id) as l (l.id)}
 							<li>
 								<a
 									class="btn small"
-									href={resolve(`/usa?show=${l.id}`)}
+									href={resolve(`/[land]?show=${l.id}`, { land: land.id })}
 									aria-current={l.id === layer?.id ? 'true' : undefined}
 									data-sveltekit-noscroll
 								>
@@ -205,7 +226,7 @@
 			<ul class="games">
 				{#each games as game (game.id)}
 					<li>
-						<a href={resolve(game.path)}>
+						<a href={resolve(`/[land]/${game.page}`, { land: land.id })}>
 							<span class="words">
 								<strong>{game.name}</strong>
 								<span class="muted">{game.blurb}</span>
@@ -233,7 +254,7 @@
 		color: #fff;
 	}
 
-	/* The states at the top and at the bottom of the figure on the map. */
+	/* The units at the top and at the bottom of the figure on the map. */
 	.ends {
 		column-gap: 24px;
 		margin-top: 10px;

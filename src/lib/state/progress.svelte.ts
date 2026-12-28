@@ -119,6 +119,13 @@ class Progress {
 		return countriesIn(continent).filter((c) => this.mastery(c.id) === 1).length;
 	}
 
+	/** How many of a land's units have been seen, told by the start of their ids ("us"). */
+	seenInLand(prefix: string): number {
+		const start = `${prefix}-`;
+		return Object.entries(this.countries).filter(([id, e]) => id.startsWith(start) && e.seen)
+			.length;
+	}
+
 	/** How many of some places have been seen: the states, say. */
 	seenOf(ids: readonly string[]): number {
 		return ids.filter((id) => this.get(id).seen).length;

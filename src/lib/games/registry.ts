@@ -1,6 +1,11 @@
 // Every game. The Play page, each game's setup and the daily challenge all read this
 // list, so a new game is added here and nowhere else. The daily challenge takes its turn
 // through the list in this order: add to the end, and leave the order alone.
+//
+// The games about a land's units (the states of the United States) are not written out
+// here: each land names its own (data/lands/index.ts) and LAND_GAMES gathers them.
+import { gamesOf, LANDS } from '../data/lands/index.ts';
+import type { GameKind } from '../data/lands/types.ts';
 
 /** What the games test, in the order the Play page lists the groups. */
 export const GAME_GROUPS = [
@@ -8,7 +13,7 @@ export const GAME_GROUPS = [
 	{ id: 'looks', name: 'Shapes and flags' },
 	{ id: 'capitals', name: 'Capitals' },
 	{ id: 'figures', name: 'Facts and figures' },
-	{ id: 'usa', name: 'United States' }
+	{ id: 'lands', name: 'One country, closer in' }
 ] as const;
 
 export type GameGroupId = (typeof GAME_GROUPS)[number]['id'];
@@ -24,6 +29,8 @@ export type Game = {
 	path: string;
 	/** Whether it can be the game of the day. */
 	daily: boolean;
+	/** The land it is about, for a game about one land's units: "United States". */
+	land?: string;
 };
 
 export const GAMES = [
@@ -146,39 +153,24 @@ export const GAMES = [
 		blurb: 'Type every name until the map is full.',
 		path: '/play/name-them-all',
 		daily: false
-	},
-	{
-		id: 'us-states',
-		name: 'US states',
-		group: 'usa',
-		blurb: 'Find a state, or name the one lit up.',
-		path: '/usa/states',
-		daily: false
-	},
-	{
-		id: 'us-capitals',
-		name: 'State capitals',
-		group: 'usa',
-		blurb: 'Match states and capitals, or pin one.',
-		path: '/usa/capitals',
-		daily: false
-	},
-	{
-		id: 'us-shapes',
-		name: 'State shapes',
-		group: 'usa',
-		blurb: 'Name a state from its bare outline.',
-		path: '/usa/shapes',
-		daily: false
-	},
-	{
-		id: 'us-jigsaw',
-		name: 'State jigsaw',
-		group: 'usa',
-		blurb: 'Drag the states into place on a blank map.',
-		path: '/usa/jigsaw',
-		daily: false
 	}
 ] as const satisfies readonly Game[];
 
-export type GameId = (typeof GAMES)[number]['id'];
+/** The games about each land's units. They live with the land: /usa/quiz, /usa/capitals. */
+export const LAND_GAMES: readonly Game[] = LANDS.flatMap((land) =>
+	gamesOf(land).map((g) => ({
+		id: g.id,
+		name: g.name,
+		group: 'lands' as const,
+		blurb: g.blurb,
+		path: g.path,
+		daily: false,
+		land: land.name
+	}))
+);
+
+/** Every game there is: the world's, then each land's. */
+export const ALL_GAMES: readonly Game[] = [...GAMES, ...LAND_GAMES];
+
+/** A game of the world's by its id, or a land's: "us-capitals". */
+export type GameId = (typeof GAMES)[number]['id'] | `${string}-${GameKind}`;

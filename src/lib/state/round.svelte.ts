@@ -17,7 +17,7 @@ import {
 	type RoundState
 } from '#lib/quiz.ts';
 import type { Skill } from '#lib/review.ts';
-import { SHEETS, sheetOf } from '#lib/sheets.ts';
+import { isSheet, sheetOf } from '#lib/sheets.ts';
 import type { MapState } from './map.svelte.ts';
 import { progress } from './progress.svelte.ts';
 
@@ -150,8 +150,8 @@ export class Round {
  * state is pointed out the same way on its own sheet, in its region.
  */
 export function pointOut(scope: string, pool: readonly string[], id: string): Partial<MapState> {
-	// A round about a whole sheet: the world, or all of the United States.
-	const world = scope in SHEETS;
+	// A round about a whole sheet: the world, or all of a land.
+	const world = isSheet(scope);
 	return {
 		sheet: sheetOf(id),
 		view: world ? groupOf(id) : scope,

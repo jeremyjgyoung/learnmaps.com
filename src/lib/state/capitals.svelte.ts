@@ -1,6 +1,8 @@
 // Where each capital is. Its own small chunk, fetched the first time a page asks, as
 // the figures are. scripts/build-capitals.ts (`pnpm capitals`) writes the file.
 
+import { landFile } from '#lib/lands.ts';
+
 export type Capital = {
 	/** The capital's name without any note: "Sucre", not "Sucre and La Paz". */
 	name: string;
@@ -45,7 +47,9 @@ export const capitals = new CapitalsStore(() =>
 	import('#lib/data/generated/capitals.json').then((m) => m.default)
 );
 
-/** The capitals of the 50 states, on the sheet of the United States (`pnpm usa`). */
-export const stateCapitals = new CapitalsStore(() =>
-	import('#lib/data/generated/usa-capitals.json').then((m) => m.default)
-);
+const ofLands: Record<string, CapitalsStore> = {};
+
+/** The capitals of a land's units, on the land's own sheet (`pnpm usa`, `pnpm land`). */
+export function landCapitals(id: string): CapitalsStore {
+	return (ofLands[id] ??= new CapitalsStore(() => landFile(id, 'capitals')));
+}

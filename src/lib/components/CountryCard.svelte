@@ -3,6 +3,7 @@
 	import FactSheet from '#lib/components/FactSheet.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
+	import { landOfCountry } from '#lib/data/lands/index.ts';
 	import { GROUPS, layersIn, type GroupId, type Measure } from '#lib/data/layers.ts';
 	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { blurbs } from '#lib/state/blurbs.svelte.ts';
@@ -12,6 +13,8 @@
 		$props();
 
 	const country = $derived(COUNTRY[id]);
+	// The map of its own it has, if it is one of the lands.
+	const land = $derived(landOfCountry(id));
 	const neighbours = $derived(neighboursOf(id));
 	// Everything known about the place: its figures, where each puts it, what it is like.
 	const profile = $derived(figures.profile(id));
@@ -73,9 +76,9 @@
 			{/if}
 		</dl>
 
-		{#if id === 'united-states'}
-			<!-- The one country with a map of its own. -->
-			<a class="btn" href={resolve('/usa')}>Its 50 states and their capitals ›</a>
+		{#if land}
+			<!-- A country with a map of its own. -->
+			<a class="btn" href={resolve(`/[land]`, { land: land.id })}>{land.tagline} ›</a>
 		{/if}
 
 		<details class="fold" bind:open={open.about}>

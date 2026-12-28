@@ -44,10 +44,11 @@ export type Feature = {
 
 export type MapState = {
 	/**
-	 * Which map is drawn: the world, or the United States with its 50 states. Each is a
-	 * sheet of its own (sheets.ts), and every id below is a place on that sheet.
+	 * Which map is drawn: the world, or a land such as the United States with its 50
+	 * states. Each is a sheet of its own (sheets.ts), and every id below is a place on
+	 * that sheet.
 	 */
-	sheet: 'world' | 'usa';
+	sheet: string;
 	/** Where the map is zoomed: the sheet's own id for all of it, or a continent or region. */
 	view: string;
 	/** Country drawn on its own, as a bare outline, in place of the map (the Shapes game). */

@@ -4,13 +4,14 @@
 	import SourceList from '#lib/components/SourceList.svelte';
 	import { GROUPS, LAYERS, layersIn } from '#lib/data/layers.ts';
 	import { LICENCES, OWID, PROCESSING, SOURCES, type SourceId } from '#lib/data/sources.ts';
-	import { STATE_GROUPS, STATE_LAYERS, stateLayersIn } from '#lib/data/state-layers.ts';
-	import { figures, stateFigures } from '#lib/state/figures.svelte.ts';
+	import { LANDS } from '#lib/data/lands/index.ts';
+	import { land, layersIn as landLayersIn } from '#lib/lands.ts';
+	import { figures, landFigures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 
 	onMount(() => {
 		figures.load();
-		stateFigures.load();
+		for (const l of lands) landFigures(l.id).load();
 	});
 
 	$effect(() => setMap({ view: 'world', colour: 'plain' }));
@@ -24,8 +25,11 @@
 		)
 	] satisfies SourceId[];
 
-	// Every work behind a figure of the states, each once.
-	const behindStates = [...new Set(STATE_LAYERS.flatMap((l) => l.sources))] satisfies SourceId[];
+	// Every land (+page.ts has fetched them), and every work behind its figures, each once.
+	const lands = LANDS.map((l) => land(l.id));
+	const behindLand = (id: string): SourceId[] => [
+		...new Set(land(id).layers.flatMap((l) => l.sources))
+	];
 
 	// "29 November 2026" from "2026-11-29".
 	const day = (date: string | null) =>
@@ -39,7 +43,6 @@
 		});
 
 	const fetched = $derived(day(figures.fetched));
-	const statesFetched = $derived(day(stateFigures.fetched));
 </script>
 
 <svelte:head><title>Sources — Learn Maps</title></svelte:head>
@@ -124,32 +127,33 @@
 		</p>
 	</div>
 
-	<div class="stack-s">
-		<h2>The figures of the states</h2>
-		<p class="fine">
-			All {STATE_LAYERS.length} were downloaded from the agencies of the United States that publish them{statesFetched
-				? ` on ${statesFetched}`
-				: ''}. Works of the national government are in the public domain.
-		</p>
-		{#each STATE_GROUPS as group (group.id)}
-			<h3 class="kicker">{group.name}</h3>
-			<dl class="fine">
-				{#each stateLayersIn(group.id) as l (l.id)}
-					{@const year = stateFigures.of(l.id)?.year}
-					<div>
-						<dt><a href={resolve(`/usa?show=${l.id}`)}>{l.name}</a></dt>
-						<dd class="muted">{l.cite}{year ? `, ${year}` : ''}.</dd>
-					</div>
-				{/each}
-			</dl>
-		{/each}
-		<SourceList ids={behindStates} />
-		<p class="fine muted">
-			Learn Maps works out four of them from the others: how crowded a state is, its growth since
-			2020, the share of it that is water, and its output for each person. The temperature and the
-			rain and snow are averages of 30 years. The descriptions of the states are its own.
-		</p>
-	</div>
+	{#each lands as l (l.id)}
+		{@const store = landFigures(l.id)}
+		{@const fetchedOn = day(store.fetched)}
+		<div class="stack-s">
+			<h2>{l.figuresTitle}</h2>
+			<p class="fine">
+				All {l.layers.length}
+				{l.figuresIntro}{fetchedOn ? ` on ${fetchedOn}` : ''}. {l.figuresLicence}
+			</p>
+			{#each l.groups as group (group.id)}
+				<h3 class="kicker">{group.name}</h3>
+				<dl class="fine">
+					{#each landLayersIn(l, group.id) as layer (layer.id)}
+						{@const year = store.of(layer.id)?.year}
+						<div>
+							<dt>
+								<a href={resolve(`/[land]?show=${layer.id}`, { land: l.id })}>{layer.name}</a>
+							</dt>
+							<dd class="muted">{layer.cite}{year ? `, ${year}` : ''}.</dd>
+						</div>
+					{/each}
+				</dl>
+			{/each}
+			<SourceList ids={behindLand(l.id)} />
+			<p class="fine muted">{l.figuresNote}</p>
+		</div>
+	{/each}
 
 	<div class="stack-s">
 		<h2>What Learn Maps changes</h2>

@@ -2,8 +2,7 @@
 // The country outlines themselves (shapes.json) are loaded lazily by MapView.
 import { COUNTRY } from './data/countries.ts';
 import meta from './data/generated/meta.json';
-import usa from './data/generated/usa.json';
-import { STATE } from './data/states.ts';
+import { landHolding, unitOf } from './lands.ts';
 
 export type Box = [x: number, y: number, width: number, height: number];
 export type Point = { x: number; y: number; a: number; lat: number; lon: number; nb: string[] };
@@ -15,22 +14,21 @@ export const VIEWS = meta.views as unknown as Record<string, Box>;
 /** Shapes on the map that have no lesson (territories and disputed areas). */
 export const EXTRAS: readonly string[] = meta.extras;
 
-// The map of the United States is a sheet of its own, in its own units (see sheets.ts).
-// A state's id starts with "us-", so a state and a country never share one.
-export const USA_WIDTH: number = usa.width;
-export const USA_HEIGHT: number = usa.height;
-export const USA_POINTS = usa.points as Record<string, Point>;
-export const USA_VIEWS = usa.views as unknown as Record<string, Box>;
-
-const extraNames: Record<string, string> = { ...meta.extraNames, ...usa.extraNames };
+// A land (the United States, Mexico) is a sheet of its own, in its own units (see
+// sheets.ts). A unit's id starts with its land's prefix ("us-"), so a state and a
+// country never share one. What is known of a unit is known once its land is opened
+// (lands.ts): the pages that name a unit have waited for that.
+const extraNames: Record<string, string> = meta.extraNames;
 
 /** Where a place is on its own sheet, whichever sheet that is. */
 export function pointOf(id: string): Point | undefined {
-	return POINTS[id] ?? USA_POINTS[id];
+	return POINTS[id] ?? landHolding(id)?.points[id];
 }
 
 export function nameOf(id: string): string {
-	return COUNTRY[id]?.name ?? STATE[id]?.name ?? extraNames[id] ?? id;
+	return (
+		COUNTRY[id]?.name ?? unitOf(id)?.name ?? extraNames[id] ?? landHolding(id)?.extraNames[id] ?? id
+	);
 }
 
 // The places whose name takes "the" in a sentence.
@@ -70,12 +68,12 @@ export function nameInSentence(id: string): string {
 
 /** The part of its sheet a place is taught with: a country's continent, a state's region. */
 export function groupOf(id: string): string {
-	return COUNTRY[id]?.continent ?? STATE[id]?.region ?? '';
+	return COUNTRY[id]?.continent ?? unitOf(id)?.region ?? '';
 }
 
 /** The capital as it is written: a country's or a state's. */
 export function capitalOf(id: string): string {
-	return COUNTRY[id]?.capital ?? STATE[id]?.capital ?? '';
+	return COUNTRY[id]?.capital ?? unitOf(id)?.capital ?? '';
 }
 
 export function neighboursOf(id: string): readonly string[] {

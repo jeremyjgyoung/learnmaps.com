@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { SHEETS, type Outlines, type SheetId } from '#lib/sheets.ts';
+	import { sheetFor, type Outlines, type SheetId } from '#lib/sheets.ts';
 
 	// A sheet's outlines are loaded the first time one is shown, then kept: only the
 	// games that show a bare outline need them.
@@ -29,7 +29,7 @@
 	$effect(() => {
 		const from = sheet;
 		failed = false;
-		(loading[from] ??= SHEETS[from].outlines())
+		(loading[from] ??= sheetFor(from).outlines())
 			.then((all) => (loaded = { ...loaded, [from]: all }))
 			.catch(() => {
 				delete loading[from];

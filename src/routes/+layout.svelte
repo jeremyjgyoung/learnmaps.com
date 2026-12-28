@@ -8,6 +8,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import MapView from '#lib/components/MapView.svelte';
 	import Showing from '#lib/components/Showing.svelte';
+	import { GAME_PAGE } from '#lib/data/lands/types.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { canonical } from '#lib/site.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
@@ -18,18 +19,23 @@
 
 	let { children }: LayoutProps = $props();
 
+	// The last part of the address of each game about a land's units.
+	const LAND_PAGES: readonly string[] = Object.values(GAME_PAGE);
 	const section = $derived(page.route.id?.split('/')[1] ?? '');
 
+	// A land's pages: its map and lesson, and the games about its units.
+	const inLand = $derived(section === '[land]');
 	// Every game counts as Play, wherever it lives: the Quiz and Shapes kept their
-	// addresses, and the games about the states live with the states. So does Review,
+	// addresses, and the games about a land's units live with the land. So does Review,
 	// which is played as a round.
 	const playing = $derived(
 		section === 'play' ||
 			section === 'review' ||
+			(inLand && LAND_PAGES.includes(page.route.id?.split('/')[2] ?? '')) ||
 			GAMES.some((g) => page.route.id === g.path || page.route.id?.startsWith(`${g.path}/`))
 	);
-	// The states are a lesson of their own; what is not a game there is Learn.
-	const learning = $derived(section === 'learn' || (section === 'usa' && !playing));
+	// A land is a lesson of its own; what is not a game there is Learn.
+	const learning = $derived(section === 'learn' || (inLand && !playing));
 	// The home page is the Atlas: the map, and whatever it is asked to show.
 	const atlas = $derived(section === '' || section === 'atlas');
 	// The map's own menu, on the pages where the map is the subject.

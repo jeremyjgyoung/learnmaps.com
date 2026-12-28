@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GAME_GROUPS, GAMES } from './registry';
+import { ALL_GAMES as GAMES, GAME_GROUPS } from './registry';
 
 describe('the list of games', () => {
 	it('gives every game its own id, name and address', () => {

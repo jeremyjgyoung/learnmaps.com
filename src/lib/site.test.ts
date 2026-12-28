@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTINENTS } from './data/countries.ts';
 import { LAYERS } from './data/layers.ts';
-import { GAMES } from './games/registry.ts';
+import { ALL_GAMES } from './games/registry.ts';
 import { canonical } from './site.ts';
 import { sitePaths } from './sitemap.ts';
 
@@ -24,7 +24,7 @@ describe('sitePaths', () => {
 	});
 
 	it('lists every game', () => {
-		for (const g of GAMES) expect(paths).toContain(g.path);
+		for (const g of ALL_GAMES) expect(paths).toContain(g.path);
 	});
 
 	it('leaves out the address that only redirects', () => {

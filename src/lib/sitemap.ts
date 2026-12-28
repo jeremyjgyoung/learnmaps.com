@@ -11,7 +11,7 @@ const loads = import.meta.glob<{ entries?: () => Record<string, string>[] }>(
 );
 
 /** Addresses that only send the visitor somewhere else. */
-const REDIRECTS: readonly string[] = ['/atlas'];
+const REDIRECTS: readonly string[] = ['/atlas', '/usa/states'];
 
 /** The address of every page of the site, in order, each starting with `/`. */
 export function sitePaths(): string[] {

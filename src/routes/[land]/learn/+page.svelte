@@ -1,29 +1,32 @@
 <script lang="ts">
-	// The lesson on the states: one at a time, region by region, as a continent's
+	// The lesson on a land's units: one at a time, region by region, as a continent's
 	// countries are taught. No scores here.
 	import { onMount, untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Flag from '#lib/components/Flag.svelte';
-	import { STATES, statesByRegion, usRegionName } from '#lib/data/states.ts';
 	import { ordinal } from '#lib/figures.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
-	import { stateCapitals } from '#lib/state/capitals.svelte.ts';
+	import { byRegion, regionName } from '#lib/lands.ts';
+	import { landCapitals } from '#lib/state/capitals.svelte.ts';
+	import { here } from '#lib/state/land.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
-	const list = STATES;
-	const ids = list.map((s) => s.id);
-	const groups = statesByRegion();
+	const land = here();
+	const list = land.units;
+	const ids = list.map((u) => u.id);
+	const groups = byRegion(land);
+	const capitals = landCapitals(land.id);
 
 	let index = $state(0);
 	const current = $derived(list[Math.min(index, list.length - 1)]);
 	const last = $derived(index >= list.length - 1);
-	const capital = $derived(stateCapitals.all?.[current.id]);
+	const capital = $derived(capitals.all?.[current.id]);
 
-	onMount(() => stateCapitals.load());
+	onMount(() => capitals.load());
 
-	// Start at the state named in `?at=`, e.g. when arriving from the map of the states.
+	// Start at the unit named in `?at=`, e.g. when arriving from the land's map.
 	$effect(() => {
 		const at = page.url.searchParams.get('at');
 		const start = list.findIndex((s) => s.id === at);
@@ -34,14 +37,14 @@
 
 	$effect(() => {
 		setMap({
-			sheet: 'usa',
+			sheet: land.id,
 			// The map follows the lesson from one region to the next.
 			view: current.region,
 			colour: 'progress',
 			selected: current.id,
 			focus: current.id,
-			// The heading names the state, so the map can name its capital instead: the two
-			// names would sit on top of each other in a small state.
+			// The heading names the unit, so the map can name its capital instead: the two
+			// names would sit on top of each other in a small one.
 			labels: capital ? [] : [current.id],
 			features: capital
 				? [{ id: 'capital', kind: 'point', x: capital.x, y: capital.y, label: capital.name }]
@@ -68,55 +71,81 @@
 	}
 </script>
 
-<svelte:head><title>Learn the 50 states — Learn Maps</title></svelte:head>
+<svelte:head><title>Learn the {land.count} {land.many} — Learn Maps</title></svelte:head>
 <svelte:window {onkeydown} />
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve('/usa')}>‹ United States</a>
-			<span class="kicker">Learn the states · {index + 1} of {list.length}</span>
+			<a class="btn small" href={resolve(`/[land]`, { land: land.id })}>‹ {land.name}</a>
+			<span class="kicker">Learn the {land.many} · {index + 1} of {list.length}</span>
 		</div>
 		<div class="named">
 			<h1 aria-live="polite">{current.name}</h1>
 			<Flag id={current.id} width={72} />
 		</div>
 		<p class="kicker">
-			{usRegionName(current.region)} · {current.code} · {coordsOf(current.id)}
+			{#if land.regions.length}{regionName(land, current.region)} ·{/if}
+			{current.code} · {coordsOf(current.id)}
 		</p>
 	</div>
 
 	<dl class="stack-s">
-		<div class="tile">
-			<dt class="kicker">Capital</dt>
-			<dd>{current.capital}</dd>
-		</div>
-		<div class="tile">
-			<dt class="kicker">Biggest city</dt>
-			<dd class="detail">
-				{current.city === current.capital ? `${current.city}, the capital` : current.city}
-			</dd>
-		</div>
-		<div class="tile">
-			<dt class="kicker">Became a state</dt>
-			<dd class="detail">In {current.joined}, the {ordinal(current.order)} of the 50</dd>
-		</div>
+		{#if current.capital}
+			<div class="tile">
+				<dt class="kicker">Capital</dt>
+				<dd>{current.capital}</dd>
+				{#if current.note}<dd class="detail">{current.note}</dd>{/if}
+			</div>
+		{/if}
+		{#if current.city}
+			<div class="tile">
+				<dt class="kicker">Biggest city</dt>
+				<dd class="detail">
+					{current.city === current.capital ? `${current.city}, the capital` : current.city}
+				</dd>
+			</div>
+		{/if}
+		{#if current.kind}
+			<div class="tile">
+				<dt class="kicker">What it is</dt>
+				<dd class="detail">{current.kind}</dd>
+			</div>
+		{/if}
+		{#if current.languages}
+			<div class="tile">
+				<dt class="kicker">Speaks</dt>
+				<dd class="detail">{current.languages}</dd>
+			</div>
+		{/if}
+		{#if current.joined && land.joinedLabel}
+			<div class="tile">
+				<dt class="kicker">{land.joinedLabel}</dt>
+				<dd class="detail">
+					In {current.joined}{current.order
+						? `, the ${ordinal(current.order)} of the ${land.count}`
+						: ''}
+				</dd>
+			</div>
+		{/if}
 		<div class="tile">
 			<dt class="kicker">Borders</dt>
 			<dd class="detail">
 				{neighboursOf(current.id)
 					.map((id) => nameOf(id))
-					.join(', ') || 'No other state'}
+					.join(', ') || `No other ${land.one}`}
 			</dd>
 		</div>
 	</dl>
 
-	<a class="btn" href={resolve(`/usa?at=${current.id}`)}>More about {current.name} ›</a>
+	<a class="btn" href={resolve(`/[land]?at=${current.id}`, { land: land.id })}>
+		More about {current.name} ›
+	</a>
 
 	<div class="grid-2">
 		<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
 		{#if last}
-			<a class="btn primary" href={resolve('/usa/states')}>Quiz me</a>
+			<a class="btn primary" href={resolve(`/[land]/quiz`, { land: land.id })}>Quiz me</a>
 		{:else}
 			<button class="btn primary" onclick={() => step(1)}>Next ›</button>
 		{/if}
@@ -124,12 +153,12 @@
 
 	<hr class="rule" />
 
-	<nav class="stack-s" aria-label="The states">
+	<nav class="stack-s" aria-label="The {land.many}">
 		<p class="kicker">{progress.seenOf(ids)} of {list.length} seen · tap to jump</p>
-		{#each groups as group (group.region)}
-			<h2 class="kicker">{group.name}</h2>
+		{#each groups as group (group.region.id)}
+			{#if land.regions.length}<h2 class="kicker">{group.region.name}</h2>{/if}
 			<ul class="row">
-				{#each group.states as s (s.id)}
+				{#each group.units as s (s.id)}
 					<li>
 						<button
 							class="btn small"
@@ -146,8 +175,10 @@
 	</nav>
 
 	<div class="grid-2">
-		<a class="btn" href={resolve('/usa/states')}>Quiz me on the states</a>
-		<a class="btn" href={resolve('/usa/capitals')}>Quiz me on capitals</a>
+		<a class="btn" href={resolve(`/[land]/quiz`, { land: land.id })}>Quiz me on the {land.many}</a>
+		{#if land.games.capitals}
+			<a class="btn" href={resolve(`/[land]/capitals`, { land: land.id })}>Quiz me on capitals</a>
+		{/if}
 	</div>
 </div>
 

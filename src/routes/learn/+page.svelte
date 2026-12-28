@@ -5,7 +5,7 @@
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { STATES } from '#lib/data/states.ts';
+	import { LANDS } from '#lib/data/lands/index.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
@@ -30,16 +30,15 @@
 
 	onDestroy(() => clearTimeout(timer));
 
-	// Pointing at the United States outlines it, as pointing at a continent does.
-	let near = $state(false);
-	const statesSeen = $derived(progress.seenOf(STATES.map((s) => s.id)));
+	// Pointing at a land outlines its country, as pointing at a continent does.
+	let near = $state<string | null>(null);
 
 	$effect(() => {
 		setMap({
 			// With motion off the map stays put: pointing at a continent only outlines it.
 			view: motion.level === 'off' ? 'world' : (shown ?? 'world'),
 			colour: 'progress',
-			outline: near ? ['united-states'] : hovered ? countriesIn(hovered).map((c) => c.id) : []
+			outline: near ? [near] : hovered ? countriesIn(hovered).map((c) => c.id) : []
 		});
 	});
 </script>
@@ -65,22 +64,27 @@
 		<ContinentPicker {onhover} />
 	</div>
 
-	<!-- One country has a map of its own, with a lesson and games about its states. -->
+	<!-- Some countries have a map of their own, with a lesson and games about their states. -->
 	<div class="stack-s">
 		<h2 class="kicker">One country, closer in</h2>
-		<a
-			class="card"
-			href={resolve('/usa')}
-			onpointerenter={() => (near = true)}
-			onpointerleave={() => (near = false)}
-			onfocus={() => (near = true)}
-			onblur={() => (near = false)}
-		>
-			<strong>United States</strong>
-			<span class="muted">
-				Its 50 states and their capitals · {statesSeen} of {STATES.length} seen
-			</span>
-			<span class="bar"><span style:width="{(statesSeen / STATES.length) * 100}%"></span></span>
-		</a>
+		<ul class={LANDS.length > 1 ? 'grid-2' : undefined}>
+			{#each LANDS as land (land.id)}
+				{@const seen = progress.seenInLand(land.prefix)}
+				<li>
+					<a
+						class="card"
+						href={resolve(`/[land]`, { land: land.id })}
+						onpointerenter={() => (near = land.country)}
+						onpointerleave={() => (near = null)}
+						onfocus={() => (near = land.country)}
+						onblur={() => (near = null)}
+					>
+						<strong>{land.name}</strong>
+						<span class="muted">{land.tagline} · {seen} of {land.count} seen</span>
+						<span class="bar"><span style:width="{(seen / land.count) * 100}%"></span></span>
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </div>

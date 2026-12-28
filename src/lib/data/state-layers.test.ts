@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { unpack } from '../figures';
+import { loadLand } from '../lands';
 import { buildWorld, type Place } from '../profile';
-import packed from './generated/usa-figures.json';
-import flags from './generated/usa-flags.json';
+import packed from './generated/lands/usa/figures.json';
+import flags from './generated/lands/usa/flags.json';
 import { SOURCES } from './sources';
 import { STATE_GROUPS, STATE_LAYER, STATE_LAYERS, stateLayersIn } from './state-layers';
 import { STATE, STATES, usRegionName } from './states';
@@ -76,6 +77,9 @@ describe('the figures of the states', () => {
 });
 
 describe('a state among the states', () => {
+	// Where a state is, and who its neighbours are, is known once its land is opened.
+	beforeAll(async () => void (await loadLand('usa')));
+
 	const places: Place[] = STATES.map((s) => ({
 		id: s.id,
 		name: s.name,
