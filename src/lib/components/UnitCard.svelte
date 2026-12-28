@@ -8,7 +8,7 @@
 	import Flag from '#lib/components/Flag.svelte';
 	import type { GroupId, Measure } from '#lib/data/layers.ts';
 	import { ordinal, say } from '#lib/figures.ts';
-	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { capitalised, layersIn, regionName } from '#lib/lands.ts';
 	import { blurbs } from '#lib/state/blurbs.svelte.ts';
 	import { landFigures } from '#lib/state/figures.svelte.ts';
@@ -116,7 +116,7 @@
 		</dl>
 
 		<details class="fold" bind:open={open.about}>
-			<summary><strong>About {place.name}</strong></summary>
+			<summary><strong>About {nameInSentence(place.id)}</strong></summary>
 			{#if blurb}
 				<p class="about">{blurb}</p>
 			{:else}

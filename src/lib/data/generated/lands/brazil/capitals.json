@@ -1,0 +1,162 @@
+{
+	"br-acre": { "name": "Rio Branco", "x": 165.2, "y": 404, "lat": -9.97, "lon": -67.81, "k": 4.3 },
+	"br-amazonas": {
+		"name": "Manaus",
+		"x": 355.8,
+		"y": 219.2,
+		"lat": -3.12,
+		"lon": -60.02,
+		"k": 4.3
+	},
+	"br-roraima": {
+		"name": "Boa Vista",
+		"x": 335.5,
+		"y": 67.8,
+		"lat": 2.82,
+		"lon": -60.67,
+		"k": 4.3
+	},
+	"br-rondonia": {
+		"name": "Porto Velho",
+		"x": 261.6,
+		"y": 368.3,
+		"lat": -8.76,
+		"lon": -63.9,
+		"k": 4.3
+	},
+	"br-para": { "name": "Belém", "x": 651.5, "y": 176.2, "lat": -1.46, "lon": -48.5, "k": 4.3 },
+	"br-amapa": { "name": "Macapá", "x": 585.7, "y": 137, "lat": 0.03, "lon": -51.07, "k": 4.3 },
+	"br-tocantins": {
+		"name": "Palmas",
+		"x": 651.3,
+		"y": 402.4,
+		"lat": -10.18,
+		"lon": -48.33,
+		"k": 4.3
+	},
+	"br-maranhao": {
+		"name": "São Luís",
+		"x": 758.7,
+		"y": 206.6,
+		"lat": -2.53,
+		"lon": -44.3,
+		"k": 4.3
+	},
+	"br-piaui": { "name": "Teresina", "x": 794.5, "y": 274.1, "lat": -5.09, "lon": -42.8, "k": 4.3 },
+	"br-ceara": {
+		"name": "Fortaleza",
+		"x": 904.6,
+		"y": 244.2,
+		"lat": -3.73,
+		"lon": -38.54,
+		"k": 4.3
+	},
+	"br-rio-grande-do-norte": {
+		"name": "Natal",
+		"x": 985.9,
+		"y": 302.6,
+		"lat": -5.79,
+		"lon": -35.21,
+		"k": 4.3
+	},
+	"br-paraiba": {
+		"name": "João Pessoa",
+		"x": 992.4,
+		"y": 337.7,
+		"lat": -7.12,
+		"lon": -34.86,
+		"k": 4.3
+	},
+	"br-pernambuco": {
+		"name": "Recife",
+		"x": 990.3,
+		"y": 361.8,
+		"lat": -8.05,
+		"lon": -34.88,
+		"k": 4.3
+	},
+	"br-alagoas": { "name": "Maceió", "x": 965.9, "y": 402.5, "lat": -9.67, "lon": -35.74, "k": 4.3 },
+	"br-sergipe": {
+		"name": "Aracaju",
+		"x": 930.8,
+		"y": 432.7,
+		"lat": -10.91,
+		"lon": -37.07,
+		"k": 4.3
+	},
+	"br-bahia": { "name": "Salvador", "x": 892.3, "y": 484.4, "lat": -12.97, "lon": -38.5, "k": 4.3 },
+	"br-mato-grosso": {
+		"name": "Cuiabá",
+		"x": 458.6,
+		"y": 542.6,
+		"lat": -15.6,
+		"lon": -56.1,
+		"k": 4.3
+	},
+	"br-mato-grosso-do-sul": {
+		"name": "Campo Grande",
+		"x": 495,
+		"y": 668.1,
+		"lat": -20.44,
+		"lon": -54.62,
+		"k": 4.3
+	},
+	"br-goias": { "name": "Goiânia", "x": 625.5, "y": 571.5, "lat": -16.68, "lon": -49.25, "k": 4.3 },
+	"br-federal-district": {
+		"name": "Brasília",
+		"x": 659.3,
+		"y": 549,
+		"lat": -15.79,
+		"lon": -47.88,
+		"k": 4.3
+	},
+	"br-minas-gerais": {
+		"name": "Belo Horizonte",
+		"x": 751.7,
+		"y": 659,
+		"lat": -19.92,
+		"lon": -43.94,
+		"k": 4.3
+	},
+	"br-espirito-santo": {
+		"name": "Vitória",
+		"x": 837.6,
+		"y": 673,
+		"lat": -20.32,
+		"lon": -40.34,
+		"k": 4.3
+	},
+	"br-rio-de-janeiro": {
+		"name": "Rio de Janeiro",
+		"x": 766.5,
+		"y": 736.7,
+		"lat": -22.91,
+		"lon": -43.2,
+		"k": 4.3
+	},
+	"br-sao-paulo": {
+		"name": "São Paulo",
+		"x": 684.6,
+		"y": 750.4,
+		"lat": -23.55,
+		"lon": -46.63,
+		"k": 4.3
+	},
+	"br-parana": { "name": "Curitiba", "x": 621.2, "y": 797, "lat": -25.43, "lon": -49.27, "k": 4.3 },
+	"br-santa-catarina": {
+		"name": "Florianópolis",
+		"x": 637.1,
+		"y": 851.8,
+		"lat": -27.59,
+		"lon": -48.55,
+		"k": 4.3
+	},
+	"br-rio-grande-do-sul": {
+		"name": "Porto Alegre",
+		"x": 573.9,
+		"y": 911.8,
+		"lat": -30.03,
+		"lon": -51.23,
+		"k": 4.3
+	}
+}

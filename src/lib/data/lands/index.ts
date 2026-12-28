@@ -73,6 +73,24 @@ export const LANDS: readonly LandInfo[] = [
 				blurb: 'Drag the provinces into place on a blank map.'
 			}
 		}
+	},
+	{
+		id: 'brazil',
+		prefix: 'br',
+		country: 'brazil',
+		name: 'Brazil',
+		the: 'Brazil',
+		one: 'state',
+		many: 'states',
+		count: 27,
+		title: 'Map of Brazil',
+		tagline: 'Its 26 states and the Federal District',
+		games: {
+			states: { name: 'Brazil’s states', blurb: 'Find a state, or name the one lit up.' },
+			capitals: { name: 'Brazil’s capitals', blurb: 'Match states and capitals, or pin one.' },
+			shapes: { name: 'Brazil’s shapes', blurb: 'Name a state from its bare outline.' },
+			jigsaw: { name: 'Brazil jigsaw', blurb: 'Drag the states into place on a blank map.' }
+		}
 	}
 ];
 

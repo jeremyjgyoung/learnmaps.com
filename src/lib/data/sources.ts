@@ -12,6 +12,8 @@ export const LICENCES = {
 	'US government work': 'https://www.usa.gov/government-copyright',
 	'INEGI free use': 'https://www.inegi.org.mx/inegi/terminos.html',
 	'Statistics Canada Open Licence': 'https://www.statcan.gc.ca/en/reference/licence',
+	'Free use (Brazil, Decree 8.777)':
+		'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm',
 	'Public domain (Wikimedia Commons)':
 		'https://commons.wikimedia.org/wiki/Category:SVG_flags_of_states_of_the_United_States',
 	MIT: 'https://opensource.org/license/mit'
@@ -151,6 +153,30 @@ export const SOURCES = {
 		notice:
 			'Adapted from Statistics Canada, Table 13-10-0988-01, released 30 October 2026. This does not constitute an endorsement by Statistics Canada of this product.',
 		note: 'How long a baby born in each province and territory can expect to live. Statistics Canada gives no figure for Yukon.'
+	},
+	'ibge-census': {
+		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
+		work: 'Demographic Census 2022: SIDRA tables 4709, 4714, 6805, 9514, 9515, 9543, 9605 and 9923',
+		url: 'https://sidra.ibge.gov.br/pesquisa/censo-demografico/demografico-2022/inicial',
+		licence: 'Free use (Brazil, Decree 8.777)',
+		notice: 'Fonte: IBGE, Censo Demográfico 2022.',
+		note: 'How many people each state of Brazil had in 2022 and in 2010, its area, and the ages, homes and schooling of its people.'
+	},
+	'ibge-estimates': {
+		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
+		work: 'Population Estimates: SIDRA table 6579',
+		url: 'https://sidra.ibge.gov.br/tabela/6579',
+		licence: 'Free use (Brazil, Decree 8.777)',
+		notice: 'Fonte: IBGE, Estimativas de População.',
+		note: 'How many people IBGE estimates each state has on 1 July of each year.'
+	},
+	'ibge-accounts': {
+		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
+		work: 'Gross Domestic Product of the Municipalities: SIDRA table 5938',
+		url: 'https://sidra.ibge.gov.br/tabela/5938',
+		licence: 'Free use (Brazil, Decree 8.777)',
+		notice: 'Fonte: IBGE, Produto Interno Bruto dos Municípios.',
+		note: 'The size of the economy of each state, at the prices of the year.'
 	},
 	'bea-gdp': {
 		by: 'United States Bureau of Economic Analysis',

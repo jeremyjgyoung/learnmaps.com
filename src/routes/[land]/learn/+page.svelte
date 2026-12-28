@@ -6,7 +6,7 @@
 	import { page } from '$app/state';
 	import Flag from '#lib/components/Flag.svelte';
 	import { ordinal } from '#lib/figures.ts';
-	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { byRegion, regionName } from '#lib/lands.ts';
 	import { landCapitals } from '#lib/state/capitals.svelte.ts';
 	import { here } from '#lib/state/land.svelte.ts';
@@ -139,7 +139,7 @@
 	</dl>
 
 	<a class="btn" href={resolve(`/[land]?at=${current.id}`, { land: land.id })}>
-		More about {current.name} ›
+		More about {nameInSentence(current.id)} ›
 	</a>
 
 	<div class="grid-2">
