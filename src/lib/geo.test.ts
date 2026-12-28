@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { compass, directionOnMap, distanceKm, POINTS } from './geo';
+import { compass, directionOnMap, distanceKm, nameInSentence, POINTS } from './geo';
 
 const london = { lat: 51.5, lon: -0.1 };
 const paris = { lat: 48.9, lon: 2.3 };
 const tokyo = { lat: 35.7, lon: 139.7 };
+
+describe('a name in a sentence', () => {
+	it('takes "the" where the name needs it', () => {
+		expect(nameInSentence('netherlands')).toBe('the Netherlands');
+		expect(nameInSentence('united-states')).toBe('the United States');
+		expect(nameInSentence('japan')).toBe('Japan');
+	});
+});
 
 describe('distance over the ground', () => {
 	it('measures between two cities', () => {

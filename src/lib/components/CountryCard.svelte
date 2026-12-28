@@ -4,8 +4,9 @@
 	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
 	import { GROUPS, LAYER, layersIn, type Layer } from '#lib/data/layers.ts';
 	import { ordinal, sayShare, write } from '#lib/figures.ts';
-	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { sayStandout, type Fact, type Standout } from '#lib/profile.ts';
+	import { blurbs } from '#lib/state/blurbs.svelte.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 
 	let { id, onpick, onclose }: { id: string; onpick: (id: string) => void; onclose: () => void } =
@@ -22,8 +23,13 @@
 	const years = $derived(
 		Object.values(figures.all ?? {}).flatMap(({ year }) => (year === null ? [] : [year]))
 	);
+	// What the place is like, in a few sentences. Each continent's are fetched when first shown.
+	const blurb = $derived(blurbs.all[id]);
+	$effect(() => {
+		if (country) blurbs.load(country.continent);
+	});
 	// The groups left open stay open from one place to the next.
-	let open = $state<Record<string, boolean>>({ people: true });
+	let open = $state<Record<string, boolean>>({ about: true, people: true });
 
 	// "26th of 197" for a country; a territory is placed among every place on the map.
 	function rank(fact: Fact): string {
@@ -84,6 +90,15 @@
 				</div>
 			{/if}
 		</dl>
+
+		<details class="group" bind:open={open.about}>
+			<summary><strong>About {nameInSentence(id)}</strong></summary>
+			{#if blurb}
+				<p class="about">{blurb}</p>
+			{:else}
+				<p class="about muted" role="status">{blurbs.waiting}</p>
+			{/if}
+		</details>
 	{/if}
 
 	{#if country && profile}
@@ -266,6 +281,14 @@
 
 	.group li {
 		border-top: 1px solid var(--off);
+	}
+
+	/* A few sentences about the place, set to be read. */
+	.about {
+		padding: 10px 14px 14px;
+		border-top: 1px solid var(--off);
+		line-height: 1.5;
+		text-wrap: pretty;
 	}
 
 	/* A figure is a link: it opens the Atlas on that figure, with this place picked. */

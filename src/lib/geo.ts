@@ -19,6 +19,41 @@ export function nameOf(id: string): string {
 	return COUNTRY[id]?.name ?? extraNames[id] ?? id;
 }
 
+// The places whose name takes "the" in a sentence.
+const THE: ReadonlySet<string> = new Set([
+	'bahamas',
+	'british-virgin-islands',
+	'cayman-islands',
+	'central-african-republic',
+	'comoros',
+	'cook-islands',
+	'dominican-republic',
+	'dr-congo',
+	'falkland-islands',
+	'faroe-islands',
+	'gambia',
+	'isle-of-man',
+	'maldives',
+	'marshall-islands',
+	'netherlands',
+	'northern-mariana-islands',
+	'philippines',
+	'pitcairn-islands',
+	'republic-of-the-congo',
+	'seychelles',
+	'solomon-islands',
+	'turks-and-caicos-islands',
+	'u-s-virgin-islands',
+	'united-arab-emirates',
+	'united-kingdom',
+	'united-states'
+]);
+
+/** The name as it reads in a sentence: "the Netherlands", but "Japan". */
+export function nameInSentence(id: string): string {
+	return THE.has(id) ? `the ${nameOf(id)}` : nameOf(id);
+}
+
 export function neighboursOf(id: string): readonly string[] {
 	return POINTS[id]?.nb ?? [];
 }

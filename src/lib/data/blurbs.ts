@@ -1,0 +1,34 @@
+// A short description of every place, by place id.
+//
+// The text follows Simplified Technical English (ASD-STE100) as far as a text about geography
+// can: no sentence is longer than 25 words, the verbs are active and in the simple present or
+// the simple past, a sentence has one idea, and the text has no idioms. Names of places and
+// terms of geography ("savanna", "atoll") stay as they are. blurbs.test.ts checks the rules a
+// program can check.
+//
+// A blurb says what the country card does not already show, so it does not repeat the capital,
+// the continent or the ranked figures. Facts that change from year to year have "about".
+//
+// The text of each continent is a file of its own in blurbs/, and each file is its own chunk:
+// a page fetches only the continents whose places it shows.
+
+import type { ContinentId } from '#lib/data/countries.ts';
+
+export type Blurbs = Record<string, string>;
+
+/** The blurbs of the places in one continent. North and South America share a file. */
+export function blurbsIn(continent: ContinentId): Promise<Blurbs> {
+	switch (continent) {
+		case 'africa':
+			return import('#lib/data/blurbs/africa.ts').then((m) => m.AFRICA);
+		case 'asia':
+			return import('#lib/data/blurbs/asia.ts').then((m) => m.ASIA);
+		case 'europe':
+			return import('#lib/data/blurbs/europe.ts').then((m) => m.EUROPE);
+		case 'north-america':
+		case 'south-america':
+			return import('#lib/data/blurbs/americas.ts').then((m) => m.AMERICAS);
+		case 'oceania':
+			return import('#lib/data/blurbs/oceania.ts').then((m) => m.OCEANIA);
+	}
+}
