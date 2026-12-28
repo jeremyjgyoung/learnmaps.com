@@ -13,3 +13,6 @@ bun.lockb
 
 # Drawn paths, for the browser only: kept compact.
 /src/lib/data/generated/physical.json
+
+# Migrations, written by drizzle-kit
+/drizzle/

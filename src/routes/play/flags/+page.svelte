@@ -3,7 +3,7 @@
 	// flag picked from four. Each answer counts towards the flag's review card.
 	import { onDestroy } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
-	import DailyDone from '#lib/components/DailyDone.svelte';
+	import AfterRound from '#lib/components/AfterRound.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
@@ -143,9 +143,7 @@
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
-		{#if daily.day}
-			<DailyDone game="flags" day={daily.day} results={round.state.results} />
-		{/if}
+		<AfterRound game="flags" link={daily} {round} />
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && target}

@@ -3,6 +3,7 @@
 	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { gamesOf, LANDS } from '#lib/data/lands/index.ts';
 	import { ALL_GAMES, GAME_GROUPS, GAMES } from '#lib/games/registry.ts';
+	import { account } from '#lib/state/account.svelte.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
@@ -19,7 +20,12 @@
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker">{ALL_GAMES.length} games</p>
+		<div class="top">
+			<p class="kicker">{ALL_GAMES.length} games</p>
+			{#if account.exist}
+				<a class="btn small" href={resolve('/leaderboard')}>Leaderboard</a>
+			{/if}
+		</div>
 		<h1>Pick a game</h1>
 	</div>
 

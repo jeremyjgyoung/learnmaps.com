@@ -6,7 +6,7 @@
 	import { resolve } from '$app/paths';
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
-	import DailyDone from '#lib/components/DailyDone.svelte';
+	import AfterRound from '#lib/components/AfterRound.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
@@ -173,9 +173,7 @@
 		onagain={() => begin(pool, round.summary.total)}
 		{said}
 	>
-		{#if daily.day}
-			<DailyDone game="mystery-place" day={daily.day} results={round.state.results} />
-		{/if}
+		<AfterRound game="mystery-place" link={daily} {round} />
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && target}

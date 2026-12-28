@@ -3,7 +3,7 @@
 	// off it is and which way to go, and is shaded on the map by how close it came.
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
-	import DailyDone from '#lib/components/DailyDone.svelte';
+	import AfterRound from '#lib/components/AfterRound.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
@@ -151,9 +151,7 @@
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
-		{#if daily.day}
-			<DailyDone game="hot-and-cold" day={daily.day} results={round.state.results} />
-		{/if}
+		<AfterRound game="hot-and-cold" link={daily} {round} />
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && target}

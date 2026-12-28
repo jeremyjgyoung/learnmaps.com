@@ -3,7 +3,7 @@
 	// the capital on the map. Each answer counts towards the capital's review card.
 	import { onDestroy, onMount } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
-	import DailyDone from '#lib/components/DailyDone.svelte';
+	import AfterRound from '#lib/components/AfterRound.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import Choice from '#lib/components/Choice.svelte';
@@ -196,9 +196,7 @@
 		label={both}
 		{said}
 	>
-		{#if daily.day}
-			<DailyDone game="capitals" day={daily.day} results={round.state.results} />
-		{/if}
+		<AfterRound game="capitals" link={daily} {round} />
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && target}

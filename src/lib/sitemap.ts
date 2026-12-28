@@ -13,11 +13,18 @@ const loads = import.meta.glob<{ entries?: () => Record<string, string>[] }>(
 /** Addresses that only send the visitor somewhere else. */
 const REDIRECTS: readonly string[] = ['/atlas', '/usa/states'];
 
+/**
+ * Pages that are nobody's to find by searching: the account, and everything under /s/,
+ * which holds links made to be shared (a challenge, a place) and sends each on.
+ */
+const PRIVATE = (route: string) => route === '/account' || route.startsWith('/s/');
+
 /** The address of every page of the site, in order, each starting with `/`. */
 export function sitePaths(): string[] {
 	const paths: string[] = [];
 	for (const file of Object.keys(pages)) {
 		const route = file.slice('/src/routes'.length, -'/+page.svelte'.length) || '/';
+		if (PRIVATE(route)) continue;
 		if (!route.includes('[')) {
 			paths.push(route);
 			continue;

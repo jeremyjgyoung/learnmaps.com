@@ -135,6 +135,18 @@ class Progress {
 		return COUNTRIES.filter((c) => this.get(c.id).seen).length;
 	}
 
+	/**
+	 * Take progress merged with an account's as this browser's own (sync.svelte.ts). What
+	 * is here is replaced: the merge already holds everything that was.
+	 */
+	adopt(countries: Record<string, Entry>, cards: Cards) {
+		this.#loaded = true;
+		this.countries = countries;
+		this.cards = cards;
+		this.ready = true;
+		this.#save();
+	}
+
 	reset() {
 		this.#loaded = true;
 		this.countries = {};

@@ -12,6 +12,7 @@
 	} from '#lib/data/countries.ts';
 	import { amountsOf, cartogram, totalFor } from '#lib/cartogram.ts';
 	import SourceList from '#lib/components/SourceList.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { GROUPS, LAYER, LAYERS } from '#lib/data/layers.ts';
 	import { OWID, PROCESSING } from '#lib/data/sources.ts';
 	import {
@@ -173,7 +174,8 @@
 	<div class="stack-s">
 		<div class="top">
 			<a class="btn small" href={resolve('/')}>‹ Countries</a>
-			<span class="kicker">{group}{shown?.year ? ` · ${shown.year}` : ''}</span>
+			<span class="kicker where">{group}{shown?.year ? ` · ${shown.year}` : ''}</span>
+			<ShareButton path="/atlas/{layer.id}" title={layer.name} label="Share this map" icon />
 		</div>
 		<h1>{layer.name}</h1>
 		<p class="muted">{layer.about}</p>
@@ -361,6 +363,11 @@
 </div>
 
 <style>
+	.where {
+		flex: 1;
+		text-align: right;
+	}
+
 	.turn {
 		line-height: 1.2;
 	}

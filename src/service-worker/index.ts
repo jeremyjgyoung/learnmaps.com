@@ -11,11 +11,16 @@ const CACHE = `learn-maps-${version}`;
 const FLAGS = 'learn-maps-flags';
 // A country's flag is under /flags/, a state's under /state-flags/.
 const isFlag = (path: string) => /\/(state-)?flags\//.test(path);
+// What only a pasted link reads: each page's picture (/og/) and the pages made to be
+// shared (/s/). There are hundreds, megabytes of them, and nobody browses them offline,
+// so none is fetched on install. The account server (/api/) is the network's alone too:
+// nothing of it is kept here, least of all who is signed in.
+const isRemote = (path: string) => /^\/?(api|s|og)\//.test(path);
 
 // Manifest paths are relative to where the app is served from.
 const toUrl = (path: string) => new URL(path.replace(/^\//, ''), self.registration.scope).href;
 const FILES = [...immutable, ...assets, ...prerendered]
-	.filter((file) => !isFlag(file.path))
+	.filter((file) => !isFlag(file.path) && !isRemote(file.path))
 	.map((file) => toUrl(file.path));
 const PRECACHED = new Set(FILES);
 
@@ -44,6 +49,7 @@ self.addEventListener('fetch', (event) => {
 	const { request } = event;
 	const url = new URL(request.url);
 	if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+	if (isRemote(url.pathname)) return;
 
 	// Quiz settings live in the query string, which the cached page does not depend on.
 	const page = url.origin + url.pathname;

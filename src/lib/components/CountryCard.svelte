@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import FactSheet from '#lib/components/FactSheet.svelte';
 	import Flag from '#lib/components/Flag.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
 	import { landOfCountry } from '#lib/data/lands/index.ts';
 	import { GROUPS, layersIn, type GroupId, type Measure } from '#lib/data/layers.ts';
@@ -36,9 +37,12 @@
 	<div class="stack-s">
 		<div class="top">
 			<button class="btn small" onclick={onclose}>‹ World</button>
-			<span class="kicker">
+			<span class="kicker where">
 				{country?.kind === 'country' ? 'Country' : 'Territory'} · {coordsOf(id)}
 			</span>
+			{#if country}
+				<ShareButton path="/s/place/{id}" title={nameOf(id)} label="Share {nameOf(id)}" icon />
+			{/if}
 		</div>
 		<div class="named">
 			<h1>{nameOf(id)}</h1>
@@ -156,5 +160,11 @@
 
 	.wide {
 		grid-column: 1 / -1;
+	}
+
+	/* Between the way back and the share button: it takes the room left, at the right. */
+	.where {
+		flex: 1;
+		text-align: right;
 	}
 </style>

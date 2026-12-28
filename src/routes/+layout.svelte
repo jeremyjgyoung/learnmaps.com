@@ -6,11 +6,15 @@
 	import { page } from '$app/state';
 	import { countView } from '#lib/analytics.ts';
 	import favicon from '#lib/assets/favicon.svg';
+	import AccountButton from '#lib/components/AccountButton.svelte';
 	import MapView from '#lib/components/MapView.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import Showing from '#lib/components/Showing.svelte';
 	import { GAME_PAGE } from '#lib/data/lands/types.ts';
 	import { GAMES } from '#lib/games/registry.ts';
-	import { canonical } from '#lib/site.ts';
+	import { shareCardFor, shareImageFor } from '#lib/share.ts';
+	import { canonical, SITE } from '#lib/site.ts';
+	import { account } from '#lib/state/account.svelte.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -63,7 +67,21 @@
 		progress.load();
 		daily.load();
 		recent.load();
+		// Asks who is signed in only on a browser someone has signed in from.
+		account.wake();
 	});
+
+	// The sync code is fetched once someone is signed in, and never by anyone else.
+	$effect(() => {
+		if (account.signedIn) void import('#lib/state/sync.svelte.ts').then((m) => m.sync.start());
+	});
+	// Asked once, after the first sign-in.
+	const asking = $derived(account.signedIn && account.profile?.asked === false);
+
+	// What a pasted link to this page shows. The pages under /s/ are links made to be
+	// shared, and write tags of their own.
+	const shared = $derived(page.route.id?.startsWith('/s/') ?? false);
+	const card = $derived(shareCardFor(path));
 </script>
 
 <svelte:head>
@@ -75,16 +93,33 @@
 		name="description"
 		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself, name them from their shapes or compare them in the atlas."
 	/>
+	{#if !shared}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Learn Maps" />
+		<meta property="og:title" content={card.title} />
+		<meta property="og:description" content={card.line} />
+		<meta property="og:url" content={canonical(path)} />
+		<meta property="og:image" content={SITE + shareImageFor(path)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={card.title} />
+		<meta name="twitter:description" content={card.line} />
+		<meta name="twitter:image" content={SITE + shareImageFor(path)} />
+	{/if}
 </svelte:head>
 
 <div class="shell">
 	<header>
 		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
-		<nav aria-label="Main">
-			<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>Atlas</a>
-			<a href={resolve('/learn')} aria-current={learning ? 'page' : undefined}>Learn</a>
-			<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
-		</nav>
+		<div class="tools">
+			<nav aria-label="Main">
+				<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>Atlas</a>
+				<a href={resolve('/learn')} aria-current={learning ? 'page' : undefined}>Learn</a>
+				<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
+			</nav>
+			<AccountButton />
+		</div>
 	</header>
 
 	<div class="frame">
@@ -104,8 +139,34 @@
 		<a href={resolve('/sources')} aria-current={section === 'sources' ? 'page' : undefined}>
 			Sources and licences
 		</a>
+		·
+		{#if account.exist}
+			<a
+				href={resolve('/leaderboard')}
+				aria-current={section === 'leaderboard' ? 'page' : undefined}
+			>
+				Leaderboard
+			</a>
+			·
+		{/if}
+		<a href={resolve('/privacy')} aria-current={section === 'privacy' ? 'page' : undefined}>
+			Privacy
+		</a>
+		·
+		<ShareButton
+			path="/"
+			text="A map of the world to learn from, with lessons and games."
+			label="Share Learn Maps"
+			quiet
+		/>
 	</footer>
 </div>
+
+{#if asking}
+	{#await import('#lib/components/JoinBoard.svelte') then { default: JoinBoard }}
+		<JoinBoard />
+	{/await}
+{/if}
 
 <style>
 	.shell {
@@ -131,6 +192,13 @@
 
 	.wordmark span {
 		color: var(--primary);
+	}
+
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
 	}
 
 	nav {

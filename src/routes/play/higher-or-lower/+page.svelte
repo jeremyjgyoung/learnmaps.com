@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
-	import DailyDone from '#lib/components/DailyDone.svelte';
+	import AfterRound from '#lib/components/AfterRound.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
@@ -131,9 +131,7 @@
 		seconds={round.seconds}
 		onagain={begin}
 	>
-		{#if daily.day}
-			<DailyDone game="higher-or-lower" day={daily.day} results={round.state.results} />
-		{/if}
+		<AfterRound game="higher-or-lower" link={daily} {round} />
 		<button class="btn" onclick={() => round.clear()}>Change game</button>
 	</RoundResults>
 {:else if question && pair && layer}

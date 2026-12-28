@@ -8,11 +8,25 @@
 	import { addDays } from '#lib/review.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 
-	let { game, day, results }: { game: string; day: string; results: readonly Result[] } = $props();
+	let {
+		game,
+		day,
+		results,
+		seconds,
+		link = ''
+	}: {
+		game: string;
+		day: string;
+		results: readonly Result[];
+		/** How long the round took. */
+		seconds?: number;
+		/** A challenge link for this round, shared along with the squares. */
+		link?: string;
+	} = $props();
 
 	let said = $state('');
 
-	onMount(() => daily.record(day, { game, marks: results.map(isFirstTry) }));
+	onMount(() => daily.record(day, { game, marks: results.map(isFirstTry), seconds }));
 
 	const kept = $derived(daily.days[day]);
 	const name = $derived(GAMES.find((g) => g.id === game)?.name ?? game);
@@ -22,12 +36,13 @@
 	async function share() {
 		if (!kept) return;
 		const text = shareText({ day, game: name, marks: kept.marks, streak });
+		const url = link ? new URL(link, location.origin).href : undefined;
 		try {
 			if (navigator.share) {
-				await navigator.share({ text });
+				await navigator.share({ text, url });
 				return;
 			}
-			await navigator.clipboard.writeText(text);
+			await navigator.clipboard.writeText(url ? `${text}\n${url}` : text);
 			said = 'Copied. Paste it wherever you like.';
 		} catch (error) {
 			// Closing the share sheet is not a failure.

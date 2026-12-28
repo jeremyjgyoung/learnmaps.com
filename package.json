@@ -8,7 +8,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "node scripts/migrate-deploy.mjs && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p src/service-worker",
@@ -27,22 +27,29 @@
 		"land:flags": "node scripts/build-land-flags.ts",
 		"usa:data": "node scripts/build-usa-data.ts",
 		"usa:flags": "node scripts/build-usa-flags.ts",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"db:generate": "drizzle-kit generate",
+		"db:deploy": "node scripts/migrate-deploy.mjs --force",
+		"db:auth-schema": "auth generate --config src/lib/server/auth.cli.ts --adapter drizzle --dialect postgresql --output src/lib/server/db/auth-schema.ts -y"
 	},
 	"devDependencies": {
+		"@electric-sql/pglite": "^0.6.4",
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@types/d3-geo": "^3.1.1",
 		"@types/geojson": "^7946.0.16",
 		"@types/node": "^24",
+		"@types/pg": "^8.23.1",
 		"@types/topojson-client": "^3.1.5",
 		"@types/topojson-server": "^3.0.4",
 		"@types/topojson-simplify": "^3.0.3",
 		"@types/topojson-specification": "^1.0.5",
+		"auth": "^1.7.32",
 		"country-flag-icons": "^1.6.20",
 		"d3-geo": "^3.1.2",
+		"drizzle-kit": "^0.31.11",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -63,8 +70,17 @@
 		"world-atlas": "^2.0.2"
 	},
 	"dependencies": {
+		"@better-auth/drizzle-adapter": "^1.7.32",
 		"@fontsource-variable/archivo": "^5.3.0",
+		"@fontsource/archivo": "^5.3.1",
 		"@fontsource/ibm-plex-mono": "^5.3.0",
-		"@vercel/analytics": "^2.0.1"
+		"@resvg/resvg-js": "^2.6.2",
+		"@vercel/analytics": "^2.0.1",
+		"@vercel/functions": "^4.0.8",
+		"better-auth": "^1.7.32",
+		"drizzle-orm": "^0.45.4",
+		"pg": "^8.23.1",
+		"satori": "^0.67.1",
+		"zod": "^4.6.7"
 	}
 }

@@ -46,7 +46,25 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
 - **Shapes** (`/shapes`): one country is shown as a bare outline, with no map around it, and you name it. Easy has the biggest countries and best-known shapes (about 40), Medium the mid-sized countries and shapes that stand out, Hard the small countries and plain shapes, and All has every one. Type the name (each wrong guess gives a hint) or pick from four. Once it is named, the map shows where it is.
 
-Built with SvelteKit 3 and Svelte 5 as a fully static site. Progress is saved in the browser only.
+- **Accounts** (`/account`): sign in with Google to keep your progress, the review cards and the daily results in a database, so they follow you to another device. It is always optional: nothing on the site needs it, and a browser nobody has signed in from sends the server nothing. What two devices know is merged, never overwritten. The page also has the name and picture to show, and deletes the account with everything kept for it. `/privacy` says what is stored.
+- **Leaderboard** (`/leaderboard`): today's daily challenge, the longest daily streaks, and the best ranked round of each game, this week or ever. Only people who said yes are on it, under a name they chose, with their Google photo or one of 24 pixel animals from real places (eight to begin with; a rarer one opens when its home country is learnt). A game page plays the ranked round, the same length for everyone, when its address has `?ranked`.
+- **Sharing**: a small Share button on a country's card, a figure's page, the leaderboard, the footer and after a round. Every page has its own picture for a pasted link, with its map on it (`/og/atlas--median-age.png`). After a ranked round, "Challenge a friend" makes a link (`/s/<code>`) whose picture shows the score and which deals the friend the very same questions; the score is in the link itself, so no account is needed on either side.
+
+Built with SvelteKit 3 and Svelte 5. Every page is still a static file; only `/api/*`, `/s/<code>` and the pictures of places and scores run on the server (Vercel functions beside the database). Without the variables below the site builds and runs with accounts off, exactly as a static site.
+
+## Accounts: setting up
+
+Accounts need a Postgres database (Neon) and a Google sign-in client. Copy `.env.example` to `.env` and fill it in; the same variables go in the Vercel project (Production).
+
+| Variable                                   | What it is                                                                                                                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                             | Neon's pooled connection string, for the site.                                                                                                                                |
+| `DATABASE_URL_UNPOOLED`                    | Neon's direct connection string, for migrations.                                                                                                                              |
+| `BETTER_AUTH_SECRET`                       | 32 random characters or more: `openssl rand -base64 32`.                                                                                                                      |
+| `BETTER_AUTH_URL`                          | The site's address: `https://learnmaps.com`, or `http://localhost:5173` locally.                                                                                              |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | A Google OAuth client ("Web application") whose redirect addresses are `https://learnmaps.com/api/auth/callback/google` and `http://localhost:5173/api/auth/callback/google`. |
+
+`pnpm build` on a Vercel production build applies any new migration first (`scripts/migrate-deploy.mjs`); locally, run `pnpm db:deploy`. To take someone off the leaderboard, set `hidden` on their row of `profiles`.
 
 ## Commands
 
@@ -56,7 +74,10 @@ pnpm dev        # run locally
 pnpm check      # type-check
 pnpm lint       # prettier + eslint
 pnpm test       # unit tests (the rules of every game, guesses and hints, country data, figures)
-pnpm build      # static site in build/
+pnpm build      # the site, for Vercel (.vercel/output); also draws every page's link picture
+pnpm db:generate     # write a migration into drizzle/ after changing src/lib/server/db/schema.ts
+pnpm db:deploy       # apply the migrations to the database in .env
+pnpm db:auth-schema  # write the sign-in tables again after changing src/lib/server/auth-core.ts
 pnpm preview    # serve the built site (includes the offline service worker)
 pnpm geo        # regenerate the map shapes and outlines (only after changing the map or country data), then pnpm format
 pnpm data       # fetch the figures again from Our World in Data (needs the network; run after pnpm geo if both)
@@ -104,8 +125,13 @@ pnpm usa:flags  # fetch the 50 state flags from Wikimedia Commons into static/st
 - `src/lib/state/round.svelte.ts` — a round being played: its questions, the answers so far and what the learner is told. Every game plays one: `begin` makes find-it and name-it questions, `start` takes questions a game has made itself.
 - `src/lib/components/RoundSetup.svelte`, `RoundPlay.svelte`, `Choices.svelte` and `RoundResults.svelte` — the start, question and end screens the games share.
 - `src/lib/state/progress.svelte.ts` — what has been seen and answered, saved to `localStorage`.
+- `src/lib/server/` — everything that runs on the server: the database (`db/`, Drizzle; the tables are `db/schema.ts` and Better Auth's own in `db/auth-schema.ts`), sign-in (`auth-core.ts`, Google only), and the four things the browser can ask for, each one address under `src/routes/api/`: `sync.ts`, `profile.ts`, `scores.ts` (scores and the boards) and the account itself. `server.test.ts` runs them against a real Postgres in memory (PGlite), built from the migrations in `drizzle/`.
+- `src/lib/sync.ts` — what is kept for an account and how two copies of it are merged, as pure functions the browser and the server both run: a place seen on either device is seen, a review card goes with the later date, a day's result is the first one. `src/lib/state/sync.svelte.ts` is the browser's half (it sends a few seconds after a change and when the tab comes back) and `account.svelte.ts` knows who is signed in. Both are fetched only by a browser someone has signed in from.
+- `src/lib/data/characters.ts` — the 24 pixel animals, each a small grid of colours with the place it comes from. `Character.svelte` draws one; `Face.svelte` draws a person's picture, photo or animal.
+- `src/lib/games/ranked.ts` — the games with a ranked round and how long each is. `DailyRound` (in `state/daily.svelte.ts`) deals the fixed rounds: the day's (`?daily`), a ranked one (`?ranked`) and a friend's (`?c=<code>`). `AfterRound.svelte` is what every one of those games shows under its results.
+- `src/lib/sharecode.ts` — a score and the round it was made in, packed into the few characters of a challenge link. `src/lib/share.ts` says what the picture for each page, place and score shows; `src/lib/server/card.ts` draws it from the map's own shapes (satori lays out the words, resvg makes the PNG). The pages' pictures are drawn at build time; a place's and a score's the first time the link is opened.
 - `src/app.css` — colours, fonts and corner radii as CSS variables.
-- `src/service-worker/` — caches the built files so the app works offline.
+- `src/service-worker/` — caches the built files so the app works offline. It leaves `/api/`, `/s/` and `/og/` to the network.
 - `src/lib/sitemap.ts` — lists every page for `/sitemap.xml`, read from the route files, so a new page is in it without being added. `src/lib/site.ts` holds the site's address, which every page gives as its canonical link. `static/robots.txt` points search engines at the sitemap.
 
 ## Conventions
