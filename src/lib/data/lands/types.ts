@@ -14,6 +14,8 @@ export type Unit = {
 	/** "us-new-york". The land's prefix keeps Georgia the state apart from the country. */
 	id: string;
 	name: string;
+	/** Its name takes "the" in a sentence: the Northwest Territories. */
+	the?: true;
 	/** The short code it goes by: "NY". */
 	code: string;
 	region: string;
@@ -51,6 +53,8 @@ export type LandLayer = Measure & {
 	cite: string;
 	/** The works the figures come from (../sources.ts), the main one first. */
 	sources: readonly SourceId[];
+	/** The units the source has no figure for, by their codes. Every other unit has one. */
+	gaps?: readonly string[];
 };
 
 /** One game about a land's units, as the lists of games show it. */

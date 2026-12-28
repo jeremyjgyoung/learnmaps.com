@@ -11,6 +11,7 @@ export const LICENCES = {
 	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
 	'US government work': 'https://www.usa.gov/government-copyright',
 	'INEGI free use': 'https://www.inegi.org.mx/inegi/terminos.html',
+	'Statistics Canada Open Licence': 'https://www.statcan.gc.ca/en/reference/licence',
 	'Public domain (Wikimedia Commons)':
 		'https://commons.wikimedia.org/wiki/Category:SVG_flags_of_states_of_the_United_States',
 	MIT: 'https://opensource.org/license/mit'
@@ -114,6 +115,42 @@ export const SOURCES = {
 		licence: 'INEGI free use',
 		notice: 'Fuente: INEGI, Producto Interno Bruto por Entidad Federativa.',
 		note: 'The size of each state’s economy at the prices of the year. The newest year is a first, preliminary count.'
+	},
+	'statcan-estimates': {
+		by: 'Statistics Canada',
+		work: 'Table 17-10-0005-01: Population estimates on July 1, by age and gender',
+		url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501',
+		licence: 'Statistics Canada Open Licence',
+		notice:
+			'Adapted from Statistics Canada, Table 17-10-0005-01, released 23 September 2026. This does not constitute an endorsement by Statistics Canada of this product.',
+		note: 'How many people each province and territory of Canada has each 1 July, and their ages.'
+	},
+	'statcan-census': {
+		by: 'Statistics Canada',
+		work: 'Census of Population 2021: Tables 98-10-0001-01, 98-10-0218-01, 98-10-0264-01, 98-10-0347-01 and 98-10-0386-01',
+		url: 'https://www150.statcan.gc.ca/n1/en/type/data?sourcecode=3901',
+		licence: 'Statistics Canada Open Licence',
+		notice:
+			'Adapted from Statistics Canada, Census of Population 2021, tables released 2022 and 2023. This does not constitute an endorsement by Statistics Canada of this product.',
+		note: 'The land area of each province and territory, and what its people said in the census of their first language, where they were born, their Indigenous identity and their schooling.'
+	},
+	'statcan-accounts': {
+		by: 'Statistics Canada',
+		work: 'Table 36-10-0222-01: Gross domestic product, expenditure-based, provincial and territorial, annual',
+		url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610022201',
+		licence: 'Statistics Canada Open Licence',
+		notice:
+			'Adapted from Statistics Canada, Table 36-10-0222-01, released 5 November 2026. This does not constitute an endorsement by Statistics Canada of this product.',
+		note: 'The size of the economy of each province and territory, at the prices of the year.'
+	},
+	'statcan-life': {
+		by: 'Statistics Canada',
+		work: 'Table 13-10-0988-01: Life expectancy, at birth and at age 65, by sex, three-year average, Canada, provinces, territories, health regions and peer groups',
+		url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310098801',
+		licence: 'Statistics Canada Open Licence',
+		notice:
+			'Adapted from Statistics Canada, Table 13-10-0988-01, released 30 October 2026. This does not constitute an endorsement by Statistics Canada of this product.',
+		note: 'How long a baby born in each province and territory can expect to live. Statistics Canada gives no figure for Yukon.'
 	},
 	'bea-gdp': {
 		by: 'United States Bureau of Economic Analysis',

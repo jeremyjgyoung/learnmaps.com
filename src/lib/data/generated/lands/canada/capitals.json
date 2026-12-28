@@ -1,0 +1,99 @@
+{
+	"ca-british-columbia": {
+		"name": "Victoria",
+		"x": 55.4,
+		"y": 620.6,
+		"lat": 48.43,
+		"lon": -123.37,
+		"k": 5.4
+	},
+	"ca-alberta": {
+		"name": "Edmonton",
+		"x": 214.7,
+		"y": 576.5,
+		"lat": 53.55,
+		"lon": -113.49,
+		"k": 5.5
+	},
+	"ca-saskatchewan": {
+		"name": "Regina",
+		"x": 305.4,
+		"y": 667.3,
+		"lat": 50.45,
+		"lon": -104.62,
+		"k": 5.4
+	},
+	"ca-manitoba": {
+		"name": "Winnipeg",
+		"x": 401.5,
+		"y": 692.5,
+		"lat": 49.9,
+		"lon": -97.14,
+		"k": 5.4
+	},
+	"ca-ontario": {
+		"name": "Toronto",
+		"x": 661.8,
+		"y": 807.2,
+		"lat": 43.65,
+		"lon": -79.38,
+		"k": 5.2
+	},
+	"ca-quebec": {
+		"name": "Quebec City",
+		"x": 761.6,
+		"y": 711.9,
+		"lat": 46.81,
+		"lon": -71.21,
+		"k": 5.3
+	},
+	"ca-new-brunswick": {
+		"name": "Fredericton",
+		"x": 829.5,
+		"y": 705.3,
+		"lat": 45.96,
+		"lon": -66.64,
+		"k": 5.3
+	},
+	"ca-prince-edward-island": {
+		"name": "Charlottetown",
+		"x": 873.6,
+		"y": 679,
+		"lat": 46.24,
+		"lon": -63.13,
+		"k": 5.3
+	},
+	"ca-nova-scotia": {
+		"name": "Halifax",
+		"x": 882.2,
+		"y": 711.9,
+		"lat": 44.65,
+		"lon": -63.57,
+		"k": 5.3
+	},
+	"ca-newfoundland-and-labrador": {
+		"name": "St. John’s",
+		"x": 987.4,
+		"y": 579.8,
+		"lat": 47.56,
+		"lon": -52.71,
+		"k": 5.3
+	},
+	"ca-yukon": {
+		"name": "Whitehorse",
+		"x": 78.8,
+		"y": 336.9,
+		"lat": 60.72,
+		"lon": -135.06,
+		"k": 5.5
+	},
+	"ca-northwest-territories": {
+		"name": "Yellowknife",
+		"x": 266.9,
+		"y": 404.3,
+		"lat": 62.45,
+		"lon": -114.37,
+		"k": 5.5
+	},
+	"ca-nunavut": { "name": "Iqaluit", "x": 674, "y": 377.1, "lat": 63.75, "lon": -68.52, "k": 5.5 }
+}

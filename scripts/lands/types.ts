@@ -24,6 +24,16 @@ export type LandBuild = {
 	far: number;
 	/** Where each capital is, by its unit's code: [longitude, latitude] to about a kilometre. */
 	capitals: Record<string, [lon: number, lat: number]>;
+	/**
+	 * How much detail is taken off the borders, where the usual amount leaves a map too
+	 * heavy: a land of a thousand islands. In square map units; the usual is 0.35.
+	 */
+	smooth?: number;
+	/**
+	 * The file on Wikimedia Commons that is each unit's flag, by the unit's code. A unit
+	 * with none here has no flag.
+	 */
+	flags?: Record<string, string>;
 	/** Units drawn away from where they are, in a corner of the sheet. */
 	insets?: readonly {
 		units: readonly string[];

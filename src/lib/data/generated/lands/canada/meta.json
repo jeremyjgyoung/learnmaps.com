@@ -1,0 +1,119 @@
+{
+	"width": 1000,
+	"height": 864,
+	"views": {
+		"canada": [0, 0, 1000, 864],
+		"ca-west": [6.2, 321.9, 497.5, 391],
+		"ca-central": [427.2, 416.2, 467.3, 441.2],
+		"ca-atlantic": [732.9, 426.3, 261.1, 321.1],
+		"ca-north": [29.5, 6, 706.3, 633]
+	},
+	"points": {
+		"ca-british-columbia": {
+			"x": 109.6,
+			"y": 502.9,
+			"a": 31494,
+			"lat": 54.8,
+			"lon": -124.1,
+			"nb": ["ca-alberta", "ca-northwest-territories", "ca-yukon"]
+		},
+		"ca-alberta": {
+			"x": 214.2,
+			"y": 546.4,
+			"a": 22078.9,
+			"lat": 55,
+			"lon": -114.4,
+			"nb": ["ca-british-columbia", "ca-northwest-territories", "ca-saskatchewan"]
+		},
+		"ca-saskatchewan": {
+			"x": 305.7,
+			"y": 590.4,
+			"a": 21753.7,
+			"lat": 54.2,
+			"lon": -105.9,
+			"nb": ["ca-alberta", "ca-manitoba", "ca-northwest-territories"]
+		},
+		"ca-manitoba": {
+			"x": 405.3,
+			"y": 594.6,
+			"a": 21741.4,
+			"lat": 54.7,
+			"lon": -97.5,
+			"nb": ["ca-nunavut", "ca-ontario", "ca-saskatchewan"]
+		},
+		"ca-ontario": {
+			"x": 558.3,
+			"y": 692.1,
+			"a": 37079.4,
+			"lat": 49.9,
+			"lon": -85.4,
+			"nb": ["ca-manitoba", "ca-quebec"]
+		},
+		"ca-quebec": {
+			"x": 709.1,
+			"y": 588.1,
+			"a": 50802.9,
+			"lat": 53.4,
+			"lon": -72,
+			"nb": ["ca-new-brunswick", "ca-newfoundland-and-labrador", "ca-ontario"]
+		},
+		"ca-new-brunswick": {
+			"x": 827.8,
+			"y": 691.2,
+			"a": 2561.8,
+			"lat": 46.6,
+			"lon": -66.4,
+			"nb": ["ca-nova-scotia", "ca-quebec"]
+		},
+		"ca-prince-edward-island": {
+			"x": 870.5,
+			"y": 676.7,
+			"a": 203.5,
+			"lat": 46.4,
+			"lon": -63.2,
+			"nb": []
+		},
+		"ca-nova-scotia": {
+			"x": 874.3,
+			"y": 709.7,
+			"a": 1963.5,
+			"lat": 44.9,
+			"lon": -64,
+			"nb": ["ca-new-brunswick"]
+		},
+		"ca-newfoundland-and-labrador": {
+			"x": 814.6,
+			"y": 525.3,
+			"a": 13572.6,
+			"lat": 54.2,
+			"lon": -62,
+			"nb": ["ca-nunavut", "ca-quebec"]
+		},
+		"ca-yukon": {
+			"x": 112.5,
+			"y": 293.4,
+			"a": 15699.2,
+			"lat": 63.5,
+			"lon": -135.2,
+			"nb": ["ca-british-columbia", "ca-northwest-territories"]
+		},
+		"ca-northwest-territories": {
+			"x": 245.7,
+			"y": 354.1,
+			"a": 43862.7,
+			"lat": 64.4,
+			"lon": -118.7,
+			"nb": ["ca-alberta", "ca-british-columbia", "ca-nunavut", "ca-saskatchewan", "ca-yukon"]
+		},
+		"ca-nunavut": {
+			"x": 417.1,
+			"y": 368.6,
+			"a": 68660.4,
+			"lat": 65.9,
+			"lon": -98.5,
+			"nb": ["ca-manitoba", "ca-newfoundland-and-labrador", "ca-northwest-territories"]
+		}
+	},
+	"extras": [],
+	"extraNames": {}
+}

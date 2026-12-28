@@ -120,8 +120,9 @@ describe.each(LANDS.map((l) => [l.id, l] as const))('the land %s', (id, info) =>
 		const figures = await landFile(id, 'figures');
 		const people = figures.layers.population.values.reduce<number>((sum, n) => sum + (n ?? 0), 0);
 		const whole = world.layers.population.values[world.ids.indexOf(info.country)] ?? 0;
-		// A census can be some years older than the world's figure, so not to the last person.
-		expect(Math.abs(people / whole - 1)).toBeLessThan(0.05);
+		// The two are counted some years apart, and a country can grow by a twentieth in
+		// three years, as Canada did: so not to the last person.
+		expect(Math.abs(people / whole - 1)).toBeLessThan(0.1);
 	});
 
 	it('describes every unit, and nothing else', async () => {

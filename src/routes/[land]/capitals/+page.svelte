@@ -11,7 +11,7 @@
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { buildCapitalRound, pinKm, sayKm } from '#lib/games/capitals.ts';
-	import { groupOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { groupOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { pool as poolOf, scopeName } from '#lib/lands.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
 	import { landCapitals } from '#lib/state/capitals.svelte.ts';
@@ -62,6 +62,17 @@
 			.map((u) => u.id)
 			.filter(asks)
 	);
+	// A part of the land with only a capital or two to ask about is no round, so it is
+	// not offered: Central Canada, where only Toronto's name is not its province's.
+	const FEWEST = 3;
+	const scopes = $derived(
+		land.scopes.filter(
+			(s) => s.id === land.id || poolOf(land, s.id).filter((u) => asks(u.id)).length >= FEWEST
+		)
+	);
+	$effect(() => {
+		if (!scopes.some((s) => s.id === scope)) scope = land.id;
+	});
 	const count = $derived(roundLength(length, pool.length));
 	const title = $derived(`${scopeName(land, scope)}, ${MODES.find((m) => m.id === mode)!.name}`);
 
@@ -103,7 +114,7 @@
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
-				text: `Correct — ${target.capital} is the capital of ${target.name}.`
+				text: `Correct — ${target.capital} is the capital of ${nameInSentence(target.id)}.`
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else {
@@ -230,14 +241,14 @@
 				<button class="btn small" onclick={() => round.clear()}>Quit</button>
 			</div>
 			{#if question.kind === 'capital'}
-				<h1>What is the capital of {target.name}?</h1>
+				<h1>What is the capital of {nameInSentence(target.id)}?</h1>
 			{:else if question.kind === 'country'}
 				<h1>{target.capital} is the capital of which {land.one}?</h1>
 			{:else}
 				<h1>Where is {target.capital}?</h1>
 				<p class="muted">
-					It is the capital of {target.name}, outlined on the map. Click where you think it is;
-					within {NEAR_KM} km counts.
+					It is the capital of {nameInSentence(target.id)}, outlined on the map. Click where you
+					think it is; within {NEAR_KM} km counts.
 				</p>
 			{/if}
 		</div>
@@ -278,8 +289,8 @@
 			where={false}
 			kinds={false}
 		>
-			{#if land.scopes.length > 1}
-				<Choice legend="Where" bind:value={scope} options={land.scopes} />
+			{#if scopes.length > 1}
+				<Choice legend="Where" bind:value={scope} options={scopes} />
 			{/if}
 			<Choice legend="How to answer" bind:value={mode} options={MODES} />
 		</RoundSetup>

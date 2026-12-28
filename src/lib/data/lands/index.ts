@@ -43,6 +43,36 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Mexico’s shapes', blurb: 'Name a state from its bare outline.' },
 			jigsaw: { name: 'Mexico jigsaw', blurb: 'Drag the states into place on a blank map.' }
 		}
+	},
+	{
+		id: 'canada',
+		prefix: 'ca',
+		country: 'canada',
+		name: 'Canada',
+		the: 'Canada',
+		one: 'province or territory',
+		many: 'provinces and territories',
+		count: 13,
+		title: 'Map of Canada',
+		tagline: 'Its 10 provinces and 3 territories',
+		games: {
+			states: {
+				name: 'Canada’s provinces',
+				blurb: 'Find a province, or name the one lit up.'
+			},
+			capitals: {
+				name: 'Canada’s capitals',
+				blurb: 'Match provinces and capitals, or pin one.'
+			},
+			shapes: {
+				name: 'Canada’s shapes',
+				blurb: 'Name a province from its bare outline.'
+			},
+			jigsaw: {
+				name: 'Canada jigsaw',
+				blurb: 'Drag the provinces into place on a blank map.'
+			}
+		}
 	}
 ];
 

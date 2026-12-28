@@ -24,6 +24,7 @@
 		"usa": "node scripts/build-usa.ts",
 		"land": "node scripts/build-land.ts",
 		"land:data": "node scripts/build-land-data.ts",
+		"land:flags": "node scripts/build-land-flags.ts",
 		"usa:data": "node scripts/build-usa-data.ts",
 		"usa:flags": "node scripts/build-usa-flags.ts",
 		"test:watch": "vitest"

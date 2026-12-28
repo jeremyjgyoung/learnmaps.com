@@ -9,6 +9,7 @@
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { DROPS, HINT_AFTER, piecesFor, type Level } from '#lib/games/jigsaw.ts';
+	import { nameInSentence } from '#lib/geo.ts';
 	import { capitalised, pool as poolOf, scopeName } from '#lib/lands.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
 	import { here } from '#lib/state/land.svelte.ts';
@@ -152,7 +153,7 @@
 				<p class="kicker">Piece {round.state.index + 1} of {round.questions.length} · {title}</p>
 				<button class="btn small" onclick={() => round.clear()}>Quit</button>
 			</div>
-			<h1>{round.state.answered ? target.name : `Where does ${target.name} go?`}</h1>
+			<h1>{round.state.answered ? target.name : `Where does ${nameInSentence(target.id)} go?`}</h1>
 			{#if !round.state.answered}
 				<p class="muted">
 					Drag the piece into place on the board. From the keyboard, move it with the arrow keys and

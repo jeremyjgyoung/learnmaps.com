@@ -70,7 +70,7 @@ for (const unit of units) {
 }
 const drawing = simplify(
 	presimplify(topology(flat, 1e5) as unknown as Topology<Objects<object>>),
-	TOLERANCE
+	build.smooth ?? TOLERANCE
 );
 const geometries = units.map((u) => drawing.objects[u.code] as GeometryObject);
 const adjacency = neighbors(geometries);

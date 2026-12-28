@@ -63,7 +63,7 @@ const THE: ReadonlySet<string> = new Set([
 
 /** The name as it reads in a sentence: "the Netherlands", but "Japan". */
 export function nameInSentence(id: string): string {
-	return THE.has(id) ? `the ${nameOf(id)}` : nameOf(id);
+	return THE.has(id) || unitOf(id)?.the ? `the ${nameOf(id)}` : nameOf(id);
 }
 
 /** The part of its sheet a place is taught with: a country's continent, a state's region. */

@@ -8,7 +8,7 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { geoArea } from 'd3-geo';
-import type { LandLayer } from '../src/lib/data/lands/types.ts';
+import type { LandLayer, Unit } from '../src/lib/data/lands/types.ts';
 import { EARTH_KM, landOf, onGlobe, outFolder } from './land-shapes.ts';
 import type { Fetch } from './lands/types.ts';
 
@@ -27,19 +27,26 @@ const tidy = (layer: LandLayer, value: number) =>
 
 const layers: Record<
 	string,
-	{ year: number | null; values: number[]; years: Record<string, number> }
+	{ year: number | null; values: (number | null)[]; years: Record<string, number> }
 > = {};
 
 for (const layer of table.layers) {
 	const figure = found[layer.id];
 	if (!figure) throw new Error(`${layer.id}: nothing fetches it`);
-	// Every unit must have a figure: a gap means a source has changed its layout.
-	const missing = units.filter((u) => !Number.isFinite(figure.values[u.id])).map((u) => u.name);
+	// Every unit must have a figure, bar the ones the table says the source leaves out:
+	// any other gap means a source has changed its layout.
+	const has = (u: Unit) => Number.isFinite(figure.values[u.id]);
+	const gap = (u: Unit) => layer.gaps?.includes(u.code) ?? false;
+	const missing = units.filter((u) => !has(u) && !gap(u)).map((u) => u.name);
 	if (missing.length) throw new Error(`${layer.id}: no figure for ${missing.join(', ')}`);
-	const values = units.map((u) => tidy(layer, figure.values[u.id]));
+	const filled = units.filter((u) => has(u) && gap(u)).map((u) => u.name);
+	if (filled.length) throw new Error(`${layer.id}: now has a figure for ${filled.join(', ')}`);
+	const values = units.map((u) => (gap(u) ? null : tidy(layer, figure.values[u.id])));
 
 	const [low, high] = layer.range;
-	const odd = values.flatMap((v, i) => (v < low || v > high ? [`${units[i].name} ${v}`] : []));
+	const odd = values.flatMap((v, i) =>
+		v !== null && (v < low || v > high) ? [`${units[i].name} ${v}`] : []
+	);
 	if (odd.length) throw new Error(`${layer.id}: outside ${low} to ${high}: ${odd.join(', ')}`);
 
 	layers[layer.id] = { year: figure.year, values, years: {} };
@@ -48,11 +55,13 @@ for (const layer of table.layers) {
 	// them evenly: a way to see at a glance that the figures are the right ones and to
 	// set a new layer's breaks.
 	const sorted = units
-		.map((u, i) => ({ name: u.name, value: values[i] }))
+		.flatMap((u, i) => (values[i] === null ? [] : [{ name: u.name, value: values[i] }]))
 		.sort((a, b) => b.value - a.value);
 	const shades = [0, 0, 0, 0, 0];
-	for (const v of values) shades[layer.breaks.filter((b) => v >= b).length]++;
-	const even = [0.8, 0.6, 0.4, 0.2].map((share) => sorted[Math.round(share * units.length)].value);
+	for (const { value } of sorted) shades[layer.breaks.filter((b) => value >= b).length]++;
+	const even = [0.8, 0.6, 0.4, 0.2].map(
+		(share) => sorted[Math.min(sorted.length - 1, Math.round(share * sorted.length))].value
+	);
 	console.log(
 		`${layer.id.padEnd(17)} ${String(figure.year ?? '').padEnd(4)}  ` +
 			`${sorted[0].name} ${sorted[0].value} … ${sorted.at(-1)!.name} ${sorted.at(-1)!.value}` +

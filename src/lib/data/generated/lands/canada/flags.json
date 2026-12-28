@@ -1,0 +1,15 @@
+{
+	"ca-british-columbia": [480, 288],
+	"ca-alberta": [480, 240],
+	"ca-saskatchewan": [480, 240],
+	"ca-manitoba": [480, 240],
+	"ca-ontario": [480, 240],
+	"ca-quebec": [480, 320],
+	"ca-new-brunswick": [480, 300],
+	"ca-prince-edward-island": [480, 329],
+	"ca-nova-scotia": [480, 240],
+	"ca-newfoundland-and-labrador": [480, 240],
+	"ca-yukon": [480, 240],
+	"ca-northwest-territories": [480, 240],
+	"ca-nunavut": [480, 270]
+}

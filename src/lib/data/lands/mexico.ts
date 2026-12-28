@@ -22,7 +22,7 @@ const slug = (name: string) =>
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-');
 
-type More = Partial<Pick<Unit, 'city' | 'kind' | 'also'>>;
+type More = Partial<Pick<Unit, 'city' | 'kind' | 'also' | 'the'>>;
 
 /**
  * A state: its name, its code (ISO 3166-2), its capital, the year it joined the
@@ -79,7 +79,8 @@ const UNITS: readonly Unit[] = [
 	state('mx-centre', 'Hidalgo', 'HID', 'Pachuca', 1869, 26),
 	state('mx-centre', 'State of Mexico', 'MEX', 'Toluca', 1823, 1, {
 		city: 'Ecatepec',
-		also: ['Mexico', 'México', 'Estado de México', 'Mexico State', 'Edomex']
+		also: ['Mexico', 'México', 'Estado de México', 'Mexico State', 'Edomex'],
+		the: true
 	}),
 	state('mx-centre', 'Mexico City', 'CMX', null, 2016, 32, {
 		kind: 'The capital of Mexico',
