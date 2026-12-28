@@ -37,6 +37,7 @@ const ALIASES: Record<string, string> = {
 // Capitals Natural Earth does not list: mostly the towns of small island territories.
 // [longitude, latitude] of the town, to about a kilometre.
 const BY_HAND: Record<string, [lon: number, lat: number]> = {
+	'equatorial-guinea': [10.82, 1.59], // Ciudad de la Paz, the capital since 2026
 	'saint-helena': [-5.72, -15.93], // Jamestown
 	mayotte: [45.23, -12.78], // Mamoudzou
 	reunion: [55.45, -20.88], // Saint-Denis

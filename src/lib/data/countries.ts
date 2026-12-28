@@ -355,7 +355,7 @@ const REGIONS: RegionDef[] = [
 			'DR Congo': 'Kinshasa',
 			'Republic of the Congo': 'Brazzaville',
 			Gabon: 'Libreville',
-			'Equatorial Guinea': 'Malabo',
+			'Equatorial Guinea': 'Ciudad de la Paz',
 			'São Tomé and Príncipe': 'São Tomé',
 			'South Sudan': 'Juba'
 		}

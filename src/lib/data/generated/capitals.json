@@ -70,11 +70,11 @@
 	},
 	"gabon": { "name": "Libreville", "x": 526.3, "y": 256.8, "lat": 0.39, "lon": 9.46, "k": 37.3 },
 	"equatorial-guinea": {
-		"name": "Malabo",
-		"x": 524.4,
-		"y": 246,
-		"lat": 3.75,
-		"lon": 8.78,
+		"name": "Ciudad de la Paz",
+		"x": 530.1,
+		"y": 252.9,
+		"lat": 1.59,
+		"lon": 10.82,
 		"k": 37.3
 	},
 	"sao-tome-and-principe": {
