@@ -1,0 +1,332 @@
+{
+	"us-maine": { "name": "Augusta", "x": 980.7, "y": 111.7, "lat": 44.31, "lon": -69.78, "k": 4.9 },
+	"us-new-hampshire": {
+		"name": "Concord",
+		"x": 959.6,
+		"y": 143.4,
+		"lat": 43.21,
+		"lon": -71.54,
+		"k": 4.9
+	},
+	"us-vermont": {
+		"name": "Montpelier",
+		"x": 937.2,
+		"y": 124.5,
+		"lat": 44.26,
+		"lon": -72.58,
+		"k": 4.9
+	},
+	"us-massachusetts": {
+		"name": "Boston",
+		"x": 972.3,
+		"y": 160.1,
+		"lat": 42.36,
+		"lon": -71.06,
+		"k": 4.9
+	},
+	"us-rhode-island": {
+		"name": "Providence",
+		"x": 969.8,
+		"y": 173.5,
+		"lat": 41.82,
+		"lon": -71.41,
+		"k": 4.9
+	},
+	"us-connecticut": {
+		"name": "Hartford",
+		"x": 949.6,
+		"y": 179.9,
+		"lat": 41.77,
+		"lon": -72.67,
+		"k": 4.9
+	},
+	"us-new-york": {
+		"name": "Albany",
+		"x": 927.2,
+		"y": 164.7,
+		"lat": 42.65,
+		"lon": -73.76,
+		"k": 4.9
+	},
+	"us-new-jersey": {
+		"name": "Trenton",
+		"x": 923.2,
+		"y": 222.7,
+		"lat": 40.22,
+		"lon": -74.77,
+		"k": 4.9
+	},
+	"us-pennsylvania": {
+		"name": "Harrisburg",
+		"x": 887.6,
+		"y": 229.4,
+		"lat": 40.26,
+		"lon": -76.88,
+		"k": 4.9
+	},
+	"us-ohio": { "name": "Columbus", "x": 785, "y": 253.9, "lat": 39.96, "lon": -83, "k": 4.9 },
+	"us-michigan": {
+		"name": "Lansing",
+		"x": 750.9,
+		"y": 194.4,
+		"lat": 42.73,
+		"lon": -84.55,
+		"k": 4.9
+	},
+	"us-indiana": {
+		"name": "Indianapolis",
+		"x": 731.4,
+		"y": 264.8,
+		"lat": 39.77,
+		"lon": -86.16,
+		"k": 4.9
+	},
+	"us-illinois": {
+		"name": "Springfield",
+		"x": 671.4,
+		"y": 269.2,
+		"lat": 39.8,
+		"lon": -89.64,
+		"k": 4.9
+	},
+	"us-wisconsin": {
+		"name": "Madison",
+		"x": 670.4,
+		"y": 194.3,
+		"lat": 43.07,
+		"lon": -89.4,
+		"k": 4.9
+	},
+	"us-minnesota": {
+		"name": "Saint Paul",
+		"x": 608.3,
+		"y": 154.6,
+		"lat": 44.95,
+		"lon": -93.09,
+		"k": 4.9
+	},
+	"us-iowa": {
+		"name": "Des Moines",
+		"x": 601.7,
+		"y": 231.4,
+		"lat": 41.59,
+		"lon": -93.62,
+		"k": 4.9
+	},
+	"us-missouri": {
+		"name": "Jefferson City",
+		"x": 628.9,
+		"y": 299.5,
+		"lat": 38.58,
+		"lon": -92.17,
+		"k": 4.9
+	},
+	"us-north-dakota": {
+		"name": "Bismarck",
+		"x": 487.2,
+		"y": 111.3,
+		"lat": 46.81,
+		"lon": -100.78,
+		"k": 4.9
+	},
+	"us-south-dakota": {
+		"name": "Pierre",
+		"x": 491.3,
+		"y": 166.9,
+		"lat": 44.37,
+		"lon": -100.35,
+		"k": 4.9
+	},
+	"us-nebraska": {
+		"name": "Lincoln",
+		"x": 549.7,
+		"y": 249.7,
+		"lat": 40.81,
+		"lon": -96.7,
+		"k": 4.9
+	},
+	"us-kansas": { "name": "Topeka", "x": 567.2, "y": 290, "lat": 39.05, "lon": -95.68, "k": 4.9 },
+	"us-delaware": { "name": "Dover", "x": 915.8, "y": 249.2, "lat": 39.16, "lon": -75.52, "k": 4.9 },
+	"us-maryland": {
+		"name": "Annapolis",
+		"x": 900.1,
+		"y": 256.8,
+		"lat": 38.98,
+		"lon": -76.49,
+		"k": 4.9
+	},
+	"us-virginia": {
+		"name": "Richmond",
+		"x": 890.2,
+		"y": 292.5,
+		"lat": 37.54,
+		"lon": -77.44,
+		"k": 4.9
+	},
+	"us-west-virginia": {
+		"name": "Charleston",
+		"x": 813.9,
+		"y": 287,
+		"lat": 38.35,
+		"lon": -81.63,
+		"k": 4.9
+	},
+	"us-kentucky": {
+		"name": "Frankfort",
+		"x": 757.7,
+		"y": 298,
+		"lat": 38.2,
+		"lon": -84.87,
+		"k": 4.9
+	},
+	"us-north-carolina": {
+		"name": "Raleigh",
+		"x": 876.6,
+		"y": 336.1,
+		"lat": 35.78,
+		"lon": -78.64,
+		"k": 4.9
+	},
+	"us-south-carolina": {
+		"name": "Columbia",
+		"x": 840,
+		"y": 383.7,
+		"lat": 34,
+		"lon": -81.03,
+		"k": 4.9
+	},
+	"us-tennessee": {
+		"name": "Nashville",
+		"x": 728.7,
+		"y": 348.1,
+		"lat": 36.16,
+		"lon": -86.78,
+		"k": 4.9
+	},
+	"us-georgia": {
+		"name": "Atlanta",
+		"x": 778.6,
+		"y": 398.1,
+		"lat": 33.75,
+		"lon": -84.39,
+		"k": 4.9
+	},
+	"us-florida": {
+		"name": "Tallahassee",
+		"x": 789.9,
+		"y": 472.8,
+		"lat": 30.44,
+		"lon": -84.28,
+		"k": 4.9
+	},
+	"us-alabama": {
+		"name": "Montgomery",
+		"x": 746.2,
+		"y": 433.2,
+		"lat": 32.38,
+		"lon": -86.3,
+		"k": 4.9
+	},
+	"us-mississippi": {
+		"name": "Jackson",
+		"x": 672.6,
+		"y": 441.1,
+		"lat": 32.3,
+		"lon": -90.18,
+		"k": 4.9
+	},
+	"us-arkansas": {
+		"name": "Little Rock",
+		"x": 630.2,
+		"y": 387.2,
+		"lat": 34.75,
+		"lon": -92.29,
+		"k": 4.9
+	},
+	"us-louisiana": {
+		"name": "Baton Rouge",
+		"x": 655.5,
+		"y": 484.3,
+		"lat": 30.45,
+		"lon": -91.19,
+		"k": 4.9
+	},
+	"us-oklahoma": {
+		"name": "Oklahoma City",
+		"x": 533.8,
+		"y": 371.8,
+		"lat": 35.47,
+		"lon": -97.52,
+		"k": 4.9
+	},
+	"us-texas": { "name": "Austin", "x": 527.6, "y": 490.4, "lat": 30.27, "lon": -97.74, "k": 4.9 },
+	"us-montana": { "name": "Helena", "x": 311.9, "y": 97, "lat": 46.59, "lon": -112.04, "k": 4.9 },
+	"us-idaho": { "name": "Boise", "x": 233.8, "y": 150.6, "lat": 43.62, "lon": -116.2, "k": 4.9 },
+	"us-wyoming": {
+		"name": "Cheyenne",
+		"x": 412.4,
+		"y": 235.3,
+		"lat": 41.14,
+		"lon": -104.82,
+		"k": 4.9
+	},
+	"us-colorado": {
+		"name": "Denver",
+		"x": 406.5,
+		"y": 266.9,
+		"lat": 39.74,
+		"lon": -104.99,
+		"k": 4.9
+	},
+	"us-new-mexico": {
+		"name": "Santa Fe",
+		"x": 380.5,
+		"y": 357.5,
+		"lat": 35.69,
+		"lon": -105.94,
+		"k": 4.9
+	},
+	"us-arizona": { "name": "Phoenix", "x": 261, "y": 392.8, "lat": 33.45, "lon": -112.07, "k": 4.9 },
+	"us-utah": {
+		"name": "Salt Lake City",
+		"x": 292.1,
+		"y": 228.3,
+		"lat": 40.76,
+		"lon": -111.89,
+		"k": 4.9
+	},
+	"us-nevada": {
+		"name": "Carson City",
+		"x": 151.7,
+		"y": 236,
+		"lat": 39.16,
+		"lon": -119.77,
+		"k": 4.9
+	},
+	"us-washington": {
+		"name": "Olympia",
+		"x": 149.3,
+		"y": 49.2,
+		"lat": 47.04,
+		"lon": -122.9,
+		"k": 4.9
+	},
+	"us-oregon": { "name": "Salem", "x": 134, "y": 94.3, "lat": 44.94, "lon": -123.03, "k": 4.9 },
+	"us-california": {
+		"name": "Sacramento",
+		"x": 119.3,
+		"y": 241.1,
+		"lat": 38.58,
+		"lon": -121.49,
+		"k": 4.9
+	},
+	"us-alaska": { "name": "Juneau", "x": 240.6, "y": 549.1, "lat": 58.3, "lon": -134.42, "k": 14 },
+	"us-hawaii": {
+		"name": "Honolulu",
+		"x": 330.6,
+		"y": 542.1,
+		"lat": 21.31,
+		"lon": -157.86,
+		"k": 4.9
+	}
+}

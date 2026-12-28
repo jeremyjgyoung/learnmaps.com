@@ -91,6 +91,11 @@
 			{/if}
 		</dl>
 
+		{#if id === 'united-states'}
+			<!-- The one country with a map of its own. -->
+			<a class="btn" href={resolve('/usa')}>Its 50 states and their capitals ›</a>
+		{/if}
+
 		<details class="group" bind:open={open.about}>
 			<summary><strong>About {nameInSentence(id)}</strong></summary>
 			{#if blurb}

@@ -32,6 +32,15 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
 
   Higher or lower and Which figure? draw on all 35 figures, by group or all together, and Resized on fifteen totals, crops among them.
 
+- **United States** (`/usa`): one country closer in, on a map of its own: the 50 states, with Alaska and Hawaii moved in under the south-west. Click a state for its capital (marked on the map), region, neighbours and the year it became a state. Learn links to it, and so does the United States' card in the Atlas.
+  - **Learn the states** (`/usa/learn`): the 50 states one at a time, region by region, as a continent is taught. `?at=us-ohio` starts at a state.
+  - **US states** (`/usa/states`): the Quiz on this map. Find a state, name the one lit up, or a mix; all 50 or one region.
+  - **State capitals** (`/usa/capitals`): name a state's capital, name the state a capital belongs to, or pin the capital on the map (within 100 km counts).
+  - **State shapes** (`/usa/shapes`): name a state from its bare outline, by typing (its two letters will do) or from four.
+  - **State jigsaw** (`/usa/jigsaw`): drag each state into place on a blank map of the country or of one region.
+
+  The four games are listed on the Play page under United States. States and state capitals missed come back under Review with the countries, each asked on its own map.
+
 - **Daily challenge**: one game a day, the same short round for everyone that day. The games marked `daily` in the registry take turns. The home page opens with it and its tile on the Play page is marked Today; the results keep a streak and can be shared. A game page plays it when its address has `?daily`.
 - **Review** (`/review`): the places missed in any game come back the next day, then after 2, 4, 8 and 16 days while they are answered right first time. The home page and the Play page say when some are due.
 - **Quiz** (`/quiz`): a continent or everywhere, countries only or with territories; find a country on the map, name a highlighted one, or a mix.
@@ -54,6 +63,7 @@ pnpm data       # fetch the figures again from Our World in Data (needs the netw
 pnpm capitals   # find where each capital is, from Natural Earth (needs the network; run after pnpm geo)
 pnpm flags      # copy each place's flag from country-flag-icons into static/flags
 pnpm physical   # draw the rivers, lakes, ranges, deserts and seas from Natural Earth
+pnpm usa        # draw the map of the United States: the states, their capitals and outlines, then pnpm format
 ```
 
 ## How it fits together
@@ -67,6 +77,9 @@ pnpm physical   # draw the rivers, lakes, ranges, deserts and seas from Natural 
 - `scripts/build-data.ts` — fetches each layer's chart from Our World in Data once and writes `generated/figures.json`. The browser never calls their API. It stops if a figure falls outside the range its layer allows.
 - `scripts/projection.ts` — the map's projection, saved by `pnpm geo` and read back by the other scripts, so that whatever they draw lands in the right place on the map.
 - `scripts/build-capitals.ts` — finds each capital in Natural Earth's list of towns and writes its place on the map to `generated/capitals.json`. It stops if a capital has no match, or matches a town of the same name on the wrong side of the world. `src/lib/state/capitals.svelte.ts` loads the file when a page asks.
+- `src/lib/sheets.ts` — the maps the app can draw. The one map shows a sheet at a time, the world or the United States, each with its own units, places, views and drawing; a page picks one with `setMap({ sheet: 'usa', … })` and the map fetches its drawing the first time. `sheetOf(id)` says which sheet a place is on. A state's id starts with `us-`, so Georgia the state (`us-georgia`) and Georgia the country never meet; `nameOf`, `neighboursOf` and `groupOf` in `geo.ts` answer for both.
+- `src/lib/data/states.ts` — the 50 states: name, two-letter code, capital, region, and the year and order each became a state. Edit this to change facts; `states.test.ts` checks them against the map.
+- `scripts/build-usa.ts` — draws the United States from `us-atlas` (the Census Bureau's state boundaries, already projected) and writes `generated/usa.json` (sizes, views and where each state is; always loaded, about 7 kB), `usa-shapes.json`, `usa-capitals.json` and `usa-outlines.json` (each fetched when first shown). The capitals' coordinates are in the script, which stops if one is more than 15 km outside its state. `scripts/rings.ts` thins and writes the outlines.
 - `src/lib/world.ts` — the world as it is on the globe (`generated/world.json`, written by `pnpm geo`: the base map with the app's ids, Antarctica kept), with `d3-geo` and `topojson-client` to draw it. All three are fetched only when an Atlas tool that projects the world itself opens. `src/lib/sphere.ts` moves a shape over the globe for True size, and `src/lib/projections.ts` blends one projection into another for Projections; both have tests.
 - `src/lib/daily.ts` — the day's number, seed and game, and the streak; `daily.test.ts` covers it. `src/lib/state/daily.svelte.ts` keeps the days played in `localStorage` and gives each game page a `DailyRound`, which starts the day's round from `?daily` once the game's data is in.
 - `src/lib/review.ts` — when each missed thing comes back: a card per skill and place (`place:chad`) in one of five boxes. `review.test.ts` covers it with fixed dates. The cards are saved with the rest of the progress (version 2; version 1 is carried over).
@@ -105,4 +118,7 @@ pnpm physical   # draw the rivers, lakes, ranges, deserts and seas from Natural 
 - Area is measured from the map (`generated/areas.json`), so it is the area of what the map draws: lakes and Greenland's ice included, France without French Guiana, Cyprus without Northern Cyprus, Ukraine without Crimea. The map is too coarse to measure a place under 5,000 km², so those use the World Bank's land area; a place under 1,000 km² that the World Bank does not list (Vatican City and 15 small territories) has no area.
 - A country is ranked among the countries ("26th of 197"); a territory among every place on the map.
 - A country too small to see gets a dot on the map, and Learn and the "name it" quiz move in closer to it.
+- The states are sorted into the Census Bureau's four regions: Northeast (9), Midwest (12), South (16) and West (13). The District of Columbia is drawn on the map but is not a state, so it has no lesson and is never asked about; it is listed among the neighbours of Maryland and Virginia.
+- Two states border each other when they share a length of boundary on land. Arizona and Colorado, and Utah and New Mexico, meet only at a corner and are not neighbours; neither are states that face each other across the Great Lakes.
+- On the map of the states Alaska is drawn at about a third of the scale of the other states, as is usual, so it looks smaller than Texas; distances for a pinned capital allow for it.
 - The islands of Oceania east of 180° (Samoa, Tonga, the Cook Islands, French Polynesia and others) are drawn in a strip past the right-hand edge of the map so that Oceania is in one piece. Hawaii stays on the left with the United States.

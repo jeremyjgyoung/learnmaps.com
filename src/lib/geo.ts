@@ -2,6 +2,8 @@
 // The country outlines themselves (shapes.json) are loaded lazily by MapView.
 import { COUNTRY } from './data/countries.ts';
 import meta from './data/generated/meta.json';
+import usa from './data/generated/usa.json';
+import { STATE } from './data/states.ts';
 
 export type Box = [x: number, y: number, width: number, height: number];
 export type Point = { x: number; y: number; a: number; lat: number; lon: number; nb: string[] };
@@ -13,10 +15,22 @@ export const VIEWS = meta.views as unknown as Record<string, Box>;
 /** Shapes on the map that have no lesson (territories and disputed areas). */
 export const EXTRAS: readonly string[] = meta.extras;
 
-const extraNames = meta.extraNames as Record<string, string>;
+// The map of the United States is a sheet of its own, in its own units (see sheets.ts).
+// A state's id starts with "us-", so a state and a country never share one.
+export const USA_WIDTH: number = usa.width;
+export const USA_HEIGHT: number = usa.height;
+export const USA_POINTS = usa.points as Record<string, Point>;
+export const USA_VIEWS = usa.views as unknown as Record<string, Box>;
+
+const extraNames: Record<string, string> = { ...meta.extraNames, ...usa.extraNames };
+
+/** Where a place is on its own sheet, whichever sheet that is. */
+export function pointOf(id: string): Point | undefined {
+	return POINTS[id] ?? USA_POINTS[id];
+}
 
 export function nameOf(id: string): string {
-	return COUNTRY[id]?.name ?? extraNames[id] ?? id;
+	return COUNTRY[id]?.name ?? STATE[id]?.name ?? extraNames[id] ?? id;
 }
 
 // The places whose name takes "the" in a sentence.
@@ -54,13 +68,23 @@ export function nameInSentence(id: string): string {
 	return THE.has(id) ? `the ${nameOf(id)}` : nameOf(id);
 }
 
-export function neighboursOf(id: string): readonly string[] {
-	return POINTS[id]?.nb ?? [];
+/** The part of its sheet a place is taught with: a country's continent, a state's region. */
+export function groupOf(id: string): string {
+	return COUNTRY[id]?.continent ?? STATE[id]?.region ?? '';
 }
 
-/** "10.7°S 53.2°W" for the country's main landmass. */
+/** The capital as it is written: a country's or a state's. */
+export function capitalOf(id: string): string {
+	return COUNTRY[id]?.capital ?? STATE[id]?.capital ?? '';
+}
+
+export function neighboursOf(id: string): readonly string[] {
+	return pointOf(id)?.nb ?? [];
+}
+
+/** "10.7°S 53.2°W" for the place's main landmass. */
 export function coordsOf(id: string): string {
-	const p = POINTS[id];
+	const p = pointOf(id);
 	if (!p) return '';
 	const part = (v: number, pos: string, neg: string) =>
 		`${Math.abs(v).toFixed(1)}°${v >= 0 ? pos : neg}`;

@@ -4,6 +4,9 @@
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { onDestroy } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { STATES } from '#lib/data/states.ts';
+	import { progress } from '#lib/state/progress.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 
@@ -27,12 +30,16 @@
 
 	onDestroy(() => clearTimeout(timer));
 
+	// Pointing at the United States outlines it, as pointing at a continent does.
+	let near = $state(false);
+	const statesSeen = $derived(progress.seenOf(STATES.map((s) => s.id)));
+
 	$effect(() => {
 		setMap({
 			// With motion off the map stays put: pointing at a continent only outlines it.
 			view: motion.level === 'off' ? 'world' : (shown ?? 'world'),
 			colour: 'progress',
-			outline: hovered ? countriesIn(hovered).map((c) => c.id) : []
+			outline: near ? ['united-states'] : hovered ? countriesIn(hovered).map((c) => c.id) : []
 		});
 	});
 </script>
@@ -56,5 +63,24 @@
 	<div class="stack-s">
 		<h2 class="kicker">Every continent</h2>
 		<ContinentPicker {onhover} />
+	</div>
+
+	<!-- One country has a map of its own, with a lesson and games about its states. -->
+	<div class="stack-s">
+		<h2 class="kicker">One country, closer in</h2>
+		<a
+			class="card"
+			href={resolve('/usa')}
+			onpointerenter={() => (near = true)}
+			onpointerleave={() => (near = false)}
+			onfocus={() => (near = true)}
+			onblur={() => (near = false)}
+		>
+			<strong>United States</strong>
+			<span class="muted">
+				Its 50 states and their capitals · {statesSeen} of {STATES.length} seen
+			</span>
+			<span class="bar"><span style:width="{(statesSeen / STATES.length) * 100}%"></span></span>
+		</a>
 	</div>
 </div>

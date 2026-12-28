@@ -9,6 +9,7 @@ export const LICENCES = {
 	'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
 	CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
 	'Public domain': 'https://www.naturalearthdata.com/about/terms-of-use/',
+	'US government work': 'https://www.usa.gov/government-copyright',
 	MIT: 'https://opensource.org/license/mit'
 } as const;
 
@@ -52,6 +53,13 @@ export const SOURCES = {
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
 		note: 'The rivers, lakes, mountain ranges, deserts and seas. The names of the oceans were placed by hand.'
+	},
+	'us-census': {
+		by: 'United States Census Bureau',
+		work: 'Cartographic Boundary Files: States, 2017 edition',
+		url: 'https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html',
+		licence: 'US government work',
+		note: 'The borders of the 50 states, as packaged in us-atlas by Mike Bostock (ISC licence). The state capitals were placed by hand.'
 	},
 	'country-flag-icons': {
 		by: 'Nikolay Kuchumov and contributors',

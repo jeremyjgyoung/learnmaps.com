@@ -1,23 +1,26 @@
 <script lang="ts">
 	// Review: what was missed before, brought back on the day it is due. Places are asked
 	// as in the Quiz, found on the map or named; capitals as in the Capitals game. Each
-	// answer moves the card on, or back to the start.
+	// answer moves the card on, or back to the start. The states of the United States
+	// come back with the countries, each asked on its own map.
 	import { onDestroy, onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
+	import { STATE, STATES } from '#lib/data/states.ts';
 	import Flag from '#lib/components/Flag.svelte';
 	import { buildCapitalRound } from '#lib/games/capitals.ts';
 	import { buildFlagRound } from '#lib/games/flags.ts';
-	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { capitalOf, groupOf, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { REVEAL_AFTER } from '#lib/quiz.ts';
 	import { addDays, countOf, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
-	import { capitals } from '#lib/state/capitals.svelte.ts';
+	import { capitals, stateCapitals } from '#lib/state/capitals.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
+	import { SHEETS, sheetOf } from '#lib/sheets.ts';
 
 	// A review is kept short; what is left over stays due for the next one.
 	const MOST = 20;
@@ -25,25 +28,31 @@
 	// What each kind of card needs before it can be asked.
 	const READY: Record<Skill, () => boolean> = {
 		place: () => true,
-		capital: () => capitals.all !== null,
+		capital: () => capitals.all !== null && stateCapitals.all !== null,
 		flag: () => true
 	};
 
 	const round = new Round();
 	const question = $derived(round.question);
-	const everywhere = COUNTRIES.map((c) => c.id);
+	const countries = COUNTRIES.map((c) => c.id);
+	// Wrong choices come from next door and then from the same continent or region, so a
+	// state is only ever offered beside other states.
+	const everywhere = [...countries, ...STATES.map((s) => s.id)];
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	// What the round being played, or just ended, is about.
 	let playing = $state<Skill>('place');
 
-	onMount(() => capitals.load());
+	onMount(() => {
+		capitals.load();
+		stateCapitals.load();
+	});
 	onDestroy(() => clearTimeout(timer));
 
 	const dueOf = (skill: Skill) =>
 		progress
 			.due(skill)
 			.map((key) => splitKey(key).id)
-			.filter((id) => COUNTRY[id]);
+			.filter((id) => COUNTRY[id] || STATE[id]);
 	const due = $derived(
 		SKILLS.map((s) => ({ ...s, ids: dueOf(s.id) })).filter((s) => s.ids.length > 0)
 	);
@@ -65,7 +74,10 @@
 	});
 	const things = (n: number) => (n === 1 ? '1 thing' : `${n} things`);
 
-	const city = (id: string) => capitals.all?.[id]?.name ?? COUNTRY[id].capital;
+	const city = (id: string) =>
+		(capitals.all?.[id] ?? stateCapitals.all?.[id])?.name ?? capitalOf(id);
+	// What the place asked about is: a country or a state.
+	const one = $derived(question ? SHEETS[sheetOf(question.target)].one : 'country');
 	const label = $derived(playing === 'capital' ? city : nameOf);
 
 	function begin(skill: Skill, ids: readonly string[]) {
@@ -74,8 +86,8 @@
 		playing = skill;
 		if (skill === 'place') round.begin(ids, 'mix', size, everywhere);
 		else if (skill === 'capital') {
-			const all = capitals.all;
-			if (!all) return;
+			if (!capitals.all || !stateCapitals.all) return;
+			const all = { ...capitals.all, ...stateCapitals.all };
 			round.start(
 				buildCapitalRound({
 					pool: ids,
@@ -85,7 +97,7 @@
 					all: everywhere,
 					has: (id) => id in all,
 					neighbours: neighboursOf,
-					group: (id) => COUNTRY[id].continent
+					group: groupOf
 				}),
 				{ record: (q) => q.target, skill: 'capital' }
 			);
@@ -96,9 +108,9 @@
 					mode: 'flag',
 					length: size,
 					rng: Math.random,
-					all: everywhere,
+					all: countries,
 					neighbours: neighboursOf,
-					group: (id) => COUNTRY[id].continent
+					group: groupOf
 				}),
 				{ record: (q) => q.target, skill: 'flag' }
 			);
@@ -110,7 +122,8 @@
 		if (!question) return;
 		const outcome = round.answer(id);
 		if (!outcome) return;
-		const { name, capital } = COUNTRY[question.target];
+		const name = nameOf(question.target);
+		const capital = capitalOf(question.target);
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
@@ -156,7 +169,8 @@
 			const last = done ? null : (wrong[wrong.length - 1] ?? null);
 			// Found on its own continent: the whole world would make specks of too many places.
 			setMap({
-				view: COUNTRY[question.target].continent,
+				sheet: sheetOf(question.target),
+				view: groupOf(question.target),
 				colour: 'plain',
 				names: false,
 				clickable: !done,
@@ -201,7 +215,7 @@
 			</div>
 			{#if question.kind === 'find'}
 				<h1>Find {nameOf(question.target)}</h1>
-				<p class="muted">Click the country on the map.</p>
+				<p class="muted">Click the {one} on the map.</p>
 			{:else if question.kind === 'capital'}
 				<h1>What is the capital of {nameOf(question.target)}?</h1>
 			{:else if question.kind === 'flag'}
@@ -210,7 +224,7 @@
 					<Flag id={question.target} width={240} alt="The flag to name" />
 				</div>
 			{:else}
-				<h1>Which country is highlighted?</h1>
+				<h1>Which {one} is highlighted?</h1>
 			{/if}
 		</div>
 

@@ -119,6 +119,11 @@ class Progress {
 		return countriesIn(continent).filter((c) => this.mastery(c.id) === 1).length;
 	}
 
+	/** How many of some places have been seen: the states, say. */
+	seenOf(ids: readonly string[]): number {
+		return ids.filter((id) => this.get(id).seen).length;
+	}
+
 	get seenTotal(): number {
 		return COUNTRIES.filter((c) => this.get(c.id).seen).length;
 	}

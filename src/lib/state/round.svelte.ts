@@ -1,7 +1,6 @@
 // A round being played: its questions, how far the learner has got and what they are
 // told. Every game plays one; the rules themselves are in quiz.ts and in games/.
-import { COUNTRY } from '#lib/data/countries.ts';
-import { neighboursOf } from '#lib/geo.ts';
+import { groupOf, neighboursOf } from '#lib/geo.ts';
 import {
 	advance,
 	answer,
@@ -18,6 +17,7 @@ import {
 	type RoundState
 } from '#lib/quiz.ts';
 import type { Skill } from '#lib/review.ts';
+import { SHEETS, sheetOf } from '#lib/sheets.ts';
 import type { MapState } from './map.svelte.ts';
 import { progress } from './progress.svelte.ts';
 
@@ -85,7 +85,7 @@ export class Round {
 			rng,
 			all: choices,
 			neighbours: neighboursOf,
-			group: (id) => COUNTRY[id].continent
+			group: groupOf
 		});
 		this.start(questions, { record: (question) => question.target });
 	}
@@ -146,12 +146,15 @@ export class Round {
 
 /**
  * The map for pointing one place out. On the world map it can be a speck, so the map
- * goes to its continent, and `focus` takes it closer still when that is not enough.
+ * goes to its continent, and `focus` takes it closer still when that is not enough. A
+ * state is pointed out the same way on its own sheet, in its region.
  */
 export function pointOut(scope: string, pool: readonly string[], id: string): Partial<MapState> {
-	const world = scope === 'world';
+	// A round about a whole sheet: the world, or all of the United States.
+	const world = scope in SHEETS;
 	return {
-		view: world ? COUNTRY[id].continent : scope,
+		sheet: sheetOf(id),
+		view: world ? groupOf(id) : scope,
 		scope: world ? null : pool,
 		colour: 'plain',
 		names: false,

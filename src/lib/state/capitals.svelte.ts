@@ -18,13 +18,18 @@ class CapitalsStore {
 	failed = $state(false);
 
 	#asked = false;
+	#read: () => Promise<Record<string, Capital>>;
+
+	constructor(read: () => Promise<Record<string, Capital>>) {
+		this.#read = read;
+	}
 
 	/** Safe to call more than once. */
 	load() {
 		if (this.#asked) return;
 		this.#asked = true;
-		void import('#lib/data/generated/capitals.json')
-			.then((m) => (this.all = m.default))
+		void this.#read()
+			.then((all) => (this.all = all))
 			.catch(() => (this.failed = true));
 	}
 
@@ -36,4 +41,11 @@ class CapitalsStore {
 	}
 }
 
-export const capitals = new CapitalsStore();
+export const capitals = new CapitalsStore(() =>
+	import('#lib/data/generated/capitals.json').then((m) => m.default)
+);
+
+/** The capitals of the 50 states, on the sheet of the United States (`pnpm usa`). */
+export const stateCapitals = new CapitalsStore(() =>
+	import('#lib/data/generated/usa-capitals.json').then((m) => m.default)
+);

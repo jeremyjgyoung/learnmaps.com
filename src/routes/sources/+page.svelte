@@ -54,6 +54,16 @@
 	</div>
 
 	<div class="stack-s">
+		<h2>The United States</h2>
+		<SourceList ids={['us-census']} />
+		<p class="fine muted">
+			The map of the states is drawn the usual way, with Alaska and Hawaii moved in under the
+			south-west; Alaska is drawn smaller than the other states. The four regions are the Census
+			Bureau’s.
+		</p>
+	</div>
+
+	<div class="stack-s">
 		<h2>Land and water</h2>
 		<SourceList ids={['natural-earth-physical']} />
 		<p class="fine muted">

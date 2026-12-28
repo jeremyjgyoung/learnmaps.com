@@ -1,33 +1,38 @@
 <script lang="ts" module>
-	type Outlines = { size: number; paths: Record<string, string> };
+	import { SHEETS, type Outlines, type SheetId } from '#lib/sheets.ts';
 
-	// Loaded the first time a shape is shown, then kept: only the Shapes game needs it.
-	let loading: Promise<Outlines> | undefined;
+	// A sheet's outlines are loaded the first time one is shown, then kept: only the
+	// games that show a bare outline need them.
+	const loading: Partial<Record<SheetId, Promise<Outlines>>> = {};
 </script>
 
 <script lang="ts">
-	// One country drawn on its own, filling the frame: no map, no neighbours, no scale.
-	import { onMount } from 'svelte';
+	// One place drawn on its own, filling the frame: no map, no neighbours, no scale.
 	import { fade } from 'svelte/transition';
 
 	let {
 		id,
+		sheet = 'world',
 		label = 'Outline of the country to name'
 	}: {
 		id: string;
+		/** The sheet the place is on. */
+		sheet?: SheetId;
 		/** What a screen reader is told, when the outline is not a secret. */
 		label?: string;
 	} = $props();
 
-	let outlines = $state.raw<Outlines | null>(null);
+	let loaded = $state.raw<Partial<Record<SheetId, Outlines>>>({});
 	let failed = $state(false);
+	const outlines = $derived(loaded[sheet] ?? null);
 
-	onMount(() => {
-		loading ??= import('#lib/data/generated/outlines.json').then((m) => m.default);
-		loading
-			.then((loaded) => (outlines = loaded))
+	$effect(() => {
+		const from = sheet;
+		failed = false;
+		(loading[from] ??= SHEETS[from].outlines())
+			.then((all) => (loaded = { ...loaded, [from]: all }))
 			.catch(() => {
-				loading = undefined;
+				delete loading[from];
 				failed = true;
 			});
 	});

@@ -1,20 +1,20 @@
 <script lang="ts">
 	// The one map in the app. It lives in the root layout and is never rebuilt on
 	// navigation: pages only change what it shows through `map` (state/map.svelte.ts).
-	import { onMount, untrack } from 'svelte';
+	// It draws one sheet at a time (sheets.ts): the world, or the United States.
+	import { untrack } from 'svelte';
 	import { cubicInOut, cubicOut, sineInOut, sineOut } from 'svelte/easing';
 	import { Tween } from 'svelte/motion';
 	import MapLegend from '#lib/components/MapLegend.svelte';
 	import MotionChoice from '#lib/components/MotionChoice.svelte';
 	import Outline from '#lib/components/Outline.svelte';
-	import { COUNTRIES, COUNTRY } from '#lib/data/countries.ts';
-	import { HEIGHT, nameOf, POINTS, VIEWS, WIDTH, type Box } from '#lib/geo.ts';
+	import { nameOf, type Box } from '#lib/geo.ts';
 	import { glide, type View } from '#lib/glide.ts';
 	import { map, type Feature } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { SHEETS, type SheetId } from '#lib/sheets.ts';
 
-	const WORLD: Box = [0, 0, WIDTH, HEIGHT];
 	const ZOOM_STEP = 0.6;
 	// Closest zoom, in map units across. Close enough to tell apart the two halves of
 	// Saint Martin, the smallest neighbours on the map.
@@ -38,8 +38,9 @@
 		slow: { per: 12000, min: 4000, max: 17600, rest: sineInOut, moving: sineOut }
 	};
 
-	let shapes = $state.raw<Record<string, string> | null>(null);
-	let failed = $state(false);
+	// Each sheet's drawing, once it has been fetched.
+	let drawings = $state.raw<Partial<Record<SheetId, Record<string, string>>>>({});
+	let failed = $state<SheetId | null>(null);
 	let svg = $state<SVGSVGElement>();
 	let boxWidth = $state(0);
 	let boxHeight = $state(0);
@@ -47,15 +48,29 @@
 	// The learner's own pan/zoom; null means "follow the page's view".
 	let user = $state.raw<Box | null>(null);
 	let seenView = map.view;
+	let seenSheet = map.sheet;
 	let instant = false;
 	let drag: { x: number; y: number; box: Box; moved: boolean } | null = null;
 	let justDragged = false;
 
-	onMount(() => {
-		// Loaded after first paint as its own cached chunk; the box below reserves the space.
-		void import('#lib/data/generated/shapes.json')
-			.then((m) => (shapes = m.default))
-			.catch(() => (failed = true));
+	const sheet = $derived(SHEETS[map.sheet]);
+	const points = $derived(sheet.points);
+	const whole = $derived<Box>([0, 0, sheet.width, sheet.height]);
+	const shapes = $derived(drawings[map.sheet] ?? null);
+	const taught = $derived(new Set(sheet.places));
+
+	$effect(() => {
+		// Loaded after first paint as its own cached chunk; the box below reserves the
+		// space. A sheet is fetched the first time a page asks for it.
+		const id = map.sheet;
+		if (untrack(() => drawings[id])) return;
+		void SHEETS[id]
+			.shapes()
+			.then((paths) => {
+				drawings = { ...drawings, [id]: paths };
+				if (failed === id) failed = null;
+			})
+			.catch(() => (failed = id));
 	});
 
 	function padded([x, y, w, h]: Box, by = 0.07): Box {
@@ -69,12 +84,12 @@
 
 	// A country's area on screen, in square pixels, at `scale` map units per pixel.
 	function areaOf(id: string, scale: number): number {
-		return POINTS[id].a / (scale * scale);
+		return points[id].a / (scale * scale);
 	}
 
 	// From a country's centre to a point on the map, in map units.
 	function distance(id: string, x: number, y: number): number {
-		return Math.hypot(POINTS[id].x - x, POINTS[id].y - y);
+		return Math.hypot(points[id].x - x, points[id].y - y);
 	}
 
 	// The country an event landed on, if it landed on one.
@@ -85,11 +100,12 @@
 	// Where the map goes for a country that is a speck in `home`: in close enough to tell
 	// it from its nearest few neighbours. Null when the country is easy to see as it is.
 	function closeUp(id: string | null, home: Box): Box | null {
-		const at = id ? POINTS[id] : undefined;
+		const at = id ? points[id] : undefined;
 		if (!id || !at) return null;
 		if (areaOf(id, scaleOf(home)) >= MARKER_AREA) return null;
-		const distances = COUNTRIES.filter((c) => c.id !== id)
-			.map((c) => distance(c.id, at.x, at.y))
+		const distances = sheet.places
+			.filter((other) => other !== id)
+			.map((other) => distance(other, at.x, at.y))
 			.sort((a, b) => a - b);
 		const reach = Math.max(distances[CLOSE_UP_NEIGHBOURS - 1] * 1.3, CLOSE_UP_MIN);
 		if (reach * 2 >= Math.min(home[2], home[3])) return null;
@@ -108,7 +124,8 @@
 
 	// The map glides from one place to the next rather than sliding in a straight line:
 	// see glide.ts. A longer way takes longer.
-	const box = new Tween<Box>(WORLD, {
+	const first = SHEETS[map.sheet];
+	const box = new Tween<Box>([0, 0, first.width, first.height], {
 		interpolate: (a, b) => {
 			const path = glide(viewOf(a), viewOf(b));
 			return (t) => boxOf(path.at(t));
@@ -124,12 +141,21 @@
 	}
 
 	$effect(() => {
+		// Another sheet is another drawing altogether: the map does not glide from one to
+		// the other, it is simply there.
+		if (map.sheet !== seenSheet) {
+			seenSheet = map.sheet;
+			seenView = map.view;
+			user = null;
+			hover = null;
+			instant = true;
+		}
 		// A new page view always wins over the learner's own pan/zoom.
 		if (map.view !== seenView) {
 			seenView = map.view;
 			user = null;
 		}
-		const home = map.view === 'world' ? WORLD : padded(VIEWS[map.view] ?? WORLD);
+		const home = map.view === sheet.id ? whole : padded(sheet.views[map.view] ?? whole);
 		const next = user ?? closeUp(map.focus, home) ?? home;
 		if (instant || motion.scale === 0) {
 			instant = false;
@@ -145,10 +171,14 @@
 	const unit = $derived(scaleOf(box.current));
 	const ids = $derived(shapes ? Object.keys(shapes) : []);
 	const inPlay = $derived(map.scope ? new Set(map.scope) : null);
+	// A page names places on its own sheet. One from another sheet, there for a moment as
+	// a page gives way to the next, is not on this drawing and is left out.
+	const here = (id: string | null): id is string => id !== null && id in points;
 	const strong = $derived([
-		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter((id) => id !== null))
+		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter(here))
 	]);
-	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
+	const outlined = $derived(map.outline.filter(here));
+	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])].filter(here));
 	const named = $derived(new Set(map.named));
 	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read:
 	// every speck that can be clicked, and any other a game has shaded. Not on a resized
@@ -166,7 +196,7 @@
 		const kept: string[] = [];
 		if (!map.clickable || map.shade || map.resize) return kept;
 		const apart = (a: string, b: string) =>
-			distance(a, POINTS[b].x, POINTS[b].y) >= RING_GAP * unit;
+			distance(a, points[b].x, points[b].y) >= RING_GAP * unit;
 		for (const id of ids) {
 			if (isLive(id) && isSpeck(id) && kept.every((other) => apart(id, other))) kept.push(id);
 		}
@@ -205,7 +235,7 @@
 		if (id === map.wrong) return 'var(--bad)';
 		// A data layer keeps the selected country in its shade; the outline marks it.
 		if (id === map.selected && !map.shade) return 'var(--select)';
-		if ((inPlay && !inPlay.has(id)) || !COUNTRY[id]) return 'var(--off)';
+		if ((inPlay && !inPlay.has(id)) || !taught.has(id)) return 'var(--off)';
 		if (map.shade) return tint(id) ?? (map.shade.bare ? 'var(--land)' : 'url(#no-figure)');
 		if (map.colour === 'progress') {
 			const m = progress.mastery(id);
@@ -217,7 +247,7 @@
 	// A country redrawn bigger or smaller about its own middle, for a cartogram. Every
 	// drawing of a country (its shape, its outline) is given the same two styles.
 	function pivot(id: string): string | undefined {
-		const at = POINTS[id];
+		const at = points[id];
 		return at ? `${at.x}px ${at.y}px` : undefined;
 	}
 
@@ -273,7 +303,7 @@
 
 	function zoomBy(factor: number, cx?: number, cy?: number) {
 		const [x, y, w, h] = box.target;
-		const next = Math.min(Math.max(w * factor, MIN_ZOOM_WIDTH), WIDTH * 1.3);
+		const next = Math.min(Math.max(w * factor, MIN_ZOOM_WIDTH), sheet.width * 1.3);
 		const k = next / w;
 		const ox = cx ?? x + w / 2;
 		const oy = cy ?? y + h / 2;
@@ -330,7 +360,7 @@
 		{#if map.stage}
 			{@render map.stage()}
 		{:else if map.shape}
-			<Outline id={map.shape} />
+			<Outline id={map.shape} sheet={map.sheet} label="Outline of the {sheet.one} to name" />
 		{:else if shapes}
 			<!-- One listener for all countries instead of one per path. Each live path is
 			     itself a focusable button, so the map still works from the keyboard. -->
@@ -340,7 +370,7 @@
 				viewBox={box.current.join(' ')}
 				role="group"
 				class:pinning={map.clickable && map.onpoint !== null}
-				aria-label={map.clickable ? 'World map. Choose a country.' : 'World map'}
+				aria-label={map.clickable ? `${sheet.title}. Choose a ${sheet.one}.` : sheet.title}
 				{onclick}
 				{onkeydown}
 				{onwheel}
@@ -386,14 +416,14 @@
 						style:transform={resized(id)}
 						tabindex={live ? 0 : undefined}
 						role={live ? 'button' : undefined}
-						aria-label={live ? (mayName(id) ? label(id) : 'Country') : undefined}
+						aria-label={live ? (mayName(id) ? label(id) : `A ${sheet.one}`) : undefined}
 					/>
 				{/each}
 				{@render drawn(
 					map.features.filter((f) => (f.kind !== 'point' || f.look === 'ocean') && f.look !== 'sea')
 				)}
 				<g class="marks">
-					{#each map.outline as id (id)}
+					{#each outlined as id (id)}
 						<path
 							class="outline"
 							d={shapes[id]}
@@ -404,8 +434,8 @@
 					{#each specks as id (id)}
 						<circle
 							class="speck"
-							cx={POINTS[id].x}
-							cy={POINTS[id].y}
+							cx={points[id].x}
+							cy={points[id].y}
 							r={2.5 * unit}
 							style:fill={tint(id) ?? 'var(--off)'}
 						/>
@@ -429,12 +459,12 @@
 						/>
 					{/each}
 					{#each tiny as id (id)}
-						<circle class="tiny" cx={POINTS[id].x} cy={POINTS[id].y} r={7 * unit} />
+						<circle class="tiny" cx={points[id].x} cy={points[id].y} r={7 * unit} />
 					{/each}
 					<!-- A speck's own outline and colour cannot be seen, so a dot stands in for it. -->
-					{#each map.outline as id (id)}
+					{#each outlined as id (id)}
 						{#if isSpeck(id)}
-							<circle class="outline" cx={POINTS[id].x} cy={POINTS[id].y} r={4 * unit} />
+							<circle class="outline" cx={points[id].x} cy={points[id].y} r={4 * unit} />
 						{/if}
 					{/each}
 					{#each strong as id (id)}
@@ -442,8 +472,8 @@
 							<circle
 								class="dot"
 								class:pulse={id === map.pulse}
-								cx={POINTS[id].x}
-								cy={POINTS[id].y}
+								cx={points[id].x}
+								cy={points[id].y}
 								r={5 * unit}
 								style:fill={fill(id)}
 							/>
@@ -451,8 +481,8 @@
 					{/each}
 					{#each labels as id (id)}
 						<text
-							x={POINTS[id].x}
-							y={POINTS[id].y - 9 * unit}
+							x={points[id].x}
+							y={points[id].y - 9 * unit}
 							font-size={13 * unit}
 							stroke-width={3.5 * unit}
 						>
@@ -486,7 +516,9 @@
 			</svg>
 		{:else}
 			<p class="note kicker" role="status">
-				{failed ? 'Could not load the map. Reload to try again.' : 'Plotting coordinates…'}
+				{failed === map.sheet
+					? 'Could not load the map. Reload to try again.'
+					: 'Plotting coordinates…'}
 			</p>
 		{/if}
 		{#if !map.shape && !map.stage}

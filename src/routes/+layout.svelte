@@ -21,9 +21,15 @@
 	const section = $derived(page.route.id?.split('/')[1] ?? '');
 
 	// Every game counts as Play, wherever it lives: the Quiz and Shapes kept their
-	// addresses. So does Review, which is played as a round.
-	const games: readonly string[] = ['play', 'review', ...GAMES.map((g) => g.path.split('/')[1])];
-	const playing = $derived(games.includes(section));
+	// addresses, and the games about the states live with the states. So does Review,
+	// which is played as a round.
+	const playing = $derived(
+		section === 'play' ||
+			section === 'review' ||
+			GAMES.some((g) => page.route.id === g.path || page.route.id?.startsWith(`${g.path}/`))
+	);
+	// The states are a lesson of their own; what is not a game there is Learn.
+	const learning = $derived(section === 'learn' || (section === 'usa' && !playing));
 	// The home page is the Atlas: the map, and whatever it is asked to show.
 	const atlas = $derived(section === '' || section === 'atlas');
 	// The map's own menu, on the pages where the map is the subject.
@@ -70,7 +76,7 @@
 		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
 		<nav aria-label="Main">
 			<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>Atlas</a>
-			<a href={resolve('/learn')} aria-current={section === 'learn' ? 'page' : undefined}>Learn</a>
+			<a href={resolve('/learn')} aria-current={learning ? 'page' : undefined}>Learn</a>
 			<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
 		</nav>
 	</header>

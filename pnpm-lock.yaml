@@ -84,6 +84,9 @@ importers:
       typescript-eslint:
         specifier: ^8.72.2
         version: 8.74.0(eslint@10.15.0)(typescript@6.0.3)
+      us-atlas:
+        specifier: ^3.0.1
+        version: 3.0.1
       vite:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@24.19.2)
@@ -1101,6 +1104,9 @@ packages:
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
+
+  us-atlas@3.0.1:
+    resolution: {integrity: sha512-wEIZCq0ImPvGblTd8gZMqNNCPkQshugMUG/8nkSWXb02+XqNFREg9atHOKP9w6prLZTpqcLhSvdBW81MkV3/0Q==}
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
@@ -2142,6 +2148,8 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
+
+  us-atlas@3.0.1: {}
 
   util-deprecate@1.0.2: {}
 

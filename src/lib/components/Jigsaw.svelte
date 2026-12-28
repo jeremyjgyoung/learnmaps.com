@@ -4,9 +4,11 @@
 	// the Jigsaw game is played (a page hands it to the map as its `stage`).
 	import { onMount } from 'svelte';
 	import { isHome, tolerance, type Level } from '#lib/games/jigsaw.ts';
-	import { nameOf, POINTS, VIEWS, type Box } from '#lib/geo.ts';
+	import { nameOf, type Box } from '#lib/geo.ts';
+	import { SHEETS, type SheetId } from '#lib/sheets.ts';
 
 	let {
+		sheet = 'world',
 		view,
 		ids,
 		placed,
@@ -16,7 +18,9 @@
 		home,
 		ondrop
 	}: {
-		/** 'world' or a continent: the board. */
+		/** The sheet the board is cut from. */
+		sheet?: SheetId;
+		/** The whole sheet, a continent or a region: the board. */
 		view: string;
 		/** Every place drawn as part of the board. */
 		ids: readonly string[];
@@ -43,16 +47,20 @@
 	let dragging = $state(false);
 	let grip: { x: number; y: number; from: { x: number; y: number } } | null = null;
 
+	const POINTS = $derived(SHEETS[sheet].points);
+
 	onMount(() => {
 		// The same file the map draws from, so it is already here.
-		void import('#lib/data/generated/shapes.json')
-			.then((m) => (shapes = m.default))
+		void SHEETS[sheet]
+			.shapes()
+			.then((paths) => (shapes = paths))
 			.catch(() => (failed = true));
 	});
 
 	// The board, with a margin for a piece to rest in.
 	const box = $derived.by<Box>(() => {
-		const [x, y, w, h] = VIEWS[view] ?? VIEWS.world;
+		const on = SHEETS[sheet];
+		const [x, y, w, h] = on.views[view] ?? [0, 0, on.width, on.height];
 		return [x - w * 0.1, y - h * 0.1, w * 1.2, h * 1.2];
 	});
 	const drawn = $derived(shapes ? ids.filter((id) => id in shapes!) : []);

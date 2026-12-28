@@ -21,6 +21,7 @@
 		"capitals": "node scripts/build-capitals.ts",
 		"flags": "node scripts/build-flags.ts",
 		"physical": "node scripts/build-physical.ts",
+		"usa": "node scripts/build-usa.ts",
 		"test:watch": "vitest"
 	},
 	"devDependencies": {
@@ -46,6 +47,7 @@
 		"topojson-client": "^3.1.0",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
+		"us-atlas": "^3.0.1",
 		"vite": "^8.3.8",
 		"vitest": "^5.1.0",
 		"world-atlas": "^2.0.2"

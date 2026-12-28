@@ -7,7 +7,8 @@ export const GAME_GROUPS = [
 	{ id: 'places', name: 'Where places are' },
 	{ id: 'looks', name: 'Shapes and flags' },
 	{ id: 'capitals', name: 'Capitals' },
-	{ id: 'figures', name: 'Facts and figures' }
+	{ id: 'figures', name: 'Facts and figures' },
+	{ id: 'usa', name: 'United States' }
 ] as const;
 
 export type GameGroupId = (typeof GAME_GROUPS)[number]['id'];
@@ -144,6 +145,38 @@ export const GAMES = [
 		group: 'places',
 		blurb: 'Type every name until the map is full.',
 		path: '/play/name-them-all',
+		daily: false
+	},
+	{
+		id: 'us-states',
+		name: 'US states',
+		group: 'usa',
+		blurb: 'Find a state, or name the one lit up.',
+		path: '/usa/states',
+		daily: false
+	},
+	{
+		id: 'us-capitals',
+		name: 'State capitals',
+		group: 'usa',
+		blurb: 'Match states and capitals, or pin one.',
+		path: '/usa/capitals',
+		daily: false
+	},
+	{
+		id: 'us-shapes',
+		name: 'State shapes',
+		group: 'usa',
+		blurb: 'Name a state from its bare outline.',
+		path: '/usa/shapes',
+		daily: false
+	},
+	{
+		id: 'us-jigsaw',
+		name: 'State jigsaw',
+		group: 'usa',
+		blurb: 'Drag the states into place on a blank map.',
+		path: '/usa/jigsaw',
 		daily: false
 	}
 ] as const satisfies readonly Game[];

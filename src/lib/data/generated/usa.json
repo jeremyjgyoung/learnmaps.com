@@ -1,0 +1,476 @@
+{
+	"width": 1027,
+	"height": 606,
+	"views": {
+		"usa": [0, 0, 1027, 606],
+		"us-northeast": [819.8, 38.8, 200.9, 214.1],
+		"us-midwest": [425.1, 55.2, 399.7, 301.8],
+		"us-south": [358, 232.2, 576.9, 367.4],
+		"us-west": [6, 6, 453, 591.1]
+	},
+	"points": {
+		"us-alabama": {
+			"x": 735.3,
+			"y": 425.2,
+			"a": 5581.4,
+			"lat": 32.8,
+			"lon": -86.8,
+			"nb": ["us-florida", "us-georgia", "us-mississippi", "us-tennessee"]
+		},
+		"us-alaska": { "x": 165.4, "y": 513.9, "a": 7732.2, "lat": 64.2, "lon": -152.5, "nb": [] },
+		"us-arizona": {
+			"x": 271.7,
+			"y": 375.4,
+			"a": 12296.3,
+			"lat": 34.3,
+			"lon": -111.7,
+			"nb": ["us-california", "us-nevada", "us-new-mexico", "us-utah"]
+		},
+		"us-colorado": {
+			"x": 395.2,
+			"y": 282.9,
+			"a": 11216.1,
+			"lat": 39,
+			"lon": -105.5,
+			"nb": ["us-kansas", "us-nebraska", "us-new-mexico", "us-oklahoma", "us-utah", "us-wyoming"]
+		},
+		"us-florida": {
+			"x": 831,
+			"y": 508.5,
+			"a": 6321.5,
+			"lat": 28.6,
+			"lon": -82.5,
+			"nb": ["us-alabama", "us-georgia"]
+		},
+		"us-georgia": {
+			"x": 799.6,
+			"y": 421,
+			"a": 6356.8,
+			"lat": 32.6,
+			"lon": -83.4,
+			"nb": ["us-alabama", "us-florida", "us-north-carolina", "us-south-carolina", "us-tennessee"]
+		},
+		"us-indiana": {
+			"x": 729,
+			"y": 262.2,
+			"a": 3899.6,
+			"lat": 39.9,
+			"lon": -86.3,
+			"nb": ["us-illinois", "us-kentucky", "us-michigan", "us-ohio"]
+		},
+		"us-kansas": {
+			"x": 519.8,
+			"y": 302.3,
+			"a": 8865.6,
+			"lat": 38.5,
+			"lon": -98.4,
+			"nb": ["us-colorado", "us-missouri", "us-nebraska", "us-oklahoma"]
+		},
+		"us-maine": {
+			"x": 982.6,
+			"y": 86.6,
+			"a": 3560.2,
+			"lat": 45.4,
+			"lon": -69.2,
+			"nb": ["us-new-hampshire"]
+		},
+		"us-massachusetts": {
+			"x": 960.5,
+			"y": 165.3,
+			"a": 885.1,
+			"lat": 42.3,
+			"lon": -71.8,
+			"nb": ["us-connecticut", "us-new-hampshire", "us-new-york", "us-rhode-island", "us-vermont"]
+		},
+		"us-minnesota": {
+			"x": 588.3,
+			"y": 125,
+			"a": 9077.4,
+			"lat": 46.3,
+			"lon": -94.3,
+			"nb": ["us-iowa", "us-north-dakota", "us-south-dakota", "us-wisconsin"]
+		},
+		"us-new-jersey": {
+			"x": 925.1,
+			"y": 223.2,
+			"a": 840,
+			"lat": 40.2,
+			"lon": -74.7,
+			"nb": ["us-delaware", "us-new-york", "us-pennsylvania"]
+		},
+		"us-north-carolina": {
+			"x": 864.5,
+			"y": 343.6,
+			"a": 5381.4,
+			"lat": 35.6,
+			"lon": -79.4,
+			"nb": ["us-georgia", "us-south-carolina", "us-tennessee", "us-virginia"]
+		},
+		"us-north-dakota": {
+			"x": 492.7,
+			"y": 97.2,
+			"a": 7603.1,
+			"lat": 47.5,
+			"lon": -100.5,
+			"nb": ["us-minnesota", "us-montana", "us-south-dakota"]
+		},
+		"us-oklahoma": {
+			"x": 534.4,
+			"y": 369.1,
+			"a": 7538.2,
+			"lat": 35.6,
+			"lon": -97.5,
+			"nb": ["us-arkansas", "us-colorado", "us-kansas", "us-missouri", "us-new-mexico", "us-texas"]
+		},
+		"us-pennsylvania": {
+			"x": 869.4,
+			"y": 218.7,
+			"a": 4878.5,
+			"lat": 40.9,
+			"lon": -77.8,
+			"nb": [
+				"us-delaware",
+				"us-maryland",
+				"us-new-jersey",
+				"us-new-york",
+				"us-ohio",
+				"us-west-virginia"
+			]
+		},
+		"us-south-dakota": {
+			"x": 493.4,
+			"y": 165.3,
+			"a": 8297.5,
+			"lat": 44.4,
+			"lon": -100.2,
+			"nb": [
+				"us-iowa",
+				"us-minnesota",
+				"us-montana",
+				"us-nebraska",
+				"us-north-dakota",
+				"us-wyoming"
+			]
+		},
+		"us-texas": {
+			"x": 497.7,
+			"y": 462.3,
+			"a": 28678.4,
+			"lat": 31.5,
+			"lon": -99.3,
+			"nb": ["us-arkansas", "us-louisiana", "us-new-mexico", "us-oklahoma"]
+		},
+		"us-wyoming": {
+			"x": 371.5,
+			"y": 188.3,
+			"a": 10529.1,
+			"lat": 43,
+			"lon": -107.6,
+			"nb": ["us-colorado", "us-idaho", "us-montana", "us-nebraska", "us-south-dakota", "us-utah"]
+		},
+		"us-connecticut": {
+			"x": 949.5,
+			"y": 183.5,
+			"a": 538,
+			"lat": 41.6,
+			"lon": -72.7,
+			"nb": ["us-massachusetts", "us-new-york", "us-rhode-island"]
+		},
+		"us-missouri": {
+			"x": 624,
+			"y": 304.8,
+			"a": 7512.9,
+			"lat": 38.4,
+			"lon": -92.5,
+			"nb": [
+				"us-arkansas",
+				"us-illinois",
+				"us-iowa",
+				"us-kansas",
+				"us-kentucky",
+				"us-nebraska",
+				"us-oklahoma",
+				"us-tennessee"
+			]
+		},
+		"us-west-virginia": {
+			"x": 830.3,
+			"y": 277.7,
+			"a": 2609.1,
+			"lat": 38.6,
+			"lon": -80.6,
+			"nb": ["us-kentucky", "us-maryland", "us-ohio", "us-pennsylvania", "us-virginia"]
+		},
+		"us-illinois": {
+			"x": 678.7,
+			"y": 263.1,
+			"a": 6066.9,
+			"lat": 40,
+			"lon": -89.2,
+			"nb": ["us-indiana", "us-iowa", "us-kentucky", "us-missouri", "us-wisconsin"]
+		},
+		"us-new-mexico": {
+			"x": 374.2,
+			"y": 386.3,
+			"a": 13115,
+			"lat": 34.4,
+			"lon": -106.1,
+			"nb": ["us-arizona", "us-colorado", "us-oklahoma", "us-texas"]
+		},
+		"us-arkansas": {
+			"x": 627.3,
+			"y": 384,
+			"a": 5734.8,
+			"lat": 34.9,
+			"lon": -92.4,
+			"nb": [
+				"us-louisiana",
+				"us-mississippi",
+				"us-missouri",
+				"us-oklahoma",
+				"us-tennessee",
+				"us-texas"
+			]
+		},
+		"us-california": {
+			"x": 145.8,
+			"y": 281,
+			"a": 17062.9,
+			"lat": 37.2,
+			"lon": -119.5,
+			"nb": ["us-arizona", "us-nevada", "us-oregon"]
+		},
+		"us-delaware": {
+			"x": 917,
+			"y": 253,
+			"a": 217.5,
+			"lat": 39,
+			"lon": -75.5,
+			"nb": ["us-maryland", "us-new-jersey", "us-pennsylvania"]
+		},
+		"us-district-of-columbia": {
+			"x": 891.5,
+			"y": 260.3,
+			"a": 7.2,
+			"lat": 38.9,
+			"lon": -77,
+			"nb": ["us-maryland", "us-virginia"]
+		},
+		"us-hawaii": { "x": 380.6, "y": 580.7, "a": 695.4, "lat": 19.6, "lon": -155.5, "nb": [] },
+		"us-iowa": {
+			"x": 603.5,
+			"y": 220.3,
+			"a": 6061,
+			"lat": 42.1,
+			"lon": -93.5,
+			"nb": [
+				"us-illinois",
+				"us-minnesota",
+				"us-missouri",
+				"us-nebraska",
+				"us-south-dakota",
+				"us-wisconsin"
+			]
+		},
+		"us-kentucky": {
+			"x": 751.9,
+			"y": 314,
+			"a": 4353.8,
+			"lat": 37.5,
+			"lon": -85.3,
+			"nb": [
+				"us-illinois",
+				"us-indiana",
+				"us-missouri",
+				"us-ohio",
+				"us-tennessee",
+				"us-virginia",
+				"us-west-virginia"
+			]
+		},
+		"us-maryland": {
+			"x": 895.2,
+			"y": 256.5,
+			"a": 1123.3,
+			"lat": 39,
+			"lon": -76.8,
+			"nb": [
+				"us-delaware",
+				"us-district-of-columbia",
+				"us-pennsylvania",
+				"us-virginia",
+				"us-west-virginia"
+			]
+		},
+		"us-michigan": {
+			"x": 747.7,
+			"y": 177.8,
+			"a": 6287.6,
+			"lat": 43.5,
+			"lon": -84.6,
+			"nb": ["us-indiana", "us-ohio", "us-wisconsin"]
+		},
+		"us-mississippi": {
+			"x": 681.7,
+			"y": 430.5,
+			"a": 5148.7,
+			"lat": 32.7,
+			"lon": -89.7,
+			"nb": ["us-alabama", "us-arkansas", "us-louisiana", "us-tennessee"]
+		},
+		"us-montana": {
+			"x": 350.6,
+			"y": 92.7,
+			"a": 15814.2,
+			"lat": 47.1,
+			"lon": -109.6,
+			"nb": ["us-idaho", "us-north-dakota", "us-south-dakota", "us-wyoming"]
+		},
+		"us-new-hampshire": {
+			"x": 956.3,
+			"y": 133.3,
+			"a": 999.8,
+			"lat": 43.7,
+			"lon": -71.6,
+			"nb": ["us-maine", "us-massachusetts", "us-vermont"]
+		},
+		"us-new-york": {
+			"x": 897.5,
+			"y": 164.8,
+			"a": 5286,
+			"lat": 42.9,
+			"lon": -75.5,
+			"nb": ["us-connecticut", "us-massachusetts", "us-new-jersey", "us-pennsylvania", "us-vermont"]
+		},
+		"us-ohio": {
+			"x": 787.5,
+			"y": 246,
+			"a": 4452.3,
+			"lat": 40.3,
+			"lon": -82.8,
+			"nb": ["us-indiana", "us-kentucky", "us-michigan", "us-pennsylvania", "us-west-virginia"]
+		},
+		"us-oregon": {
+			"x": 166.3,
+			"y": 127.1,
+			"a": 10445.8,
+			"lat": 43.9,
+			"lon": -120.6,
+			"nb": ["us-california", "us-idaho", "us-nevada", "us-washington"]
+		},
+		"us-tennessee": {
+			"x": 737.2,
+			"y": 354.2,
+			"a": 4545.1,
+			"lat": 35.9,
+			"lon": -86.4,
+			"nb": [
+				"us-alabama",
+				"us-arkansas",
+				"us-georgia",
+				"us-kentucky",
+				"us-mississippi",
+				"us-missouri",
+				"us-north-carolina",
+				"us-virginia"
+			]
+		},
+		"us-utah": {
+			"x": 290.4,
+			"y": 261.8,
+			"a": 9145.6,
+			"lat": 39.3,
+			"lon": -111.7,
+			"nb": ["us-arizona", "us-colorado", "us-idaho", "us-nevada", "us-wyoming"]
+		},
+		"us-virginia": {
+			"x": 864.9,
+			"y": 297.8,
+			"a": 4370.8,
+			"lat": 37.5,
+			"lon": -78.9,
+			"nb": [
+				"us-district-of-columbia",
+				"us-kentucky",
+				"us-maryland",
+				"us-north-carolina",
+				"us-tennessee",
+				"us-west-virginia"
+			]
+		},
+		"us-washington": {
+			"x": 188,
+			"y": 52.1,
+			"a": 7294.4,
+			"lat": 47.4,
+			"lon": -120.4,
+			"nb": ["us-idaho", "us-oregon"]
+		},
+		"us-wisconsin": {
+			"x": 658.4,
+			"y": 159.8,
+			"a": 6042.8,
+			"lat": 44.6,
+			"lon": -90,
+			"nb": ["us-illinois", "us-iowa", "us-michigan", "us-minnesota"]
+		},
+		"us-nebraska": {
+			"x": 497.7,
+			"y": 231.9,
+			"a": 8329.5,
+			"lat": 41.5,
+			"lon": -99.8,
+			"nb": ["us-colorado", "us-iowa", "us-kansas", "us-missouri", "us-south-dakota", "us-wyoming"]
+		},
+		"us-south-carolina": {
+			"x": 842.9,
+			"y": 385.4,
+			"a": 3358.8,
+			"lat": 33.9,
+			"lon": -80.9,
+			"nb": ["us-georgia", "us-north-carolina"]
+		},
+		"us-idaho": {
+			"x": 262.4,
+			"y": 139.6,
+			"a": 8993.9,
+			"lat": 44.4,
+			"lon": -114.6,
+			"nb": ["us-montana", "us-nevada", "us-oregon", "us-utah", "us-washington", "us-wyoming"]
+		},
+		"us-nevada": {
+			"x": 205.8,
+			"y": 244.9,
+			"a": 11911.4,
+			"lat": 39.3,
+			"lon": -116.6,
+			"nb": ["us-arizona", "us-california", "us-idaho", "us-oregon", "us-utah"]
+		},
+		"us-vermont": {
+			"x": 936.9,
+			"y": 129,
+			"a": 1032.8,
+			"lat": 44.1,
+			"lon": -72.7,
+			"nb": ["us-massachusetts", "us-new-hampshire", "us-new-york"]
+		},
+		"us-louisiana": {
+			"x": 639.8,
+			"y": 471.3,
+			"a": 5122.3,
+			"lat": 31,
+			"lon": -92,
+			"nb": ["us-arkansas", "us-mississippi", "us-texas"]
+		},
+		"us-rhode-island": {
+			"x": 967.6,
+			"y": 177.1,
+			"a": 118,
+			"lat": 41.7,
+			"lon": -71.6,
+			"nb": ["us-connecticut", "us-massachusetts"]
+		}
+	},
+	"extras": ["us-district-of-columbia"],
+	"extraNames": { "us-district-of-columbia": "District of Columbia" }
+}
