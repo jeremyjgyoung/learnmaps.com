@@ -125,38 +125,37 @@
 				<span class="muted fine">Pick one to see it on the map</span>
 			</div>
 			{#each GROUPS as group (group.id)}
-				{@const layers = layersIn(group.id)}
-				{@const have = layers.filter((l) => l.id in profile.facts).length}
-				<details class="group" bind:open={open[group.id]}>
-					<summary>
-						<strong>{group.name}</strong>
-						<span class="muted fine">{have} of {layers.length}</span>
-					</summary>
-					<ul>
-						{#each layers as l (l.id)}
-							{@const fact = profile.facts[l.id]}
-							<li>
-								<a class="line" href={atlas(l)}>
-									<span class="what">{l.name}</span>
-									{#if fact}
-										<span class="number">{write(l, fact.value)}</span>
-										<!-- Where it stands among the others: the lowest at the left. -->
-										<span class="track" aria-hidden="true">
-											<i style:left="{fact.percentile * 100}%"></i>
-										</span>
-										<span class="muted fine">
-											{rank(fact)}{fact.share !== null
-												? ` · ${sayShare(fact.share)} of the total`
-												: ''}
-										</span>
-									{:else}
-										<span class="number muted">{l.sparse ? 'None listed' : 'No figure'}</span>
-									{/if}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</details>
+				<!-- A crop the place doesn't grow is left out, and so is a group left with nothing. -->
+				{@const layers = layersIn(group.id).filter((l) => l.id in profile.facts || !l.sparse)}
+				{#if layers.length}
+					<details class="group" bind:open={open[group.id]}>
+						<summary><strong>{group.name}</strong></summary>
+						<ul>
+							{#each layers as l (l.id)}
+								{@const fact = profile.facts[l.id]}
+								<li>
+									<a class="line" href={atlas(l)}>
+										<span class="what">{l.name}</span>
+										{#if fact}
+											<span class="number">{write(l, fact.value)}</span>
+											<!-- Where it stands among the others: the lowest at the left. -->
+											<span class="track" aria-hidden="true">
+												<i style:left="{fact.percentile * 100}%"></i>
+											</span>
+											<span class="muted fine">
+												{rank(fact)}{fact.share !== null
+													? ` · ${sayShare(fact.share)} of the total`
+													: ''}
+											</span>
+										{:else}
+											<span class="number muted">No figure</span>
+										{/if}
+									</a>
+								</li>
+							{/each}
+						</ul>
+					</details>
+				{/if}
 			{/each}
 		</div>
 
