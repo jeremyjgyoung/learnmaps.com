@@ -92,24 +92,28 @@ export function fold(text: string): string {
 /**
  * Ids of the places that match what has been typed so far, best first: a name that
  * starts with it, then a word in a name that starts with it, then a name containing it.
+ * A place's other names count too: its own `also` when it has one (a capital's, say),
+ * or else the country's in `ALSO`.
  */
 export function suggest(
 	typed: string,
-	places: readonly { id: string; name: string }[],
+	places: readonly { id: string; name: string; also?: readonly string[] }[],
 	limit = 6
 ): string[] {
 	const query = fold(typed);
 	if (!query) return [];
+	const run = query.replaceAll(' ', '');
 	const rank = (name: string) => {
 		const folded = fold(name);
-		if (folded.startsWith(query)) return 0;
+		// "ndj" starts "N'Djamena": a gap the name has and the typing has not is no matter.
+		if (folded.startsWith(query) || folded.replaceAll(' ', '').startsWith(run)) return 0;
 		if (folded.includes(` ${query}`)) return 1;
 		return folded.includes(query) ? 2 : 3;
 	};
 	return places
 		.map((place) => ({
 			place,
-			rank: Math.min(...[place.name, ...(ALSO[place.id] ?? [])].map(rank))
+			rank: Math.min(...[place.name, ...(place.also ?? ALSO[place.id] ?? [])].map(rank))
 		}))
 		.filter((match) => match.rank < 3)
 		.sort((a, b) => a.rank - b.rank || a.place.name.localeCompare(b.place.name))

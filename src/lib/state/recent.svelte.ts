@@ -67,6 +67,16 @@ class Recent {
 		this.setups[id] = { ...setup };
 		this.#save();
 	}
+
+	/**
+	 * Keep something a round found out for the game's next setup (what was missed, say),
+	 * beside its choices. It does not count as starting the game.
+	 */
+	keep(id: GameId, more: Setup) {
+		this.load();
+		this.setups[id] = { ...this.setups[id], ...more };
+		this.#save();
+	}
 }
 
 export const recent = new Recent();

@@ -12,19 +12,20 @@
 	let {
 		scope = $bindable(),
 		territories = $bindable(),
-		length = $bindable(),
-		many,
+		length = $bindable('all'),
+		many = '',
 		pool = quizPool,
 		lengths = LENGTHS,
 		where = true,
 		kinds = true,
+		count = true,
 		children
 	}: {
 		scope: string;
 		territories: boolean;
-		length: string;
+		length?: string;
 		/** Heading for the last choice, e.g. "How many questions". */
-		many: string;
+		many?: string;
 		/** The places a choice of "where" and "which places" gives, when not the whole quiz pool. */
 		pool?: (scope: string, territories: boolean) => Country[];
 		/** The round lengths on offer, when not 10, 20 or all. */
@@ -33,6 +34,8 @@
 		where?: boolean;
 		/** Whether to ask "countries only, or with territories". */
 		kinds?: boolean;
+		/** Whether to ask how many: not for a game that always plays every place. */
+		count?: boolean;
 		children?: Snippet;
 	} = $props();
 
@@ -77,8 +80,10 @@
 
 {@render children?.()}
 
-<Choice
-	legend={many}
-	bind:value={length}
-	options={lengths.map((l) => ({ id: l, name: l === 'all' ? 'All' : l }))}
-/>
+{#if count}
+	<Choice
+		legend={many}
+		bind:value={length}
+		options={lengths.map((l) => ({ id: l, name: l === 'all' ? 'All' : l }))}
+	/>
+{/if}

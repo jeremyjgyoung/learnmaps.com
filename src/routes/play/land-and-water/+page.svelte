@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Land and water: a river, lake, mountain range, desert, sea or ocean is named and found
-	// on the map, or lit up and named from four. The drawings load with the page.
+	// on the map, or lit up and named from four. Or every one of them is named by typing:
+	// tap any feature and type its name, by the rules of Name them all (games/naming.ts).
+	// The drawings load with the page.
 	import { onDestroy } from 'svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import DailyDone from '#lib/components/DailyDone.svelte';
@@ -8,35 +10,61 @@
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
+	import NamingPlay from '#lib/components/NamingPlay.svelte';
+	import NamingResults from '#lib/components/NamingResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { CONTINENTS } from '#lib/data/countries.ts';
-	import { called, FEATURE, KINDS, kindName, type PhysicalKind } from '#lib/data/physical.ts';
+	import {
+		called,
+		FEATURE,
+		KINDS,
+		kindName,
+		PHYSICAL,
+		type PhysicalKind
+	} from '#lib/data/physical.ts';
+	import { makeRules } from '#lib/games/naming.ts';
 	import { buildPhysicalRound, physicalPool, type PhysicalMode } from '#lib/games/physical.ts';
 	import { REVEAL_AFTER, roundLength } from '#lib/quiz.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
+	import { Naming } from '#lib/state/naming.svelte.ts';
 	import { featureOf, physical } from '#lib/state/physical.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const MODES: { id: PhysicalMode; name: string; detail: string }[] = [
+	/** The two kinds of question, or 'all': every feature is named by typing, in any order. */
+	type Mode = PhysicalMode | 'all';
+
+	const MODES: { id: Mode; name: string; detail: string }[] = [
 		{ id: 'find', name: 'Find it', detail: 'A feature is named: tap it on the map' },
-		{ id: 'name', name: 'Name it', detail: 'A feature is lit up: pick its name' }
+		{ id: 'name', name: 'Name it', detail: 'A feature is lit up: pick its name' },
+		{
+			id: 'all',
+			name: 'Name them all',
+			detail: 'Tap any feature and type its name, until every one is named'
+		}
 	];
 	const ADVANCE_MS = 1600;
+	// Naming them all, any feature's name can be typed, wherever the round is.
+	const ITEMS = PHYSICAL.map((p) => ({ id: p.id, name: p.name, also: [] }));
+	// The features last named have their names written on the map, and at the end the
+	// ones not named do, unless there are too many to read.
+	const WRITTEN = 3;
+	const NAMED_MISSES = 12;
 
 	physical.load();
 
 	let region = $state('world');
 	let kind = $state<PhysicalKind | 'all'>('all');
 	let length = $state('10');
-	let mode = $state<PhysicalMode>('find');
+	let mode = $state<Mode>('find');
 	// RoundSetup also asks where and which places for the country games; here it does not.
 	let scope = $state('world');
 	let territories = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const round = new Round();
+	const naming = new Naming();
 	// With `?daily` the setup is skipped: everyone gets the same round that day.
 	const daily = new DailyRound(
 		() => physical.all !== null,
@@ -49,7 +77,10 @@
 		}
 	);
 
-	onDestroy(() => clearTimeout(timer));
+	onDestroy(() => {
+		clearTimeout(timer);
+		naming.clear();
+	});
 
 	const pool = $derived(physicalPool({ kind, region }));
 	const count = $derived(roundLength(length, pool.length));
@@ -61,11 +92,45 @@
 	const target = $derived(question ? FEATURE[question.target] : undefined);
 	const label = (id: string) => FEATURE[id].name;
 	const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+	const say = (id: string) => called(FEATURE[id]);
 
 	function begin(only: readonly string[] = pool, size = count) {
 		clearTimeout(timer);
-		round.start(buildPhysicalRound({ kind, region, mode, length: size, rng: daily.rng(), only }));
 		scrollTo(0, 0);
+		if (mode === 'all') {
+			const rules = { order: 'pick' as const, pool: only, items: ITEMS, lives: null };
+			return naming.start(makeRules({ ...rules, neighbours: () => [], rng: Math.random }));
+		}
+		round.start(buildPhysicalRound({ kind, region, mode, length: size, rng: daily.rng(), only }));
+	}
+
+	/** Tap a feature to name it, when naming them all. */
+	function choose(id: string) {
+		if (id in naming.play.marks) {
+			naming.note = { tone: 'good', text: `${upper(called(FEATURE[id]))}: already done.` };
+		} else {
+			naming.choose(id);
+		}
+	}
+
+	/** The features of a round of naming them all, marked as it stands. */
+	function namedSoFar(ids: readonly string[]): Feature[] {
+		const all = physical.all;
+		if (!all) return [];
+		const { marks, done, target, over } = naming.play;
+		const left = naming.tally.left;
+		const written = over ? (left.length <= NAMED_MISSES ? left : []) : done.slice(-WRITTEN);
+		return ids.map((id) => {
+			const lit = id === target || (over !== null && !(id in marks));
+			const tone = lit
+				? 'lit'
+				: id in marks
+					? marks[id] === 'shown'
+						? 'wrong'
+						: 'right'
+					: undefined;
+			return featureOf(id, all[id], { tone, label: written.includes(id) ? label(id) : undefined });
+		});
 	}
 
 	function pick(id: string) {
@@ -117,6 +182,16 @@
 
 	$effect(() => {
 		const view = region === 'world' ? 'world' : region;
+		if (naming.rules) {
+			setMap({
+				view,
+				colour: 'plain',
+				names: false,
+				features: namedSoFar(naming.rules.pool),
+				onfeature: naming.over ? null : choose
+			});
+			return;
+		}
 		if (!question || !target) {
 			// Between rounds, the features the round asks about, unnamed.
 			setMap({ view, colour: 'plain', names: false, features: shown(pool) });
@@ -174,7 +249,31 @@
 
 <svelte:head><title>Land and water — Learn Maps</title></svelte:head>
 
-{#if round.finished}
+{#if naming.over}
+	<NamingResults
+		{naming}
+		kicker="Land and water · {title} · done"
+		name={label}
+		shown={naming.tally.left.length <= NAMED_MISSES
+			? 'They are lit up and named on the map.'
+			: 'They are lit up on the map.'}
+		onreview={() => begin(naming.tally.missed)}
+		onagain={() => begin(naming.rules?.pool)}
+	>
+		<button class="btn" onclick={() => naming.clear()}>Change game</button>
+	</NamingResults>
+{:else if naming.rules}
+	{@const picked = naming.target === null ? undefined : FEATURE[naming.target]}
+	<NamingPlay
+		{naming}
+		kicker="Land and water · {where}, {what}"
+		heading={picked ? `Which ${kindName(picked.kind)} is this?` : 'Tap a feature to name it'}
+		lead={picked ? undefined : `${naming.open.length} to go. Start wherever you like.`}
+		typing="list"
+		placeholder="Type its name"
+		{say}
+	/>
+{:else if round.finished}
 	<RoundResults
 		kicker="Land and water · {title} · done"
 		summary={round.summary}
@@ -216,10 +315,10 @@
 {:else}
 	<GameSetup
 		game="land-and-water"
-		about="Find a feature on the map from its name, or name the one lit up. Each is shown among the others of its kind, so a river is told from the rivers around it."
-		label="Start — {count} questions"
+		about="Find a feature on the map from its name, name the one lit up, or name them all by typing. Each is shown among the others of its kind, so a river is told from the rivers around it."
+		label={mode === 'all' ? `Start — ${pool.length} features` : `Start — ${count} questions`}
 		onstart={() => begin()}
-		disabled={count === 0}
+		disabled={(mode === 'all' ? pool.length : count) === 0}
 		waiting={physical.all ? null : physical.waiting}
 		{summary}
 		{settings}
@@ -233,6 +332,7 @@
 			bind:length
 			where={false}
 			kinds={false}
+			count={mode !== 'all'}
 			many="How many questions"
 		>
 			<Choice legend="How to answer" bind:value={mode} options={MODES} />

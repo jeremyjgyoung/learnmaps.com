@@ -7,12 +7,18 @@
 	let {
 		places,
 		tried,
-		onpick
+		onpick,
+		placeholder = 'Type a country',
+		min = 1
 	}: {
-		places: readonly { id: string; name: string }[];
+		/** What can be guessed. `also` lists a place's other names, when not a country's. */
+		places: readonly { id: string; name: string; also?: readonly string[] }[];
 		/** Ids already guessed; they are not offered again. */
 		tried: readonly string[];
 		onpick: (id: string) => void;
+		placeholder?: string;
+		/** Letters to type before anything is offered: more makes the list less of a crib. */
+		min?: number;
 	} = $props();
 
 	let text = $state('');
@@ -20,11 +26,14 @@
 	let input = $state<HTMLInputElement>();
 
 	const names = $derived(new Map(places.map((p) => [p.id, p.name])));
+	const ready = $derived(text.trim().length >= min);
 	const matches = $derived(
-		suggest(
-			text,
-			places.filter((p) => !tried.includes(p.id))
-		)
+		ready
+			? suggest(
+					text,
+					places.filter((p) => !tried.includes(p.id))
+				)
+			: []
 	);
 
 	onMount(() => input?.focus());
@@ -66,11 +75,11 @@
 		autocapitalize="off"
 		spellcheck="false"
 		enterkeyhint="go"
-		placeholder="Type a country"
+		{placeholder}
 		oninput={() => (active = 0)}
 		{onkeydown}
 	/>
-	{#if text.trim()}
+	{#if ready}
 		<ul id="guess-list" role="listbox" aria-label="Matching places">
 			{#each matches as id, i (id)}
 				<!-- The keyboard works the list from the text box (arrows and Enter), so an

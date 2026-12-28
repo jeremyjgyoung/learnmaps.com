@@ -1,12 +1,21 @@
 <script lang="ts">
-	let { value, total }: { value: number; total: number } = $props();
+	let {
+		value,
+		total,
+		caption = 'first try'
+	}: {
+		value: number;
+		total: number;
+		/** What the score counts, when not answers right first time. */
+		caption?: string;
+	} = $props();
 
 	const RADIUS = 52;
 	const circumference = 2 * Math.PI * RADIUS;
 	const share = $derived(total ? value / total : 0);
 </script>
 
-<svg viewBox="0 0 140 140" role="img" aria-label="{value} of {total} first try">
+<svg viewBox="0 0 140 140" role="img" aria-label="{value} of {total} {caption}">
 	<circle class="track" cx="70" cy="70" r={RADIUS} />
 	<circle
 		class="value"
@@ -18,7 +27,7 @@
 		transform="rotate(-90 70 70)"
 	/>
 	<text class="score" x="70" y="68">{value}/{total}</text>
-	<text class="caption" x="70" y="88">FIRST TRY</text>
+	<text class="caption" x="70" y="88">{caption.toUpperCase()}</text>
 </svg>
 
 <style>

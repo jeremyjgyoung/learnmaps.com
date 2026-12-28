@@ -19,8 +19,16 @@ Learn the countries of the world on a map, one continent at a time, then quiz yo
   - **Further north?**: pick which of two capitals lies further north, south, east or west.
   - **Capitals**: name a country's capital, name the country a capital belongs to, or pin the capital on the map (within 300 km counts). Missed capitals come back under Review.
   - **Flags**: name the country a flag belongs to, or pick a country's flag from four of its neighbours'. Missed flags come back under Review.
-  - **Land and water**: find a river, lake, mountain range, desert, sea or ocean on the map from its name, or name the one lit up. Pick a continent and a kind, or play them all.
+  - **Land and water**: find a river, lake, mountain range, desert, sea or ocean on the map from its name, or name the one lit up. Pick a continent and a kind, or play them all. "Name them all" is the third way to answer: tap any feature and type its name until every one is named.
   - **Mystery place**: a place is described a clue at a time (its size, two figures it stands out for, its continent, its neighbours, its capital) and you name it by typing or on the map. A wrong guess brings the next clue.
+  - **Name them all**: type the name of every place until the map is full. Its choices are the variations, each with a default:
+    - _How the places come up_: you choose (click any place, then type its name), any order (no clicking: a name typed fills its place in), one at a time (the map lights up one after another), neighbours (only places bordering the ones done are open; islands come last) or by flag (a flag is shown and its place fills in when named).
+    - _What to type_: each place's name, or its capital.
+    - _How many_: every one, or only the ones not named outright in the last round.
+    - _How to type_: with a list of the names that match, or spelt yourself, where a letter wrong in a name of five letters or more still counts, and two in one of nine or more.
+    - _What ends the round_: no limit, against the clock (4.5 seconds a place: 15 minutes for the 197 countries) or three lives.
+
+    While a place is being asked about, "First letter" gives a hint and "Show the answer" moves on; either way the place no longer counts as named outright. A place named counts towards the review of its whereabouts, capital or flag, except in any order, where a name typed says nothing of where the place is.
 
   Higher or lower and Which figure? draw on all 35 figures, by group or all together, and Resized on fifteen totals, crops among them.
 
@@ -70,6 +78,7 @@ pnpm physical   # draw the rivers, lakes, ranges, deserts and seas from Natural 
 - `src/lib/quiz.ts` — quiz rules as pure functions; `quiz.test.ts` covers them. Every game runs on the same rules: a question has a `kind`, a right answer (`target`), choices and whatever else the game needs (`data`). A game that judges an answer itself ends the question with `settle`.
 - `src/lib/games/` — one file of pure rules for each game, with its tests, and `registry.ts`, the list of games. Add a game to the end of the list, with its group, and the Play page shows it.
 - `src/lib/state/recent.svelte.ts` — what was last opened, kept in the browser: the lesson to carry on with, the game to play again and each game's choices. `GameSetup.svelte` is the start of every game and `Choice.svelte` one row of its choices; `Showing.svelte` is the map's menu.
+- `src/lib/games/naming.ts` — the rules of Name them all, for anything with a name to type (an `Item`): matching what was typed (`match`, `complete`), which places are open in a chain of neighbours, and how each place ended (named, helped or shown). `src/lib/state/naming.svelte.ts` is a round of it being played, with the clock; `NamingPlay.svelte` and `NamingResults.svelte` are its two screens, and `TypeBox.svelte` the box for a name spelt in full. Land and water plays its "Name them all" by the same rules.
 - `src/lib/guess.ts` — the Shapes game's own rules: the lists of easy and medium outlines (`EASY` and `MEDIUM`; the rest are hard), matching what was typed to a country (with other names such as "Ivory Coast") and the hints.
 - `src/lib/state/map.svelte.ts` — what the map shows. Each page describes the map it wants with `setMap(...)`.
 - `src/lib/components/MapView.svelte` — the one map. It lives in the root layout, so it is not rebuilt between pages. When a page asks for a `shape`, it shows that country's outline instead of the map; when a page gives it a `stage` (a snippet), it shows that instead, as the Jigsaw does with its board. `MapLegend.svelte` is the key under it.

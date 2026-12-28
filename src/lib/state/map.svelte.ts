@@ -81,6 +81,11 @@ export type MapState = {
 	features: readonly Feature[];
 	/** Whether hovering or a screen reader may reveal names (off while being quizzed). */
 	names: boolean;
+	/**
+	 * Countries whose name may be revealed whatever `names` says, and whether or not they
+	 * can be clicked: the ones a game has already had named.
+	 */
+	named: readonly string[];
 	clickable: boolean;
 	onpick: ((id: string) => void) | null;
 	/**
@@ -110,6 +115,7 @@ const defaults: MapState = {
 	labels: [],
 	features: [],
 	names: true,
+	named: [],
 	clickable: false,
 	onpick: null,
 	onpoint: null,

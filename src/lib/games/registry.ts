@@ -137,6 +137,14 @@ export const GAMES = [
 		blurb: 'Name a place from clues about its figures.',
 		path: '/play/mystery-place',
 		daily: true
+	},
+	{
+		id: 'name-them-all',
+		name: 'Name them all',
+		group: 'places',
+		blurb: 'Type every name until the map is full.',
+		path: '/play/name-them-all',
+		daily: false
 	}
 ] as const satisfies readonly Game[];
 

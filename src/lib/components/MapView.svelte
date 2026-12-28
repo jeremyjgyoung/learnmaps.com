@@ -149,10 +149,16 @@
 		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter((id) => id !== null))
 	]);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])]);
-	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read.
-	// Not on a resized map, where size is the whole point and the dots would crowd it.
+	const named = $derived(new Set(map.named));
+	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read:
+	// every speck that can be clicked, and any other a game has shaded. Not on a resized
+	// map, where size is the whole point and the dots would crowd it.
 	const specks = $derived(
-		map.shade && !map.resize ? ids.filter((id) => isLive(id) && isSpeck(id)) : []
+		map.shade && !map.resize
+			? ids.filter(
+					(id) => isSpeck(id) && (isLive(id) || (map.shade?.bare === true && tint(id) !== null))
+				)
+			: []
 	);
 	// Rings round the specks that can be clicked. Where specks crowd together (the
 	// Caribbean has two dozen) one ring marks the spot instead of a pile of them.
@@ -174,6 +180,11 @@
 
 	function isLive(id: string): boolean {
 		return map.clickable && (!inPlay || inPlay.has(id));
+	}
+
+	// Whether the map may say what a country is called.
+	function mayName(id: string): boolean {
+		return named.has(id) || (map.names && isLive(id));
 	}
 
 	// A country's colour in the data layer, or null when it has no figure.
@@ -300,9 +311,9 @@
 	}
 
 	function onhover(e: PointerEvent) {
-		if (e.pointerType !== 'mouse' || !map.names) return void (hover = null);
+		if (e.pointerType !== 'mouse') return void (hover = null);
 		const id = idAt(e);
-		hover = id && isLive(id) ? id : null;
+		hover = id && mayName(id) ? id : null;
 	}
 </script>
 
@@ -375,7 +386,7 @@
 						style:transform={resized(id)}
 						tabindex={live ? 0 : undefined}
 						role={live ? 'button' : undefined}
-						aria-label={live ? (map.names ? label(id) : 'Country') : undefined}
+						aria-label={live ? (mayName(id) ? label(id) : 'Country') : undefined}
 					/>
 				{/each}
 				{@render drawn(
