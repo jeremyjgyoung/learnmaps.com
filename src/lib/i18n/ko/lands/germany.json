@@ -1,0 +1,250 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "헤센주",
+			"regionLabel": "권역",
+			"joinedLabel": "연방 공화국에 가입한 해",
+			"figuresFrom": "Eurostat와 독일 기상청",
+			"figuresTitle": "독일 주별 통계",
+			"figuresIntro": "수치의 출처는 유럽 연합의 통계 기관인 Eurostat 또는 독일 기상청인 Deutscher Wetterdienst입니다.",
+			"figuresLicence": "Eurostat는 출처를 Eurostat로 밝히면 누구나 수치를 쓸 수 있게 합니다. 기상청은 공개 자료를 크리에이티브 커먼즈 저작자 표시 4.0 라이선스로 제공합니다.",
+			"figuresNote": "이 중 5개는 Learn Maps가 계산합니다. 인구 밀도와 10년간 인구 증가율은 Eurostat의 집계로 계산합니다. 기온, 강수량, 일조 시간은 기상청의 1991년부터 2020년까지의 연간 수치를 평균하여 계산합니다. Eurostat와 기상청은 이 5개 수치에 책임이 없습니다. 깃발의 출처는 Wikimedia Commons입니다. 최고 지점의 출처는 Wikipedia의 목록입니다. 주 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "슐레스비히홀슈타인주",
+			"capital": "킬",
+			"peak": "붕스베르크산"
+		},
+		"de-hamburg": {
+			"name": "함부르크주",
+			"peak": "하셀브라크산"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "메클렌부르크포어포메른주",
+			"capital": "슈베린",
+			"city": "로스토크",
+			"peak": "헬프터베르게산"
+		},
+		"de-bremen": {
+			"name": "브레멘주",
+			"capital": "브레멘",
+			"peak": "프리데호르스트 공원"
+		},
+		"de-lower-saxony": {
+			"name": "니더작센주",
+			"capital": "하노버",
+			"peak": "부름베르크산"
+		},
+		"de-berlin": {
+			"name": "베를린주",
+			"peak": "아르켄베르게산"
+		},
+		"de-brandenburg": {
+			"name": "브란덴부르크주",
+			"capital": "포츠담",
+			"peak": "쿠첸베르크산"
+		},
+		"de-saxony-anhalt": {
+			"name": "작센안할트주",
+			"capital": "마그데부르크",
+			"peak": "브로켄산"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "노르트라인베스트팔렌주",
+			"capital": "뒤셀도르프",
+			"city": "쾰른",
+			"peak": "랑겐베르크산"
+		},
+		"de-hesse": {
+			"name": "헤센주",
+			"capital": "비스바덴",
+			"city": "프랑크푸르트",
+			"peak": "바서쿠페산"
+		},
+		"de-thuringia": {
+			"name": "튀링겐주",
+			"capital": "에르푸르트",
+			"peak": "그로서베어베르크산"
+		},
+		"de-saxony": {
+			"name": "작센주",
+			"capital": "드레스덴",
+			"city": "라이프치히",
+			"peak": "피히텔베르크산"
+		},
+		"de-rhineland-palatinate": {
+			"name": "라인란트팔츠주",
+			"capital": "마인츠",
+			"peak": "에르베스코프산"
+		},
+		"de-saarland": {
+			"name": "자를란트주",
+			"capital": "자르브뤼켄",
+			"peak": "돌베르크산"
+		},
+		"de-baden-wurttemberg": {
+			"name": "바덴뷔르템베르크주",
+			"capital": "슈투트가르트",
+			"peak": "펠트베르크산"
+		},
+		"de-bavaria": {
+			"name": "바이에른주",
+			"capital": "뮌헨",
+			"peak": "추크슈피체산"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "도시 주"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "인구"
+		},
+		"germany/land": {
+			"name": "토지"
+		},
+		"germany/economy": {
+			"name": "경제"
+		},
+		"germany/living": {
+			"name": "삶의 질"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "인구",
+			"unit": "명",
+			"suffix": " 명",
+			"about": "1월 1일에 그곳에 살던 사람의 수입니다.",
+			"most": "인구가 많은 순",
+			"least": "인구가 적은 순"
+		},
+		"germany/density": {
+			"name": "인구 밀도",
+			"unit": "명/km²",
+			"suffix": "명/km²",
+			"about": "그 주의 토지 1km²당 사람의 수입니다.",
+			"most": "인구 밀도가 높은 순",
+			"least": "인구 밀도가 낮은 순"
+		},
+		"germany/growth": {
+			"name": "10년간 인구 증가율",
+			"unit": "%(10년 전 대비 증가율)",
+			"suffix": "%",
+			"about": "그곳의 인구가 10년 전 1월 1일보다 얼마나 더 많은지를 백분율로 나타냅니다.",
+			"most": "인구 증가율이 높은 순",
+			"least": "인구 증가율이 낮은 순"
+		},
+		"germany/median-age": {
+			"name": "중위 연령",
+			"unit": "세",
+			"suffix": "세",
+			"about": "인구의 절반은 이 나이보다 많고, 절반은 이 나이보다 적습니다.",
+			"most": "중위 연령이 높은 순",
+			"least": "중위 연령이 낮은 순"
+		},
+		"germany/over-65": {
+			"name": "65세 이상 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "65세 이상인 사람의 비율입니다.",
+			"most": "65세 이상 인구 비율이 높은 순",
+			"least": "65세 이상 인구 비율이 낮은 순"
+		},
+		"germany/area": {
+			"name": "면적",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "그 주의 전체 면적입니다.",
+			"most": "면적이 넓은 순",
+			"least": "면적이 좁은 순"
+		},
+		"germany/temperature": {
+			"name": "기온",
+			"unit": "°C(1년 평균)",
+			"suffix": "°C",
+			"about": "한 해 동안 그 주 전체의 평균 기온입니다. 1991년부터 2020년까지 30년의 평균입니다. 기상청은 도시 주만의 수치를 따로 제공하지 않습니다.",
+			"most": "기온이 높은 순",
+			"least": "기온이 낮은 순"
+		},
+		"germany/rain": {
+			"name": "강수량",
+			"unit": "mm(1년)",
+			"suffix": "mm",
+			"about": "한 해 동안 그 주 전체에 내리는 비와 눈의 평균 양입니다. 1991년부터 2020년까지 30년의 평균입니다. 기상청은 도시 주만의 수치를 따로 제공하지 않습니다.",
+			"most": "강수량이 많은 순",
+			"least": "강수량이 적은 순"
+		},
+		"germany/sunshine": {
+			"name": "일조 시간",
+			"unit": "시간(1년)",
+			"suffix": "시간",
+			"about": "한 해 동안 그 주 전체에 해가 비치는 평균 시간입니다. 1991년부터 2020년까지 30년의 평균입니다. 기상청은 도시 주만의 수치를 따로 제공하지 않습니다.",
+			"most": "일조 시간이 긴 순",
+			"least": "일조 시간이 짧은 순"
+		},
+		"germany/gdp": {
+			"name": "경제 규모",
+			"unit": "유로(1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "한 해 동안 그곳에서 생산한 모든 것과 판매한 모든 서비스의 가치입니다. 그해의 유로로 나타냅니다.",
+			"most": "경제 규모가 큰 순",
+			"least": "경제 규모가 작은 순"
+		},
+		"germany/gdp-per-person": {
+			"name": "1인당 생산액",
+			"unit": "유로(1인당, 1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "경제 규모를 그곳에 사는 사람의 수로 나눈 값입니다.",
+			"most": "1인당 생산액이 많은 순",
+			"least": "1인당 생산액이 적은 순"
+		},
+		"germany/income": {
+			"name": "1인당 소득",
+			"unit": "유로(1인당, 1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "그곳의 가구가 세금을 낸 뒤 한 해 동안 쓰거나 저축할 수 있는 돈을 인구로 나눈 값입니다.",
+			"most": "1인당 소득이 높은 순",
+			"least": "1인당 소득이 낮은 순"
+		},
+		"germany/unemployment": {
+			"name": "실업률",
+			"unit": "%(일하거나 일자리를 찾는 사람 중 비율)",
+			"suffix": "%",
+			"about": "일하거나 일자리를 찾는 15~74세 인구 중 일자리가 없는 사람의 비율입니다.",
+			"most": "실업률이 높은 순",
+			"least": "실업률이 낮은 순"
+		},
+		"germany/life-expectancy": {
+			"name": "기대 수명",
+			"unit": "세",
+			"suffix": "세",
+			"about": "사망률이 변하지 않을 때, 오늘 그곳에서 태어난 아기가 살게 될 평균 햇수입니다.",
+			"most": "기대 수명이 긴 순",
+			"least": "기대 수명이 짧은 순"
+		},
+		"germany/degree": {
+			"name": "대학 졸업자",
+			"unit": "%(25~64세 인구 중 비율)",
+			"suffix": "%",
+			"about": "25~64세 인구 중 대학이나 같은 수준의 다른 교육 과정을 마친 사람의 비율입니다.",
+			"most": "대학 졸업자 비율이 높은 순",
+			"least": "대학 졸업자 비율이 낮은 순"
+		},
+		"germany/internet": {
+			"name": "인터넷이 있는 가구",
+			"unit": "%(가구 중 비율)",
+			"suffix": "%",
+			"about": "집에서 인터넷을 이용할 수 있는 가구의 비율입니다.",
+			"most": "인터넷이 있는 가구의 비율이 높은 순",
+			"least": "인터넷이 있는 가구의 비율이 낮은 순"
+		}
+	}
+}

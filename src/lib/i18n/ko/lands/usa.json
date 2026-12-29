@@ -1,0 +1,502 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "오하이오주",
+			"regionLabel": "권역",
+			"joinedLabel": "주가 된 해",
+			"figuresFrom": "미국 인구 조사국과 미국의 다른 기관",
+			"figuresTitle": "미국 주별 통계",
+			"figuresIntro": "수치의 출처는 이 수치를 발표하는 미국의 기관들입니다.",
+			"figuresLicence": "미국 연방 정부의 저작물은 퍼블릭 도메인입니다.",
+			"figuresNote": "이 중 4개는 Learn Maps가 다른 수치로 계산합니다. 인구 밀도, 2020년 이후 인구 증가율, 수면, 1인당 생산액입니다. 기온과 강수량은 30년의 평균입니다. 주 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "북동부"
+		},
+		"us-midwest": {
+			"name": "중서부"
+		},
+		"us-south": {
+			"name": "남부"
+		},
+		"us-west": {
+			"name": "서부"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "메인주",
+			"capital": "오거스타",
+			"city": "포틀랜드",
+			"peak": "캐타딘산"
+		},
+		"us-new-hampshire": {
+			"name": "뉴햄프셔주",
+			"capital": "콩코드",
+			"city": "맨체스터",
+			"peak": "워싱턴산"
+		},
+		"us-vermont": {
+			"name": "버몬트주",
+			"capital": "몬트필리어",
+			"city": "벌링턴",
+			"peak": "맨스필드산"
+		},
+		"us-massachusetts": {
+			"name": "매사추세츠주",
+			"capital": "보스턴",
+			"city": "보스턴",
+			"peak": "그레이록산"
+		},
+		"us-rhode-island": {
+			"name": "로드아일랜드주",
+			"capital": "프로비던스",
+			"city": "프로비던스",
+			"peak": "제리모스힐"
+		},
+		"us-connecticut": {
+			"name": "코네티컷주",
+			"capital": "하트퍼드",
+			"city": "브리지포트",
+			"peak": "프리셀산 남쪽 비탈"
+		},
+		"us-new-york": {
+			"name": "뉴욕주",
+			"capital": "올버니",
+			"city": "뉴욕",
+			"peak": "마시산"
+		},
+		"us-new-jersey": {
+			"name": "뉴저지주",
+			"capital": "트렌턴",
+			"city": "뉴어크",
+			"peak": "하이포인트"
+		},
+		"us-pennsylvania": {
+			"name": "펜실베이니아주",
+			"capital": "해리스버그",
+			"city": "필라델피아",
+			"peak": "데이비스산"
+		},
+		"us-ohio": {
+			"name": "오하이오주",
+			"capital": "콜럼버스",
+			"city": "콜럼버스",
+			"peak": "캠벨힐"
+		},
+		"us-michigan": {
+			"name": "미시간주",
+			"capital": "랜싱",
+			"city": "디트로이트",
+			"peak": "아번산"
+		},
+		"us-indiana": {
+			"name": "인디애나주",
+			"capital": "인디애나폴리스",
+			"city": "인디애나폴리스",
+			"peak": "후저힐"
+		},
+		"us-illinois": {
+			"name": "일리노이주",
+			"capital": "스프링필드",
+			"city": "시카고",
+			"peak": "찰스마운드"
+		},
+		"us-wisconsin": {
+			"name": "위스콘신주",
+			"capital": "매디슨",
+			"city": "밀워키",
+			"peak": "팀스힐"
+		},
+		"us-minnesota": {
+			"name": "미네소타주",
+			"capital": "세인트폴",
+			"city": "미니애폴리스",
+			"peak": "이글산"
+		},
+		"us-iowa": {
+			"name": "아이오와주",
+			"capital": "디모인",
+			"city": "디모인",
+			"peak": "호크아이포인트"
+		},
+		"us-missouri": {
+			"name": "미주리주",
+			"capital": "제퍼슨시티",
+			"city": "캔자스시티",
+			"peak": "톰소크산"
+		},
+		"us-north-dakota": {
+			"name": "노스다코타주",
+			"capital": "비즈마크",
+			"city": "파고",
+			"peak": "화이트뷰트"
+		},
+		"us-south-dakota": {
+			"name": "사우스다코타주",
+			"capital": "피어",
+			"city": "수폴스",
+			"peak": "블랙엘크산"
+		},
+		"us-nebraska": {
+			"name": "네브래스카주",
+			"capital": "링컨",
+			"city": "오마하",
+			"peak": "파노라마포인트"
+		},
+		"us-kansas": {
+			"name": "캔자스주",
+			"capital": "토피카",
+			"city": "위치토",
+			"peak": "선플라워산"
+		},
+		"us-delaware": {
+			"name": "델라웨어주",
+			"capital": "도버",
+			"city": "윌밍턴",
+			"peak": "에브라이트애지머스"
+		},
+		"us-maryland": {
+			"name": "메릴랜드주",
+			"capital": "아나폴리스",
+			"city": "볼티모어",
+			"peak": "백본산의 호이크레스트"
+		},
+		"us-virginia": {
+			"name": "버지니아주",
+			"capital": "리치먼드",
+			"city": "버지니아비치",
+			"peak": "로저스산"
+		},
+		"us-west-virginia": {
+			"name": "웨스트버지니아주",
+			"capital": "찰스턴",
+			"city": "찰스턴",
+			"peak": "스프루스노브"
+		},
+		"us-kentucky": {
+			"name": "켄터키주",
+			"capital": "프랭크퍼트",
+			"city": "루이빌",
+			"peak": "블랙산"
+		},
+		"us-north-carolina": {
+			"name": "노스캐롤라이나주",
+			"capital": "롤리",
+			"city": "샬럿",
+			"peak": "미첼산"
+		},
+		"us-south-carolina": {
+			"name": "사우스캐롤라이나주",
+			"capital": "컬럼비아",
+			"city": "찰스턴",
+			"peak": "사사프라스산"
+		},
+		"us-tennessee": {
+			"name": "테네시주",
+			"capital": "내슈빌",
+			"city": "내슈빌",
+			"peak": "쿠워히산(클링먼스돔)"
+		},
+		"us-georgia": {
+			"name": "조지아주",
+			"capital": "애틀랜타",
+			"city": "애틀랜타",
+			"peak": "브래스타운볼드산"
+		},
+		"us-florida": {
+			"name": "플로리다주",
+			"capital": "탤러해시",
+			"city": "잭슨빌",
+			"peak": "브리턴힐"
+		},
+		"us-alabama": {
+			"name": "앨라배마주",
+			"capital": "몽고메리",
+			"city": "헌츠빌",
+			"peak": "치하산"
+		},
+		"us-mississippi": {
+			"name": "미시시피주",
+			"capital": "잭슨",
+			"city": "잭슨",
+			"peak": "우돌산"
+		},
+		"us-arkansas": {
+			"name": "아칸소주",
+			"capital": "리틀록",
+			"city": "리틀록",
+			"peak": "매거진산"
+		},
+		"us-louisiana": {
+			"name": "루이지애나주",
+			"capital": "배턴루지",
+			"city": "뉴올리언스",
+			"peak": "드리스킬산"
+		},
+		"us-oklahoma": {
+			"name": "오클라호마주",
+			"capital": "오클라호마시티",
+			"city": "오클라호마시티",
+			"peak": "블랙메사"
+		},
+		"us-texas": {
+			"name": "텍사스주",
+			"capital": "오스틴",
+			"city": "휴스턴",
+			"peak": "과달루페산"
+		},
+		"us-montana": {
+			"name": "몬태나주",
+			"capital": "헬레나",
+			"city": "빌링스",
+			"peak": "그래닛산"
+		},
+		"us-idaho": {
+			"name": "아이다호주",
+			"capital": "보이시",
+			"city": "보이시",
+			"peak": "보라산"
+		},
+		"us-wyoming": {
+			"name": "와이오밍주",
+			"capital": "샤이엔",
+			"city": "샤이엔",
+			"peak": "개넷산"
+		},
+		"us-colorado": {
+			"name": "콜로라도주",
+			"capital": "덴버",
+			"city": "덴버",
+			"peak": "엘버트산"
+		},
+		"us-new-mexico": {
+			"name": "뉴멕시코주",
+			"capital": "샌타페이",
+			"city": "앨버커키",
+			"peak": "휠러산"
+		},
+		"us-arizona": {
+			"name": "애리조나주",
+			"capital": "피닉스",
+			"city": "피닉스",
+			"peak": "험프리스산"
+		},
+		"us-utah": {
+			"name": "유타주",
+			"capital": "솔트레이크시티",
+			"city": "솔트레이크시티",
+			"peak": "킹스산"
+		},
+		"us-nevada": {
+			"name": "네바다주",
+			"capital": "카슨시티",
+			"city": "라스베이거스",
+			"peak": "바운더리산"
+		},
+		"us-washington": {
+			"name": "워싱턴주",
+			"capital": "올림피아",
+			"city": "시애틀",
+			"peak": "레이니어산"
+		},
+		"us-oregon": {
+			"name": "오리건주",
+			"capital": "세일럼",
+			"city": "포틀랜드",
+			"peak": "후드산"
+		},
+		"us-california": {
+			"name": "캘리포니아주",
+			"capital": "새크라멘토",
+			"city": "로스앤젤레스",
+			"peak": "휘트니산"
+		},
+		"us-alaska": {
+			"name": "알래스카주",
+			"capital": "주노",
+			"city": "앵커리지",
+			"peak": "데날리산(매킨리산)"
+		},
+		"us-hawaii": {
+			"name": "하와이주",
+			"capital": "호놀룰루",
+			"city": "호놀룰루",
+			"peak": "마우나케아산"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "인구"
+		},
+		"usa/land": {
+			"name": "토지"
+		},
+		"usa/economy": {
+			"name": "경제"
+		},
+		"usa/living": {
+			"name": "삶의 질"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "인구",
+			"unit": "명",
+			"suffix": " 명",
+			"about": "그곳에 사는 사람의 수입니다.",
+			"most": "인구가 많은 순",
+			"least": "인구가 적은 순"
+		},
+		"usa/density": {
+			"name": "인구 밀도",
+			"unit": "명/km²",
+			"suffix": "명/km²",
+			"about": "토지 1km²당 사람의 수입니다.",
+			"most": "인구 밀도가 높은 순",
+			"least": "인구 밀도가 낮은 순"
+		},
+		"usa/growth": {
+			"name": "2020년 이후 인구 증가율",
+			"unit": "%(2020년 대비 증가율)",
+			"suffix": "%",
+			"about": "그곳의 인구가 2020년 4월의 인구 조사 때보다 얼마나 더 많은지를 백분율로 나타냅니다. 0보다 낮은 수치는 그 주의 인구가 줄었다는 뜻입니다.",
+			"most": "인구 증가율이 높은 순",
+			"least": "인구 증가율이 낮은 순"
+		},
+		"usa/cities": {
+			"name": "도시 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "농촌이 아니라 크고 작은 도시에 사는 사람의 비율입니다.",
+			"most": "도시 인구 비율이 높은 순",
+			"least": "도시 인구 비율이 낮은 순"
+		},
+		"usa/median-age": {
+			"name": "중위 연령",
+			"unit": "세",
+			"suffix": "세",
+			"about": "인구의 절반은 이 나이보다 많고, 절반은 이 나이보다 적습니다.",
+			"most": "중위 연령이 높은 순",
+			"least": "중위 연령이 낮은 순"
+		},
+		"usa/born-abroad": {
+			"name": "다른 나라에서 태어난 사람",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "다른 나라에서 태어나 미국으로 이주한 사람의 비율입니다.",
+			"most": "다른 나라에서 태어난 사람의 비율이 높은 순",
+			"least": "다른 나라에서 태어난 사람의 비율이 낮은 순"
+		},
+		"usa/area": {
+			"name": "육지 면적",
+			"unit": "km²(육지)",
+			"suffix": " km²",
+			"about": "그 주의 육지 면적입니다. 호수, 강, 해안의 바다는 포함하지 않습니다.",
+			"most": "육지 면적이 넓은 순",
+			"least": "육지 면적이 좁은 순"
+		},
+		"usa/water": {
+			"name": "수면",
+			"unit": "%(주 면적 중 비율)",
+			"suffix": "%",
+			"about": "그 주에서 육지가 아니라 호수, 강, 해안의 바다인 부분의 비율입니다.",
+			"most": "수면 비율이 높은 순",
+			"least": "수면 비율이 낮은 순"
+		},
+		"usa/highest-point": {
+			"name": "최고 지점",
+			"unit": "m(해발)",
+			"suffix": "m",
+			"about": "그 주에서 가장 높은 지점의 해발 높이입니다.",
+			"most": "최고 지점이 높은 순",
+			"least": "최고 지점이 낮은 순"
+		},
+		"usa/temperature": {
+			"name": "기온",
+			"unit": "°C(1년 평균)",
+			"suffix": "°C",
+			"about": "한 해 동안 그 주 전체의 평균 기온입니다. 30년의 평균입니다.",
+			"most": "기온이 높은 순",
+			"least": "기온이 낮은 순"
+		},
+		"usa/rain": {
+			"name": "강수량",
+			"unit": "mm(1년)",
+			"suffix": "mm",
+			"about": "한 해 동안 그 주 전체에 내리는 비와 눈의 평균 양입니다. 30년의 평균입니다.",
+			"most": "강수량이 많은 순",
+			"least": "강수량이 적은 순"
+		},
+		"usa/economy": {
+			"name": "경제 규모",
+			"unit": "달러(1년)",
+			"suffix": "",
+			"prefix": "$",
+			"about": "한 해 동안 그 주에서 생산한 모든 것과 판매한 모든 서비스의 가치입니다.",
+			"most": "경제 규모가 큰 순",
+			"least": "경제 규모가 작은 순"
+		},
+		"usa/output": {
+			"name": "1인당 생산액",
+			"unit": "달러(1인당, 1년)",
+			"suffix": "",
+			"prefix": "$",
+			"about": "그 주의 경제 규모를 그곳에 사는 사람의 수로 나눈 값입니다.",
+			"most": "1인당 생산액이 많은 순",
+			"least": "1인당 생산액이 적은 순"
+		},
+		"usa/household-income": {
+			"name": "가구 소득",
+			"unit": "달러(1년)",
+			"suffix": "",
+			"prefix": "$",
+			"about": "한 가구가 한 해 동안 버는 소득의 중앙값입니다. 가구의 절반은 이보다 많이 벌고, 절반은 이보다 적게 법니다.",
+			"most": "가구 소득이 높은 순",
+			"least": "가구 소득이 낮은 순"
+		},
+		"usa/poverty": {
+			"name": "빈곤",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "소득이 국가 빈곤선보다 낮은 가구에 사는 사람의 비율입니다.",
+			"most": "빈곤 비율이 높은 순",
+			"least": "빈곤 비율이 낮은 순"
+		},
+		"usa/home-value": {
+			"name": "주택 가격",
+			"unit": "달러",
+			"suffix": "",
+			"prefix": "$",
+			"about": "소유자가 추정한 주택 가격의 중앙값입니다. 주택의 절반은 가격이 이보다 높습니다.",
+			"most": "주택 가격이 높은 순",
+			"least": "주택 가격이 낮은 순"
+		},
+		"usa/life-expectancy": {
+			"name": "기대 수명",
+			"unit": "세",
+			"suffix": "세",
+			"about": "사망률이 변하지 않을 때, 오늘 그곳에서 태어난 아기가 살게 될 평균 햇수입니다.",
+			"most": "기대 수명이 긴 순",
+			"least": "기대 수명이 짧은 순"
+		},
+		"usa/degree": {
+			"name": "대학 졸업자",
+			"unit": "%(성인 중 비율)",
+			"suffix": "%",
+			"about": "25세 이상 인구 중 4년제 대학을 졸업한 사람의 비율입니다.",
+			"most": "대학 졸업자 비율이 높은 순",
+			"least": "대학 졸업자 비율이 낮은 순"
+		},
+		"usa/home-owners": {
+			"name": "자가 보유 가구",
+			"unit": "%(가구 중 비율)",
+			"suffix": "%",
+			"about": "사는 집을 소유한 가구의 비율입니다.",
+			"most": "자가 보유 가구의 비율이 높은 순",
+			"least": "자가 보유 가구의 비율이 낮은 순"
+		}
+	}
+}

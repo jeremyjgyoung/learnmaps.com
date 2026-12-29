@@ -1,0 +1,230 @@
+{
+	"land-tables": {
+		"canada": {
+			"example": "매니토바주",
+			"regionLabel": "권역",
+			"joinedLabel": "연방에 가입한 해",
+			"figuresFrom": "캐나다 통계청 Statistics Canada",
+			"figuresTitle": "캐나다 주·준주별 통계",
+			"figuresIntro": "수치의 출처는 캐나다 통계청 Statistics Canada의 표입니다.",
+			"figuresLicence": "Statistics Canada는 출처를 밝히는 문구를 표시하면 누구나 오픈 라이선스(Open Licence)에 따라 수치를 쓸 수 있게 합니다.",
+			"figuresNote": "이 중 5개는 Learn Maps가 표에 있는 집계로 계산합니다. 인구 밀도, 10년간 인구 증가율, 1인당 생산액, 65세 이상 인구, 프랑스어가 모어인 사람입니다. Statistics Canada는 이 5개 수치를 만들지 않았으며, 여기에 있는 어떤 내용도 보증하지 않습니다. 깃발의 출처는 Wikimedia Commons입니다. 최고 지점의 출처는 Wikipedia의 목록입니다. 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"land-regions": {
+		"ca-west": {
+			"name": "서부"
+		},
+		"ca-central": {
+			"name": "중부"
+		},
+		"ca-atlantic": {
+			"name": "대서양 연안"
+		},
+		"ca-north": {
+			"name": "북부"
+		}
+	},
+	"units": {
+		"ca-british-columbia": {
+			"name": "브리티시컬럼비아주",
+			"capital": "빅토리아",
+			"city": "밴쿠버",
+			"peak": "페어웨더산"
+		},
+		"ca-alberta": {
+			"name": "앨버타주",
+			"capital": "에드먼턴",
+			"city": "캘거리",
+			"peak": "컬럼비아산"
+		},
+		"ca-saskatchewan": {
+			"name": "서스캐처원주",
+			"capital": "리자이나",
+			"city": "새스커툰",
+			"peak": "사이프러스힐스"
+		},
+		"ca-manitoba": {
+			"name": "매니토바주",
+			"capital": "위니펙",
+			"peak": "볼디산"
+		},
+		"ca-ontario": {
+			"name": "온타리오주",
+			"capital": "토론토",
+			"peak": "이시파티나리지"
+		},
+		"ca-quebec": {
+			"name": "퀘벡주",
+			"capital": "퀘벡시티",
+			"city": "몬트리올",
+			"peak": "디베르빌산"
+		},
+		"ca-new-brunswick": {
+			"name": "뉴브런즈윅주",
+			"capital": "프레더릭턴",
+			"city": "멍크턴",
+			"peak": "칼턴산"
+		},
+		"ca-prince-edward-island": {
+			"name": "프린스에드워드아일랜드주",
+			"capital": "샬럿타운",
+			"peak": "스프링턴산"
+		},
+		"ca-nova-scotia": {
+			"name": "노바스코샤주",
+			"capital": "핼리팩스",
+			"peak": "화이트힐"
+		},
+		"ca-newfoundland-and-labrador": {
+			"name": "뉴펀들랜드래브라도주",
+			"capital": "세인트존스",
+			"peak": "코브빅산"
+		},
+		"ca-yukon": {
+			"name": "유콘 준주",
+			"capital": "화이트호스",
+			"peak": "로건산"
+		},
+		"ca-northwest-territories": {
+			"name": "노스웨스트 준주",
+			"capital": "옐로나이프",
+			"peak": "너바나산"
+		},
+		"ca-nunavut": {
+			"name": "누나부트 준주",
+			"capital": "이칼루이트",
+			"peak": "바르보산"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "주"
+		},
+		"Territory": {
+			"name": "준주"
+		}
+	},
+	"land-figure-groups": {
+		"canada/people": {
+			"name": "인구"
+		},
+		"canada/land": {
+			"name": "토지"
+		},
+		"canada/economy": {
+			"name": "경제"
+		},
+		"canada/living": {
+			"name": "삶의 질"
+		}
+	},
+	"land-figures": {
+		"canada/population": {
+			"name": "인구",
+			"unit": "명",
+			"suffix": " 명",
+			"about": "7월 1일에 그곳에 살던 사람의 수이며, Statistics Canada의 추정치입니다.",
+			"most": "인구가 많은 순",
+			"least": "인구가 적은 순"
+		},
+		"canada/density": {
+			"name": "인구 밀도",
+			"unit": "명/km²(육지)",
+			"suffix": "명/km²",
+			"about": "육지 1km²당 사람의 수입니다. 육지에 호수와 강은 포함하지 않습니다.",
+			"most": "인구 밀도가 높은 순",
+			"least": "인구 밀도가 낮은 순"
+		},
+		"canada/growth": {
+			"name": "10년간 인구 증가율",
+			"unit": "%(10년 전 대비 증가율)",
+			"suffix": "%",
+			"about": "그곳의 인구가 10년 전 7월 1일보다 얼마나 더 많은지를 백분율로 나타냅니다.",
+			"most": "인구 증가율이 높은 순",
+			"least": "인구 증가율이 낮은 순"
+		},
+		"canada/median-age": {
+			"name": "중위 연령",
+			"unit": "세",
+			"suffix": "세",
+			"about": "인구의 절반은 이 나이보다 많고, 절반은 이 나이보다 적습니다.",
+			"most": "중위 연령이 높은 순",
+			"least": "중위 연령이 낮은 순"
+		},
+		"canada/over-65": {
+			"name": "65세 이상 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "65세 이상인 사람의 비율입니다.",
+			"most": "65세 이상 인구 비율이 높은 순",
+			"least": "65세 이상 인구 비율이 낮은 순"
+		},
+		"canada/immigrants": {
+			"name": "이민자",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "2021년 인구 조사 때, 다른 나라에서 왔으며 캐나다에 영구히 머물 권리가 있던 사람의 비율입니다.",
+			"most": "이민자 비율이 높은 순",
+			"least": "이민자 비율이 낮은 순"
+		},
+		"canada/french": {
+			"name": "프랑스어가 모어인 사람",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "2021년 인구 조사 때, 어린 시절의 모어가 프랑스어 하나였던 사람의 비율입니다.",
+			"most": "프랑스어가 모어인 사람의 비율이 높은 순",
+			"least": "프랑스어가 모어인 사람의 비율이 낮은 순"
+		},
+		"canada/indigenous": {
+			"name": "원주민",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "2021년 인구 조사에서 자신이 퍼스트 네이션, 메티스 또는 이누이트라고 답한 사람의 비율입니다.",
+			"most": "원주민 비율이 높은 순",
+			"least": "원주민 비율이 낮은 순"
+		},
+		"canada/area": {
+			"name": "육지 면적",
+			"unit": "km²(육지)",
+			"suffix": " km²",
+			"about": "그곳의 육지 면적입니다. 호수와 강은 포함하지 않습니다.",
+			"most": "육지 면적이 넓은 순",
+			"least": "육지 면적이 좁은 순"
+		},
+		"canada/gdp": {
+			"name": "경제 규모",
+			"unit": "캐나다 달러(1년)",
+			"suffix": "",
+			"prefix": "$",
+			"about": "한 해 동안 그곳에서 생산한 모든 것과 판매한 모든 서비스의 가치입니다. 그해의 캐나다 달러로 나타냅니다.",
+			"most": "경제 규모가 큰 순",
+			"least": "경제 규모가 작은 순"
+		},
+		"canada/gdp-per-person": {
+			"name": "1인당 생산액",
+			"unit": "캐나다 달러(1인당, 1년)",
+			"suffix": "",
+			"prefix": "$",
+			"about": "경제 규모를 그해 그곳에 살던 사람의 수로 나눈 값입니다.",
+			"most": "1인당 생산액이 많은 순",
+			"least": "1인당 생산액이 적은 순"
+		},
+		"canada/life-expectancy": {
+			"name": "기대 수명",
+			"unit": "세",
+			"suffix": "세",
+			"about": "사망률이 최근 3년과 같을 때, 그곳에서 태어난 아기가 살게 될 평균 햇수입니다. Statistics Canada는 유콘 준주의 수치를 제공하지 않습니다.",
+			"most": "기대 수명이 긴 순",
+			"least": "기대 수명이 짧은 순"
+		},
+		"canada/degree": {
+			"name": "대학 졸업자",
+			"unit": "%(25~64세 인구 중 비율)",
+			"suffix": "%",
+			"about": "2021년 인구 조사 때, 25~64세 인구 중 학사 이상의 학위가 있던 사람의 비율입니다.",
+			"most": "대학 졸업자 비율이 높은 순",
+			"least": "대학 졸업자 비율이 낮은 순"
+		}
+	}
+}

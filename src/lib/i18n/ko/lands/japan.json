@@ -1,0 +1,367 @@
+{
+	"land-tables": {
+		"japan": {
+			"example": "나가노현",
+			"regionLabel": "권역",
+			"figuresFrom": "일본 통계국",
+			"figuresTitle": "일본 도도부현별 통계",
+			"figuresIntro": "수치의 출처는 일본 통계국의 ‘일본 통계 연감 2027’입니다. 연감의 수치는 인구 조사와 정부의 다른 기관에서 나온 것입니다.",
+			"figuresLicence": "일본 통계국이 발표하는 자료는 누구나 쓸 수 있습니다. 다만 출처를 밝히고, 자료를 바꾼 곳을 알려야 합니다(공공 데이터 라이선스 버전 1.0).",
+			"figuresNote": "Learn Maps가 ‘일본 통계 연감 2027’(일본 총무성 통계국)을 편집해 만들었습니다. 10년간 인구 변화율과 나이별 비율 3가지는 Learn Maps가 연감의 인구수로 계산했고, 다른 수치는 반올림했습니다. 깃발의 출처는 Wikimedia Commons입니다. 최고 지점의 출처는 Wikipedia의 목록입니다. 도도부현 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"land-regions": {
+		"jp-hokkaido": {
+			"name": "홋카이도"
+		},
+		"jp-tohoku": {
+			"name": "도호쿠"
+		},
+		"jp-kanto": {
+			"name": "간토"
+		},
+		"jp-chubu": {
+			"name": "주부"
+		},
+		"jp-kansai": {
+			"name": "간사이"
+		},
+		"jp-chugoku": {
+			"name": "주고쿠"
+		},
+		"jp-shikoku": {
+			"name": "시코쿠"
+		},
+		"jp-kyushu": {
+			"name": "규슈·오키나와"
+		}
+	},
+	"units": {
+		"jp-hokkaido": {
+			"name": "홋카이도",
+			"capital": "삿포로",
+			"peak": "아사히다케산"
+		},
+		"jp-aomori": {
+			"name": "아오모리현",
+			"peak": "이와키산"
+		},
+		"jp-iwate": {
+			"name": "이와테현",
+			"capital": "모리오카",
+			"peak": "이와테산"
+		},
+		"jp-miyagi": {
+			"name": "미야기현",
+			"capital": "센다이",
+			"peak": "뵤부다케산"
+		},
+		"jp-akita": {
+			"name": "아키타현",
+			"peak": "아키타코마가타케산"
+		},
+		"jp-yamagata": {
+			"name": "야마가타현",
+			"peak": "조카이산"
+		},
+		"jp-fukushima": {
+			"name": "후쿠시마현",
+			"city": "이와키",
+			"peak": "히우치가타케산"
+		},
+		"jp-ibaraki": {
+			"name": "이바라키현",
+			"capital": "미토",
+			"peak": "야미조산"
+		},
+		"jp-tochigi": {
+			"name": "도치기현",
+			"capital": "우쓰노미야",
+			"peak": "닛코시라네산"
+		},
+		"jp-gunma": {
+			"name": "군마현",
+			"capital": "마에바시",
+			"city": "다카사키",
+			"peak": "닛코시라네산"
+		},
+		"jp-saitama": {
+			"name": "사이타마현",
+			"peak": "산포산"
+		},
+		"jp-chiba": {
+			"name": "지바현",
+			"peak": "아타고산"
+		},
+		"jp-tokyo": {
+			"name": "도쿄도",
+			"peak": "구모토리산"
+		},
+		"jp-kanagawa": {
+			"name": "가나가와현",
+			"capital": "요코하마",
+			"peak": "히루가타케산"
+		},
+		"jp-niigata": {
+			"name": "니가타현",
+			"peak": "고렌게산"
+		},
+		"jp-toyama": {
+			"name": "도야마현",
+			"peak": "다테야마산"
+		},
+		"jp-ishikawa": {
+			"name": "이시카와현",
+			"capital": "가나자와",
+			"peak": "하쿠산"
+		},
+		"jp-fukui": {
+			"name": "후쿠이현",
+			"peak": "산노미네산"
+		},
+		"jp-yamanashi": {
+			"name": "야마나시현",
+			"capital": "고후",
+			"peak": "후지산"
+		},
+		"jp-nagano": {
+			"name": "나가노현",
+			"peak": "호타카다케산"
+		},
+		"jp-gifu": {
+			"name": "기후현",
+			"peak": "호타카다케산"
+		},
+		"jp-shizuoka": {
+			"name": "시즈오카현",
+			"city": "하마마쓰",
+			"peak": "후지산"
+		},
+		"jp-aichi": {
+			"name": "아이치현",
+			"capital": "나고야",
+			"peak": "자우스산"
+		},
+		"jp-mie": {
+			"name": "미에현",
+			"capital": "쓰",
+			"city": "욧카이치",
+			"peak": "오다이가하라산"
+		},
+		"jp-shiga": {
+			"name": "시가현",
+			"capital": "오쓰",
+			"peak": "이부키산"
+		},
+		"jp-kyoto": {
+			"name": "교토부",
+			"peak": "미나고산"
+		},
+		"jp-osaka": {
+			"name": "오사카부",
+			"peak": "야마토카쓰라기산"
+		},
+		"jp-hyogo": {
+			"name": "효고현",
+			"capital": "고베",
+			"peak": "효노산"
+		},
+		"jp-nara": {
+			"name": "나라현",
+			"peak": "핫쿄가타케산"
+		},
+		"jp-wakayama": {
+			"name": "와카야마현",
+			"peak": "류진다케산"
+		},
+		"jp-tottori": {
+			"name": "돗토리현",
+			"peak": "다이센산"
+		},
+		"jp-shimane": {
+			"name": "시마네현",
+			"capital": "마쓰에",
+			"peak": "오소라칸산"
+		},
+		"jp-okayama": {
+			"name": "오카야마현",
+			"peak": "우시로산"
+		},
+		"jp-hiroshima": {
+			"name": "히로시마현",
+			"peak": "오소라칸산"
+		},
+		"jp-yamaguchi": {
+			"name": "야마구치현",
+			"city": "시모노세키",
+			"peak": "자쿠치산"
+		},
+		"jp-tokushima": {
+			"name": "도쿠시마현",
+			"peak": "쓰루기산"
+		},
+		"jp-kagawa": {
+			"name": "가가와현",
+			"capital": "다카마쓰",
+			"peak": "류오산"
+		},
+		"jp-ehime": {
+			"name": "에히메현",
+			"capital": "마쓰야마",
+			"peak": "이시즈치산"
+		},
+		"jp-kochi": {
+			"name": "고치현",
+			"peak": "미우네산"
+		},
+		"jp-fukuoka": {
+			"name": "후쿠오카현",
+			"peak": "샤카다케산"
+		},
+		"jp-saga": {
+			"name": "사가현",
+			"peak": "교가타케산"
+		},
+		"jp-nagasaki": {
+			"name": "나가사키현",
+			"peak": "운젠다케산"
+		},
+		"jp-kumamoto": {
+			"name": "구마모토현",
+			"peak": "구니미다케산"
+		},
+		"jp-oita": {
+			"name": "오이타현",
+			"peak": "구주산"
+		},
+		"jp-miyazaki": {
+			"name": "미야자키현",
+			"peak": "소보산"
+		},
+		"jp-kagoshima": {
+			"name": "가고시마현",
+			"peak": "미야노우라다케산"
+		},
+		"jp-okinawa": {
+			"name": "오키나와현",
+			"capital": "나하",
+			"peak": "오모토다케산"
+		}
+	},
+	"unit-kinds": {
+		"Metropolis": {
+			"name": "도"
+		}
+	},
+	"land-figure-groups": {
+		"japan/people": {
+			"name": "인구"
+		},
+		"japan/land": {
+			"name": "토지"
+		},
+		"japan/economy": {
+			"name": "경제"
+		}
+	},
+	"land-figures": {
+		"japan/population": {
+			"name": "인구",
+			"unit": "명",
+			"suffix": " 명",
+			"about": "10월 1일을 기준으로 한 인구 조사에서 센 사람의 수이며, 1,000명 단위로 반올림했습니다.",
+			"most": "인구가 많은 순",
+			"least": "인구가 적은 순"
+		},
+		"japan/density": {
+			"name": "인구 밀도",
+			"unit": "명/km²",
+			"suffix": "명/km²",
+			"about": "도도부현의 면적 1km²당 사람의 수입니다.",
+			"most": "인구 밀도가 높은 순",
+			"least": "인구 밀도가 낮은 순"
+		},
+		"japan/growth": {
+			"name": "10년간 인구 변화율",
+			"unit": "%(10년 전 대비 증가율)",
+			"suffix": "%",
+			"about": "10년 전의 인구 조사보다 인구가 얼마나 늘었는지 백분율로 나타냅니다. 0보다 낮은 수치는 인구가 줄었다는 뜻입니다. 일본에서는 대부분의 도도부현에서 인구가 줄고 있습니다.",
+			"most": "인구가 많이 늘어난 순",
+			"least": "인구가 많이 줄어든 순"
+		},
+		"japan/under-15": {
+			"name": "15세 미만 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "15세보다 어린 사람의 비율입니다.",
+			"most": "15세 미만 인구 비율이 높은 순",
+			"least": "15세 미만 인구 비율이 낮은 순"
+		},
+		"japan/over-65": {
+			"name": "65세 이상 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "65세 이상인 사람의 비율입니다.",
+			"most": "65세 이상 인구 비율이 높은 순",
+			"least": "65세 이상 인구 비율이 낮은 순"
+		},
+		"japan/over-75": {
+			"name": "75세 이상 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "75세 이상인 사람의 비율입니다.",
+			"most": "75세 이상 인구 비율이 높은 순",
+			"least": "75세 이상 인구 비율이 낮은 순"
+		},
+		"japan/births": {
+			"name": "출생",
+			"unit": "명(인구 1,000명당, 1년)",
+			"suffix": "명",
+			"about": "한 해 동안 그곳에서 태어난 아기의 수를 그곳에 사는 사람 1,000명당으로 나타낸 것입니다.",
+			"most": "출생이 많은 순",
+			"least": "출생이 적은 순"
+		},
+		"japan/household": {
+			"name": "가구원 수",
+			"unit": "명(가구당 평균)",
+			"suffix": "명",
+			"about": "한 가구에 함께 사는 사람의 평균 수입니다.",
+			"most": "가구원 수가 많은 순",
+			"least": "가구원 수가 적은 순"
+		},
+		"japan/area": {
+			"name": "면적",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "도도부현의 면적입니다.",
+			"most": "면적이 넓은 순",
+			"least": "면적이 좁은 순"
+		},
+		"japan/islands": {
+			"name": "섬",
+			"unit": "개",
+			"suffix": "개",
+			"about": "2022년 1월의 지도에 있는 도도부현의 섬의 수입니다. 해안의 길이가 100m 이상인 섬을 모두 셉니다. 바다와 접하지 않는 8개 현에는 섬이 없습니다.",
+			"most": "섬이 많은 순",
+			"least": "섬이 적은 순"
+		},
+		"japan/gdp": {
+			"name": "경제 규모",
+			"unit": "엔(1년)",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "한 해 동안 그곳에서 생산한 모든 것과 판매한 모든 서비스의 가치이며, 그해의 엔으로 나타냅니다. 한 해는 4월부터 3월까지입니다.",
+			"most": "경제 규모가 큰 순",
+			"least": "경제 규모가 작은 순"
+		},
+		"japan/income": {
+			"name": "1인당 소득",
+			"unit": "엔(1인당, 1년)",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "한 해 동안 그곳의 사람과 회사가 번 돈을 인구로 나눈 값입니다. 한 해는 4월부터 3월까지입니다.",
+			"most": "1인당 소득이 높은 순",
+			"least": "1인당 소득이 낮은 순"
+		}
+	}
+}

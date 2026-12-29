@@ -1,0 +1,247 @@
+{
+	"land-tables": {
+		"spain": {
+			"example": "아라곤주",
+			"regionLabel": "권역",
+			"joinedLabel": "자치를 시작한 해",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "스페인 자치주별 통계",
+			"figuresIntro": "수치의 출처는 유럽 연합의 통계 기관인 Eurostat입니다.",
+			"figuresLicence": "Eurostat는 출처를 Eurostat로 밝히면 누구나 수치를 쓸 수 있게 합니다.",
+			"figuresNote": "이 중 두 개는 Learn Maps가 Eurostat의 집계로 계산합니다. 인구 밀도와 10년간 인구 증가율입니다. Eurostat는 이 두 수치에 책임이 없습니다. 깃발의 출처는 Wikimedia Commons이며, 그곳에서 깃발이 퍼블릭 도메인인 자치주만 표시합니다. 자치주 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"units": {
+		"es-galicia": {
+			"name": "갈리시아주",
+			"capital": "산티아고데콤포스텔라",
+			"city": "비고"
+		},
+		"es-asturias": {
+			"name": "아스투리아스주",
+			"capital": "오비에도",
+			"city": "히혼"
+		},
+		"es-cantabria": {
+			"name": "칸타브리아주",
+			"capital": "산탄데르"
+		},
+		"es-basque-country": {
+			"name": "바스크주",
+			"capital": "비토리아가스테이스",
+			"city": "빌바오"
+		},
+		"es-navarre": {
+			"name": "나바라주",
+			"capital": "팜플로나"
+		},
+		"es-la-rioja": {
+			"name": "라리오하주",
+			"capital": "로그로뇨"
+		},
+		"es-aragon": {
+			"name": "아라곤주",
+			"capital": "사라고사"
+		},
+		"es-catalonia": {
+			"name": "카탈루냐주",
+			"capital": "바르셀로나"
+		},
+		"es-castile-and-leon": {
+			"name": "카스티야이레온주",
+			"capital": "바야돌리드"
+		},
+		"es-madrid": {
+			"name": "마드리드주",
+			"capital": "마드리드"
+		},
+		"es-extremadura": {
+			"name": "에스트레마두라주",
+			"capital": "메리다",
+			"city": "바다호스"
+		},
+		"es-castilla-la-mancha": {
+			"name": "카스티야라만차주",
+			"capital": "톨레도",
+			"city": "알바세테"
+		},
+		"es-valencian-community": {
+			"name": "발렌시아주",
+			"capital": "발렌시아"
+		},
+		"es-murcia": {
+			"name": "무르시아주",
+			"capital": "무르시아"
+		},
+		"es-andalusia": {
+			"name": "안달루시아주",
+			"capital": "세비야"
+		},
+		"es-balearic-islands": {
+			"name": "발레아레스제도주",
+			"capital": "팔마"
+		},
+		"es-canary-islands": {
+			"name": "카나리아제도주",
+			"capital": "라스팔마스데그란카나리아",
+			"note": "산타크루스데테네리페와 공동 주도"
+		},
+		"es-ceuta": {
+			"name": "세우타"
+		},
+		"es-melilla": {
+			"name": "멜리야"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous community": {
+			"name": "자치주"
+		},
+		"Autonomous city": {
+			"name": "자치시"
+		}
+	},
+	"unit-languages": {
+		"Galician": {
+			"name": "갈리시아어"
+		},
+		"Basque": {
+			"name": "바스크어"
+		},
+		"Basque, in the north": {
+			"name": "바스크어(북부)"
+		},
+		"Catalan, and Aranese in one valley": {
+			"name": "카탈루냐어, 한 골짜기에서는 아란어"
+		},
+		"Valencian": {
+			"name": "발렌시아어"
+		},
+		"Catalan": {
+			"name": "카탈루냐어"
+		}
+	},
+	"land-figure-groups": {
+		"spain/people": {
+			"name": "인구"
+		},
+		"spain/land": {
+			"name": "토지"
+		},
+		"spain/economy": {
+			"name": "경제"
+		},
+		"spain/living": {
+			"name": "삶의 질"
+		}
+	},
+	"land-figures": {
+		"spain/population": {
+			"name": "인구",
+			"unit": "명",
+			"suffix": " 명",
+			"about": "1월 1일에 그곳에 살던 사람의 수입니다.",
+			"most": "인구가 많은 순",
+			"least": "인구가 적은 순"
+		},
+		"spain/density": {
+			"name": "인구 밀도",
+			"unit": "명/km²",
+			"suffix": "명/km²",
+			"about": "그 자치주의 토지 1km²당 사람의 수입니다.",
+			"most": "인구 밀도가 높은 순",
+			"least": "인구 밀도가 낮은 순"
+		},
+		"spain/growth": {
+			"name": "10년간 인구 증가율",
+			"unit": "%(10년 전 대비 증가율)",
+			"suffix": "%",
+			"about": "그곳의 인구가 10년 전 1월 1일보다 얼마나 더 많은지를 백분율로 나타냅니다.",
+			"most": "인구 증가율이 높은 순",
+			"least": "인구 증가율이 낮은 순"
+		},
+		"spain/median-age": {
+			"name": "중위 연령",
+			"unit": "세",
+			"suffix": "세",
+			"about": "인구의 절반은 이 나이보다 많고, 절반은 이 나이보다 적습니다.",
+			"most": "중위 연령이 높은 순",
+			"least": "중위 연령이 낮은 순"
+		},
+		"spain/over-65": {
+			"name": "65세 이상 인구",
+			"unit": "%(인구 중 비율)",
+			"suffix": "%",
+			"about": "65세 이상인 사람의 비율입니다.",
+			"most": "65세 이상 인구 비율이 높은 순",
+			"least": "65세 이상 인구 비율이 낮은 순"
+		},
+		"spain/area": {
+			"name": "면적",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "그 자치주의 전체 면적입니다.",
+			"most": "면적이 넓은 순",
+			"least": "면적이 좁은 순"
+		},
+		"spain/gdp": {
+			"name": "경제 규모",
+			"unit": "유로(1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "한 해 동안 그곳에서 생산한 모든 것과 판매한 모든 서비스의 가치입니다. 그해의 유로로 나타냅니다.",
+			"most": "경제 규모가 큰 순",
+			"least": "경제 규모가 작은 순"
+		},
+		"spain/gdp-per-person": {
+			"name": "1인당 생산액",
+			"unit": "유로(1인당, 1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "경제 규모를 그곳에 사는 사람의 수로 나눈 값입니다.",
+			"most": "1인당 생산액이 많은 순",
+			"least": "1인당 생산액이 적은 순"
+		},
+		"spain/income": {
+			"name": "1인당 소득",
+			"unit": "유로(1인당, 1년)",
+			"suffix": "",
+			"prefix": "€",
+			"about": "그곳의 가구가 세금을 낸 뒤 한 해 동안 쓰거나 저축할 수 있는 돈을 인구로 나눈 값입니다.",
+			"most": "1인당 소득이 높은 순",
+			"least": "1인당 소득이 낮은 순"
+		},
+		"spain/unemployment": {
+			"name": "실업률",
+			"unit": "%(일하거나 일자리를 찾는 사람 중 비율)",
+			"suffix": "%",
+			"about": "일하거나 일자리를 찾는 15~74세 인구 중 일자리가 없는 사람의 비율입니다.",
+			"most": "실업률이 높은 순",
+			"least": "실업률이 낮은 순"
+		},
+		"spain/life-expectancy": {
+			"name": "기대 수명",
+			"unit": "세",
+			"suffix": "세",
+			"about": "사망률이 변하지 않을 때, 오늘 그곳에서 태어난 아기가 살게 될 평균 햇수입니다.",
+			"most": "기대 수명이 긴 순",
+			"least": "기대 수명이 짧은 순"
+		},
+		"spain/degree": {
+			"name": "대학 졸업자",
+			"unit": "%(25~64세 인구 중 비율)",
+			"suffix": "%",
+			"about": "25~64세 인구 중 대학이나 같은 수준의 다른 교육 과정을 마친 사람의 비율입니다.",
+			"most": "대학 졸업자 비율이 높은 순",
+			"least": "대학 졸업자 비율이 낮은 순"
+		},
+		"spain/internet": {
+			"name": "인터넷이 있는 가구",
+			"unit": "%(가구 중 비율)",
+			"suffix": "%",
+			"about": "집에서 인터넷을 이용할 수 있는 가구의 비율입니다.",
+			"most": "인터넷이 있는 가구의 비율이 높은 순",
+			"least": "인터넷이 있는 가구의 비율이 낮은 순"
+		}
+	}
+}

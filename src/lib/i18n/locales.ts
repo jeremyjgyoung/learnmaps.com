@@ -32,7 +32,7 @@ export const PLANNED = [
 	{ code: 'ur', name: 'اردو', tag: 'ur', dir: 'rtl' },
 	{ code: 'de', name: 'Deutsch', tag: 'de', dir: 'ltr' },
 	{ code: 'ja', name: '日本語', tag: 'ja', dir: 'ltr' },
-	{ code: 'ko', name: '한국어', tag: 'ko', dir: 'ltr', soon: true }
+	{ code: 'ko', name: '한국어', tag: 'ko', dir: 'ltr' }
 ] as const satisfies readonly Locale[];
 
 export type LocaleCode = (typeof PLANNED)[number]['code'];

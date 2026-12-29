@@ -116,7 +116,10 @@ export function list(
 	const options = { type, style: 'long' } as const;
 	const text = once('list', options, (tag) => new Intl.ListFormat(tag, options)).format(items);
 	// Good Hindi has no comma before its "and"; the browser's rules put one there.
-	return lang().code === 'hi' ? text.replace(/, (?=और |या )/, ' ') : text;
+	if (lang().code === 'hi') return text.replace(/, (?=और |या )/, ' ');
+	// The browser's "and" in Korean is the word of a law. Text for a reader has a comma.
+	if (lang().code === 'ko' && type === 'conjunction') return items.join(', ');
+	return text;
 }
 
 /** Puts names in the order the language's own dictionaries use. */

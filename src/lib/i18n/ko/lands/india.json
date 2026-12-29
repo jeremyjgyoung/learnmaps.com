@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "라자스탄주",
+			"regionLabel": "권역",
+			"figuresTitle": "인도의 주와 연방 직할지",
+			"figuresNote": "지금은 인도의 주와 연방 직할지의 수치를 보여 주지 않습니다. Learn Maps가 읽을 수 있고 출처를 밝힐 수 있는 공식 표를 찾지 못했습니다. 최고 지점의 출처는 Wikipedia의 목록입니다. 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "북부"
+		},
+		"in-central": {
+			"name": "중부"
+		},
+		"in-east": {
+			"name": "동부"
+		},
+		"in-north-east": {
+			"name": "북동부"
+		},
+		"in-west": {
+			"name": "서부"
+		},
+		"in-south": {
+			"name": "남부"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "잠무 카슈미르 연방 직할지",
+			"capital": "스리나가르",
+			"peak": "눈봉",
+			"note": "겨울에는 잠무"
+		},
+		"in-ladakh": {
+			"name": "라다크 연방 직할지",
+			"capital": "레",
+			"peak": "살토로캉리산",
+			"note": "카르길과 공동"
+		},
+		"in-himachal-pradesh": {
+			"name": "히마찰프라데시주",
+			"capital": "심라",
+			"peak": "레오푸르길산",
+			"note": "겨울에는 다람살라"
+		},
+		"in-punjab": {
+			"name": "펀자브주",
+			"capital": "찬디가르",
+			"city": "루디아나",
+			"note": "하리아나주와 공동"
+		},
+		"in-chandigarh": {
+			"name": "찬디가르 연방 직할지",
+			"capital": "찬디가르"
+		},
+		"in-haryana": {
+			"name": "하리아나주",
+			"capital": "찬디가르",
+			"city": "파리다바드",
+			"peak": "카로봉",
+			"note": "펀자브주와 공동"
+		},
+		"in-delhi": {
+			"name": "델리 연방 직할지",
+			"capital": "뉴델리",
+			"peak": "데헤리"
+		},
+		"in-rajasthan": {
+			"name": "라자스탄주",
+			"capital": "자이푸르",
+			"peak": "구루시카르산"
+		},
+		"in-uttarakhand": {
+			"name": "우타라칸드주",
+			"capital": "데라둔",
+			"peak": "난다데비산",
+			"note": "여름에는 가이르사인"
+		},
+		"in-uttar-pradesh": {
+			"name": "우타르프라데시주",
+			"capital": "러크나우",
+			"peak": "암소트봉"
+		},
+		"in-madhya-pradesh": {
+			"name": "마디아프라데시주",
+			"capital": "보팔",
+			"city": "인도르",
+			"peak": "두프가르산"
+		},
+		"in-chhattisgarh": {
+			"name": "차티스가르주",
+			"capital": "라이푸르",
+			"peak": "난디라지산"
+		},
+		"in-bihar": {
+			"name": "비하르주",
+			"capital": "파트나",
+			"peak": "소메슈와르 요새"
+		},
+		"in-jharkhand": {
+			"name": "자르칸드주",
+			"capital": "란치",
+			"city": "잠셰드푸르",
+			"peak": "파라스나트산"
+		},
+		"in-west-bengal": {
+			"name": "서벵골주",
+			"capital": "콜카타",
+			"peak": "산다크푸산"
+		},
+		"in-odisha": {
+			"name": "오디샤주",
+			"capital": "부바네스와르",
+			"peak": "데오말리산"
+		},
+		"in-sikkim": {
+			"name": "시킴주",
+			"capital": "강토크",
+			"peak": "칸첸중가산"
+		},
+		"in-arunachal-pradesh": {
+			"name": "아루나찰프라데시주",
+			"capital": "이타나가르",
+			"peak": "캉토산"
+		},
+		"in-assam": {
+			"name": "아삼주",
+			"capital": "디스푸르",
+			"city": "구와하티"
+		},
+		"in-nagaland": {
+			"name": "나갈랜드주",
+			"capital": "코히마",
+			"city": "디마푸르",
+			"peak": "사라마티산"
+		},
+		"in-manipur": {
+			"name": "마니푸르주",
+			"capital": "임팔",
+			"peak": "템푸산"
+		},
+		"in-mizoram": {
+			"name": "미조람주",
+			"capital": "아이자울",
+			"peak": "퐁푸이산"
+		},
+		"in-tripura": {
+			"name": "트리푸라주",
+			"capital": "아가르탈라",
+			"peak": "베틀링칩산"
+		},
+		"in-meghalaya": {
+			"name": "메갈라야주",
+			"capital": "실롱",
+			"peak": "실롱봉"
+		},
+		"in-gujarat": {
+			"name": "구자라트주",
+			"capital": "간디나가르",
+			"city": "아마다바드",
+			"peak": "팔가티야동가르산"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "다드라 나가르하벨리·다만 디우 연방 직할지",
+			"capital": "다만",
+			"city": "실바사"
+		},
+		"in-maharashtra": {
+			"name": "마하라슈트라주",
+			"capital": "뭄바이",
+			"peak": "칼수바이산",
+			"note": "겨울에는 나그푸르"
+		},
+		"in-goa": {
+			"name": "고아주",
+			"capital": "파나지",
+			"city": "바스쿠다가마",
+			"peak": "손소고르산"
+		},
+		"in-telangana": {
+			"name": "텔랑가나주",
+			"capital": "하이데라바드",
+			"peak": "돌리구타산"
+		},
+		"in-andhra-pradesh": {
+			"name": "안드라프라데시주",
+			"capital": "아마라바티",
+			"city": "비사카파트남",
+			"peak": "아르마콘다산"
+		},
+		"in-karnataka": {
+			"name": "카르나타카주",
+			"capital": "벵갈루루",
+			"peak": "물라야나기리산"
+		},
+		"in-kerala": {
+			"name": "케랄라주",
+			"capital": "티루바난타푸람",
+			"peak": "아나무디산"
+		},
+		"in-tamil-nadu": {
+			"name": "타밀나두주",
+			"capital": "첸나이",
+			"peak": "도다베타산"
+		},
+		"in-puducherry": {
+			"name": "푸두체리 연방 직할지",
+			"capital": "푸두체리"
+		},
+		"in-lakshadweep": {
+			"name": "락샤드위프 연방 직할지",
+			"capital": "카바라티"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "안다만 니코바르 제도 연방 직할지",
+			"capital": "스리비자야푸람",
+			"peak": "새들봉",
+			"note": "2024년까지의 이름은 포트블레어"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "연방 직할지"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "카슈미르어·도그리어"
+		},
+		"Ladakhi": {
+			"name": "라다크어"
+		},
+		"Punjabi": {
+			"name": "펀자브어"
+		},
+		"Bengali": {
+			"name": "벵골어"
+		},
+		"Odia": {
+			"name": "오디아어"
+		},
+		"Nepali": {
+			"name": "네팔어"
+		},
+		"Assamese": {
+			"name": "아삼어"
+		},
+		"Meitei": {
+			"name": "메이테이어"
+		},
+		"Mizo": {
+			"name": "미조어"
+		},
+		"Bengali and Kokborok": {
+			"name": "벵골어·코크보로크어"
+		},
+		"Khasi and Garo": {
+			"name": "카시어·가로어"
+		},
+		"Gujarati": {
+			"name": "구자라트어"
+		},
+		"Marathi": {
+			"name": "마라티어"
+		},
+		"Konkani": {
+			"name": "콘칸어"
+		},
+		"Telugu": {
+			"name": "텔루구어"
+		},
+		"Kannada": {
+			"name": "칸나다어"
+		},
+		"Malayalam": {
+			"name": "말라얄람어"
+		},
+		"Tamil": {
+			"name": "타밀어"
+		}
+	}
+}

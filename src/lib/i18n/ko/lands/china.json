@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "쓰촨성",
+			"regionLabel": "권역",
+			"figuresTitle": "중국의 성과 자치구",
+			"figuresNote": "지금은 중국의 성과 자치구의 수치를 보여 주지 않습니다. 중국 통계국은 표를 인터넷에 그림으로 발표하는데, Learn Maps는 그림을 읽을 수 없습니다. 홍콩과 마카오 깃발의 출처는 Wikimedia Commons입니다. 최고 지점의 출처는 Wikipedia의 목록입니다. 소개 글은 Learn Maps가 썼습니다."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "화베이"
+		},
+		"cn-north-east": {
+			"name": "둥베이"
+		},
+		"cn-east": {
+			"name": "화둥"
+		},
+		"cn-south-central": {
+			"name": "중난"
+		},
+		"cn-south-west": {
+			"name": "시난"
+		},
+		"cn-north-west": {
+			"name": "시베이"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "베이징시",
+			"peak": "링산산"
+		},
+		"cn-tianjin": {
+			"name": "톈진시",
+			"peak": "주산딩산"
+		},
+		"cn-hebei": {
+			"name": "허베이성",
+			"capital": "스자좡",
+			"peak": "샤오우타이산"
+		},
+		"cn-shanxi": {
+			"name": "산시성(산서)",
+			"capital": "타이위안",
+			"peak": "우타이산"
+		},
+		"cn-inner-mongolia": {
+			"name": "네이멍구 자치구",
+			"capital": "후허하오터",
+			"peak": "허란산맥"
+		},
+		"cn-liaoning": {
+			"name": "랴오닝성",
+			"capital": "선양",
+			"peak": "화보쯔산"
+		},
+		"cn-jilin": {
+			"name": "지린성",
+			"capital": "창춘",
+			"peak": "바이윈봉"
+		},
+		"cn-heilongjiang": {
+			"name": "헤이룽장성",
+			"capital": "하얼빈",
+			"peak": "다투딩쯔산"
+		},
+		"cn-shanghai": {
+			"name": "상하이시"
+		},
+		"cn-jiangsu": {
+			"name": "장쑤성",
+			"capital": "난징",
+			"city": "쑤저우",
+			"peak": "화궈산"
+		},
+		"cn-zhejiang": {
+			"name": "저장성",
+			"capital": "항저우",
+			"peak": "황마오젠봉"
+		},
+		"cn-anhui": {
+			"name": "안후이성",
+			"capital": "허페이",
+			"peak": "롄화봉"
+		},
+		"cn-fujian": {
+			"name": "푸젠성",
+			"capital": "푸저우",
+			"peak": "황강산"
+		},
+		"cn-jiangxi": {
+			"name": "장시성",
+			"capital": "난창",
+			"peak": "황강산"
+		},
+		"cn-shandong": {
+			"name": "산둥성",
+			"capital": "지난",
+			"city": "칭다오",
+			"peak": "타이산산"
+		},
+		"cn-henan": {
+			"name": "허난성",
+			"capital": "정저우",
+			"peak": "라오야차나오산"
+		},
+		"cn-hubei": {
+			"name": "후베이성",
+			"capital": "우한",
+			"peak": "선눙딩봉"
+		},
+		"cn-hunan": {
+			"name": "후난성",
+			"capital": "창사",
+			"peak": "후핑산"
+		},
+		"cn-guangdong": {
+			"name": "광둥성",
+			"capital": "광저우",
+			"peak": "스컹쿵산"
+		},
+		"cn-guangxi": {
+			"name": "광시 좡족 자치구",
+			"capital": "난닝",
+			"peak": "마오얼산"
+		},
+		"cn-hainan": {
+			"name": "하이난성",
+			"capital": "하이커우",
+			"peak": "우즈산"
+		},
+		"cn-hong-kong": {
+			"name": "홍콩",
+			"peak": "타이모산"
+		},
+		"cn-macau": {
+			"name": "마카오",
+			"peak": "콜로안알투산"
+		},
+		"cn-chongqing": {
+			"name": "충칭시",
+			"peak": "광터우산"
+		},
+		"cn-sichuan": {
+			"name": "쓰촨성",
+			"capital": "청두",
+			"peak": "궁가산"
+		},
+		"cn-guizhou": {
+			"name": "구이저우성",
+			"capital": "구이양",
+			"peak": "주차이핑산"
+		},
+		"cn-yunnan": {
+			"name": "윈난성",
+			"capital": "쿤밍",
+			"peak": "카와거보산"
+		},
+		"cn-tibet": {
+			"name": "티베트 자치구",
+			"capital": "라싸",
+			"peak": "에베레스트산"
+		},
+		"cn-shaanxi": {
+			"name": "산시성(섬서)",
+			"capital": "시안",
+			"peak": "타이바이산"
+		},
+		"cn-gansu": {
+			"name": "간쑤성",
+			"capital": "란저우",
+			"peak": "아얼진산맥"
+		},
+		"cn-qinghai": {
+			"name": "칭하이성",
+			"capital": "시닝",
+			"peak": "부카다반봉"
+		},
+		"cn-ningxia": {
+			"name": "닝샤 후이족 자치구",
+			"capital": "인촨",
+			"peak": "허란산맥"
+		},
+		"cn-xinjiang": {
+			"name": "신장 위구르 자치구",
+			"capital": "우루무치",
+			"peak": "K2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "직할시"
+		},
+		"Province": {
+			"name": "성"
+		},
+		"Autonomous region": {
+			"name": "자치구"
+		},
+		"Special administrative region": {
+			"name": "특별 행정구"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "광둥어·영어"
+		},
+		"Cantonese and Portuguese": {
+			"name": "광둥어·포르투갈어"
+		},
+		"Tibetan": {
+			"name": "티베트어"
+		},
+		"Uyghur": {
+			"name": "위구르어"
+		}
+	}
+}

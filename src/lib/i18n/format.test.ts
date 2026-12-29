@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import english from './en/index.ts';
-import { measured } from './format.ts';
+import { list, measured } from './format.ts';
 import { use } from './index.ts';
 
 afterEach(() => use('en', english));
@@ -46,5 +46,16 @@ describe('a number with its unit', () => {
 		use('es', english);
 		expect(measured('40.000', '€')).toBe('40.000\u00a0€');
 		expect(measured('17.100', '$')).toBe('$17.100');
+	});
+});
+
+describe('names in a row', () => {
+	it('are joined as a reader of the language joins them', () => {
+		expect(list(['Peru', 'Chile'])).toBe('Peru and Chile');
+		use('hi', english);
+		expect(list(['पेरू', 'चिली', 'जापान'])).toBe('पेरू, चिली और जापान');
+		use('ko', english);
+		expect(list(['페루', '칠레', '일본'])).toBe('페루, 칠레, 일본');
+		expect(list(['페루', '칠레'], 'disjunction')).toBe('페루 또는 칠레');
 	});
 });
