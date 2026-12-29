@@ -86,6 +86,11 @@ const PAGES: Record<string, Omit<ShareCard, 'map'>> = {
 		kicker: 'Learn Maps',
 		title: 'Privacy',
 		line: 'What the site keeps, and how to delete it.'
+	},
+	'/terms': {
+		kicker: 'Learn Maps',
+		title: 'Terms',
+		line: 'The terms of using the site, in plain words.'
 	}
 };
 

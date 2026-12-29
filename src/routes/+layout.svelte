@@ -153,6 +153,8 @@
 			Privacy
 		</a>
 		·
+		<a href={resolve('/terms')} aria-current={section === 'terms' ? 'page' : undefined}> Terms </a>
+		·
 		<ShareButton
 			path="/"
 			text="A map of the world to learn from, with lessons and games."

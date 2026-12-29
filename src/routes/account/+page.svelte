@@ -243,6 +243,7 @@
 		<p class="muted fine">
 			Signing in keeps your Google name, email address and picture, and your progress here.
 			<a href={resolve('/privacy')}>What is kept, and how to delete it</a>.
+			<a href={resolve('/terms')}>Terms</a>.
 		</p>
 	</div>
 {/if}
