@@ -143,6 +143,10 @@
 				{progress.seenTotal} of {COUNTRIES.length} countries and territories seen
 			</p>
 			<h1>Click any country to start learning it</h1>
+			<p class="muted">
+				A map of the world to learn from: a lesson for every continent, games to test yourself, and
+				an atlas of figures.
+			</p>
 		</div>
 
 		<div class="find">
