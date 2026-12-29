@@ -2,6 +2,8 @@ import { loadEnv, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { withShortRoutes } from './scripts/short-routes.ts';
+import { LOCALES } from './src/lib/i18n/locales.ts';
 
 // Whether this build has accounts: a database, a secret to sign sessions with and a
 // Google client. Known when the site is built, so that a site without them ships no
@@ -54,7 +56,10 @@ export default defineConfig({
 			// Every page is still a static file. Only /api/* and the challenge pages under
 			// /s/* run as functions, in Portland (pdx1), beside the database in Neon's
 			// us-west-2: from Vercel's default region every query would cross the country.
-			adapter: adapter({ regions: ['pdx1'] }),
+			adapter: withShortRoutes(
+				adapter({ regions: ['pdx1'] }),
+				LOCALES.map((l) => l.code).filter((code) => code !== 'en')
+			),
 			// Links are written from the root of the site (/es/play), not from the page they
 			// are on (../play): a page in another language is one folder deeper than the page
 			// that draws it, so a link counted from the page would lose its language.
