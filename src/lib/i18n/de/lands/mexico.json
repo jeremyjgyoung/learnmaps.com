@@ -1,0 +1,303 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "Sonora",
+			"regionLabel": "Region",
+			"joinedLabel": "Beitritt zur Föderation",
+			"figuresFrom": "INEGI, das Statistikamt von Mexiko",
+			"figuresTitle": "Die Werte der Bundesstaaten von Mexiko",
+			"figuresIntro": "Die Werte stammen aus den Dateien des INEGI, des Statistikamts von Mexiko. Einige davon sind auf der Karte gemessen.",
+			"figuresLicence": "Alle dürfen die Werte des INEGI verwenden, wenn sie INEGI als Quelle nennen.",
+			"figuresNote": "Learn Maps berechnet 6 davon. Das sind Bevölkerungsdichte, Wachstum seit 2010, Menschen in Städten, Medianalter, Fläche und Wirtschaftsleistung pro Person. Das Medianalter berechnet Learn Maps aus der Zahl der Menschen in jeder Altersgruppe von 5 Jahren. Die Fläche misst Learn Maps auf der Karte. Für die Wirtschaftsleistung pro Person teilt Learn Maps durch die Zahl der Menschen aus der Volkszählung 2020. Das ist die neueste Zählung. Das INEGI hat diese 6 Werte nicht erstellt und nicht geprüft. Die Beschreibungen der Bundesstaaten hat Learn Maps geschrieben."
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "Norden"
+		},
+		"mx-centre-north": {
+			"name": "Nördliche Mitte"
+		},
+		"mx-centre": {
+			"name": "Mitte"
+		},
+		"mx-south": {
+			"name": "Süden"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "Baja California",
+			"capital": "Mexicali",
+			"city": "Tijuana"
+		},
+		"mx-sonora": {
+			"name": "Sonora",
+			"capital": "Hermosillo"
+		},
+		"mx-chihuahua": {
+			"name": "Chihuahua",
+			"capital": "Chihuahua",
+			"city": "Ciudad Juárez"
+		},
+		"mx-coahuila": {
+			"name": "Coahuila",
+			"capital": "Saltillo"
+		},
+		"mx-nuevo-leon": {
+			"name": "Nuevo León",
+			"capital": "Monterrey"
+		},
+		"mx-tamaulipas": {
+			"name": "Tamaulipas",
+			"capital": "Ciudad Victoria",
+			"city": "Reynosa"
+		},
+		"mx-baja-california-sur": {
+			"name": "Baja California Sur",
+			"capital": "La Paz"
+		},
+		"mx-sinaloa": {
+			"name": "Sinaloa",
+			"capital": "Culiacán"
+		},
+		"mx-durango": {
+			"name": "Durango",
+			"capital": "Durango"
+		},
+		"mx-zacatecas": {
+			"name": "Zacatecas",
+			"capital": "Zacatecas",
+			"city": "Guadalupe"
+		},
+		"mx-san-luis-potosi": {
+			"name": "San Luis Potosí",
+			"capital": "San Luis Potosí"
+		},
+		"mx-aguascalientes": {
+			"name": "Aguascalientes",
+			"capital": "Aguascalientes"
+		},
+		"mx-nayarit": {
+			"name": "Nayarit",
+			"capital": "Tepic"
+		},
+		"mx-jalisco": {
+			"name": "Jalisco",
+			"capital": "Guadalajara"
+		},
+		"mx-colima": {
+			"name": "Colima",
+			"capital": "Colima",
+			"city": "Manzanillo"
+		},
+		"mx-michoacan": {
+			"name": "Michoacán",
+			"capital": "Morelia"
+		},
+		"mx-guanajuato": {
+			"name": "Guanajuato",
+			"capital": "Guanajuato",
+			"city": "León"
+		},
+		"mx-queretaro": {
+			"name": "Querétaro",
+			"capital": "Querétaro"
+		},
+		"mx-hidalgo": {
+			"name": "Hidalgo",
+			"capital": "Pachuca"
+		},
+		"mx-state-of-mexico": {
+			"name": "Bundesstaat México",
+			"capital": "Toluca",
+			"city": "Ecatepec"
+		},
+		"mx-mexico-city": {
+			"name": "Mexiko-Stadt"
+		},
+		"mx-tlaxcala": {
+			"name": "Tlaxcala",
+			"capital": "Tlaxcala",
+			"city": "San Pablo del Monte"
+		},
+		"mx-morelos": {
+			"name": "Morelos",
+			"capital": "Cuernavaca"
+		},
+		"mx-puebla": {
+			"name": "Puebla",
+			"capital": "Puebla"
+		},
+		"mx-guerrero": {
+			"name": "Guerrero",
+			"capital": "Chilpancingo",
+			"city": "Acapulco"
+		},
+		"mx-oaxaca": {
+			"name": "Oaxaca",
+			"capital": "Oaxaca"
+		},
+		"mx-veracruz": {
+			"name": "Veracruz",
+			"capital": "Xalapa"
+		},
+		"mx-tabasco": {
+			"name": "Tabasco",
+			"capital": "Villahermosa"
+		},
+		"mx-chiapas": {
+			"name": "Chiapas",
+			"capital": "Tuxtla Gutiérrez"
+		},
+		"mx-campeche": {
+			"name": "Campeche",
+			"capital": "Campeche"
+		},
+		"mx-yucatan": {
+			"name": "Yucatán",
+			"capital": "Mérida"
+		},
+		"mx-quintana-roo": {
+			"name": "Quintana Roo",
+			"capital": "Chetumal",
+			"city": "Cancún"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "Bundesstaat"
+		},
+		"The capital of Mexico": {
+			"name": "Die Hauptstadt von Mexiko"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "Menschen"
+		},
+		"mexico/land": {
+			"name": "Landschaft"
+		},
+		"mexico/economy": {
+			"name": "Wirtschaft"
+		},
+		"mexico/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort bei der Volkszählung 2020.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"mexico/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km²",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen im Bundesstaat auf 1 km² Fläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"mexico/growth": {
+			"name": "Wachstum seit 2010",
+			"unit": "% mehr Menschen als 2010",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr die Volkszählung 2020 dort gezählt hat als die Volkszählung 2010.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"mexico/cities": {
+			"name": "Menschen in Städten",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die in einer Ortschaft mit mindestens 2.500 Menschen leben. Die Volkszählung zählt eine solche Ortschaft als städtisch.",
+			"most": "Größter Anteil in Städten",
+			"least": "Kleinster Anteil in Städten"
+		},
+		"mexico/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"mexico/born-elsewhere": {
+			"name": "In anderem Bundesstaat geboren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die in einem anderen Bundesstaat von Mexiko geboren wurden und dorthin gezogen sind.",
+			"most": "Größter Anteil aus anderen Bundesstaaten",
+			"least": "Kleinster Anteil aus anderen Bundesstaaten"
+		},
+		"mexico/indigenous": {
+			"name": "Menschen mit indigener Sprache",
+			"unit": "% der Menschen ab 3 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen ab 3 Jahren, die eine indigene Sprache sprechen, zum Beispiel Nahuatl oder Maya. Diese Sprachen gab es in Mexiko schon vor dem Spanischen.",
+			"most": "Meiste Menschen mit indigener Sprache",
+			"least": "Wenigste Menschen mit indigener Sprache"
+		},
+		"mexico/area": {
+			"name": "Fläche",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Das ist die Fläche des Bundesstaates. Learn Maps misst sie an den Grenzen dieser Karte.",
+			"most": "Größte Fläche",
+			"least": "Kleinste Fläche"
+		},
+		"mexico/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "Pesos pro Jahr",
+			"suffix": " Pesos",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in mexikanischen Pesos. Es ist das Bruttoinlandsprodukt.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"mexico/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "Pesos pro Person und Jahr",
+			"suffix": " Pesos",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die die Volkszählung 2020 dort gezählt hat. Erdöl zählt in dem Bundesstaat, aus dem es kommt.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"mexico/schooling": {
+			"name": "Schuljahre",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "So viele Schuljahre haben Menschen ab 15 Jahren im Durchschnitt abgeschlossen. Die untere Sekundarstufe endet nach 9 Jahren.",
+			"most": "Meiste Schuljahre",
+			"least": "Wenigste Schuljahre"
+		},
+		"mexico/illiteracy": {
+			"name": "Analphabetismus",
+			"unit": "% der Menschen ab 15 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen ab 15 Jahren, die eine kurze Nachricht nicht lesen oder schreiben können.",
+			"most": "Höchster Analphabetismus",
+			"least": "Niedrigster Analphabetismus"
+		},
+		"mexico/internet": {
+			"name": "Haushalte mit Internet",
+			"unit": "% der Haushalte",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Haushalte, die bei der Volkszählung 2020 einen Internetanschluss hatten.",
+			"most": "Meiste Haushalte mit Internet",
+			"least": "Wenigste Haushalte mit Internet"
+		},
+		"mexico/no-health-cover": {
+			"name": "Ohne Gesundheitsdienst",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die bei der Volkszählung 2020 bei keinem öffentlichen oder privaten Gesundheitsdienst angemeldet waren.",
+			"most": "Meiste Menschen ohne Gesundheitsdienst",
+			"least": "Wenigste Menschen ohne Gesundheitsdienst"
+		}
+	}
+}

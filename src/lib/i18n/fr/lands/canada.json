@@ -1,0 +1,242 @@
+{
+	"land-tables": {
+		"canada": {
+			"example": "le Manitoba",
+			"regionLabel": "Région",
+			"joinedLabel": "Entrée dans la Confédération",
+			"figuresFrom": "Statistics Canada",
+			"figuresTitle": "Les chiffres des provinces et des territoires du Canada",
+			"figuresIntro": "Les chiffres viennent des tableaux de Statistics Canada.",
+			"figuresLicence": "Statistics Canada permet à tous d’utiliser ses chiffres selon sa licence ouverte, à condition d’afficher une mention qui nomme la source.",
+			"figuresNote": "Learn Maps en calcule 5 à partir des nombres des tableaux : Densité de population, Croissance en 10 ans, Production par habitant, 65 ans et plus et Français comme première langue. Statistics Canada n’a pas produit ces 5 chiffres et n’approuve rien de tout cela. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions."
+		}
+	},
+	"land-regions": {
+		"ca-west": {
+			"name": "Ouest"
+		},
+		"ca-central": {
+			"name": "Centre"
+		},
+		"ca-atlantic": {
+			"name": "Atlantique"
+		},
+		"ca-north": {
+			"name": "Nord"
+		}
+	},
+	"units": {
+		"ca-british-columbia": {
+			"name": "Colombie-Britannique",
+			"capital": "Victoria",
+			"city": "Vancouver",
+			"peak": "Mont Fairweather",
+			"inSentence": "la Colombie-Britannique"
+		},
+		"ca-alberta": {
+			"name": "Alberta",
+			"capital": "Edmonton",
+			"city": "Calgary",
+			"peak": "Mont Columbia",
+			"inSentence": "l’Alberta"
+		},
+		"ca-saskatchewan": {
+			"name": "Saskatchewan",
+			"capital": "Regina",
+			"city": "Saskatoon",
+			"peak": "Collines du Cyprès",
+			"inSentence": "la Saskatchewan"
+		},
+		"ca-manitoba": {
+			"name": "Manitoba",
+			"capital": "Winnipeg",
+			"peak": "Baldy Mountain",
+			"inSentence": "le Manitoba"
+		},
+		"ca-ontario": {
+			"name": "Ontario",
+			"capital": "Toronto",
+			"peak": "Ishpatina Ridge",
+			"inSentence": "l’Ontario"
+		},
+		"ca-quebec": {
+			"name": "Québec",
+			"capital": "Québec",
+			"city": "Montréal",
+			"peak": "Mont D’Iberville",
+			"inSentence": "le Québec"
+		},
+		"ca-new-brunswick": {
+			"name": "Nouveau-Brunswick",
+			"capital": "Fredericton",
+			"city": "Moncton",
+			"peak": "Mont Carleton",
+			"inSentence": "le Nouveau-Brunswick"
+		},
+		"ca-prince-edward-island": {
+			"name": "Île-du-Prince-Édouard",
+			"capital": "Charlottetown",
+			"peak": "Springton Peak",
+			"inSentence": "l’Île-du-Prince-Édouard"
+		},
+		"ca-nova-scotia": {
+			"name": "Nouvelle-Écosse",
+			"capital": "Halifax",
+			"peak": "White Hill",
+			"inSentence": "la Nouvelle-Écosse"
+		},
+		"ca-newfoundland-and-labrador": {
+			"name": "Terre-Neuve-et-Labrador",
+			"capital": "Saint-Jean",
+			"peak": "Mont Caubvick"
+		},
+		"ca-yukon": {
+			"name": "Yukon",
+			"capital": "Whitehorse",
+			"peak": "Mont Logan",
+			"inSentence": "le Yukon"
+		},
+		"ca-northwest-territories": {
+			"name": "Territoires du Nord-Ouest",
+			"capital": "Yellowknife",
+			"peak": "Mont Nirvana",
+			"inSentence": "les Territoires du Nord-Ouest"
+		},
+		"ca-nunavut": {
+			"name": "Nunavut",
+			"capital": "Iqaluit",
+			"peak": "Pic Barbeau",
+			"inSentence": "le Nunavut"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "Province"
+		},
+		"Territory": {
+			"name": "Territoire"
+		}
+	},
+	"land-figure-groups": {
+		"canada/people": {
+			"name": "Habitants"
+		},
+		"canada/land": {
+			"name": "Terres"
+		},
+		"canada/economy": {
+			"name": "Économie"
+		},
+		"canada/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"canada/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui y vivaient le 1er juillet, selon l’estimation de Statistics Canada.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"canada/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km² de terre",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² de terre. Les terres ne comprennent pas les lacs et les cours d’eau.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"canada/growth": {
+			"name": "Croissance en 10 ans",
+			"unit": "% d’habitants de plus que 10 ans avant",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants il y avait de plus que le 1er juillet 10 ans avant, en pourcentage.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"canada/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"canada/over-65": {
+			"name": "65 ans et plus",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui ont 65 ans ou plus.",
+			"most": "Le plus d’habitants de 65 ans et plus",
+			"least": "Le moins d’habitants de 65 ans et plus"
+		},
+		"canada/immigrants": {
+			"name": "Immigrants",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui sont venus d’un autre pays et ont le droit de rester au Canada de façon permanente, au recensement de 2021.",
+			"most": "Le plus d’immigrants",
+			"least": "Le moins d’immigrants"
+		},
+		"canada/french": {
+			"name": "Français comme première langue",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants dont la seule première langue dans l’enfance était le français, au recensement de 2021.",
+			"most": "Le plus de français comme première langue",
+			"least": "Le moins de français comme première langue"
+		},
+		"canada/indigenous": {
+			"name": "Autochtones",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui ont dit au recensement de 2021 qu’ils sont membres des Premières Nations, Métis ou Inuits.",
+			"most": "Le plus d’Autochtones",
+			"least": "Le moins d’Autochtones"
+		},
+		"canada/area": {
+			"name": "Superficie terrestre",
+			"unit": "km² de terre",
+			"suffix": " km²",
+			"about": "C’est la superficie des terres dans ce lieu. Elle ne comprend pas les lacs et les cours d’eau.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"canada/gdp": {
+			"name": "Taille de l’économie",
+			"unit": "dollars canadiens par an",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est la valeur de tout ce qui est fabriqué et de tous les services vendus dans ce lieu en un an, en dollars canadiens de cette année-là.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"canada/gdp-per-person": {
+			"name": "Production par habitant",
+			"unit": "dollars canadiens par habitant et par an",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est la taille de l’économie, divisée par le nombre de personnes qui y vivaient cette année-là.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"canada/life-expectancy": {
+			"name": "Espérance de vie",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "C’est le nombre moyen d’années que vivra un bébé né dans ce lieu, si les taux de mortalité restent les mêmes que pendant 3 années récentes. Statistics Canada ne donne aucun chiffre pour le Yukon.",
+			"most": "L’espérance de vie la plus longue",
+			"least": "L’espérance de vie la plus courte"
+		},
+		"canada/degree": {
+			"name": "Diplômés de l’université",
+			"unit": "% des personnes de 25 à 64 ans",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 25 à 64 ans qui avaient une licence (« bachelor ») ou un diplôme plus élevé au recensement de 2021.",
+			"most": "Le plus de diplômés",
+			"least": "Le moins de diplômés"
+		}
+	}
+}

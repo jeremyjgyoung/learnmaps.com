@@ -1,0 +1,264 @@
+{
+	"land-tables": {
+		"brazil": {
+			"example": "Bahia",
+			"regionLabel": "Region",
+			"figuresFrom": "IBGE, das Statistikamt von Brasilien",
+			"figuresTitle": "Die Werte der Bundesstaaten von Brasilien",
+			"figuresIntro": "Die Werte stammen aus den Tabellen des IBGE, des Statistikamts von Brasilien.",
+			"figuresLicence": "Nach einem Dekret von 2016 dürfen alle die Werte verwenden, die die Bundesregierung von Brasilien veröffentlicht, wenn sie die Quelle nennen.",
+			"figuresNote": "Learn Maps berechnet 5 davon aus den Zählungen in den Tabellen. Das sind Bevölkerungsdichte, Wachstum seit 2010, Menschen ab 65 Jahren, Analphabetismus und Wirtschaftsleistung pro Person. Für die Wirtschaftsleistung pro Person teilt Learn Maps durch die Zahl der Menschen aus der Volkszählung 2022. Das ist 1 Jahr vor dem neuesten Wert der Wirtschaftsleistung. Das IBGE hat diese 5 Werte nicht erstellt und nicht geprüft. Die Flaggen stammen von Wikimedia Commons. Die Beschreibungen der Bundesstaaten hat Learn Maps geschrieben."
+		}
+	},
+	"land-regions": {
+		"br-north": {
+			"name": "Norden"
+		},
+		"br-northeast": {
+			"name": "Nordosten"
+		},
+		"br-central-west": {
+			"name": "Mittelwesten"
+		},
+		"br-southeast": {
+			"name": "Südosten"
+		},
+		"br-south": {
+			"name": "Süden"
+		}
+	},
+	"units": {
+		"br-acre": {
+			"name": "Acre",
+			"capital": "Rio Branco"
+		},
+		"br-amazonas": {
+			"name": "Amazonas",
+			"capital": "Manaus"
+		},
+		"br-roraima": {
+			"name": "Roraima",
+			"capital": "Boa Vista"
+		},
+		"br-rondonia": {
+			"name": "Rondônia",
+			"capital": "Porto Velho"
+		},
+		"br-para": {
+			"name": "Pará",
+			"capital": "Belém"
+		},
+		"br-amapa": {
+			"name": "Amapá",
+			"capital": "Macapá"
+		},
+		"br-tocantins": {
+			"name": "Tocantins",
+			"capital": "Palmas"
+		},
+		"br-maranhao": {
+			"name": "Maranhão",
+			"capital": "São Luís"
+		},
+		"br-piaui": {
+			"name": "Piauí",
+			"capital": "Teresina"
+		},
+		"br-ceara": {
+			"name": "Ceará",
+			"capital": "Fortaleza"
+		},
+		"br-rio-grande-do-norte": {
+			"name": "Rio Grande do Norte",
+			"capital": "Natal"
+		},
+		"br-paraiba": {
+			"name": "Paraíba",
+			"capital": "João Pessoa"
+		},
+		"br-pernambuco": {
+			"name": "Pernambuco",
+			"capital": "Recife"
+		},
+		"br-alagoas": {
+			"name": "Alagoas",
+			"capital": "Maceió"
+		},
+		"br-sergipe": {
+			"name": "Sergipe",
+			"capital": "Aracaju"
+		},
+		"br-bahia": {
+			"name": "Bahia",
+			"capital": "Salvador"
+		},
+		"br-mato-grosso": {
+			"name": "Mato Grosso",
+			"capital": "Cuiabá"
+		},
+		"br-mato-grosso-do-sul": {
+			"name": "Mato Grosso do Sul",
+			"capital": "Campo Grande"
+		},
+		"br-goias": {
+			"name": "Goiás",
+			"capital": "Goiânia"
+		},
+		"br-federal-district": {
+			"name": "Bundesdistrikt",
+			"capital": "Brasília"
+		},
+		"br-minas-gerais": {
+			"name": "Minas Gerais",
+			"capital": "Belo Horizonte"
+		},
+		"br-espirito-santo": {
+			"name": "Espírito Santo",
+			"capital": "Vitória",
+			"city": "Serra"
+		},
+		"br-rio-de-janeiro": {
+			"name": "Rio de Janeiro",
+			"capital": "Rio de Janeiro"
+		},
+		"br-sao-paulo": {
+			"name": "São Paulo",
+			"capital": "São Paulo"
+		},
+		"br-parana": {
+			"name": "Paraná",
+			"capital": "Curitiba"
+		},
+		"br-santa-catarina": {
+			"name": "Santa Catarina",
+			"capital": "Florianópolis",
+			"city": "Joinville"
+		},
+		"br-rio-grande-do-sul": {
+			"name": "Rio Grande do Sul",
+			"capital": "Porto Alegre"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "Bundesstaat"
+		},
+		"Federal district": {
+			"name": "Bundesdistrikt"
+		}
+	},
+	"land-figure-groups": {
+		"brazil/people": {
+			"name": "Menschen"
+		},
+		"brazil/land": {
+			"name": "Landschaft"
+		},
+		"brazil/economy": {
+			"name": "Wirtschaft"
+		},
+		"brazil/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"brazil/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort am 1. Juli. Das ist eine Schätzung des IBGE.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"brazil/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km²",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen im Bundesstaat auf 1 km² Fläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"brazil/growth": {
+			"name": "Wachstum seit 2010",
+			"unit": "% mehr Menschen als 2010",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr die Volkszählung 2022 dort gezählt hat als die Volkszählung 2010.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"brazil/cities": {
+			"name": "Menschen in Städten",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, deren Zuhause die Volkszählung 2022 als städtisch gezählt hat.",
+			"most": "Größter Anteil in Städten",
+			"least": "Kleinster Anteil in Städten"
+		},
+		"brazil/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"brazil/over-65": {
+			"name": "Menschen ab 65 Jahren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die bei der Volkszählung 2022 mindestens 65 Jahre alt waren.",
+			"most": "Größter Anteil ab 65 Jahren",
+			"least": "Kleinster Anteil ab 65 Jahren"
+		},
+		"brazil/indigenous": {
+			"name": "Indigene Menschen",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die bei der Volkszählung 2022 ihre Hautfarbe oder Ethnie als indigen angegeben haben.",
+			"most": "Größter Anteil indigener Menschen",
+			"least": "Kleinster Anteil indigener Menschen"
+		},
+		"brazil/area": {
+			"name": "Fläche",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Das ist die Fläche des Bundesstaates, wie das IBGE sie misst.",
+			"most": "Größte Fläche",
+			"least": "Kleinste Fläche"
+		},
+		"brazil/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "Reais pro Jahr",
+			"suffix": "",
+			"prefix": "R$ ",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in Reais des jeweiligen Jahres.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"brazil/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "Reais pro Person und Jahr",
+			"suffix": "",
+			"prefix": "R$ ",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die die Volkszählung 2022 dort gezählt hat.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"brazil/illiteracy": {
+			"name": "Analphabetismus",
+			"unit": "% der Menschen ab 15 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen ab 15 Jahren, die bei der Volkszählung 2022 eine einfache Notiz nicht lesen und schreiben konnten.",
+			"most": "Höchster Analphabetismus",
+			"least": "Niedrigster Analphabetismus"
+		},
+		"brazil/sewers": {
+			"name": "Haushalte mit Kanalanschluss",
+			"unit": "% der Haushalte",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Haushalte, deren Abwasser bei der Volkszählung 2022 in ein Netz aus Abwasser- oder Regenwasserkanälen floss.",
+			"most": "Meiste Haushalte mit Kanalanschluss",
+			"least": "Wenigste Haushalte mit Kanalanschluss"
+		}
+	}
+}

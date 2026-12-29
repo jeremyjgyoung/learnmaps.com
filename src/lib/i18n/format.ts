@@ -57,7 +57,8 @@ const YEARS: Record<string, Forms> = {
 
 function counted(number: string, suffix: string): string {
 	const years = YEARS[lang().code];
-	if (!years || !Object.values(years).includes(suffix)) return suffix;
+	// The space before the word may be one that does not break.
+	if (!years || !Object.values(years).includes(suffix.replace('\u00a0', ' '))) return suffix;
 	return plural(Number(number.replace(/[,٫]/, '.')), years);
 }
 
@@ -69,8 +70,10 @@ export function measured(number: string, prefix = '', suffix = ''): string {
 	const { code } = lang();
 	const last = prefix && (prefix.includes('€') ? EURO_LAST : CURRENCY_LAST).includes(code);
 	const after = last ? `\u00a0${prefix.trim()}${suffix}` : counted(number, suffix);
-	const de = TAKES_DE.includes(code) && /\p{L}$/u.test(number) && /^\s*\p{L}/u.test(after);
-	return (last ? '' : prefix) + number + (de ? ` de ${after.trimStart()}` : after);
+	const de = TAKES_DE.includes(code) && /\p{L}$/u.test(number) && /^\s*[\p{L}\p{Sc}]/u.test(after);
+	return (
+		(last ? '' : prefix) + number + (de ? ` de${last ? after : ` ${after.trimStart()}`}` : after)
+	);
 }
 
 /** The text with a capital letter, for a name that starts a sentence: "The Netherlands is…". */

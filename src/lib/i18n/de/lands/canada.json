@@ -1,0 +1,230 @@
+{
+	"land-tables": {
+		"canada": {
+			"example": "Manitoba",
+			"regionLabel": "Region",
+			"joinedLabel": "Beitritt zur Konföderation",
+			"figuresFrom": "Statistics Canada",
+			"figuresTitle": "Die Werte der Provinzen und Territorien von Kanada",
+			"figuresIntro": "Die Werte stammen aus den Tabellen von Statistics Canada.",
+			"figuresLicence": "Alle dürfen die Werte von Statistics Canada nach der Open Licence dieser Behörde verwenden, wenn sie einen Hinweis zeigen, der die Quelle nennt.",
+			"figuresNote": "Learn Maps berechnet 5 davon aus den Zählungen in den Tabellen. Das sind Bevölkerungsdichte, Wachstum in 10 Jahren, Wirtschaftsleistung pro Person, Menschen ab 65 Jahren und Französisch als Muttersprache. Statistics Canada hat diese 5 Werte nicht erstellt und empfiehlt nichts von alldem. Die Flaggen stammen von Wikimedia Commons. Die höchsten Punkte stammen aus den Listen in Wikipedia. Die Beschreibungen hat Learn Maps geschrieben."
+		}
+	},
+	"land-regions": {
+		"ca-west": {
+			"name": "Westen"
+		},
+		"ca-central": {
+			"name": "Mitte"
+		},
+		"ca-atlantic": {
+			"name": "Atlantik"
+		},
+		"ca-north": {
+			"name": "Norden"
+		}
+	},
+	"units": {
+		"ca-british-columbia": {
+			"name": "British Columbia",
+			"capital": "Victoria",
+			"city": "Vancouver",
+			"peak": "Mount Fairweather"
+		},
+		"ca-alberta": {
+			"name": "Alberta",
+			"capital": "Edmonton",
+			"city": "Calgary",
+			"peak": "Mount Columbia"
+		},
+		"ca-saskatchewan": {
+			"name": "Saskatchewan",
+			"capital": "Regina",
+			"city": "Saskatoon",
+			"peak": "Cypress Hills"
+		},
+		"ca-manitoba": {
+			"name": "Manitoba",
+			"capital": "Winnipeg",
+			"peak": "Baldy Mountain"
+		},
+		"ca-ontario": {
+			"name": "Ontario",
+			"capital": "Toronto",
+			"peak": "Ishpatina Ridge"
+		},
+		"ca-quebec": {
+			"name": "Québec",
+			"capital": "Québec-Stadt",
+			"city": "Montreal",
+			"peak": "Mont D’Iberville"
+		},
+		"ca-new-brunswick": {
+			"name": "New Brunswick",
+			"capital": "Fredericton",
+			"city": "Moncton",
+			"peak": "Mount Carleton"
+		},
+		"ca-prince-edward-island": {
+			"name": "Prince Edward Island",
+			"capital": "Charlottetown",
+			"peak": "Springton Peak"
+		},
+		"ca-nova-scotia": {
+			"name": "Nova Scotia",
+			"capital": "Halifax",
+			"peak": "White Hill"
+		},
+		"ca-newfoundland-and-labrador": {
+			"name": "Neufundland und Labrador",
+			"capital": "St. John’s",
+			"peak": "Mount Caubvick"
+		},
+		"ca-yukon": {
+			"name": "Yukon",
+			"capital": "Whitehorse",
+			"peak": "Mount Logan"
+		},
+		"ca-northwest-territories": {
+			"name": "Nordwest-Territorien",
+			"capital": "Yellowknife",
+			"peak": "Mount Nirvana"
+		},
+		"ca-nunavut": {
+			"name": "Nunavut",
+			"capital": "Iqaluit",
+			"peak": "Barbeau Peak"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "Provinz"
+		},
+		"Territory": {
+			"name": "Territorium"
+		}
+	},
+	"land-figure-groups": {
+		"canada/people": {
+			"name": "Menschen"
+		},
+		"canada/land": {
+			"name": "Landschaft"
+		},
+		"canada/economy": {
+			"name": "Wirtschaft"
+		},
+		"canada/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"canada/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort am 1. Juli, nach der Schätzung von Statistics Canada.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"canada/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km² Landfläche",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen dort auf 1 km² Landfläche. Seen und Flüsse zählen nicht zur Landfläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"canada/growth": {
+			"name": "Wachstum in 10 Jahren",
+			"unit": "% mehr Menschen als 10 Jahre zuvor",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viel mehr Menschen dort lebten als am 1. Juli 10 Jahre zuvor.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"canada/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"canada/over-65": {
+			"name": "Menschen ab 65 Jahren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die mindestens 65 Jahre alt sind.",
+			"most": "Größter Anteil ab 65 Jahren",
+			"least": "Kleinster Anteil ab 65 Jahren"
+		},
+		"canada/immigrants": {
+			"name": "Eingewanderte",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die aus einem anderen Land kamen und dauerhaft in Kanada bleiben dürfen, nach der Volkszählung 2021.",
+			"most": "Größter Anteil Eingewanderter",
+			"least": "Kleinster Anteil Eingewanderter"
+		},
+		"canada/french": {
+			"name": "Französisch als Muttersprache",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die als Kind nur Französisch als Muttersprache hatten, nach der Volkszählung 2021.",
+			"most": "Größter Anteil mit Muttersprache Französisch",
+			"least": "Kleinster Anteil mit Muttersprache Französisch"
+		},
+		"canada/indigenous": {
+			"name": "Indigene Menschen",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die bei der Volkszählung 2021 angaben, dass sie zu den First Nations, Métis oder Inuit gehören.",
+			"most": "Größter Anteil indigener Menschen",
+			"least": "Kleinster Anteil indigener Menschen"
+		},
+		"canada/area": {
+			"name": "Landfläche",
+			"unit": "km² Landfläche",
+			"suffix": " km²",
+			"about": "Das ist die Landfläche dort. Seen und Flüsse zählen nicht mit.",
+			"most": "Größte Landfläche",
+			"least": "Kleinste Landfläche"
+		},
+		"canada/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "kanadische Dollar pro Jahr",
+			"suffix": "",
+			"prefix": "$ ",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in kanadischen Dollar des jeweiligen Jahres.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"canada/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "kanadische Dollar pro Person und Jahr",
+			"suffix": "",
+			"prefix": "$ ",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die in dem Jahr dort lebten.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"canada/life-expectancy": {
+			"name": "Lebenserwartung",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "So viele Jahre lebt ein Baby, das dort geboren wird, im Durchschnitt, wenn die Sterberaten so bleiben wie in 3 Jahren der jüngsten Zeit. Für Yukon gibt Statistics Canada keinen Wert an.",
+			"most": "Höchste Lebenserwartung",
+			"least": "Niedrigste Lebenserwartung"
+		},
+		"canada/degree": {
+			"name": "Menschen mit Hochschulabschluss",
+			"unit": "% der Menschen von 25 bis 64 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen von 25 bis 64 Jahren, die bei der Volkszählung 2021 einen Bachelor-Abschluss oder einen höheren Abschluss hatten.",
+			"most": "Größter Anteil mit Hochschulabschluss",
+			"least": "Kleinster Anteil mit Hochschulabschluss"
+		}
+	}
+}

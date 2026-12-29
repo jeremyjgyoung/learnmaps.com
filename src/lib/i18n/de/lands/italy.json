@@ -1,0 +1,262 @@
+{
+	"land-tables": {
+		"italy": {
+			"example": "Umbrien",
+			"regionLabel": "Landesteil",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Die Werte der Regionen von Italien",
+			"figuresIntro": "Die Werte stammen von Eurostat, dem Statistikamt der Europäischen Union.",
+			"figuresLicence": "Alle dürfen die Werte von Eurostat verwenden, wenn sie Eurostat als Quelle nennen.",
+			"figuresNote": "Learn Maps berechnet 2 davon aus den Zählungen von Eurostat. Das sind Bevölkerungsdichte und Wachstum in 10 Jahren. Eurostat zählt Trentino-Südtirol als 2 Provinzen, Bozen und Trient. Learn Maps rechnet die 2 Provinzen zusammen, wenn sich der Wert der Region genau aus ihren Werten ergibt. Wenn das nicht so ist, zeigt Learn Maps keinen Wert: bei Lebenserwartung, Menschen mit Hochschulabschluss und Haushalte mit Internet. Eurostat ist für diese Werte nicht verantwortlich. Die Flaggen stammen von Wikimedia Commons, für die Regionen, deren Flagge dort gemeinfrei ist. Die höchsten Punkte stammen aus den Listen in Wikipedia. Die Beschreibungen der Regionen hat Learn Maps geschrieben."
+		}
+	},
+	"land-regions": {
+		"it-north-west": {
+			"name": "Nordwesten"
+		},
+		"it-north-east": {
+			"name": "Nordosten"
+		},
+		"it-centre": {
+			"name": "Mitte"
+		},
+		"it-south": {
+			"name": "Süden"
+		},
+		"it-islands": {
+			"name": "Inseln"
+		}
+	},
+	"units": {
+		"it-aosta-valley": {
+			"name": "Aostatal",
+			"capital": "Aosta",
+			"peak": "Mont Blanc"
+		},
+		"it-piedmont": {
+			"name": "Piemont",
+			"capital": "Turin",
+			"peak": "Monte Rosa"
+		},
+		"it-liguria": {
+			"name": "Ligurien",
+			"capital": "Genua",
+			"peak": "Monte Saccarello"
+		},
+		"it-lombardy": {
+			"name": "Lombardei",
+			"capital": "Mailand",
+			"peak": "Piz Bernina"
+		},
+		"it-trentino-alto-adige": {
+			"name": "Trentino-Südtirol",
+			"capital": "Trient",
+			"peak": "Ortler"
+		},
+		"it-veneto": {
+			"name": "Venetien",
+			"capital": "Venedig",
+			"peak": "Marmolata"
+		},
+		"it-friuli-venezia-giulia": {
+			"name": "Friaul-Julisch Venetien",
+			"capital": "Triest",
+			"peak": "Hohe Warte"
+		},
+		"it-emilia-romagna": {
+			"name": "Emilia-Romagna",
+			"capital": "Bologna",
+			"peak": "Monte Cimone"
+		},
+		"it-tuscany": {
+			"name": "Toskana",
+			"capital": "Florenz",
+			"peak": "Monte Prado"
+		},
+		"it-umbria": {
+			"name": "Umbrien",
+			"capital": "Perugia",
+			"peak": "Cima del Redentore"
+		},
+		"it-marche": {
+			"name": "Marken",
+			"capital": "Ancona",
+			"peak": "Monte Vettore"
+		},
+		"it-lazio": {
+			"name": "Latium",
+			"capital": "Rom",
+			"peak": "Monte Gorzano"
+		},
+		"it-abruzzo": {
+			"name": "Abruzzen",
+			"capital": "L’Aquila",
+			"city": "Pescara",
+			"peak": "Corno Grande"
+		},
+		"it-molise": {
+			"name": "Molise",
+			"capital": "Campobasso",
+			"peak": "La Meta"
+		},
+		"it-campania": {
+			"name": "Kampanien",
+			"capital": "Neapel",
+			"peak": "La Gallinola"
+		},
+		"it-apulia": {
+			"name": "Apulien",
+			"capital": "Bari",
+			"peak": "Monte Cornacchia"
+		},
+		"it-basilicata": {
+			"name": "Basilikata",
+			"capital": "Potenza",
+			"peak": "Monte Pollino"
+		},
+		"it-calabria": {
+			"name": "Kalabrien",
+			"capital": "Catanzaro",
+			"city": "Reggio Calabria",
+			"peak": "Serra Dolcedorme"
+		},
+		"it-sicily": {
+			"name": "Sizilien",
+			"capital": "Palermo",
+			"peak": "Ätna"
+		},
+		"it-sardinia": {
+			"name": "Sardinien",
+			"capital": "Cagliari",
+			"peak": "Punta La Marmora"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous region": {
+			"name": "Autonome Region"
+		}
+	},
+	"land-figure-groups": {
+		"italy/people": {
+			"name": "Menschen"
+		},
+		"italy/land": {
+			"name": "Landschaft"
+		},
+		"italy/economy": {
+			"name": "Wirtschaft"
+		},
+		"italy/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"italy/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort am 1. Januar.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"italy/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km²",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen in der Region auf 1 km² Fläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"italy/growth": {
+			"name": "Wachstum in 10 Jahren",
+			"unit": "% mehr Menschen als 10 Jahre zuvor",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr dort lebten als am 1. Januar 10 Jahre zuvor.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"italy/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"italy/over-65": {
+			"name": "Menschen ab 65 Jahren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die mindestens 65 Jahre alt sind.",
+			"most": "Größter Anteil ab 65 Jahren",
+			"least": "Kleinster Anteil ab 65 Jahren"
+		},
+		"italy/area": {
+			"name": "Fläche",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Das ist die gesamte Fläche der Region.",
+			"most": "Größte Fläche",
+			"least": "Kleinste Fläche"
+		},
+		"italy/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "Euro pro Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in Euro des jeweiligen Jahres.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"italy/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die dort leben.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"italy/income": {
+			"name": "Einkommen pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist das Geld, das die Haushalte dort nach Steuern in einem Jahr ausgeben oder sparen können, geteilt durch die Zahl der Menschen.",
+			"most": "Höchstes Einkommen pro Person",
+			"least": "Niedrigstes Einkommen pro Person"
+		},
+		"italy/unemployment": {
+			"name": "Arbeitslosigkeit",
+			"unit": "% der Menschen, die arbeiten oder Arbeit suchen",
+			"suffix": " %",
+			"about": "Hier zählen Menschen von 15 bis 74 Jahren, die arbeiten oder Arbeit suchen. Der Wert ist der Anteil dieser Menschen, die keine Arbeit haben.",
+			"most": "Höchste Arbeitslosigkeit",
+			"least": "Niedrigste Arbeitslosigkeit"
+		},
+		"italy/life-expectancy": {
+			"name": "Lebenserwartung",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "So viele Jahre lebt ein Baby, das heute dort geboren wird, im Durchschnitt, wenn sich die Sterberaten nicht ändern.",
+			"most": "Höchste Lebenserwartung",
+			"least": "Niedrigste Lebenserwartung"
+		},
+		"italy/degree": {
+			"name": "Menschen mit Hochschulabschluss",
+			"unit": "% der Menschen von 25 bis 64 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen von 25 bis 64 Jahren, die ein Studium oder eine andere Ausbildung auf derselben Stufe abgeschlossen haben.",
+			"most": "Größter Anteil mit Hochschulabschluss",
+			"least": "Kleinster Anteil mit Hochschulabschluss"
+		},
+		"italy/internet": {
+			"name": "Haushalte mit Internet",
+			"unit": "% der Haushalte",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Haushalte, die zu Hause das Internet nutzen können.",
+			"most": "Meiste Haushalte mit Internet",
+			"least": "Wenigste Haushalte mit Internet"
+		}
+	}
+}

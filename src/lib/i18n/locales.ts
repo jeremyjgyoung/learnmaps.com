@@ -24,13 +24,13 @@ export const PLANNED = [
 	{ code: 'hi', name: 'हिन्दी', tag: 'hi', dir: 'ltr' },
 	{ code: 'es', name: 'Español', tag: 'es', dir: 'ltr' },
 	{ code: 'ar', name: 'العربية', tag: 'ar-u-nu-latn', dir: 'rtl', soon: true },
-	{ code: 'fr', name: 'Français', tag: 'fr', dir: 'ltr', soon: true },
+	{ code: 'fr', name: 'Français', tag: 'fr', dir: 'ltr' },
 	{ code: 'bn', name: 'বাংলা', tag: 'bn', dir: 'ltr', soon: true },
 	{ code: 'pt', name: 'Português', tag: 'pt-BR', dir: 'ltr' },
 	{ code: 'ru', name: 'Русский', tag: 'ru', dir: 'ltr', soon: true },
 	{ code: 'id', name: 'Bahasa Indonesia', tag: 'id', dir: 'ltr' },
 	{ code: 'ur', name: 'اردو', tag: 'ur', dir: 'rtl', soon: true },
-	{ code: 'de', name: 'Deutsch', tag: 'de', dir: 'ltr', soon: true },
+	{ code: 'de', name: 'Deutsch', tag: 'de', dir: 'ltr' },
 	{ code: 'ja', name: '日本語', tag: 'ja', dir: 'ltr' }
 ] as const satisfies readonly Locale[];
 

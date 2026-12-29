@@ -2,7 +2,7 @@
 // country, and the hints given after a wrong guess. Pure functions, like quiz.ts.
 import { continentName, COUNTRY, quizPool, type Country } from './data/countries.ts';
 import { byName } from './i18n/format.ts';
-import { m } from './i18n/index.ts';
+import { lang, m } from './i18n/index.ts';
 import { english } from './i18n/overlay.ts';
 
 export type Level = 'easy' | 'medium' | 'hard';
@@ -140,12 +140,24 @@ export function fold(text: string): string {
 		.trim();
 }
 
+/** The words for "the" in front of a name, as `fold` leaves them. Arabic joins its own on. */
+const THE: Record<string, RegExp> = {
+	es: /^(?:el|la|los|las) (?=.)/,
+	fr: /^(?:le|la|les|l) (?=.)/,
+	pt: /^(?:o|a|os|as) (?=.)/,
+	de: /^(?:der|die|das) (?=.)/,
+	ar: /^ال(?=..)/
+};
+
 /**
  * A folded name read as people write it: "st" is "saint", and a "the" in front is left
- * out, so that "st lucia" is "saint lucia" and "the gambia" is "gambia".
+ * out, so that "st lucia" is "saint lucia" and "the gambia" is "gambia". So is the word
+ * for "the" in the language of the page: "la France" is "France".
  */
 export function plain(folded: string): string {
-	return folded.replace(/\bst\b/g, 'saint').replace(/^the (?=.)/, '');
+	const name = folded.replace(/\bst\b/g, 'saint').replace(/^the (?=.)/, '');
+	const the = THE[lang().code];
+	return the ? name.replace(the, '') : name;
 }
 
 /**
@@ -177,7 +189,8 @@ export function suggest(
 	};
 	const rank = (name: string) => {
 		const folded = fold(name);
-		return Math.min(near(folded, typedAs), near(plain(folded), plain(typedAs)));
+		// As it was typed comes first: "la p" is La Paz, before all that starts with a P.
+		return Math.min(near(folded, typedAs), near(plain(folded), plain(typedAs)) + 0.5);
 	};
 	return places
 		.map((place) => ({

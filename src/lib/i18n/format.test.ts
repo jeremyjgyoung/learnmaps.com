@@ -25,6 +25,7 @@ describe('a number with its unit', () => {
 			'63,6 года',
 			'85 лет'
 		]);
+		expect(measured('31', '', '\u00a0года')).toBe('31 год');
 		use('ar', english);
 		expect(['7', '63.6'].map((n) => measured(n, '', ' سنة'))).toEqual(['7 سنوات', '63.6 سنة']);
 	});
@@ -33,7 +34,7 @@ describe('a number with its unit', () => {
 		use('de', english);
 		expect(measured('17.100', '$')).toBe('17.100\u00a0$');
 		use('fr', english);
-		expect(measured('4,3 billions', '$')).toBe('4,3 billions\u00a0$');
+		expect(measured('4,3 billions', '$')).toBe('4,3 billions de\u00a0$');
 		use('es', english);
 		expect(measured('40.000', '€')).toBe('40.000\u00a0€');
 		expect(measured('17.100', '$')).toBe('$17.100');

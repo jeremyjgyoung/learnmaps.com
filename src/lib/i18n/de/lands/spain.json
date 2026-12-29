@@ -1,0 +1,247 @@
+{
+	"land-tables": {
+		"spain": {
+			"example": "Aragonien",
+			"regionLabel": "Region",
+			"joinedLabel": "Selbstverwaltung seit",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Die Werte der Gemeinschaften von Spanien",
+			"figuresIntro": "Die Werte stammen von Eurostat, dem Statistikamt der Europäischen Union.",
+			"figuresLicence": "Alle dürfen die Werte von Eurostat verwenden, wenn sie Eurostat als Quelle nennen.",
+			"figuresNote": "Learn Maps berechnet 2 davon aus den Zählungen von Eurostat. Das sind Bevölkerungsdichte und Wachstum in 10 Jahren. Eurostat ist für diese 2 Werte nicht verantwortlich. Die Flaggen stammen von Wikimedia Commons, für die Gemeinschaften, deren Flagge dort gemeinfrei ist. Die Beschreibungen der Gemeinschaften hat Learn Maps geschrieben."
+		}
+	},
+	"units": {
+		"es-galicia": {
+			"name": "Galicien",
+			"capital": "Santiago de Compostela",
+			"city": "Vigo"
+		},
+		"es-asturias": {
+			"name": "Asturien",
+			"capital": "Oviedo",
+			"city": "Gijón"
+		},
+		"es-cantabria": {
+			"name": "Kantabrien",
+			"capital": "Santander"
+		},
+		"es-basque-country": {
+			"name": "Baskenland",
+			"capital": "Vitoria-Gasteiz",
+			"city": "Bilbao"
+		},
+		"es-navarre": {
+			"name": "Navarra",
+			"capital": "Pamplona"
+		},
+		"es-la-rioja": {
+			"name": "La Rioja",
+			"capital": "Logroño"
+		},
+		"es-aragon": {
+			"name": "Aragonien",
+			"capital": "Saragossa"
+		},
+		"es-catalonia": {
+			"name": "Katalonien",
+			"capital": "Barcelona"
+		},
+		"es-castile-and-leon": {
+			"name": "Kastilien und León",
+			"capital": "Valladolid"
+		},
+		"es-madrid": {
+			"name": "Madrid",
+			"capital": "Madrid"
+		},
+		"es-extremadura": {
+			"name": "Extremadura",
+			"capital": "Mérida",
+			"city": "Badajoz"
+		},
+		"es-castilla-la-mancha": {
+			"name": "Kastilien-La Mancha",
+			"capital": "Toledo",
+			"city": "Albacete"
+		},
+		"es-valencian-community": {
+			"name": "Valencianische Gemeinschaft",
+			"capital": "Valencia"
+		},
+		"es-murcia": {
+			"name": "Murcia",
+			"capital": "Murcia"
+		},
+		"es-andalusia": {
+			"name": "Andalusien",
+			"capital": "Sevilla"
+		},
+		"es-balearic-islands": {
+			"name": "Balearische Inseln",
+			"capital": "Palma"
+		},
+		"es-canary-islands": {
+			"name": "Kanarische Inseln",
+			"capital": "Las Palmas de Gran Canaria",
+			"note": "Gemeinsam mit Santa Cruz de Tenerife"
+		},
+		"es-ceuta": {
+			"name": "Ceuta"
+		},
+		"es-melilla": {
+			"name": "Melilla"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous community": {
+			"name": "Autonome Gemeinschaft"
+		},
+		"Autonomous city": {
+			"name": "Autonome Stadt"
+		}
+	},
+	"unit-languages": {
+		"Galician": {
+			"name": "Galicisch"
+		},
+		"Basque": {
+			"name": "Baskisch"
+		},
+		"Basque, in the north": {
+			"name": "Baskisch, im Norden"
+		},
+		"Catalan, and Aranese in one valley": {
+			"name": "Katalanisch, in einem Tal auch Aranesisch"
+		},
+		"Valencian": {
+			"name": "Valencianisch"
+		},
+		"Catalan": {
+			"name": "Katalanisch"
+		}
+	},
+	"land-figure-groups": {
+		"spain/people": {
+			"name": "Menschen"
+		},
+		"spain/land": {
+			"name": "Landschaft"
+		},
+		"spain/economy": {
+			"name": "Wirtschaft"
+		},
+		"spain/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"spain/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort am 1. Januar.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"spain/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km²",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen in der Gemeinschaft auf 1 km² Fläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"spain/growth": {
+			"name": "Wachstum in 10 Jahren",
+			"unit": "% mehr Menschen als 10 Jahre zuvor",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr dort lebten als am 1. Januar 10 Jahre zuvor.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"spain/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"spain/over-65": {
+			"name": "Menschen ab 65 Jahren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die mindestens 65 Jahre alt sind.",
+			"most": "Größter Anteil ab 65 Jahren",
+			"least": "Kleinster Anteil ab 65 Jahren"
+		},
+		"spain/area": {
+			"name": "Fläche",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Das ist die gesamte Fläche der Gemeinschaft.",
+			"most": "Größte Fläche",
+			"least": "Kleinste Fläche"
+		},
+		"spain/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "Euro pro Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in Euro des jeweiligen Jahres.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"spain/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die dort leben.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"spain/income": {
+			"name": "Einkommen pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist das Geld, das die Haushalte dort nach Steuern in einem Jahr ausgeben oder sparen können, geteilt durch die Zahl der Menschen.",
+			"most": "Höchstes Einkommen pro Person",
+			"least": "Niedrigstes Einkommen pro Person"
+		},
+		"spain/unemployment": {
+			"name": "Arbeitslosigkeit",
+			"unit": "% der Menschen, die arbeiten oder Arbeit suchen",
+			"suffix": " %",
+			"about": "Hier zählen Menschen von 15 bis 74 Jahren, die arbeiten oder Arbeit suchen. Der Wert ist der Anteil dieser Menschen, die keine Arbeit haben.",
+			"most": "Höchste Arbeitslosigkeit",
+			"least": "Niedrigste Arbeitslosigkeit"
+		},
+		"spain/life-expectancy": {
+			"name": "Lebenserwartung",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "So viele Jahre lebt ein Baby, das heute dort geboren wird, im Durchschnitt, wenn sich die Sterberaten nicht ändern.",
+			"most": "Höchste Lebenserwartung",
+			"least": "Niedrigste Lebenserwartung"
+		},
+		"spain/degree": {
+			"name": "Menschen mit Hochschulabschluss",
+			"unit": "% der Menschen von 25 bis 64 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen von 25 bis 64 Jahren, die ein Studium oder eine andere Ausbildung auf derselben Stufe abgeschlossen haben.",
+			"most": "Größter Anteil mit Hochschulabschluss",
+			"least": "Kleinster Anteil mit Hochschulabschluss"
+		},
+		"spain/internet": {
+			"name": "Haushalte mit Internet",
+			"unit": "% der Haushalte",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Haushalte, die zu Hause das Internet nutzen können.",
+			"most": "Meiste Haushalte mit Internet",
+			"least": "Wenigste Haushalte mit Internet"
+		}
+	}
+}

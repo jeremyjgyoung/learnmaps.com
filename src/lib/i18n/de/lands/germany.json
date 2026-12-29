@@ -1,0 +1,250 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "Hessen",
+			"regionLabel": "Region",
+			"joinedLabel": "Beitritt zur Bundesrepublik",
+			"figuresFrom": "Eurostat und der Deutsche Wetterdienst",
+			"figuresTitle": "Die Werte der Bundesländer von Deutschland",
+			"figuresIntro": "Die Werte stammen von Eurostat, dem Statistikamt der Europäischen Union, oder vom Deutschen Wetterdienst, dem Wetterdienst von Deutschland.",
+			"figuresLicence": "Alle dürfen die Werte von Eurostat verwenden, wenn sie Eurostat als Quelle nennen. Der Wetterdienst stellt seine offenen Daten unter die Lizenz Creative Commons Attribution 4.0.",
+			"figuresNote": "Learn Maps berechnet 5 davon. Bevölkerungsdichte und Wachstum in 10 Jahren berechnet Learn Maps aus den Zählungen von Eurostat. Temperatur, Regen und Schnee und Sonnenschein sind Durchschnitte. Learn Maps berechnet sie aus den Jahreswerten des Wetterdienstes für 1991 bis 2020. Eurostat und der Wetterdienst sind für diese 5 Werte nicht verantwortlich. Die Flaggen stammen von Wikimedia Commons. Die höchsten Punkte stammen aus den Listen in Wikipedia. Die Beschreibungen der Bundesländer hat Learn Maps geschrieben."
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "Schleswig-Holstein",
+			"capital": "Kiel",
+			"peak": "Bungsberg"
+		},
+		"de-hamburg": {
+			"name": "Hamburg",
+			"peak": "Hasselbrack"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "Mecklenburg-Vorpommern",
+			"capital": "Schwerin",
+			"city": "Rostock",
+			"peak": "Helpter Berge"
+		},
+		"de-bremen": {
+			"name": "Bremen",
+			"capital": "Bremen",
+			"peak": "Friedehorstpark"
+		},
+		"de-lower-saxony": {
+			"name": "Niedersachsen",
+			"capital": "Hannover",
+			"peak": "Wurmberg"
+		},
+		"de-berlin": {
+			"name": "Berlin",
+			"peak": "Arkenberge"
+		},
+		"de-brandenburg": {
+			"name": "Brandenburg",
+			"capital": "Potsdam",
+			"peak": "Kutschenberg"
+		},
+		"de-saxony-anhalt": {
+			"name": "Sachsen-Anhalt",
+			"capital": "Magdeburg",
+			"peak": "Brocken"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "Nordrhein-Westfalen",
+			"capital": "Düsseldorf",
+			"city": "Köln",
+			"peak": "Langenberg"
+		},
+		"de-hesse": {
+			"name": "Hessen",
+			"capital": "Wiesbaden",
+			"city": "Frankfurt",
+			"peak": "Wasserkuppe"
+		},
+		"de-thuringia": {
+			"name": "Thüringen",
+			"capital": "Erfurt",
+			"peak": "Großer Beerberg"
+		},
+		"de-saxony": {
+			"name": "Sachsen",
+			"capital": "Dresden",
+			"city": "Leipzig",
+			"peak": "Fichtelberg"
+		},
+		"de-rhineland-palatinate": {
+			"name": "Rheinland-Pfalz",
+			"capital": "Mainz",
+			"peak": "Erbeskopf"
+		},
+		"de-saarland": {
+			"name": "Saarland",
+			"capital": "Saarbrücken",
+			"peak": "Dollberg"
+		},
+		"de-baden-wurttemberg": {
+			"name": "Baden-Württemberg",
+			"capital": "Stuttgart",
+			"peak": "Feldberg"
+		},
+		"de-bavaria": {
+			"name": "Bayern",
+			"capital": "München",
+			"peak": "Zugspitze"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "Stadtstaat"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "Menschen"
+		},
+		"germany/land": {
+			"name": "Landschaft"
+		},
+		"germany/economy": {
+			"name": "Wirtschaft"
+		},
+		"germany/living": {
+			"name": "Lebensqualität"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "Bevölkerung",
+			"unit": "Menschen",
+			"suffix": "",
+			"about": "So viele Menschen lebten dort am 1. Januar.",
+			"most": "Meiste Menschen",
+			"least": "Wenigste Menschen"
+		},
+		"germany/density": {
+			"name": "Bevölkerungsdichte",
+			"unit": "Menschen pro km²",
+			"suffix": " pro km²",
+			"about": "So viele Menschen kommen im Bundesland auf 1 km² Fläche.",
+			"most": "Höchste Dichte",
+			"least": "Niedrigste Dichte"
+		},
+		"germany/growth": {
+			"name": "Wachstum in 10 Jahren",
+			"unit": "% mehr Menschen als 10 Jahre zuvor",
+			"suffix": " %",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr dort lebten als am 1. Januar 10 Jahre zuvor.",
+			"most": "Größtes Wachstum",
+			"least": "Kleinstes Wachstum"
+		},
+		"germany/median-age": {
+			"name": "Medianalter",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "Die Hälfte der Menschen ist älter als dieses Alter, die andere Hälfte ist jünger.",
+			"most": "Höchstes Medianalter",
+			"least": "Niedrigstes Medianalter"
+		},
+		"germany/over-65": {
+			"name": "Menschen ab 65 Jahren",
+			"unit": "% der Menschen",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen, die mindestens 65 Jahre alt sind.",
+			"most": "Größter Anteil ab 65 Jahren",
+			"least": "Kleinster Anteil ab 65 Jahren"
+		},
+		"germany/area": {
+			"name": "Fläche",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Das ist die gesamte Fläche des Bundeslandes.",
+			"most": "Größte Fläche",
+			"least": "Kleinste Fläche"
+		},
+		"germany/temperature": {
+			"name": "Temperatur",
+			"unit": "°C, Durchschnitt für ein Jahr",
+			"suffix": " °C",
+			"about": "Das ist die durchschnittliche Lufttemperatur des ganzen Bundeslandes in einem Jahr. Es ist der Durchschnitt der 30 Jahre von 1991 bis 2020. Für einen Stadtstaat allein gibt der Wetterdienst keinen Wert an.",
+			"most": "Höchste Temperatur",
+			"least": "Niedrigste Temperatur"
+		},
+		"germany/rain": {
+			"name": "Regen und Schnee",
+			"unit": "mm pro Jahr",
+			"suffix": " mm",
+			"about": "So viel Regen und Schnee fällt im Durchschnitt in einem Jahr im ganzen Bundesland. Es ist der Durchschnitt der 30 Jahre von 1991 bis 2020. Für einen Stadtstaat allein gibt der Wetterdienst keinen Wert an.",
+			"most": "Höchster Niederschlag",
+			"least": "Niedrigster Niederschlag"
+		},
+		"germany/sunshine": {
+			"name": "Sonnenschein",
+			"unit": "Stunden pro Jahr",
+			"suffix": " Stunden",
+			"about": "So viele Stunden scheint die Sonne im Durchschnitt in einem Jahr im ganzen Bundesland. Es ist der Durchschnitt der 30 Jahre von 1991 bis 2020. Für einen Stadtstaat allein gibt der Wetterdienst keinen Wert an.",
+			"most": "Meiste Sonnenstunden",
+			"least": "Wenigste Sonnenstunden"
+		},
+		"germany/gdp": {
+			"name": "Größe der Wirtschaft",
+			"unit": "Euro pro Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist der Wert von allem, was dort in einem Jahr hergestellt wird, und von allen Dienstleistungen, die dort verkauft werden, in Euro des jeweiligen Jahres.",
+			"most": "Größte Wirtschaft",
+			"least": "Kleinste Wirtschaft"
+		},
+		"germany/gdp-per-person": {
+			"name": "Wirtschaftsleistung pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist die Größe der Wirtschaft, geteilt durch die Zahl der Menschen, die dort leben.",
+			"most": "Höchste Wirtschaftsleistung pro Person",
+			"least": "Niedrigste Wirtschaftsleistung pro Person"
+		},
+		"germany/income": {
+			"name": "Einkommen pro Person",
+			"unit": "Euro pro Person und Jahr",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "Das ist das Geld, das die Haushalte dort nach Steuern in einem Jahr ausgeben oder sparen können, geteilt durch die Zahl der Menschen.",
+			"most": "Höchstes Einkommen pro Person",
+			"least": "Niedrigstes Einkommen pro Person"
+		},
+		"germany/unemployment": {
+			"name": "Arbeitslosigkeit",
+			"unit": "% der Menschen, die arbeiten oder Arbeit suchen",
+			"suffix": " %",
+			"about": "Hier zählen Menschen von 15 bis 74 Jahren, die arbeiten oder Arbeit suchen. Der Wert ist der Anteil dieser Menschen, die keine Arbeit haben.",
+			"most": "Höchste Arbeitslosigkeit",
+			"least": "Niedrigste Arbeitslosigkeit"
+		},
+		"germany/life-expectancy": {
+			"name": "Lebenserwartung",
+			"unit": "Jahre",
+			"suffix": " Jahre",
+			"about": "So viele Jahre lebt ein Baby, das heute dort geboren wird, im Durchschnitt, wenn sich die Sterberaten nicht ändern.",
+			"most": "Höchste Lebenserwartung",
+			"least": "Niedrigste Lebenserwartung"
+		},
+		"germany/degree": {
+			"name": "Menschen mit Hochschulabschluss",
+			"unit": "% der Menschen von 25 bis 64 Jahren",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Menschen von 25 bis 64 Jahren, die ein Studium oder eine andere Ausbildung auf derselben Stufe abgeschlossen haben.",
+			"most": "Größter Anteil mit Hochschulabschluss",
+			"least": "Kleinster Anteil mit Hochschulabschluss"
+		},
+		"germany/internet": {
+			"name": "Haushalte mit Internet",
+			"unit": "% der Haushalte",
+			"suffix": " %",
+			"about": "Das ist der Anteil der Haushalte, die zu Hause das Internet nutzen können.",
+			"most": "Meiste Haushalte mit Internet",
+			"least": "Wenigste Haushalte mit Internet"
+		}
+	}
+}

@@ -1,0 +1,334 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "l’État de Sonora",
+			"regionLabel": "Région",
+			"joinedLabel": "Entrée dans la fédération",
+			"figuresFrom": "INEGI, l’institut de statistique du Mexique",
+			"figuresTitle": "Les chiffres des États du Mexique",
+			"figuresIntro": "Les chiffres viennent des fichiers d’INEGI, l’institut de statistique du Mexique. Certains sont mesurés sur la carte.",
+			"figuresLicence": "INEGI permet à toutes les personnes d’utiliser ses chiffres, si elles citent INEGI comme source.",
+			"figuresNote": "Learn Maps en calcule 6. Ce sont Densité de population, Croissance depuis 2010, Habitants des villes, Âge médian, Superficie et Production par habitant. Le site calcule Âge médian avec le nombre de personnes de chaque tranche d’âge de 5 ans, et il mesure Superficie sur la carte. Pour Production par habitant, il divise par le nombre d’habitants du recensement de 2020, qui est le plus récent. INEGI n’a pas produit ces 6 chiffres et ne les a pas vérifiés. Learn Maps a écrit les descriptions des États."
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "Nord"
+		},
+		"mx-centre-north": {
+			"name": "Centre-Nord"
+		},
+		"mx-centre": {
+			"name": "Centre"
+		},
+		"mx-south": {
+			"name": "Sud"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "Basse-Californie",
+			"capital": "Mexicali",
+			"city": "Tijuana",
+			"inSentence": "la Basse-Californie"
+		},
+		"mx-sonora": {
+			"name": "Sonora",
+			"capital": "Hermosillo",
+			"inSentence": "l’État de Sonora"
+		},
+		"mx-chihuahua": {
+			"name": "Chihuahua",
+			"capital": "Chihuahua",
+			"city": "Ciudad Juárez",
+			"inSentence": "l’État de Chihuahua"
+		},
+		"mx-coahuila": {
+			"name": "Coahuila",
+			"capital": "Saltillo",
+			"inSentence": "l’État de Coahuila"
+		},
+		"mx-nuevo-leon": {
+			"name": "Nuevo León",
+			"capital": "Monterrey",
+			"inSentence": "l’État de Nuevo León"
+		},
+		"mx-tamaulipas": {
+			"name": "Tamaulipas",
+			"capital": "Ciudad Victoria",
+			"city": "Reynosa",
+			"inSentence": "l’État de Tamaulipas"
+		},
+		"mx-baja-california-sur": {
+			"name": "Basse-Californie du Sud",
+			"capital": "La Paz",
+			"inSentence": "la Basse-Californie du Sud"
+		},
+		"mx-sinaloa": {
+			"name": "Sinaloa",
+			"capital": "Culiacán",
+			"inSentence": "l’État de Sinaloa"
+		},
+		"mx-durango": {
+			"name": "Durango",
+			"capital": "Durango",
+			"inSentence": "l’État de Durango"
+		},
+		"mx-zacatecas": {
+			"name": "Zacatecas",
+			"capital": "Zacatecas",
+			"city": "Guadalupe",
+			"inSentence": "l’État de Zacatecas"
+		},
+		"mx-san-luis-potosi": {
+			"name": "San Luis Potosí",
+			"capital": "San Luis Potosí",
+			"inSentence": "l’État de San Luis Potosí"
+		},
+		"mx-aguascalientes": {
+			"name": "Aguascalientes",
+			"capital": "Aguascalientes",
+			"inSentence": "l’État d’Aguascalientes"
+		},
+		"mx-nayarit": {
+			"name": "Nayarit",
+			"capital": "Tepic",
+			"inSentence": "l’État de Nayarit"
+		},
+		"mx-jalisco": {
+			"name": "Jalisco",
+			"capital": "Guadalajara",
+			"inSentence": "l’État de Jalisco"
+		},
+		"mx-colima": {
+			"name": "Colima",
+			"capital": "Colima",
+			"city": "Manzanillo",
+			"inSentence": "l’État de Colima"
+		},
+		"mx-michoacan": {
+			"name": "Michoacán",
+			"capital": "Morelia",
+			"inSentence": "l’État de Michoacán"
+		},
+		"mx-guanajuato": {
+			"name": "Guanajuato",
+			"capital": "Guanajuato",
+			"city": "León",
+			"inSentence": "l’État de Guanajuato"
+		},
+		"mx-queretaro": {
+			"name": "Querétaro",
+			"capital": "Querétaro",
+			"inSentence": "l’État de Querétaro"
+		},
+		"mx-hidalgo": {
+			"name": "Hidalgo",
+			"capital": "Pachuca",
+			"inSentence": "l’État d’Hidalgo"
+		},
+		"mx-state-of-mexico": {
+			"name": "État de Mexico",
+			"capital": "Toluca",
+			"city": "Ecatepec",
+			"inSentence": "l’État de Mexico"
+		},
+		"mx-mexico-city": {
+			"name": "Mexico"
+		},
+		"mx-tlaxcala": {
+			"name": "Tlaxcala",
+			"capital": "Tlaxcala",
+			"city": "San Pablo del Monte",
+			"inSentence": "l’État de Tlaxcala"
+		},
+		"mx-morelos": {
+			"name": "Morelos",
+			"capital": "Cuernavaca",
+			"inSentence": "l’État de Morelos"
+		},
+		"mx-puebla": {
+			"name": "Puebla",
+			"capital": "Puebla",
+			"inSentence": "l’État de Puebla"
+		},
+		"mx-guerrero": {
+			"name": "Guerrero",
+			"capital": "Chilpancingo",
+			"city": "Acapulco",
+			"inSentence": "l’État de Guerrero"
+		},
+		"mx-oaxaca": {
+			"name": "Oaxaca",
+			"capital": "Oaxaca",
+			"inSentence": "l’État d’Oaxaca"
+		},
+		"mx-veracruz": {
+			"name": "Veracruz",
+			"capital": "Xalapa",
+			"inSentence": "l’État de Veracruz"
+		},
+		"mx-tabasco": {
+			"name": "Tabasco",
+			"capital": "Villahermosa",
+			"inSentence": "l’État de Tabasco"
+		},
+		"mx-chiapas": {
+			"name": "Chiapas",
+			"capital": "Tuxtla Gutiérrez",
+			"inSentence": "l’État de Chiapas"
+		},
+		"mx-campeche": {
+			"name": "Campeche",
+			"capital": "Campeche",
+			"inSentence": "l’État de Campeche"
+		},
+		"mx-yucatan": {
+			"name": "Yucatán",
+			"capital": "Mérida",
+			"inSentence": "le Yucatán"
+		},
+		"mx-quintana-roo": {
+			"name": "Quintana Roo",
+			"capital": "Chetumal",
+			"city": "Cancún",
+			"inSentence": "l’État de Quintana Roo"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "État"
+		},
+		"The capital of Mexico": {
+			"name": "Capitale du Mexique"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "Habitants"
+		},
+		"mexico/land": {
+			"name": "Terres"
+		},
+		"mexico/economy": {
+			"name": "Économie"
+		},
+		"mexico/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui vivaient dans ce lieu au recensement de 2020.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"mexico/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km²",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² de l’État.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"mexico/growth": {
+			"name": "Croissance depuis 2010",
+			"unit": "% d’habitants de plus qu’en 2010",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants de plus le recensement de 2020 a comptés dans ce lieu, par rapport au recensement de 2010. C’est un pourcentage.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"mexico/cities": {
+			"name": "Habitants des villes",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui vivent dans une localité de 2 500 personnes ou plus. Le recensement compte une telle localité comme urbaine.",
+			"most": "Le plus d’habitants en ville",
+			"least": "Le moins d’habitants en ville"
+		},
+		"mexico/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"mexico/born-elsewhere": {
+			"name": "Nés dans un autre État",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui sont nés dans un autre État du Mexique et sont venus vivre dans ce lieu.",
+			"most": "Le plus d’habitants nés dans un autre État",
+			"least": "Le moins d’habitants nés dans un autre État"
+		},
+		"mexico/indigenous": {
+			"name": "Locuteurs d’une langue autochtone",
+			"unit": "% des personnes de 3 ans et plus",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 3 ans et plus qui parlent une langue autochtone, comme le nahuatl ou le maya. Les habitants du Mexique parlaient ces langues avant l’espagnol.",
+			"most": "Le plus de locuteurs",
+			"least": "Le moins de locuteurs"
+		},
+		"mexico/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "C’est la superficie de l’État. Learn Maps la mesure avec les frontières de cette carte.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"mexico/gdp": {
+			"name": "Taille de l’économie",
+			"unit": "pesos par an",
+			"suffix": " pesos",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en pesos mexicains. C’est le produit intérieur brut.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"mexico/gdp-per-person": {
+			"name": "Production par habitant",
+			"unit": "pesos par habitant et par an",
+			"suffix": " pesos",
+			"about": "C’est la taille de l’économie, divisée par le nombre d’habitants que le recensement de 2020 a comptés dans ce lieu. Le pétrole est compté dans l’État d’où il vient.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"mexico/schooling": {
+			"name": "Années d’école",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "C’est le nombre moyen d’années d’école que les personnes de 15 ans et plus ont terminées. Le premier cycle du secondaire se termine après 9 ans.",
+			"most": "Le plus d’années d’école",
+			"least": "Le moins d’années d’école"
+		},
+		"mexico/illiteracy": {
+			"name": "Analphabétisme",
+			"unit": "% des personnes de 15 ans et plus",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 15 ans et plus qui ne savent pas lire ou écrire un message court.",
+			"most": "Le plus d’analphabétisme",
+			"least": "Le moins d’analphabétisme"
+		},
+		"mexico/internet": {
+			"name": "Logements avec internet",
+			"unit": "% des logements",
+			"suffix": " %",
+			"about": "C’est la part des logements qui avaient une connexion internet au recensement de 2020.",
+			"most": "Le plus de logements avec internet",
+			"least": "Le moins de logements avec internet"
+		},
+		"mexico/no-health-cover": {
+			"name": "Sans service de santé",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui n’étaient inscrits à aucun service de santé, public ou privé, au recensement de 2020.",
+			"most": "Le plus d’habitants sans service de santé",
+			"least": "Le moins d’habitants sans service de santé"
+		}
+	}
+}

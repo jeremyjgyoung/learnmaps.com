@@ -1,0 +1,291 @@
+{
+	"land-tables": {
+		"brazil": {
+			"example": "l’État de Bahia",
+			"regionLabel": "Région",
+			"figuresFrom": "IBGE, l’institut de statistique du Brésil",
+			"figuresTitle": "Les chiffres des États du Brésil",
+			"figuresIntro": "Les chiffres viennent des tableaux d’IBGE, l’institut de statistique du Brésil.",
+			"figuresLicence": "Un décret de 2016 permet à toutes les personnes d’utiliser les chiffres que le gouvernement fédéral du Brésil publie, si elles citent la source.",
+			"figuresNote": "Learn Maps en calcule 5 avec les données des tableaux. Ce sont Densité de population, Croissance depuis 2010, 65 ans et plus, Analphabétisme et Production par habitant. Pour Production par habitant, le site divise par le nombre d’habitants du recensement de 2022, 1 an avant la production la plus récente. IBGE n’a pas produit ces 5 chiffres et ne les a pas vérifiés. Les drapeaux viennent de Wikimedia Commons. Learn Maps a écrit les descriptions des États."
+		}
+	},
+	"land-regions": {
+		"br-north": {
+			"name": "Nord"
+		},
+		"br-northeast": {
+			"name": "Nord-Est"
+		},
+		"br-central-west": {
+			"name": "Centre-Ouest"
+		},
+		"br-southeast": {
+			"name": "Sud-Est"
+		},
+		"br-south": {
+			"name": "Sud"
+		}
+	},
+	"units": {
+		"br-acre": {
+			"name": "Acre",
+			"capital": "Rio Branco",
+			"inSentence": "l’État d’Acre"
+		},
+		"br-amazonas": {
+			"name": "Amazonas",
+			"capital": "Manaus",
+			"inSentence": "l’État d’Amazonas"
+		},
+		"br-roraima": {
+			"name": "Roraima",
+			"capital": "Boa Vista",
+			"inSentence": "l’État de Roraima"
+		},
+		"br-rondonia": {
+			"name": "Rondônia",
+			"capital": "Porto Velho",
+			"inSentence": "l’État de Rondônia"
+		},
+		"br-para": {
+			"name": "Pará",
+			"capital": "Belém",
+			"inSentence": "l’État de Pará"
+		},
+		"br-amapa": {
+			"name": "Amapá",
+			"capital": "Macapá",
+			"inSentence": "l’État d’Amapá"
+		},
+		"br-tocantins": {
+			"name": "Tocantins",
+			"capital": "Palmas",
+			"inSentence": "l’État de Tocantins"
+		},
+		"br-maranhao": {
+			"name": "Maranhão",
+			"capital": "São Luís",
+			"inSentence": "l’État de Maranhão"
+		},
+		"br-piaui": {
+			"name": "Piauí",
+			"capital": "Teresina",
+			"inSentence": "l’État de Piauí"
+		},
+		"br-ceara": {
+			"name": "Ceará",
+			"capital": "Fortaleza",
+			"inSentence": "l’État de Ceará"
+		},
+		"br-rio-grande-do-norte": {
+			"name": "Rio Grande do Norte",
+			"capital": "Natal",
+			"inSentence": "l’État de Rio Grande do Norte"
+		},
+		"br-paraiba": {
+			"name": "Paraíba",
+			"capital": "João Pessoa",
+			"inSentence": "l’État de Paraíba"
+		},
+		"br-pernambuco": {
+			"name": "Pernambuco",
+			"capital": "Recife",
+			"inSentence": "l’État de Pernambuco"
+		},
+		"br-alagoas": {
+			"name": "Alagoas",
+			"capital": "Maceió",
+			"inSentence": "l’État d’Alagoas"
+		},
+		"br-sergipe": {
+			"name": "Sergipe",
+			"capital": "Aracaju",
+			"inSentence": "l’État de Sergipe"
+		},
+		"br-bahia": {
+			"name": "Bahia",
+			"capital": "Salvador",
+			"inSentence": "l’État de Bahia"
+		},
+		"br-mato-grosso": {
+			"name": "Mato Grosso",
+			"capital": "Cuiabá",
+			"inSentence": "l’État de Mato Grosso"
+		},
+		"br-mato-grosso-do-sul": {
+			"name": "Mato Grosso do Sul",
+			"capital": "Campo Grande",
+			"inSentence": "l’État de Mato Grosso do Sul"
+		},
+		"br-goias": {
+			"name": "Goiás",
+			"capital": "Goiânia",
+			"inSentence": "l’État de Goiás"
+		},
+		"br-federal-district": {
+			"name": "District fédéral",
+			"capital": "Brasilia",
+			"inSentence": "le District fédéral"
+		},
+		"br-minas-gerais": {
+			"name": "Minas Gerais",
+			"capital": "Belo Horizonte",
+			"inSentence": "l’État de Minas Gerais"
+		},
+		"br-espirito-santo": {
+			"name": "Espírito Santo",
+			"capital": "Vitória",
+			"city": "Serra",
+			"inSentence": "l’État d’Espírito Santo"
+		},
+		"br-rio-de-janeiro": {
+			"name": "Rio de Janeiro",
+			"capital": "Rio de Janeiro",
+			"inSentence": "l’État de Rio de Janeiro"
+		},
+		"br-sao-paulo": {
+			"name": "São Paulo",
+			"capital": "São Paulo",
+			"inSentence": "l’État de São Paulo"
+		},
+		"br-parana": {
+			"name": "Paraná",
+			"capital": "Curitiba",
+			"inSentence": "l’État de Paraná"
+		},
+		"br-santa-catarina": {
+			"name": "Santa Catarina",
+			"capital": "Florianópolis",
+			"city": "Joinville",
+			"inSentence": "l’État de Santa Catarina"
+		},
+		"br-rio-grande-do-sul": {
+			"name": "Rio Grande do Sul",
+			"capital": "Porto Alegre",
+			"inSentence": "l’État de Rio Grande do Sul"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "État"
+		},
+		"Federal district": {
+			"name": "District fédéral"
+		}
+	},
+	"land-figure-groups": {
+		"brazil/people": {
+			"name": "Habitants"
+		},
+		"brazil/land": {
+			"name": "Terres"
+		},
+		"brazil/economy": {
+			"name": "Économie"
+		},
+		"brazil/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"brazil/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui vivaient dans ce lieu le 1er juillet, selon l’estimation d’IBGE.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"brazil/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km²",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² de l’État.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"brazil/growth": {
+			"name": "Croissance depuis 2010",
+			"unit": "% d’habitants de plus qu’en 2010",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants de plus le recensement de 2022 a comptés dans ce lieu, par rapport au recensement de 2010. C’est un pourcentage.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"brazil/cities": {
+			"name": "Habitants des villes",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants dont le recensement de 2022 a compté le logement comme urbain.",
+			"most": "Le plus d’habitants en ville",
+			"least": "Le moins d’habitants en ville"
+		},
+		"brazil/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"brazil/over-65": {
+			"name": "65 ans et plus",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui avaient 65 ans ou plus au recensement de 2022.",
+			"most": "Le plus d’habitants de 65 ans et plus",
+			"least": "Le moins d’habitants de 65 ans et plus"
+		},
+		"brazil/indigenous": {
+			"name": "Autochtones",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui ont dit, au recensement de 2022, que leur couleur ou leur race est autochtone.",
+			"most": "Le plus d’autochtones",
+			"least": "Le moins d’autochtones"
+		},
+		"brazil/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "C’est la superficie de l’État, selon la mesure d’IBGE.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"brazil/gdp": {
+			"name": "Taille de l’économie",
+			"unit": "reais par an",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en reais de cette année.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"brazil/gdp-per-person": {
+			"name": "Production par habitant",
+			"unit": "reais par habitant et par an",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "C’est la taille de l’économie, divisée par le nombre d’habitants que le recensement de 2022 a comptés dans ce lieu.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"brazil/illiteracy": {
+			"name": "Analphabétisme",
+			"unit": "% des personnes de 15 ans et plus",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 15 ans et plus qui ne savaient pas lire et écrire un mot simple au recensement de 2022.",
+			"most": "Le plus d’analphabétisme",
+			"least": "Le moins d’analphabétisme"
+		},
+		"brazil/sewers": {
+			"name": "Logements reliés aux égouts",
+			"unit": "% des logements",
+			"suffix": " %",
+			"about": "C’est la part des logements dont les eaux usées allaient dans un réseau d’égouts ou d’eaux pluviales au recensement de 2022.",
+			"most": "Le plus de logements reliés aux égouts",
+			"least": "Le moins de logements reliés aux égouts"
+		}
+	}
+}

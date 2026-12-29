@@ -1,6 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { CONTINENTS, COUNTRY, quizPool } from './data/countries';
-import { ALSO, EASY, fold, hintsFor, levelOf, MEDIUM, shapePool, suggest } from './guess';
+import { ALSO, EASY, fold, hintsFor, levelOf, MEDIUM, plain, shapePool, suggest } from './guess';
+import english from './i18n/en/index.ts';
+import { loadLanguage, use } from './i18n/index.ts';
+import { LOCALES } from './i18n/locales.ts';
+// The tables read in the language of the page once this is loaded, as on the site.
+import './i18n/tables.ts';
 
 const countries = quizPool('world', false);
 const capitals = [{ id: 'antigua-and-barbuda', name: "St. John's", also: [] }];
@@ -165,5 +170,24 @@ describe('folding a name in any script', () => {
 		expect(fold('फ़्रांस')).toBe(fold('फ्रांस'));
 		expect(fold('ふらんす')).toBe(fold('フランス'));
 		expect(fold('ＪＡＰＡＮ')).toBe('japan');
+	});
+});
+
+describe('names in the language of the page', () => {
+	afterEach(() => use('en', english));
+
+	it('may have the word for "the" in front', async () => {
+		use('es', await loadLanguage('es'));
+		expect(suggest('la India', countries)[0]).toBe('india');
+		expect(suggest('El Salvador', countries)[0]).toBe('el-salvador');
+		expect(suggest('salvador', countries)[0]).toBe('el-salvador');
+		use('pt', await loadLanguage('pt'));
+		expect(suggest('o Brasil', countries)[0]).toBe('brazil');
+	});
+
+	it.each(LOCALES.map((l) => l.code))('are all different without it: %s', async (code) => {
+		use(code, await loadLanguage(code));
+		const names = quizPool('world', true).map((c) => plain(fold(c.name)));
+		expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
 	});
 });

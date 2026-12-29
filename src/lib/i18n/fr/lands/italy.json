@@ -1,0 +1,282 @@
+{
+	"land-tables": {
+		"italy": {
+			"example": "l’Ombrie",
+			"regionLabel": "Partie de l’Italie",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Les chiffres des régions d’Italie",
+			"figuresIntro": "Les chiffres viennent d’Eurostat, l’office statistique de l’Union européenne.",
+			"figuresLicence": "Eurostat permet à toutes les personnes d’utiliser ses chiffres, si elles citent Eurostat comme source.",
+			"figuresNote": "Learn Maps en calcule 2 avec les données d’Eurostat. Ce sont Densité de population et Croissance en 10 ans. Eurostat compte le Trentin-Haut-Adige comme 2 provinces, Bolzano et Trente. Learn Maps réunit les 2 provinces quand leurs chiffres donnent exactement celui de la région. Le site ne montre aucun chiffre dans les autres cas : Espérance de vie, Diplômés du supérieur et Logements avec internet. Eurostat n’est pas responsable de ces chiffres. Les drapeaux viennent de Wikimedia Commons, pour les régions dont le drapeau y est dans le domaine public. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions des régions."
+		}
+	},
+	"land-regions": {
+		"it-north-west": {
+			"name": "Nord-Ouest"
+		},
+		"it-north-east": {
+			"name": "Nord-Est"
+		},
+		"it-centre": {
+			"name": "Centre"
+		},
+		"it-south": {
+			"name": "Sud"
+		},
+		"it-islands": {
+			"name": "Îles"
+		}
+	},
+	"units": {
+		"it-aosta-valley": {
+			"name": "Vallée d’Aoste",
+			"capital": "Aoste",
+			"peak": "Mont Blanc",
+			"inSentence": "la Vallée d’Aoste"
+		},
+		"it-piedmont": {
+			"name": "Piémont",
+			"capital": "Turin",
+			"peak": "Mont Rose",
+			"inSentence": "le Piémont"
+		},
+		"it-liguria": {
+			"name": "Ligurie",
+			"capital": "Gênes",
+			"peak": "Mont Saccarel",
+			"inSentence": "la Ligurie"
+		},
+		"it-lombardy": {
+			"name": "Lombardie",
+			"capital": "Milan",
+			"peak": "Piz Bernina",
+			"inSentence": "la Lombardie"
+		},
+		"it-trentino-alto-adige": {
+			"name": "Trentin-Haut-Adige",
+			"capital": "Trente",
+			"peak": "Ortles",
+			"inSentence": "le Trentin-Haut-Adige"
+		},
+		"it-veneto": {
+			"name": "Vénétie",
+			"capital": "Venise",
+			"peak": "Marmolada",
+			"inSentence": "la Vénétie"
+		},
+		"it-friuli-venezia-giulia": {
+			"name": "Frioul-Vénétie Julienne",
+			"capital": "Trieste",
+			"peak": "Mont Coglians",
+			"inSentence": "le Frioul-Vénétie Julienne"
+		},
+		"it-emilia-romagna": {
+			"name": "Émilie-Romagne",
+			"capital": "Bologne",
+			"peak": "Mont Cimone",
+			"inSentence": "l’Émilie-Romagne"
+		},
+		"it-tuscany": {
+			"name": "Toscane",
+			"capital": "Florence",
+			"peak": "Mont Prado",
+			"inSentence": "la Toscane"
+		},
+		"it-umbria": {
+			"name": "Ombrie",
+			"capital": "Pérouse",
+			"peak": "Cima del Redentore",
+			"inSentence": "l’Ombrie"
+		},
+		"it-marche": {
+			"name": "Marches",
+			"capital": "Ancône",
+			"peak": "Mont Vettore",
+			"inSentence": "les Marches"
+		},
+		"it-lazio": {
+			"name": "Latium",
+			"capital": "Rome",
+			"peak": "Mont Gorzano",
+			"inSentence": "le Latium"
+		},
+		"it-abruzzo": {
+			"name": "Abruzzes",
+			"capital": "L’Aquila",
+			"city": "Pescara",
+			"peak": "Corno Grande",
+			"inSentence": "les Abruzzes"
+		},
+		"it-molise": {
+			"name": "Molise",
+			"capital": "Campobasso",
+			"peak": "La Meta",
+			"inSentence": "le Molise"
+		},
+		"it-campania": {
+			"name": "Campanie",
+			"capital": "Naples",
+			"peak": "La Gallinola",
+			"inSentence": "la Campanie"
+		},
+		"it-apulia": {
+			"name": "Pouilles",
+			"capital": "Bari",
+			"peak": "Mont Cornacchia",
+			"inSentence": "les Pouilles"
+		},
+		"it-basilicata": {
+			"name": "Basilicate",
+			"capital": "Potenza",
+			"peak": "Mont Pollino",
+			"inSentence": "la Basilicate"
+		},
+		"it-calabria": {
+			"name": "Calabre",
+			"capital": "Catanzaro",
+			"city": "Reggio de Calabre",
+			"peak": "Serra Dolcedorme",
+			"inSentence": "la Calabre"
+		},
+		"it-sicily": {
+			"name": "Sicile",
+			"capital": "Palerme",
+			"peak": "Etna",
+			"inSentence": "la Sicile"
+		},
+		"it-sardinia": {
+			"name": "Sardaigne",
+			"capital": "Cagliari",
+			"peak": "Punta La Marmora",
+			"inSentence": "la Sardaigne"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous region": {
+			"name": "Région autonome"
+		}
+	},
+	"land-figure-groups": {
+		"italy/people": {
+			"name": "Habitants"
+		},
+		"italy/land": {
+			"name": "Terres"
+		},
+		"italy/economy": {
+			"name": "Économie"
+		},
+		"italy/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"italy/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui vivaient dans ce lieu le 1er janvier.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"italy/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km²",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² de la région.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"italy/growth": {
+			"name": "Croissance en 10 ans",
+			"unit": "% d’habitants de plus que 10 ans avant",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants de plus ce lieu avait, par rapport au 1er janvier 10 ans avant. C’est un pourcentage.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"italy/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"italy/over-65": {
+			"name": "65 ans et plus",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui ont 65 ans ou plus.",
+			"most": "Le plus d’habitants de 65 ans et plus",
+			"least": "Le moins d’habitants de 65 ans et plus"
+		},
+		"italy/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "C’est la superficie totale de la région.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"italy/gdp": {
+			"name": "Taille de l’économie",
+			"unit": "euros par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en euros de cette année.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"italy/gdp-per-person": {
+			"name": "Production par habitant",
+			"unit": "euros par habitant et par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est la taille de l’économie, divisée par le nombre de personnes qui vivent dans ce lieu.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"italy/income": {
+			"name": "Revenu par habitant",
+			"unit": "euros par habitant et par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est l’argent que les ménages de ce lieu peuvent dépenser ou épargner en un an après les impôts, divisé par le nombre d’habitants.",
+			"most": "Le revenu par habitant le plus élevé",
+			"least": "Le revenu par habitant le plus bas"
+		},
+		"italy/unemployment": {
+			"name": "Chômage",
+			"unit": "% des personnes qui travaillent ou cherchent du travail",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 15 à 74 ans qui n’ont pas d’emploi, parmi celles qui travaillent ou cherchent du travail.",
+			"most": "Le plus de chômage",
+			"least": "Le moins de chômage"
+		},
+		"italy/life-expectancy": {
+			"name": "Espérance de vie",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "C’est le nombre moyen d’années que vivra un bébé né aujourd’hui dans ce lieu, si les taux de mortalité ne changent pas.",
+			"most": "L’espérance de vie la plus longue",
+			"least": "L’espérance de vie la plus courte"
+		},
+		"italy/degree": {
+			"name": "Diplômés du supérieur",
+			"unit": "% des personnes de 25 à 64 ans",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 25 à 64 ans qui ont terminé des études à l’université ou d’autres études du même niveau.",
+			"most": "Le plus de diplômés du supérieur",
+			"least": "Le moins de diplômés du supérieur"
+		},
+		"italy/internet": {
+			"name": "Logements avec internet",
+			"unit": "% des logements",
+			"suffix": " %",
+			"about": "C’est la part des ménages qui peuvent utiliser internet à la maison.",
+			"most": "Le plus de logements avec internet",
+			"least": "Le moins de logements avec internet"
+		}
+	}
+}

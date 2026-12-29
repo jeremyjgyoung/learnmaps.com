@@ -1,0 +1,551 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "l’Ohio",
+			"regionLabel": "Région",
+			"joinedLabel": "Entrée dans l’Union",
+			"figuresFrom": "Census Bureau et autres agences des États-Unis",
+			"figuresTitle": "Les chiffres des États des États-Unis",
+			"figuresIntro": "Les chiffres viennent des agences des États-Unis qui les publient.",
+			"figuresLicence": "Les travaux du gouvernement national sont dans le domaine public.",
+			"figuresNote": "Learn Maps en calcule 4 à partir des autres : Densité de population, Croissance depuis 2020, Eau et Production par habitant. Température et Pluie et neige sont des moyennes de 30 ans. Learn Maps a écrit les descriptions des États."
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "Nord-Est"
+		},
+		"us-midwest": {
+			"name": "Midwest"
+		},
+		"us-south": {
+			"name": "Sud"
+		},
+		"us-west": {
+			"name": "Ouest"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "Maine",
+			"capital": "Augusta",
+			"city": "Portland",
+			"peak": "Mont Katahdin",
+			"inSentence": "le Maine"
+		},
+		"us-new-hampshire": {
+			"name": "New Hampshire",
+			"capital": "Concord",
+			"city": "Manchester",
+			"peak": "Mont Washington",
+			"inSentence": "le New Hampshire"
+		},
+		"us-vermont": {
+			"name": "Vermont",
+			"capital": "Montpelier",
+			"city": "Burlington",
+			"peak": "Mont Mansfield",
+			"inSentence": "le Vermont"
+		},
+		"us-massachusetts": {
+			"name": "Massachusetts",
+			"capital": "Boston",
+			"city": "Boston",
+			"peak": "Mont Greylock",
+			"inSentence": "le Massachusetts"
+		},
+		"us-rhode-island": {
+			"name": "Rhode Island",
+			"capital": "Providence",
+			"city": "Providence",
+			"peak": "Jerimoth Hill",
+			"inSentence": "le Rhode Island"
+		},
+		"us-connecticut": {
+			"name": "Connecticut",
+			"capital": "Hartford",
+			"city": "Bridgeport",
+			"peak": "Versant sud du mont Frissell",
+			"inSentence": "le Connecticut"
+		},
+		"us-new-york": {
+			"name": "New York",
+			"capital": "Albany",
+			"city": "New York",
+			"peak": "Mont Marcy",
+			"inSentence": "l’État de New York"
+		},
+		"us-new-jersey": {
+			"name": "New Jersey",
+			"capital": "Trenton",
+			"city": "Newark",
+			"peak": "High Point",
+			"inSentence": "le New Jersey"
+		},
+		"us-pennsylvania": {
+			"name": "Pennsylvanie",
+			"capital": "Harrisburg",
+			"city": "Philadelphie",
+			"peak": "Mont Davis",
+			"inSentence": "la Pennsylvanie"
+		},
+		"us-ohio": {
+			"name": "Ohio",
+			"capital": "Columbus",
+			"city": "Columbus",
+			"peak": "Campbell Hill",
+			"inSentence": "l’Ohio"
+		},
+		"us-michigan": {
+			"name": "Michigan",
+			"capital": "Lansing",
+			"city": "Detroit",
+			"peak": "Mont Arvon",
+			"inSentence": "le Michigan"
+		},
+		"us-indiana": {
+			"name": "Indiana",
+			"capital": "Indianapolis",
+			"city": "Indianapolis",
+			"peak": "Hoosier Hill",
+			"inSentence": "l’Indiana"
+		},
+		"us-illinois": {
+			"name": "Illinois",
+			"capital": "Springfield",
+			"city": "Chicago",
+			"peak": "Charles Mound",
+			"inSentence": "l’Illinois"
+		},
+		"us-wisconsin": {
+			"name": "Wisconsin",
+			"capital": "Madison",
+			"city": "Milwaukee",
+			"peak": "Timms Hill",
+			"inSentence": "le Wisconsin"
+		},
+		"us-minnesota": {
+			"name": "Minnesota",
+			"capital": "Saint Paul",
+			"city": "Minneapolis",
+			"peak": "Eagle Mountain",
+			"inSentence": "le Minnesota"
+		},
+		"us-iowa": {
+			"name": "Iowa",
+			"capital": "Des Moines",
+			"city": "Des Moines",
+			"peak": "Hawkeye Point",
+			"inSentence": "l’Iowa"
+		},
+		"us-missouri": {
+			"name": "Missouri",
+			"capital": "Jefferson City",
+			"city": "Kansas City",
+			"peak": "Taum Sauk Mountain",
+			"inSentence": "le Missouri"
+		},
+		"us-north-dakota": {
+			"name": "Dakota du Nord",
+			"capital": "Bismarck",
+			"city": "Fargo",
+			"peak": "White Butte",
+			"inSentence": "le Dakota du Nord"
+		},
+		"us-south-dakota": {
+			"name": "Dakota du Sud",
+			"capital": "Pierre",
+			"city": "Sioux Falls",
+			"peak": "Black Elk Peak",
+			"inSentence": "le Dakota du Sud"
+		},
+		"us-nebraska": {
+			"name": "Nebraska",
+			"capital": "Lincoln",
+			"city": "Omaha",
+			"peak": "Panorama Point",
+			"inSentence": "le Nebraska"
+		},
+		"us-kansas": {
+			"name": "Kansas",
+			"capital": "Topeka",
+			"city": "Wichita",
+			"peak": "Mont Sunflower",
+			"inSentence": "le Kansas"
+		},
+		"us-delaware": {
+			"name": "Delaware",
+			"capital": "Dover",
+			"city": "Wilmington",
+			"peak": "Ebright Azimuth",
+			"inSentence": "le Delaware"
+		},
+		"us-maryland": {
+			"name": "Maryland",
+			"capital": "Annapolis",
+			"city": "Baltimore",
+			"peak": "Hoye-Crest, sur Backbone Mountain",
+			"inSentence": "le Maryland"
+		},
+		"us-virginia": {
+			"name": "Virginie",
+			"capital": "Richmond",
+			"city": "Virginia Beach",
+			"peak": "Mont Rogers",
+			"inSentence": "la Virginie"
+		},
+		"us-west-virginia": {
+			"name": "Virginie-Occidentale",
+			"capital": "Charleston",
+			"city": "Charleston",
+			"peak": "Spruce Knob",
+			"inSentence": "la Virginie-Occidentale"
+		},
+		"us-kentucky": {
+			"name": "Kentucky",
+			"capital": "Frankfort",
+			"city": "Louisville",
+			"peak": "Black Mountain",
+			"inSentence": "le Kentucky"
+		},
+		"us-north-carolina": {
+			"name": "Caroline du Nord",
+			"capital": "Raleigh",
+			"city": "Charlotte",
+			"peak": "Mont Mitchell",
+			"inSentence": "la Caroline du Nord"
+		},
+		"us-south-carolina": {
+			"name": "Caroline du Sud",
+			"capital": "Columbia",
+			"city": "Charleston",
+			"peak": "Sassafras Mountain",
+			"inSentence": "la Caroline du Sud"
+		},
+		"us-tennessee": {
+			"name": "Tennessee",
+			"capital": "Nashville",
+			"city": "Nashville",
+			"peak": "Kuwohi (Clingmans Dome)",
+			"inSentence": "le Tennessee"
+		},
+		"us-georgia": {
+			"name": "Géorgie",
+			"capital": "Atlanta",
+			"city": "Atlanta",
+			"peak": "Brasstown Bald",
+			"inSentence": "la Géorgie"
+		},
+		"us-florida": {
+			"name": "Floride",
+			"capital": "Tallahassee",
+			"city": "Jacksonville",
+			"peak": "Britton Hill",
+			"inSentence": "la Floride"
+		},
+		"us-alabama": {
+			"name": "Alabama",
+			"capital": "Montgomery",
+			"city": "Huntsville",
+			"peak": "Cheaha Mountain",
+			"inSentence": "l’Alabama"
+		},
+		"us-mississippi": {
+			"name": "Mississippi",
+			"capital": "Jackson",
+			"city": "Jackson",
+			"peak": "Woodall Mountain",
+			"inSentence": "le Mississippi"
+		},
+		"us-arkansas": {
+			"name": "Arkansas",
+			"capital": "Little Rock",
+			"city": "Little Rock",
+			"peak": "Mont Magazine",
+			"inSentence": "l’Arkansas"
+		},
+		"us-louisiana": {
+			"name": "Louisiane",
+			"capital": "Baton Rouge",
+			"city": "La Nouvelle-Orléans",
+			"peak": "Driskill Mountain",
+			"inSentence": "la Louisiane"
+		},
+		"us-oklahoma": {
+			"name": "Oklahoma",
+			"capital": "Oklahoma City",
+			"city": "Oklahoma City",
+			"peak": "Black Mesa",
+			"inSentence": "l’Oklahoma"
+		},
+		"us-texas": {
+			"name": "Texas",
+			"capital": "Austin",
+			"city": "Houston",
+			"peak": "Guadalupe Peak",
+			"inSentence": "le Texas"
+		},
+		"us-montana": {
+			"name": "Montana",
+			"capital": "Helena",
+			"city": "Billings",
+			"peak": "Granite Peak",
+			"inSentence": "le Montana"
+		},
+		"us-idaho": {
+			"name": "Idaho",
+			"capital": "Boise",
+			"city": "Boise",
+			"peak": "Borah Peak",
+			"inSentence": "l’Idaho"
+		},
+		"us-wyoming": {
+			"name": "Wyoming",
+			"capital": "Cheyenne",
+			"city": "Cheyenne",
+			"peak": "Gannett Peak",
+			"inSentence": "le Wyoming"
+		},
+		"us-colorado": {
+			"name": "Colorado",
+			"capital": "Denver",
+			"city": "Denver",
+			"peak": "Mont Elbert",
+			"inSentence": "le Colorado"
+		},
+		"us-new-mexico": {
+			"name": "Nouveau-Mexique",
+			"capital": "Santa Fe",
+			"city": "Albuquerque",
+			"peak": "Wheeler Peak",
+			"inSentence": "le Nouveau-Mexique"
+		},
+		"us-arizona": {
+			"name": "Arizona",
+			"capital": "Phoenix",
+			"city": "Phoenix",
+			"peak": "Humphreys Peak",
+			"inSentence": "l’Arizona"
+		},
+		"us-utah": {
+			"name": "Utah",
+			"capital": "Salt Lake City",
+			"city": "Salt Lake City",
+			"peak": "Kings Peak",
+			"inSentence": "l’Utah"
+		},
+		"us-nevada": {
+			"name": "Nevada",
+			"capital": "Carson City",
+			"city": "Las Vegas",
+			"peak": "Boundary Peak",
+			"inSentence": "le Nevada"
+		},
+		"us-washington": {
+			"name": "Washington",
+			"capital": "Olympia",
+			"city": "Seattle",
+			"peak": "Mont Rainier",
+			"inSentence": "l’État de Washington"
+		},
+		"us-oregon": {
+			"name": "Oregon",
+			"capital": "Salem",
+			"city": "Portland",
+			"peak": "Mont Hood",
+			"inSentence": "l’Oregon"
+		},
+		"us-california": {
+			"name": "Californie",
+			"capital": "Sacramento",
+			"city": "Los Angeles",
+			"peak": "Mont Whitney",
+			"inSentence": "la Californie"
+		},
+		"us-alaska": {
+			"name": "Alaska",
+			"capital": "Juneau",
+			"city": "Anchorage",
+			"peak": "Denali (mont McKinley)",
+			"inSentence": "l’Alaska"
+		},
+		"us-hawaii": {
+			"name": "Hawaï",
+			"capital": "Honolulu",
+			"city": "Honolulu",
+			"peak": "Mauna Kea"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "Habitants"
+		},
+		"usa/land": {
+			"name": "Terres"
+		},
+		"usa/economy": {
+			"name": "Économie"
+		},
+		"usa/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui y vivent.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"usa/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km²",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² de terre.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"usa/growth": {
+			"name": "Croissance depuis 2020",
+			"unit": "% d’habitants de plus qu’en 2020",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants il y a de plus qu’au recensement d’avril 2020, en pourcentage. Un chiffre au-dessous de 0 veut dire que l’État a perdu des habitants.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"usa/cities": {
+			"name": "Habitants des villes",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui vivent en ville, et non à la campagne.",
+			"most": "Le plus d’habitants en ville",
+			"least": "Le moins d’habitants en ville"
+		},
+		"usa/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"usa/born-abroad": {
+			"name": "Nés dans un autre pays",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui sont nés dans un autre pays et sont venus vivre aux États-Unis.",
+			"most": "Le plus d’habitants nés dans un autre pays",
+			"least": "Le moins d’habitants nés dans un autre pays"
+		},
+		"usa/area": {
+			"name": "Superficie terrestre",
+			"unit": "km² de terre",
+			"suffix": " km²",
+			"about": "C’est la superficie des terres de l’État. Elle ne comprend pas les lacs, les cours d’eau et les eaux côtières.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"usa/water": {
+			"name": "Eau",
+			"unit": "% de l’État",
+			"suffix": " %",
+			"about": "C’est la part de l’État qui est formée de lacs, de cours d’eau et d’eaux côtières, et non de terres.",
+			"most": "Le plus d’eau",
+			"least": "Le moins d’eau"
+		},
+		"usa/highest-point": {
+			"name": "Point le plus haut",
+			"unit": "m au-dessus du niveau de la mer",
+			"suffix": " m",
+			"about": "C’est la hauteur du point le plus haut de l’État au-dessus du niveau de la mer.",
+			"most": "Le plus élevé",
+			"least": "Le plus bas"
+		},
+		"usa/temperature": {
+			"name": "Température",
+			"unit": "°C, moyenne sur un an",
+			"suffix": " °C",
+			"about": "C’est la température moyenne de l’air dans tout l’État pendant une année. C’est la moyenne de 30 ans.",
+			"most": "Le plus chaud",
+			"least": "Le plus froid"
+		},
+		"usa/rain": {
+			"name": "Pluie et neige",
+			"unit": "mm par an",
+			"suffix": " mm",
+			"about": "C’est la quantité moyenne de pluie et de neige qui tombe sur tout l’État en un an. C’est la moyenne de 30 ans.",
+			"most": "Le plus de pluie et de neige",
+			"least": "Le moins de pluie et de neige"
+		},
+		"usa/economy": {
+			"name": "Taille de l’économie",
+			"unit": "dollars par an",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est la valeur de tout ce qui est fabriqué et de tous les services vendus dans l’État en un an.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"usa/output": {
+			"name": "Production par habitant",
+			"unit": "dollars par habitant et par an",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est la taille de l’économie de l’État, divisée par le nombre d’habitants.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"usa/household-income": {
+			"name": "Revenu des ménages",
+			"unit": "dollars par an",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est le revenu médian d’un ménage en un an. La moitié des ménages gagnent plus, et la moitié gagnent moins.",
+			"most": "Le revenu des ménages le plus élevé",
+			"least": "Le revenu des ménages le plus bas"
+		},
+		"usa/poverty": {
+			"name": "Pauvreté",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui vivent dans un ménage dont le revenu est au-dessous du seuil national de pauvreté.",
+			"most": "Le plus de pauvreté",
+			"least": "Le moins de pauvreté"
+		},
+		"usa/home-value": {
+			"name": "Valeur d’un logement",
+			"unit": "dollars",
+			"suffix": "",
+			"prefix": "$",
+			"about": "C’est la valeur médiane d’un logement, selon l’estimation de ses propriétaires. La moitié des logements ont une valeur plus élevée.",
+			"most": "La valeur d’un logement la plus élevée",
+			"least": "La valeur d’un logement la plus basse"
+		},
+		"usa/life-expectancy": {
+			"name": "Espérance de vie",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "C’est le nombre moyen d’années que vivra un bébé né aujourd’hui dans ce lieu, si les taux de mortalité ne changent pas.",
+			"most": "L’espérance de vie la plus longue",
+			"least": "L’espérance de vie la plus courte"
+		},
+		"usa/degree": {
+			"name": "Diplômés de l’université",
+			"unit": "% des adultes",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 25 ans et plus qui ont terminé un diplôme universitaire de 4 ans.",
+			"most": "Le plus de diplômés",
+			"least": "Le moins de diplômés"
+		},
+		"usa/home-owners": {
+			"name": "Propriétaires",
+			"unit": "% des ménages",
+			"suffix": " %",
+			"about": "C’est la part des ménages qui possèdent le logement où ils vivent.",
+			"most": "Le plus de propriétaires",
+			"least": "Le moins de propriétaires"
+		}
+	}
+}

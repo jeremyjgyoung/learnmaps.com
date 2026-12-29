@@ -1,0 +1,246 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "le Sichuan",
+			"regionLabel": "Région",
+			"figuresTitle": "Les provinces et régions de la Chine",
+			"figuresNote": "Learn Maps ne montre aucun chiffre pour les provinces et régions de la Chine pour le moment. Le bureau des statistiques de la Chine publie ses tableaux en ligne sous forme d’images, et Learn Maps ne peut pas lire les images. Les drapeaux de Hong Kong et de Macao viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipedia. Learn Maps a écrit les descriptions."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "Nord"
+		},
+		"cn-north-east": {
+			"name": "Nord-Est"
+		},
+		"cn-east": {
+			"name": "Est"
+		},
+		"cn-south-central": {
+			"name": "Centre-Sud"
+		},
+		"cn-south-west": {
+			"name": "Sud-Ouest"
+		},
+		"cn-north-west": {
+			"name": "Nord-Ouest"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "Pékin",
+			"peak": "Mont Ling"
+		},
+		"cn-tianjin": {
+			"name": "Tianjin",
+			"peak": "Pic Jiushan"
+		},
+		"cn-hebei": {
+			"name": "Hebei",
+			"inSentence": "le Hebei",
+			"capital": "Shijiazhuang",
+			"peak": "Mont Xiaowutai"
+		},
+		"cn-shanxi": {
+			"name": "Shanxi",
+			"inSentence": "le Shanxi",
+			"capital": "Taiyuan",
+			"peak": "Mont Wutai"
+		},
+		"cn-inner-mongolia": {
+			"name": "Mongolie-Intérieure",
+			"inSentence": "la Mongolie-Intérieure",
+			"capital": "Hohhot",
+			"peak": "Monts Helan"
+		},
+		"cn-liaoning": {
+			"name": "Liaoning",
+			"inSentence": "le Liaoning",
+			"capital": "Shenyang",
+			"peak": "Mont Huabozi"
+		},
+		"cn-jilin": {
+			"name": "Jilin",
+			"inSentence": "le Jilin",
+			"capital": "Changchun",
+			"peak": "Pic Baiyun"
+		},
+		"cn-heilongjiang": {
+			"name": "Heilongjiang",
+			"inSentence": "le Heilongjiang",
+			"capital": "Harbin",
+			"peak": "Mont Datudingzi"
+		},
+		"cn-shanghai": {
+			"name": "Shanghai"
+		},
+		"cn-jiangsu": {
+			"name": "Jiangsu",
+			"inSentence": "le Jiangsu",
+			"capital": "Nankin",
+			"city": "Suzhou",
+			"peak": "Mont Huaguo"
+		},
+		"cn-zhejiang": {
+			"name": "Zhejiang",
+			"inSentence": "le Zhejiang",
+			"capital": "Hangzhou",
+			"peak": "Pic Huangmao"
+		},
+		"cn-anhui": {
+			"name": "Anhui",
+			"inSentence": "l’Anhui",
+			"capital": "Hefei",
+			"peak": "Pic Lianhua"
+		},
+		"cn-fujian": {
+			"name": "Fujian",
+			"inSentence": "le Fujian",
+			"capital": "Fuzhou",
+			"peak": "Mont Huanggang"
+		},
+		"cn-jiangxi": {
+			"name": "Jiangxi",
+			"inSentence": "le Jiangxi",
+			"capital": "Nanchang",
+			"peak": "Mont Huanggang"
+		},
+		"cn-shandong": {
+			"name": "Shandong",
+			"inSentence": "le Shandong",
+			"capital": "Jinan",
+			"city": "Qingdao",
+			"peak": "Mont Tai"
+		},
+		"cn-henan": {
+			"name": "Henan",
+			"inSentence": "le Henan",
+			"capital": "Zhengzhou",
+			"peak": "Laoyachan’ao"
+		},
+		"cn-hubei": {
+			"name": "Hubei",
+			"inSentence": "le Hubei",
+			"capital": "Wuhan",
+			"peak": "Pic Shennong"
+		},
+		"cn-hunan": {
+			"name": "Hunan",
+			"inSentence": "le Hunan",
+			"capital": "Changsha",
+			"peak": "Mont Huping"
+		},
+		"cn-guangdong": {
+			"name": "Guangdong",
+			"inSentence": "le Guangdong",
+			"capital": "Canton",
+			"peak": "Shikengkong"
+		},
+		"cn-guangxi": {
+			"name": "Guangxi",
+			"inSentence": "le Guangxi",
+			"capital": "Nanning",
+			"peak": "Mont Mao’er"
+		},
+		"cn-hainan": {
+			"name": "Hainan",
+			"capital": "Haikou",
+			"peak": "Mont Wuzhi"
+		},
+		"cn-hong-kong": {
+			"name": "Hong Kong",
+			"peak": "Tai Mo Shan"
+		},
+		"cn-macau": {
+			"name": "Macao",
+			"peak": "Coloane Alto"
+		},
+		"cn-chongqing": {
+			"name": "Chongqing",
+			"peak": "Mont Guangtou"
+		},
+		"cn-sichuan": {
+			"name": "Sichuan",
+			"inSentence": "le Sichuan",
+			"capital": "Chengdu",
+			"peak": "Mont Gongga"
+		},
+		"cn-guizhou": {
+			"name": "Guizhou",
+			"inSentence": "le Guizhou",
+			"capital": "Guiyang",
+			"peak": "Jiucaiping"
+		},
+		"cn-yunnan": {
+			"name": "Yunnan",
+			"inSentence": "le Yunnan",
+			"capital": "Kunming",
+			"peak": "Kawagebo"
+		},
+		"cn-tibet": {
+			"name": "Tibet",
+			"inSentence": "le Tibet",
+			"capital": "Lhassa",
+			"peak": "Mont Everest"
+		},
+		"cn-shaanxi": {
+			"name": "Shaanxi",
+			"inSentence": "le Shaanxi",
+			"capital": "Xi’an",
+			"peak": "Mont Taibai"
+		},
+		"cn-gansu": {
+			"name": "Gansu",
+			"inSentence": "le Gansu",
+			"capital": "Lanzhou",
+			"peak": "Altyn-Tagh"
+		},
+		"cn-qinghai": {
+			"name": "Qinghai",
+			"inSentence": "le Qinghai",
+			"capital": "Xining",
+			"peak": "Bukadaban Feng"
+		},
+		"cn-ningxia": {
+			"name": "Ningxia",
+			"inSentence": "le Ningxia",
+			"capital": "Yinchuan",
+			"peak": "Monts Helan"
+		},
+		"cn-xinjiang": {
+			"name": "Xinjiang",
+			"inSentence": "le Xinjiang",
+			"capital": "Ürümqi",
+			"peak": "K2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "Municipalité"
+		},
+		"Province": {
+			"name": "Province"
+		},
+		"Autonomous region": {
+			"name": "Région autonome"
+		},
+		"Special administrative region": {
+			"name": "Région administrative spéciale"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "Cantonais et anglais"
+		},
+		"Cantonese and Portuguese": {
+			"name": "Cantonais et portugais"
+		},
+		"Tibetan": {
+			"name": "Tibétain"
+		},
+		"Uyghur": {
+			"name": "Ouïghour"
+		}
+	}
+}

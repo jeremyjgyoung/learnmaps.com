@@ -1,0 +1,263 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "la Hesse",
+			"regionLabel": "Région",
+			"joinedLabel": "Entrée dans la République fédérale",
+			"figuresFrom": "Eurostat et le service météorologique de l’Allemagne",
+			"figuresTitle": "Les chiffres des Länder d’Allemagne",
+			"figuresIntro": "Les chiffres viennent d’Eurostat, l’office statistique de l’Union européenne, ou de Deutscher Wetterdienst, le service météorologique de l’Allemagne.",
+			"figuresLicence": "Eurostat permet à toutes les personnes d’utiliser ses chiffres, si elles citent Eurostat comme source. Le service météorologique donne ses données ouvertes sous la licence Creative Commons Attribution 4.0.",
+			"figuresNote": "Learn Maps en calcule 5. Le site calcule Densité de population et Croissance en 10 ans avec les données d’Eurostat. Il calcule Température, Pluie et neige et Ensoleillement comme moyennes des chiffres annuels du service météorologique de 1991 à 2020. Eurostat et le service météorologique ne sont pas responsables de ces 5 chiffres. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions des Länder."
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "Schleswig-Holstein",
+			"capital": "Kiel",
+			"peak": "Bungsberg",
+			"inSentence": "le Schleswig-Holstein"
+		},
+		"de-hamburg": {
+			"name": "Hambourg",
+			"peak": "Hasselbrack"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "Mecklembourg-Poméranie-Occidentale",
+			"capital": "Schwerin",
+			"city": "Rostock",
+			"peak": "Helpter Berge",
+			"inSentence": "le Mecklembourg-Poméranie-Occidentale"
+		},
+		"de-bremen": {
+			"name": "Brême",
+			"capital": "Brême",
+			"peak": "Parc de Friedehorst"
+		},
+		"de-lower-saxony": {
+			"name": "Basse-Saxe",
+			"capital": "Hanovre",
+			"peak": "Wurmberg",
+			"inSentence": "la Basse-Saxe"
+		},
+		"de-berlin": {
+			"name": "Berlin",
+			"peak": "Arkenberge"
+		},
+		"de-brandenburg": {
+			"name": "Brandebourg",
+			"capital": "Potsdam",
+			"peak": "Kutschenberg",
+			"inSentence": "le Brandebourg"
+		},
+		"de-saxony-anhalt": {
+			"name": "Saxe-Anhalt",
+			"capital": "Magdebourg",
+			"peak": "Brocken",
+			"inSentence": "la Saxe-Anhalt"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "Rhénanie-du-Nord-Westphalie",
+			"capital": "Düsseldorf",
+			"city": "Cologne",
+			"peak": "Langenberg",
+			"inSentence": "la Rhénanie-du-Nord-Westphalie"
+		},
+		"de-hesse": {
+			"name": "Hesse",
+			"capital": "Wiesbaden",
+			"city": "Francfort",
+			"peak": "Wasserkuppe",
+			"inSentence": "la Hesse"
+		},
+		"de-thuringia": {
+			"name": "Thuringe",
+			"capital": "Erfurt",
+			"peak": "Großer Beerberg",
+			"inSentence": "la Thuringe"
+		},
+		"de-saxony": {
+			"name": "Saxe",
+			"capital": "Dresde",
+			"city": "Leipzig",
+			"peak": "Fichtelberg",
+			"inSentence": "la Saxe"
+		},
+		"de-rhineland-palatinate": {
+			"name": "Rhénanie-Palatinat",
+			"capital": "Mayence",
+			"peak": "Erbeskopf",
+			"inSentence": "la Rhénanie-Palatinat"
+		},
+		"de-saarland": {
+			"name": "Sarre",
+			"capital": "Sarrebruck",
+			"peak": "Dollberg",
+			"inSentence": "la Sarre"
+		},
+		"de-baden-wurttemberg": {
+			"name": "Bade-Wurtemberg",
+			"capital": "Stuttgart",
+			"peak": "Feldberg",
+			"inSentence": "le Bade-Wurtemberg"
+		},
+		"de-bavaria": {
+			"name": "Bavière",
+			"capital": "Munich",
+			"peak": "Zugspitze",
+			"inSentence": "la Bavière"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "Ville-État"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "Habitants"
+		},
+		"germany/land": {
+			"name": "Terres"
+		},
+		"germany/economy": {
+			"name": "Économie"
+		},
+		"germany/living": {
+			"name": "Qualité de vie"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "Population",
+			"unit": "habitants",
+			"suffix": "",
+			"about": "C’est le nombre de personnes qui vivaient dans ce lieu le 1er janvier.",
+			"most": "Le plus d’habitants",
+			"least": "Le moins d’habitants"
+		},
+		"germany/density": {
+			"name": "Densité de population",
+			"unit": "habitants par km²",
+			"suffix": " hab./km²",
+			"about": "C’est le nombre d’habitants pour chaque km² du Land.",
+			"most": "La plus forte densité",
+			"least": "La plus faible densité"
+		},
+		"germany/growth": {
+			"name": "Croissance en 10 ans",
+			"unit": "% d’habitants de plus que 10 ans avant",
+			"suffix": " %",
+			"about": "Ce chiffre montre combien d’habitants de plus ce lieu avait, par rapport au 1er janvier 10 ans avant. C’est un pourcentage.",
+			"most": "La plus forte croissance",
+			"least": "La plus faible croissance"
+		},
+		"germany/median-age": {
+			"name": "Âge médian",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "La moitié des habitants sont plus âgés, et la moitié sont plus jeunes.",
+			"most": "L’âge médian le plus élevé",
+			"least": "L’âge médian le plus bas"
+		},
+		"germany/over-65": {
+			"name": "65 ans et plus",
+			"unit": "% des habitants",
+			"suffix": " %",
+			"about": "C’est la part des habitants qui ont 65 ans ou plus.",
+			"most": "Le plus d’habitants de 65 ans et plus",
+			"least": "Le moins d’habitants de 65 ans et plus"
+		},
+		"germany/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "C’est la superficie totale du Land.",
+			"most": "Le plus grand",
+			"least": "Le plus petit"
+		},
+		"germany/temperature": {
+			"name": "Température",
+			"unit": "°C, moyenne sur un an",
+			"suffix": " °C",
+			"about": "C’est la température moyenne de l’air dans tout le Land en un an. C’est la moyenne des 30 années de 1991 à 2020. Le service météorologique ne donne aucun chiffre pour une ville-État seule.",
+			"most": "Le plus chaud",
+			"least": "Le plus froid"
+		},
+		"germany/rain": {
+			"name": "Pluie et neige",
+			"unit": "mm par an",
+			"suffix": " mm",
+			"about": "C’est la quantité moyenne de pluie et de neige qui tombe sur tout le Land en un an. C’est la moyenne des 30 années de 1991 à 2020. Le service météorologique ne donne aucun chiffre pour une ville-État seule.",
+			"most": "Le plus de pluie et de neige",
+			"least": "Le moins de pluie et de neige"
+		},
+		"germany/sunshine": {
+			"name": "Ensoleillement",
+			"unit": "heures par an",
+			"suffix": " h",
+			"about": "C’est le nombre moyen d’heures de soleil dans tout le Land en un an. C’est la moyenne des 30 années de 1991 à 2020. Le service météorologique ne donne aucun chiffre pour une ville-État seule.",
+			"most": "Le plus de soleil",
+			"least": "Le moins de soleil"
+		},
+		"germany/gdp": {
+			"name": "Taille de l’économie",
+			"unit": "euros par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en euros de cette année.",
+			"most": "La plus grande économie",
+			"least": "La plus petite économie"
+		},
+		"germany/gdp-per-person": {
+			"name": "Production par habitant",
+			"unit": "euros par habitant et par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est la taille de l’économie, divisée par le nombre de personnes qui vivent dans ce lieu.",
+			"most": "La plus forte production par habitant",
+			"least": "La plus faible production par habitant"
+		},
+		"germany/income": {
+			"name": "Revenu par habitant",
+			"unit": "euros par habitant et par an",
+			"suffix": "",
+			"prefix": "€",
+			"about": "C’est l’argent que les ménages de ce lieu peuvent dépenser ou épargner en un an après les impôts, divisé par le nombre d’habitants.",
+			"most": "Le revenu par habitant le plus élevé",
+			"least": "Le revenu par habitant le plus bas"
+		},
+		"germany/unemployment": {
+			"name": "Chômage",
+			"unit": "% des personnes qui travaillent ou cherchent du travail",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 15 à 74 ans qui n’ont pas d’emploi, parmi celles qui travaillent ou cherchent du travail.",
+			"most": "Le plus de chômage",
+			"least": "Le moins de chômage"
+		},
+		"germany/life-expectancy": {
+			"name": "Espérance de vie",
+			"unit": "ans",
+			"suffix": " ans",
+			"about": "C’est le nombre moyen d’années que vivra un bébé né aujourd’hui dans ce lieu, si les taux de mortalité ne changent pas.",
+			"most": "L’espérance de vie la plus longue",
+			"least": "L’espérance de vie la plus courte"
+		},
+		"germany/degree": {
+			"name": "Diplômés du supérieur",
+			"unit": "% des personnes de 25 à 64 ans",
+			"suffix": " %",
+			"about": "C’est la part des personnes de 25 à 64 ans qui ont terminé des études à l’université ou d’autres études du même niveau.",
+			"most": "Le plus de diplômés du supérieur",
+			"least": "Le moins de diplômés du supérieur"
+		},
+		"germany/internet": {
+			"name": "Logements avec internet",
+			"unit": "% des logements",
+			"suffix": " %",
+			"about": "C’est la part des ménages qui peuvent utiliser internet à la maison.",
+			"most": "Le plus de logements avec internet",
+			"least": "Le moins de logements avec internet"
+		}
+	}
+}
