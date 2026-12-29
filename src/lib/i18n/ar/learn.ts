@@ -91,7 +91,7 @@ export const learn: Messages['learn'] = {
 		finish: 'إنهاء ›',
 		anotherLesson: 'درس آخر',
 		backToLearn: '‹ التعلّم',
-		lastLesson: 'درسك الأخير',
+		lastLesson: 'آخر درس لك',
 		continueWith: (name) => `تابع: ${name}`,
 		seen,
 		seenChoose: (n, total) => `${seen(n, total)} · اختر اسمًا للانتقال إليه`,

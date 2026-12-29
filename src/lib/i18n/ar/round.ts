@@ -91,7 +91,7 @@ const withOutline = (feedback: string, outline: boolean) =>
 const gameOrSite = (game: string) => (game ? `«${game}»` : 'Learn Maps');
 
 export const round: Messages['round'] = {
-	settingUp: 'يجري إعداد جولتك…',
+	settingUp: 'يجهّز الموقع جولتك…',
 
 	score: {
 		firstTry,
@@ -114,7 +114,7 @@ export const round: Messages['round'] = {
 		accuracy: 'الدقة',
 		percent: (share) => num(share, { style: 'percent', maximumFractionDigits: 0 }),
 		time: 'الوقت',
-		missed: 'انظر إلى هذه مرة أخرى',
+		missed: 'انظر إلى هذه الإجابات مرة أخرى',
 		chose: (names) => `اخترت ${list(names)}.`,
 		askedForAnswer: 'طلبت عرض الإجابة.',
 		notFirstTry: 'غير صحيح من المحاولة الأولى.',
@@ -236,7 +236,7 @@ export const round: Messages['round'] = {
 				compare: {
 					kicker: 'الأطلس',
 					title: 'مؤشران',
-					line: 'كل دولة نقطة. ويحدد المؤشران موضعها.'
+					line: 'تمثّل كل نقطة دولة. ويحدد المؤشران موضعها.'
 				},
 				trueSize: {
 					kicker: 'الأطلس',

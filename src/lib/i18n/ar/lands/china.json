@@ -2,7 +2,7 @@
 	"land-tables": {
 		"china": {
 			"example": "سيتشوان",
-			"regionLabel": "المنطقة",
+			"regionLabel": "الجهة",
 			"figuresTitle": "مقاطعات الصين ومناطقها",
 			"figuresNote": "لا يعرض Learn Maps مؤشرات عن مقاطعات الصين ومناطقها في الوقت الحالي. فمكتب الإحصاء الصيني ينشر جداوله على الإنترنت كصور، ولا يستطيع Learn Maps أن يقرأ الصور. وعلما هونغ كونغ وماكاو من Wikimedia Commons. وأعلى النقاط من القوائم في Wikipedia. وكتب Learn Maps النبذات."
 		}
