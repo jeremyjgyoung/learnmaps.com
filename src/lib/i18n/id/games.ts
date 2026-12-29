@@ -15,7 +15,7 @@ const levelInLine: Record<LevelOrAll, string> = {
 const common: Games['common'] = {
 	quit: 'Berhenti',
 	changeGame: 'Ubah permainan',
-	preparing: 'Tunggu sebentar. Situs ini menyiapkan permainan hari ini.',
+	preparing: 'Tunggu sebentar. Situs ini sedang menyiapkan permainan hari ini.',
 	showAnswer: 'Tampilkan jawaban',
 	answerIs: (name) => `Jawabannya ${name}.`,
 
@@ -81,7 +81,7 @@ const higher: Games['higher'] = {
 
 const whichFigure: Games['whichFigure'] = {
 	about:
-		'Warna di peta menunjukkan 1 angka, misalnya hujan atau usia median. Peta tidak memberi nama angka itu. Pilih angkanya dari 4 nama. Setiap peta menampilkan dunia atau 1 benua.',
+		'Warna di peta menunjukkan 1 angka, misalnya hujan atau usia median. Peta tidak menyebutkan nama angka itu. Pilih angkanya dari 4 nama. Setiap peta menampilkan dunia atau 1 benua.',
 	ask: 'Apa yang ditampilkan peta ini?',
 	darker: 'Warna lebih gelap menunjukkan angka yang lebih tinggi.',
 	correct: (name, about) => `Benar. Peta ini menampilkan ${name}. ${about}`,
@@ -152,7 +152,7 @@ const route: Games['route'] = {
 	joinedShortest: (names) => `Benar. Rutenya ${list(names)}. Tidak ada rute yang lebih pendek.`,
 	joinedLonger: (names, least) =>
 		plural(least, {
-			other: `Rutenya selesai: ${list(names)}. Hanya ${num(least)} negara yang diperlukan.`
+			other: `Rutenya lengkap: ${list(names)}. Hanya ${num(least)} negara yang diperlukan.`
 		}),
 	connected: (name) => `${name} terhubung dengan rute.`,
 	notConnected: (name) => `${name} saat ini tidak terhubung dengan rute.`,
@@ -211,7 +211,7 @@ const drawn: Games['resized']['drawn'] = {
 	'forest-area': 'Peta menggambar setiap tempat sebesar bagiannya dari seluruh hutan.',
 	'farmland-area': 'Peta menggambar setiap tempat sebesar bagiannya dari seluruh lahan pertanian.',
 	'protected-area':
-		'Peta menggambar setiap tempat sebesar bagiannya dari seluruh daratan dilindungi.',
+		'Peta menggambar setiap tempat sebesar bagiannya dari seluruh daratan yang dilindungi.',
 	earnings:
 		'Peta menggambar setiap tempat sebesar bagiannya dari nilai semua yang diproduksi di dunia dalam setahun.',
 	'co2-total': 'Peta menggambar setiap tempat sebesar bagiannya dari seluruh CO₂ yang dilepaskan.',
@@ -266,7 +266,7 @@ const north: Games['north'] = {
 
 const mystery: Games['mystery'] = {
 	about:
-		'Permainan ini menggambarkan suatu tempat dengan 1 petunjuk setiap kali. Petunjuknya memberi ukurannya, angka-angkanya yang paling tidak biasa, benuanya, tetangganya, lalu ibu kotanya. Cari tempat itu dengan petunjuk sesedikit mungkin. Tebakan yang salah menampilkan petunjuk berikutnya.',
+		'Permainan ini menggambarkan suatu tempat dengan 1 petunjuk setiap kali. Petunjuknya menyebutkan ukurannya, angka-angkanya yang paling tidak biasa, benuanya, tetangganya, lalu ibu kotanya. Cari tempat itu dengan petunjuk sesedikit mungkin. Tebakan yang salah menampilkan petunjuk berikutnya.',
 	ask: 'Tempat apa ini?',
 	clues: 'Petunjuk',
 	clue: (n) => `Petunjuk ${num(n)}`,
@@ -289,8 +289,8 @@ const mystery: Games['mystery'] = {
 		`Penduduk tempat ini ${people} jiwa. Luas daratan dan danaunya ${area}.`,
 	sizePeople: (people) => `Penduduk tempat ini ${people} jiwa.`,
 	sizeArea: (area) => `Luas daratan dan danaunya ${area}.`,
-	northHalf: 'Tempat ini ada di belahan bumi utara.',
-	southHalf: 'Tempat ini ada di belahan bumi selatan.',
+	northHalf: 'Tempat ini ada di belahan Bumi utara.',
+	southHalf: 'Tempat ini ada di belahan Bumi selatan.',
 	// "tertinggi ke-3 dari 197 negara"; "tertinggi bersama" when another place has the same figure.
 	figure: (clue) => {
 		const first =
@@ -316,9 +316,9 @@ const mystery: Games['mystery'] = {
 	neighboursUnnamed: (count) =>
 		plural(count, { other: `Tempat ini memiliki ${num(count)} tetangga.` }),
 	noNeighboursNorth: (degrees) =>
-		`Tempat ini tidak memiliki perbatasan darat. Bagian tengahnya ada di ${num(degrees, { maximumFractionDigits: 0 })}° di sebelah utara khatulistiwa.`,
+		`Tempat ini tidak memiliki perbatasan darat. Bagian tengahnya ada ${num(degrees, { maximumFractionDigits: 0 })}° di sebelah utara khatulistiwa.`,
 	noNeighboursSouth: (degrees) =>
-		`Tempat ini tidak memiliki perbatasan darat. Bagian tengahnya ada di ${num(degrees, { maximumFractionDigits: 0 })}° di sebelah selatan khatulistiwa.`,
+		`Tempat ini tidak memiliki perbatasan darat. Bagian tengahnya ada ${num(degrees, { maximumFractionDigits: 0 })}° di sebelah selatan khatulistiwa.`,
 	capital: (capital) => `Ibu kotanya ${capital}.`,
 	firstLetter: (letter, letters) =>
 		plural(letters, {

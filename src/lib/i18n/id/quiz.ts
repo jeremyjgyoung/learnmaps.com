@@ -7,7 +7,7 @@ const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 const neighbours = (n: number) =>
-	n === 0 ? 'Tidak ada tetangganya.' : `Jumlah tetangganya: ${num(n)}.`;
+	n === 0 ? 'Tempat ini tidak memiliki tetangga.' : `Jumlah tetangganya: ${num(n)}.`;
 
 const days = (n: number) => plural(n, { other: `${num(n)} hari` });
 
@@ -43,7 +43,7 @@ export const quiz: Messages['quiz'] = {
 		quit: 'Berhenti',
 		changeGame: 'Ubah permainan',
 		showAnswer: 'Tampilkan jawaban',
-		preparingToday: 'Situs ini menyiapkan permainan hari ini.',
+		preparingToday: 'Situs ini sedang menyiapkan permainan hari ini.',
 		learnUnits: (many) => `Pelajari ${many}`
 	},
 
@@ -81,7 +81,7 @@ export const quiz: Messages['quiz'] = {
 			`Hampir. Itu ${chosen}. ${target} adalah tetangganya. Cari garis tepi yang berdenyut.`,
 		learnContinent: (continent) => `Pelajari ${continent}`,
 		changeQuiz: 'Ubah kuis',
-		preparing: 'Situs ini menyiapkan kuis Anda.'
+		preparing: 'Situs ini sedang menyiapkan kuis Anda.'
 	},
 
 	shapes: {
@@ -148,8 +148,8 @@ export const quiz: Messages['quiz'] = {
 		nameUnit: (one) => `Sebutkan ${one}nya`,
 		capitalDetail: 'Satu negara disorot. Pilih ibu kotanya.',
 		capitalDetailLand: (one) => `Satu ${one} disorot. Pilih ibu kotanya.`,
-		countryDetail: 'Pertanyaan memberi satu ibu kota. Pilih negaranya.',
-		countryDetailLand: (one) => `Pertanyaan memberi satu ibu kota. Pilih ${one}nya.`,
+		countryDetail: 'Pertanyaan menyebutkan satu ibu kota. Pilih negaranya.',
+		countryDetailLand: (one) => `Pertanyaan menyebutkan satu ibu kota. Pilih ${one}nya.`,
 		pinDetail: (km) => `Pasang pin di peta, paling jauh ${num(km)} km dari ibu kota.`,
 		whatCapital: (place) => `Apa ibu kota ${place}?`,
 		whichCountry: (city) => `${city} adalah ibu kota negara mana?`,
@@ -211,8 +211,8 @@ export const quiz: Messages['quiz'] = {
 		board: 'Papan puzzle',
 		loosePiece: (name) =>
 			`${name}, keping yang belum ada di posisinya. Seret keping ini ke posisinya. Dengan papan ketik, tekan tombol panah untuk memindahkannya dan Enter untuk melepaskannya.`,
-		loading: 'Situs ini menyiapkan papan.',
-		failed: 'Papan tidak dimuat. Muat ulang halaman ini.',
+		loading: 'Situs ini sedang menyiapkan papan.',
+		failed: 'Papan gagal dimuat. Muat ulang halaman ini.',
 		correct: (name) => `Benar. ${name} ada di posisinya.`,
 		notCorrect: 'Salah. Coba lagi.',
 		notCorrectOutlined: 'Salah. Garis tepi menunjukkan posisi yang benar.',
@@ -235,8 +235,8 @@ export const quiz: Messages['quiz'] = {
 		zoomIn: 'Perbesar',
 		zoomOut: 'Perkecil',
 		reset: 'Atur ulang',
-		loading: 'Situs ini menggambar peta.',
-		failed: 'Peta tidak dimuat. Muat ulang halaman ini.',
+		loading: 'Situs ini sedang menggambar peta.',
+		failed: 'Peta gagal dimuat. Muat ulang halaman ini.',
 		noData: 'Tidak ada data',
 		nameAndFigure: (name, figure) => `${name} · ${figure}`,
 		nameAndFigureHeard: (name, figure) => `${name}, ${figure}`,
@@ -244,8 +244,8 @@ export const quiz: Messages['quiz'] = {
 		aUnit: (one) => upper(one),
 		aFeature: 'Kenampakan alam',
 		outlineToName: (one) => `Garis tepi ${one} yang ditanyakan`,
-		outlineLoading: 'Situs ini menggambar garis tepi.',
-		outlineFailed: 'Garis tepi tidak dimuat. Muat ulang halaman ini.'
+		outlineLoading: 'Situs ini sedang menggambar garis tepi.',
+		outlineFailed: 'Garis tepi gagal dimuat. Muat ulang halaman ini.'
 	},
 
 	guessBox: {

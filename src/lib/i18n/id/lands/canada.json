@@ -8,7 +8,7 @@
 			"figuresTitle": "Angka provinsi dan teritori Kanada",
 			"figuresIntro": "Angka-angkanya berasal dari tabel Statistics Canada.",
 			"figuresLicence": "Statistics Canada mengizinkan semua orang memakai angkanya dengan Open Licence, jika mereka menampilkan pemberitahuan yang menyebutkan sumbernya.",
-			"figuresNote": "Learn Maps menghitung 5 angka dari jumlah di dalam tabel, yaitu Kepadatan penduduk, Pertumbuhan dalam 10 tahun, Produksi per orang, Berusia 65 tahun ke atas, dan Bahasa pertama Prancis. Statistics Canada tidak membuat 5 angka ini, dan Statistics Canada tidak memberi dukungan apa pun untuk semua ini. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsinya."
+			"figuresNote": "Learn Maps menghitung 5 angka dari jumlah di dalam tabel, yaitu Kepadatan penduduk, Pertumbuhan dalam 10 tahun, Produksi per orang, Penduduk 65 tahun ke atas, dan Bahasa pertama Prancis. Statistics Canada tidak membuat 5 angka ini, dan Statistics Canada tidak memberi dukungan apa pun untuk semua ini. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsinya."
 		}
 	},
 	"land-regions": {
@@ -138,9 +138,9 @@
 		},
 		"canada/growth": {
 			"name": "Pertumbuhan dalam 10 tahun",
-			"unit": "% penduduk lebih banyak daripada 10 tahun sebelumnya",
+			"unit": "% lebih banyak penduduk daripada 10 tahun sebelumnya",
 			"suffix": "%",
-			"about": "Ini menunjukkan berapa banyak tambahan penduduk di sana sejak 1 Juli 10 tahun sebelumnya, dalam persen.",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak 1 Juli 10 tahun sebelumnya.",
 			"most": "Pertumbuhan tertinggi",
 			"least": "Pertumbuhan terendah"
 		},
@@ -153,12 +153,12 @@
 			"least": "Usia median terendah"
 		},
 		"canada/over-65": {
-			"name": "Berusia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
-			"most": "Terbanyak berusia 65 tahun ke atas",
-			"least": "Paling sedikit berusia 65 tahun ke atas"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"canada/immigrants": {
 			"name": "Imigran",
@@ -197,7 +197,7 @@
 			"unit": "dolar Kanada per tahun",
 			"suffix": "",
 			"prefix": "$",
-			"about": "Ini adalah nilai semua barang yang dibuat dan semua jasa yang dijual di sana dalam satu tahun, dalam dolar Kanada pada tahun itu.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam dolar Kanada pada tahun itu.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
@@ -219,12 +219,12 @@
 			"least": "Harapan hidup terpendek"
 		},
 		"canada/degree": {
-			"name": "Penduduk bergelar sarjana",
+			"name": "Lulusan perguruan tinggi",
 			"unit": "% penduduk berusia 25 sampai 64 tahun",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang memiliki gelar sarjana atau gelar yang lebih tinggi pada sensus 2021.",
-			"most": "Terbanyak bergelar sarjana",
-			"least": "Paling sedikit bergelar sarjana"
+			"most": "Lulusan perguruan tinggi terbanyak",
+			"least": "Lulusan perguruan tinggi paling sedikit"
 		}
 	}
 }

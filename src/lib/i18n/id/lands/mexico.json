@@ -6,7 +6,7 @@
 			"joinedLabel": "Bergabung dengan federasi",
 			"figuresFrom": "INEGI, kantor statistik Meksiko",
 			"figuresTitle": "Angka negara bagian Meksiko",
-			"figuresIntro": "Angka-angka ini berasal dari berkas INEGI, kantor statistik Meksiko. Beberapa di antaranya diukur pada peta.",
+			"figuresIntro": "Angka-angkanya berasal dari berkas INEGI, kantor statistik Meksiko. Beberapa di antaranya diukur pada peta.",
 			"figuresLicence": "INEGI mengizinkan semua orang memakai angkanya jika mereka menyebut INEGI sebagai sumbernya.",
 			"figuresNote": "Learn Maps menghitung 6 di antaranya. Keenam angka itu adalah Kepadatan penduduk, Pertumbuhan sejak 2010, Penduduk kota, Usia median, Luas, dan Produksi per orang. Learn Maps menghitung Usia median dari jumlah orang dalam setiap kelompok usia 5 tahun, dan mengukur Luas pada peta. Untuk Produksi per orang, pembaginya adalah jumlah penduduk dari sensus 2020, yaitu penghitungan terbaru. INEGI tidak membuat 6 angka ini dan tidak memeriksanya. Learn Maps menulis deskripsi negara bagian."
 		}
@@ -255,7 +255,7 @@
 			"name": "Ukuran ekonomi",
 			"unit": "peso per tahun",
 			"suffix": " peso",
-			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam peso Meksiko. Ini adalah produk domestik bruto.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam peso Meksiko. Ini adalah produk domestik bruto.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},

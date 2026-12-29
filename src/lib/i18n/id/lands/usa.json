@@ -360,9 +360,9 @@
 		},
 		"usa/growth": {
 			"name": "Pertumbuhan sejak 2020",
-			"unit": "% penduduk lebih banyak daripada pada 2020",
+			"unit": "% lebih banyak penduduk daripada tahun 2020",
 			"suffix": "%",
-			"about": "Ini menunjukkan berapa banyak tambahan penduduk di sana sejak sensus April 2020, dalam persen. Angka di bawah 0 berarti penduduk negara bagian itu berkurang.",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak sensus April 2020. Angka di bawah 0 berarti penduduk negara bagian itu berkurang.",
 			"most": "Pertumbuhan tertinggi",
 			"least": "Pertumbuhan terendah"
 		},
@@ -435,7 +435,7 @@
 			"unit": "dolar per tahun",
 			"suffix": "",
 			"prefix": "$",
-			"about": "Ini adalah nilai semua barang yang dibuat dan semua jasa yang dijual di negara bagian itu dalam satu tahun.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di negara bagian itu dalam setahun.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
@@ -483,12 +483,12 @@
 			"least": "Harapan hidup terpendek"
 		},
 		"usa/degree": {
-			"name": "Penduduk bergelar sarjana",
+			"name": "Lulusan perguruan tinggi",
 			"unit": "% orang dewasa",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk berusia 25 tahun ke atas yang menyelesaikan pendidikan universitas 4 tahun.",
-			"most": "Terbanyak bergelar sarjana",
-			"least": "Paling sedikit bergelar sarjana"
+			"most": "Lulusan perguruan tinggi terbanyak",
+			"least": "Lulusan perguruan tinggi paling sedikit"
 		},
 		"usa/home-owners": {
 			"name": "Pemilik rumah",

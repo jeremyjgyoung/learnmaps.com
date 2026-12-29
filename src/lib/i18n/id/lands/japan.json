@@ -5,7 +5,7 @@
 			"regionLabel": "Kawasan",
 			"figuresFrom": "Statistics Bureau of Japan",
 			"figuresTitle": "Angka prefektur Jepang",
-			"figuresIntro": "Angka-angka ini berasal dari Japan Statistical Yearbook 2027 terbitan Statistics Bureau of Japan. Buku tahunan ini mengambilnya dari sensus dan dari kantor pemerintah lain.",
+			"figuresIntro": "Angka-angkanya berasal dari Japan Statistical Yearbook 2027 terbitan Statistics Bureau of Japan. Buku tahunan ini mengambilnya dari sensus dan dari kantor pemerintah lain.",
 			"figuresLicence": "Statistics Bureau mengizinkan semua orang memakai data yang diterbitkannya jika mereka menyebutkan sumbernya dan menyatakan di mana mereka mengubah data itu (Public Data License, versi 1.0).",
 			"figuresNote": "Dibuat oleh Learn Maps dengan mengolah Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps menghitung Perubahan dalam 10 tahun dan 3 bagian menurut usia dari jumlah di buku tahunan itu, dan membulatkan angka lainnya. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi prefektur."
 		}
@@ -283,35 +283,35 @@
 		},
 		"japan/growth": {
 			"name": "Perubahan dalam 10 tahun",
-			"unit": "% penduduk lebih banyak daripada 10 tahun sebelumnya",
+			"unit": "% lebih banyak penduduk daripada 10 tahun sebelumnya",
 			"suffix": "%",
-			"about": "Ini menunjukkan berapa banyak tambahan penduduk yang dihitung sensus di sana dibandingkan dengan sensus 10 tahun sebelumnya, dalam persen. Angka di bawah 0 berarti penduduknya berkurang. Sebagian besar prefektur Jepang kehilangan penduduk.",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak sensus 10 tahun sebelumnya. Angka di bawah 0 berarti penduduknya berkurang. Sebagian besar prefektur Jepang kehilangan penduduk.",
 			"most": "Kenaikan terbesar",
 			"least": "Penurunan terbesar"
 		},
 		"japan/under-15": {
-			"name": "Berusia di bawah 15 tahun",
+			"name": "Penduduk di bawah 15 tahun",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia di bawah 15 tahun.",
-			"most": "Terbanyak berusia di bawah 15 tahun",
-			"least": "Paling sedikit berusia di bawah 15 tahun"
+			"most": "Penduduk di bawah 15 tahun terbanyak",
+			"least": "Penduduk di bawah 15 tahun paling sedikit"
 		},
 		"japan/over-65": {
-			"name": "Berusia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
-			"most": "Terbanyak berusia 65 tahun ke atas",
-			"least": "Paling sedikit berusia 65 tahun ke atas"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"japan/over-75": {
-			"name": "Berusia 75 tahun ke atas",
+			"name": "Penduduk 75 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 75 tahun atau lebih.",
-			"most": "Terbanyak berusia 75 tahun ke atas",
-			"least": "Paling sedikit berusia 75 tahun ke atas"
+			"most": "Penduduk 75 tahun ke atas terbanyak",
+			"least": "Penduduk 75 tahun ke atas paling sedikit"
 		},
 		"japan/births": {
 			"name": "Kelahiran",

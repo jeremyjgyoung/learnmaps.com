@@ -24,7 +24,7 @@ export const account: Messages['account'] = {
 		offText:
 			'Akun belum disiapkan di situs ini. Situs ini menyimpan kemajuan Anda di peramban ini, seperti sebelumnya.',
 		backToMap: 'Kembali ke peta',
-		checking: 'Situs ini memeriksa siapa yang masuk…',
+		checking: 'Situs ini sedang memeriksa siapa yang masuk…',
 		noConnection: 'Tidak ada koneksi',
 		unreachable:
 			'Situs ini tidak dapat terhubung ke akun Anda. Kemajuan Anda aman di peramban ini.',
@@ -33,7 +33,7 @@ export const account: Messages['account'] = {
 		saveFailed:
 			'Situs ini tidak dapat menyimpan kemajuan Anda kali ini. Situs ini mencoba lagi secara otomatis.',
 		savedAt: (time) => `Situs ini menyimpan kemajuan Anda ke akun Anda pada pukul ${time}.`,
-		saving: 'Situs ini menyimpan kemajuan Anda ke akun Anda…',
+		saving: 'Situs ini sedang menyimpan kemajuan Anda ke akun Anda…',
 		onBoard: 'Di papan peringkat',
 		onBoardYes: 'Papan peringkat menampilkan nama, gambar, dan skor Anda.',
 		onBoardNo: 'Nonaktif. Orang lain tidak melihat nama atau skor Anda.',
@@ -211,7 +211,7 @@ export const account: Messages['account'] = {
 		useTitle: 'Bagaimana kami memakainya',
 		use: 'Kami memakainya untuk menjalankan akun Anda, untuk menjaga kemajuan Anda tetap sama di semua perangkat Anda, untuk menampilkan papan peringkat, dan untuk memperbaiki situs ini. Kami tidak menjual informasi pribadi Anda. Penyedia layanan yang membantu kami menjalankan situs ini memproses informasi itu untuk kami.',
 		board:
-			'Anda ada di papan peringkat hanya jika Anda memilih untuk ikut. Lalu orang lain melihat nama dan gambar yang Anda pilih, serta skor Anda.',
+			'Anda ada di papan peringkat hanya jika Anda memilih untuk ikut. Jika Anda ikut, orang lain melihat nama dan gambar yang Anda pilih, serta skor Anda.',
 		challenge:
 			'Ketika Anda membagikan tautan tantangan, tautan itu sendiri berisi skornya, serta nama dan hewan yang Anda pakai. Setiap orang yang memiliki tautan itu dapat membacanya.',
 		cookies:
@@ -228,7 +228,7 @@ export const account: Messages['account'] = {
 	terms: {
 		title: 'Ketentuan',
 		intro: (date) =>
-			`Halaman ini memberi ketentuan untuk pemakaian Learn Maps. Pembaruan terakhir: ${date}.`,
+			`Halaman ini berisi ketentuan untuk pemakaian Learn Maps. Pembaruan terakhir: ${date}.`,
 		usingTitle: 'Pemakaian situs ini',
 		about:
 			'Learn Maps adalah situs gratis tempat Anda mempelajari negara-negara di dunia. Situs ini memiliki pelajaran dan permainan. Akun bersifat opsional. Jika Anda memakai situs ini, Anda menyetujui ketentuan ini.',
@@ -257,7 +257,7 @@ export const account: Messages['account'] = {
 		title: 'Sumber',
 		heading: 'Sumber data',
 		intro:
-			'Learn Maps tidak mengumpulkan data sendiri. Halaman ini menyebutkan siapa yang mengumpulkan data itu. Halaman ini juga memberi lisensi setiap sumber.',
+			'Learn Maps tidak mengumpulkan data sendiri. Halaman ini menyebutkan siapa yang mengumpulkan data itu. Halaman ini juga mencantumkan lisensi setiap sumber.',
 		mapTitle: 'Peta',
 		mapChanges:
 			'Learn Maps menggambar ulang peta dalam satu proyeksi dan tidak menampilkan Antarktika. Learn Maps juga memisahkan beberapa teritori dari negara tempat sumbernya menggambar teritori itu. Learn Maps mengukur luas dari peta ini.',
@@ -333,7 +333,7 @@ export const account: Messages['account'] = {
 		failed: 'Itu tidak berhasil. Coba lagi.',
 		offline: 'Tidak ada koneksi. Coba lagi ketika Anda daring.',
 		signedOut: 'Anda sudah keluar. Masuk. Lalu coba lagi.',
-		tooMany: 'Ada terlalu banyak permintaan. Coba lagi sebentar lagi.',
+		tooMany: 'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.',
 		name: 'Pilih nama lain.',
 		locked: (animal, how) => `${animal} terkunci. Untuk membukanya: ${small(how)}.`
 	}

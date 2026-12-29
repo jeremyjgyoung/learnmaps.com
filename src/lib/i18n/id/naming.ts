@@ -215,7 +215,7 @@ export const naming: Messages['naming'] = {
 			find: {
 				name: 'Cari',
 				detail:
-					'Permainan ini memberi nama satu kenampakan alam. Pilih kenampakan alam itu di peta.'
+					'Permainan ini menyebutkan nama satu kenampakan alam. Pilih kenampakan alam itu di peta.'
 			},
 			name: {
 				name: 'Sebutkan',
@@ -248,6 +248,6 @@ export const naming: Messages['naming'] = {
 		highlighted: (n) => plural(n, { other: 'Peta menyorotnya.' }),
 		highlightedAndNamed: (n) => plural(n, { other: 'Peta menyorotnya dan menampilkan namanya.' }),
 
-		preparing: 'Situs ini menyiapkan permainan hari ini.'
+		preparing: 'Situs ini sedang menyiapkan permainan hari ini.'
 	}
 };

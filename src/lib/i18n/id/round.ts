@@ -167,7 +167,7 @@ export const round: Messages['round'] = {
 				trueSize: {
 					kicker: 'Atlas',
 					title: 'Ukuran sebenarnya',
-					line: 'Seret negara ke utara atau selatan. Lihat seberapa jauh peta meregangkannya.'
+					line: 'Seret negara ke utara atau selatan. Lihat seberapa besar peta meregangkannya.'
 				},
 				projections: {
 					kicker: 'Atlas',
@@ -225,7 +225,7 @@ export const round: Messages['round'] = {
 		nothingDue: 'Tidak ada yang perlu dilihat lagi hari ini',
 		loading: 'Mencari apa yang ditanyakan lagi hari ini…',
 		how: (gaps) =>
-			'Apa yang tidak Anda jawab dengan benar pada percobaan pertama dalam permainan ditanyakan lagi di Ulangan pada hari berikutnya. ' +
+			'Pertanyaan yang tidak Anda jawab dengan benar pada percobaan pertama dalam permainan ditanyakan lagi di Ulangan pada hari berikutnya. ' +
 			`Setiap kali Anda menjawabnya dengan benar pada percobaan pertama, pertanyaan itu ditanyakan lagi nanti: setelah ${list(gaps.map((g) => num(g)))} hari. ` +
 			'Setelah itu, Anda menguasainya.',
 		start: (skill, n, total) =>
@@ -233,7 +233,7 @@ export const round: Messages['round'] = {
 		playGame: 'Mainkan permainan',
 		later: 'Ditanyakan lagi nanti',
 		tomorrow: (n) => `${num(n)} pertanyaan besok`,
-		thisWeek: (n) => `${num(n)} pertanyaan nanti pada minggu ini`,
+		thisWeek: (n) => `${num(n)} pertanyaan nanti minggu ini`,
 		afterThisWeek: (n) => `${num(n)} pertanyaan setelah minggu ini`,
 		doneKicker: 'Ulangan · selesai',
 		backToPlay: 'Kembali ke Bermain',

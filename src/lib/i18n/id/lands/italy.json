@@ -5,9 +5,9 @@
 			"regionLabel": "Bagian Italia",
 			"figuresFrom": "Eurostat",
 			"figuresTitle": "Angka region Italia",
-			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa.",
+			"figuresIntro": "Angka-angkanya berasal dari Eurostat, kantor statistik Uni Eropa.",
 			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya.",
-			"figuresNote": "Learn Maps menghitung 2 di antaranya dari jumlah penduduk Eurostat. Kedua angka itu adalah Kepadatan penduduk dan Pertumbuhan dalam 10 tahun. Eurostat menghitung Trentino-Alto Adige sebagai 2 provinsi, yaitu Bolzano dan Trento. Learn Maps menggabungkan 2 provinsi itu jika angka region dapat dihitung dengan tepat dari angka keduanya. Jika tidak, Learn Maps tidak menampilkan angka: Harapan hidup, Lulusan pendidikan tinggi, dan Rumah dengan internet. Eurostat tidak bertanggung jawab atas angka-angka ini. Benderanya berasal dari Wikimedia Commons, untuk region yang benderanya ada dalam domain publik di sana. Titik tertinggi berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi region."
+			"figuresNote": "Learn Maps menghitung 2 di antaranya dari jumlah penduduk Eurostat. Kedua angka itu adalah Kepadatan penduduk dan Pertumbuhan dalam 10 tahun. Eurostat menghitung Trentino-Alto Adige sebagai 2 provinsi, yaitu Bolzano dan Trento. Learn Maps menggabungkan 2 provinsi itu jika angka region dapat dihitung dengan tepat dari angka keduanya. Jika tidak, Learn Maps tidak menampilkan angka: Harapan hidup, Lulusan perguruan tinggi, dan Rumah dengan internet. Eurostat tidak bertanggung jawab atas angka-angka ini. Benderanya berasal dari Wikimedia Commons, untuk region yang benderanya ada dalam domain publik di sana. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi region."
 		}
 	},
 	"land-regions": {
@@ -184,12 +184,12 @@
 			"least": "Usia median terendah"
 		},
 		"italy/over-65": {
-			"name": "Usia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
-			"most": "Usia 65 tahun ke atas terbanyak",
-			"least": "Usia 65 tahun ke atas paling sedikit"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"italy/area": {
 			"name": "Luas",
@@ -204,7 +204,7 @@
 			"unit": "euro per tahun",
 			"suffix": "",
 			"prefix": "€",
-			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
@@ -243,12 +243,12 @@
 			"least": "Harapan hidup terpendek"
 		},
 		"italy/degree": {
-			"name": "Lulusan pendidikan tinggi",
+			"name": "Lulusan perguruan tinggi",
 			"unit": "% penduduk berusia 25 sampai 64 tahun",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
-			"most": "Lulusan pendidikan tinggi terbanyak",
-			"least": "Lulusan pendidikan tinggi paling sedikit"
+			"most": "Lulusan perguruan tinggi terbanyak",
+			"least": "Lulusan perguruan tinggi paling sedikit"
 		},
 		"italy/internet": {
 			"name": "Rumah dengan internet",

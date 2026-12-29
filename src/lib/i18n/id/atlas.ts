@@ -245,7 +245,7 @@ export const atlas: Messages['atlas'] = {
 		'protected-area': {
 			name: 'Daratan dilindungi',
 			resize: 'Ubah ukuran peta menurut daratan dilindungi',
-			drawn: 'Peta menggambar setiap tempat sebesar bagiannya dari seluruh daratan dilindungi.'
+			drawn: 'Peta menggambar setiap tempat sebesar bagiannya dari seluruh daratan yang dilindungi.'
 		},
 		earnings: {
 			name: 'Total produksi',
@@ -319,9 +319,9 @@ export const atlas: Messages['atlas'] = {
 		same: 'Salah satu angka sama di semua tempat ini, jadi tidak ada pola.',
 		little: 'Angka yang satu tidak banyak memberi tahu tentang angka yang lain.',
 		more: (often) =>
-			`Tempat yang lebih tinggi pada angka yang satu ${often === 3 ? 'hampir selalu' : often === 2 ? 'biasanya' : 'cukup sering'} lebih tinggi pada angka yang lain.`,
+			`Tempat yang lebih tinggi pada angka yang satu ${often === 3 ? 'hampir selalu' : often === 2 ? 'biasanya' : 'cenderung'} lebih tinggi pada angka yang lain.`,
 		less: (often) =>
-			`Tempat yang lebih tinggi pada angka yang satu ${often === 3 ? 'hampir selalu' : often === 2 ? 'biasanya' : 'cukup sering'} lebih rendah pada angka yang lain.`,
+			`Tempat yang lebih tinggi pada angka yang satu ${often === 3 ? 'hampir selalu' : often === 2 ? 'biasanya' : 'cenderung'} lebih rendah pada angka yang lain.`,
 
 		linesBoth: (times) =>
 			`Di kedua arah, nilai setiap garis ${times === 100 ? 'seratus' : 'sepuluh'} kali nilai garis sebelumnya.`,

@@ -6,9 +6,9 @@
 			"joinedLabel": "Bergabung dengan Republik Federal",
 			"figuresFrom": "Eurostat dan layanan cuaca Jerman",
 			"figuresTitle": "Angka negara bagian Jerman",
-			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa, atau dari Deutscher Wetterdienst, layanan cuaca Jerman.",
+			"figuresIntro": "Angka-angkanya berasal dari Eurostat, kantor statistik Uni Eropa, atau dari Deutscher Wetterdienst, layanan cuaca Jerman.",
 			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya. Layanan cuaca memberikan data terbukanya dengan lisensi Creative Commons Attribution 4.0.",
-			"figuresNote": "Learn Maps menghitung 5 di antaranya. Learn Maps menghitung Kepadatan penduduk dan Pertumbuhan dalam 10 tahun dari jumlah penduduk Eurostat. Learn Maps menghitung Suhu, Hujan dan salju, serta Sinar matahari sebagai rata-rata dari angka tahunan layanan cuaca untuk 1991 sampai 2020. Eurostat dan layanan cuaca tidak bertanggung jawab atas 5 angka ini. Benderanya berasal dari Wikimedia Commons. Titik tertinggi berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi negara bagian."
+			"figuresNote": "Learn Maps menghitung 5 di antaranya. Learn Maps menghitung Kepadatan penduduk dan Pertumbuhan dalam 10 tahun dari jumlah penduduk Eurostat. Learn Maps menghitung Suhu, Hujan dan salju, serta Sinar matahari sebagai rata-rata dari angka tahunan layanan cuaca untuk 1991 sampai 2020. Eurostat dan layanan cuaca tidak bertanggung jawab atas 5 angka ini. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi negara bagian."
 		}
 	},
 	"units": {
@@ -148,12 +148,12 @@
 			"least": "Usia median terendah"
 		},
 		"germany/over-65": {
-			"name": "Usia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
-			"most": "Usia 65 tahun ke atas terbanyak",
-			"least": "Usia 65 tahun ke atas paling sedikit"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"germany/area": {
 			"name": "Luas",
@@ -192,7 +192,7 @@
 			"unit": "euro per tahun",
 			"suffix": "",
 			"prefix": "€",
-			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
@@ -231,12 +231,12 @@
 			"least": "Harapan hidup terpendek"
 		},
 		"germany/degree": {
-			"name": "Lulusan pendidikan tinggi",
+			"name": "Lulusan perguruan tinggi",
 			"unit": "% penduduk berusia 25 sampai 64 tahun",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
-			"most": "Lulusan pendidikan tinggi terbanyak",
-			"least": "Lulusan pendidikan tinggi paling sedikit"
+			"most": "Lulusan perguruan tinggi terbanyak",
+			"least": "Lulusan perguruan tinggi paling sedikit"
 		},
 		"germany/internet": {
 			"name": "Rumah dengan internet",

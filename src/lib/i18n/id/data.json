@@ -1783,7 +1783,7 @@
 			"name": "Lama sekolah",
 			"unit": "tahun",
 			"suffix": " tahun",
-			"about": "Ini adalah rata-rata berapa tahun orang dewasa berusia 25 tahun ke atas pernah bersekolah.",
+			"about": "Ini adalah rata-rata lama orang dewasa berusia 25 tahun ke atas bersekolah, dalam tahun.",
 			"most": "Lama sekolah terpanjang",
 			"least": "Lama sekolah terpendek",
 			"question": "Tempat mana yang lama sekolahnya lebih panjang?"
@@ -2257,7 +2257,7 @@
 		"sloth": {
 			"name": "Kungkang",
 			"homeName": "Kosta Rika",
-			"about": "Hewan ini hidup tinggi di pohon-pohon hutan hujan Kosta Rika. Kungkang turun sekitar sekali setiap minggu."
+			"about": "Hewan ini hidup tinggi di atas pohon di hutan hujan Kosta Rika. Kungkang turun sekitar sekali setiap minggu."
 		},
 		"capybara": {
 			"name": "Kapibara",
@@ -2267,7 +2267,7 @@
 		"llama": {
 			"name": "Llama",
 			"homeName": "Peru",
-			"about": "Orang mulai memelihara llama tinggi di Pegunungan Andes di Peru ribuan tahun lalu, dan masih memeliharanya sampai sekarang."
+			"about": "Orang mulai memelihara llama di dataran tinggi Pegunungan Andes di Peru ribuan tahun lalu, dan masih memeliharanya sampai sekarang."
 		},
 		"lemur": {
 			"name": "Lemur ekor cincin",
@@ -2317,7 +2317,7 @@
 		"orangutan": {
 			"name": "Orang utan",
 			"homeName": "Indonesia",
-			"about": "Hewan ini hanya hidup di 2 pulau, Kalimantan dan Sumatra, tinggi di pohon-pohon hutan hujan."
+			"about": "Hewan ini hanya hidup di 2 pulau, Kalimantan dan Sumatra. Di sana, hewan ini hidup tinggi di atas pohon di hutan hujan."
 		},
 		"camel": {
 			"name": "Unta baktria",
@@ -2332,7 +2332,7 @@
 		"reindeer": {
 			"name": "Rusa kutub",
 			"homeName": "Finlandia",
-			"about": "Hewan ini hidup di hutan dan di bukit gundul Lapland, di utara Finlandia. Para penggembala memelihara kawanannya."
+			"about": "Hewan ini hidup di hutan dan di bukit gundul Lapland, di bagian utara Finlandia. Para penggembala memelihara kawanannya."
 		},
 		"hedgehog": {
 			"name": "Landak susu",

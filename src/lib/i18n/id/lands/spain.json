@@ -6,7 +6,7 @@
 			"joinedLabel": "Memperoleh pemerintahan sendiri",
 			"figuresFrom": "Eurostat",
 			"figuresTitle": "Angka komunitas Spanyol",
-			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa.",
+			"figuresIntro": "Angka-angkanya berasal dari Eurostat, kantor statistik Uni Eropa.",
 			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya.",
 			"figuresNote": "Learn Maps menghitung 2 di antaranya dari jumlah penduduk Eurostat. Kedua angka itu adalah Kepadatan penduduk dan Pertumbuhan dalam 10 tahun. Eurostat tidak bertanggung jawab atas 2 angka ini. Benderanya berasal dari Wikimedia Commons, untuk komunitas yang benderanya ada dalam domain publik di sana. Learn Maps menulis deskripsi komunitas."
 		}
@@ -103,22 +103,22 @@
 	},
 	"unit-languages": {
 		"Galician": {
-			"name": "Bahasa Galisia"
+			"name": "Galisia"
 		},
 		"Basque": {
-			"name": "Bahasa Basque"
+			"name": "Basque"
 		},
 		"Basque, in the north": {
-			"name": "Bahasa Basque, di bagian utara"
+			"name": "Basque, di bagian utara"
 		},
 		"Catalan, and Aranese in one valley": {
-			"name": "Bahasa Katalan, dan bahasa Aran di satu lembah"
+			"name": "Katalan, dan Aran di satu lembah"
 		},
 		"Valencian": {
-			"name": "Bahasa Valencia"
+			"name": "Valencia"
 		},
 		"Catalan": {
-			"name": "Bahasa Katalan"
+			"name": "Katalan"
 		}
 	},
 	"land-figure-groups": {
@@ -169,12 +169,12 @@
 			"least": "Usia median terendah"
 		},
 		"spain/over-65": {
-			"name": "Usia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
-			"most": "Usia 65 tahun ke atas terbanyak",
-			"least": "Usia 65 tahun ke atas paling sedikit"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"spain/area": {
 			"name": "Luas",
@@ -189,7 +189,7 @@
 			"unit": "euro per tahun",
 			"suffix": "",
 			"prefix": "€",
-			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
@@ -228,12 +228,12 @@
 			"least": "Harapan hidup terpendek"
 		},
 		"spain/degree": {
-			"name": "Lulusan pendidikan tinggi",
+			"name": "Lulusan perguruan tinggi",
 			"unit": "% penduduk berusia 25 sampai 64 tahun",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
-			"most": "Lulusan pendidikan tinggi terbanyak",
-			"least": "Lulusan pendidikan tinggi paling sedikit"
+			"most": "Lulusan perguruan tinggi terbanyak",
+			"least": "Lulusan perguruan tinggi paling sedikit"
 		},
 		"spain/internet": {
 			"name": "Rumah dengan internet",

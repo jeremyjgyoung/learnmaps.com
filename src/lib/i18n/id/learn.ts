@@ -4,6 +4,9 @@ import type { Messages } from '../index.ts';
 /** The nouns of the lands come in lower case: a capital for the start of a label. */
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
+/** Only the first letter: "Bagian Italia" keeps the capital of its name. */
+const small = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
 /** `continent` is the name of a continent, or null for the whole world. */
 const within = (continent: string | null) => `di ${continent ?? 'dunia'}`;
 
@@ -132,7 +135,7 @@ export const learn: Messages['learn'] = {
 			`Pelajaran ini menampilkan setiap ${one} satu per satu: posisinya, ibu kotanya, dan tetangganya.`,
 		lessonNoCapitals: (one) =>
 			`Pelajaran ini menampilkan setiap ${one} satu per satu: posisinya dan tetangganya.`,
-		byRegion: (many, label) => `${capital(many)} di setiap ${label.toLowerCase()}`,
+		byRegion: (many, label) => `${capital(many)} di setiap ${small(label)}`,
 		figures: (many) => `Angka untuk ${many}`,
 		chooseFigure: 'Pilih satu untuk mewarnai peta',
 		onTheMap: (unit) => `Di peta · ${unit}`,

@@ -5,9 +5,9 @@
 			"regionLabel": "Kawasan",
 			"figuresFrom": "IBGE, kantor statistik Brasil",
 			"figuresTitle": "Angka negara bagian Brasil",
-			"figuresIntro": "Angka-angka ini berasal dari tabel IBGE, kantor statistik Brasil.",
+			"figuresIntro": "Angka-angkanya berasal dari tabel IBGE, kantor statistik Brasil.",
 			"figuresLicence": "Dekret dari tahun 2016 mengizinkan semua orang memakai angka yang diterbitkan pemerintah federal Brasil jika mereka menyebut sumbernya.",
-			"figuresNote": "Learn Maps menghitung 5 di antaranya dari jumlah dalam tabel itu. Kelima angka itu adalah Kepadatan penduduk, Pertumbuhan sejak 2010, Usia 65 tahun ke atas, Buta aksara, dan Produksi per orang. Untuk Produksi per orang, pembaginya adalah jumlah penduduk dari sensus 2022, yaitu 1 tahun sebelum angka produksi terbaru. IBGE tidak membuat 5 angka ini dan tidak memeriksanya. Benderanya berasal dari Wikimedia Commons. Learn Maps menulis deskripsi negara bagian."
+			"figuresNote": "Learn Maps menghitung 5 di antaranya dari jumlah dalam tabel itu. Kelima angka itu adalah Kepadatan penduduk, Pertumbuhan sejak 2010, Penduduk 65 tahun ke atas, Buta aksara, dan Produksi per orang. Untuk Produksi per orang, pembaginya adalah jumlah penduduk dari sensus 2022, yaitu 1 tahun sebelum angka produksi terbaru. IBGE tidak membuat 5 angka ini dan tidak memeriksanya. Benderanya berasal dari Wikimedia Commons. Learn Maps menulis deskripsi negara bagian."
 		}
 	},
 	"land-regions": {
@@ -203,12 +203,12 @@
 			"least": "Usia median terendah"
 		},
 		"brazil/over-65": {
-			"name": "Usia 65 tahun ke atas",
+			"name": "Penduduk 65 tahun ke atas",
 			"unit": "% penduduk",
 			"suffix": "%",
 			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih pada sensus 2022.",
-			"most": "Usia 65 tahun ke atas terbanyak",
-			"least": "Usia 65 tahun ke atas paling sedikit"
+			"most": "Penduduk 65 tahun ke atas terbanyak",
+			"least": "Penduduk 65 tahun ke atas paling sedikit"
 		},
 		"brazil/indigenous": {
 			"name": "Penduduk Pribumi",
@@ -231,7 +231,7 @@
 			"unit": "real per tahun",
 			"suffix": "",
 			"prefix": "R$",
-			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam real pada tahun itu.",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam real pada tahun itu.",
 			"most": "Ekonomi terbesar",
 			"least": "Ekonomi terkecil"
 		},
