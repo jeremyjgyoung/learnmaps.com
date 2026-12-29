@@ -288,7 +288,7 @@ export const account: Messages['account'] = {
 		protectedLand: (owner) =>
 			`陸の保護区の割合は、${owner}のデータによるものです。${owner}の許可なしに、このデータを商用で使うことはだれにもできません。`,
 		landFigures: (count) => `このサイトでは、${num(count)}種類の統計を表示しています。`,
-		landFiguresOn: (date) => `Learn Mapsは、${date}にダウンロードしました。`,
+		landFiguresOn: (date) => `Learn Mapsは、${date}に数値をダウンロードしました。`,
 		cited: (cite) => `${cite}。`,
 		citedYear: (cite, year) => `${cite}、${year}年。`,
 		changesTitle: 'Learn Mapsが変えたこと',

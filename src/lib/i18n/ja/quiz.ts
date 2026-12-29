@@ -77,8 +77,8 @@ export const quiz: Messages['quiz'] = {
 			'地図で国を選んでください。キーボードでは、Tabキーを押して移動し、Enterキーを押して選んでください。',
 		chooseOnMapLand: (one) =>
 			`地図で${one}を選んでください。キーボードでは、Tabキーを押して移動し、Enterキーを押して選んでください。`,
-		whichHighlighted: 'ハイライトされた国はどこですか？',
-		whichHighlightedLand: (one) => `ハイライトされた${one}はどこですか？`,
+		whichHighlighted: 'ハイライトされているのはどの国ですか？',
+		whichHighlightedLand: (one) => `ハイライトされているのはどの${one}ですか？`,
 		correct: (name, capital) => `正解です。${name}です。${seat(name)}：${capital}。`,
 		correctNoCapital: (name) => `正解です。${name}です。`,
 		notCorrectName: (name) => `${name}は不正解です。もう一度答えてください。`,
@@ -103,7 +103,7 @@ export const quiz: Messages['quiz'] = {
 			pick: '4つから選ぶ'
 		},
 		modeDetails: {
-			type: '不正解の回答のたびに、ヒントが出ます。',
+			type: '不正解になるたびに、ヒントが出ます。',
 			pick: 'こちらのほうがやさしいです。4つの名前のうち1つが正解です。'
 		},
 		levels: {
@@ -120,9 +120,9 @@ export const quiz: Messages['quiz'] = {
 		},
 		allLevels: '全レベル',
 		shape: (n, total, where) => `形${num(n)}/${num(total)} · ${where}`,
-		whichCountry: 'この国はどこですか？',
-		whichPlace: 'この国・地域はどこですか？',
-		whichUnit: (one) => `この${one}はどこですか？`,
+		whichCountry: 'これはどの国ですか？',
+		whichPlace: 'これはどの国・地域ですか？',
+		whichUnit: (one) => `これはどの${one}ですか？`,
 		lastGuess: '最後の1回',
 		guessesLeft: (n) => `あと${num(n)}回`,
 		wrongGuesses: '不正解だった回答',
@@ -137,7 +137,7 @@ export const quiz: Messages['quiz'] = {
 		hintStatus: '地位',
 		hintRegion: '地方',
 		hintNeighbours: '隣り合う場所',
-		hintCapital: '首都・州都',
+		hintCapital: '首都',
 		noNeighbours: '隣の国・地域はありません',
 		noOtherUnit: (one) => `隣の${one}はありません`,
 		neighbours: (names) => list(names),
@@ -181,7 +181,7 @@ export const quiz: Messages['quiz'] = {
 
 	flags: {
 		about:
-			'このゲームには2つのモードがあります。国旗を見て国の名前を答えるモードと、4枚の国旗から国の国旗を選ぶモードです。ほかの選択肢は、その国の隣の国・地域から出ます。そのため、似ている選択肢もあります。不正解だった国旗は、復習でもう一度出ます。',
+			'このゲームには2つのモードがあります。国旗を見て国の名前を答えるモードと、4枚の中から、示された国の国旗を選ぶモードです。ほかの選択肢は、その国の隣の国・地域から出ます。そのため、似ている選択肢もあります。不正解だった国旗は、復習でもう一度出ます。',
 		modes: {
 			flag: '国の名前を答える',
 			country: '国旗を選ぶ'
@@ -282,19 +282,19 @@ export const quiz: Messages['quiz'] = {
 		namingOver: (heading, named, total) =>
 			`${heading}。${num(total)}か所中${num(named)}か所の名前を答えました。`,
 		unnamedInRegion: (region, one, n, total) =>
-			`${region}：西から${num(n)}番目の${one}、全部で${num(total)}`,
-		unnamed: (one, n, total) => `西から${num(n)}番目の${one}、全部で${num(total)}`,
+			`${region}：西から${num(n)}番目の${one}、全部で${num(total)}か所`,
+		unnamed: (one, n, total) => `西から${num(n)}番目の${one}、全部で${num(total)}か所`,
 		unnamedInRegionPulses: (region, one, n, total) =>
-			`${region}：西から${num(n)}番目の${one}、全部で${num(total)}。この${one}の輪郭が点滅しています。`,
+			`${region}：西から${num(n)}番目の${one}、全部で${num(total)}か所。この${one}の輪郭が点滅しています。`,
 		unnamedPulses: (one, n, total) =>
-			`西から${num(n)}番目の${one}、全部で${num(total)}。この${one}の輪郭が点滅しています。`,
+			`西から${num(n)}番目の${one}、全部で${num(total)}か所。この${one}の輪郭が点滅しています。`,
 		highlightedInRegion: (one, region, count) =>
 			`ハイライトされた${one}がある地方：${region}。${neighbours(count)}`,
 		highlighted: (one, count) => `これがハイライトされた${one}です。${neighbours(count)}`,
 		namedFeature: (name, kind) => `${name}、${kind}`,
 		highlightedFeatureInRegion: (kind, region) => `ハイライトされた${kind}がある地方：${region}。`,
 		highlightedFeature: (kind, n, total) =>
-			`ハイライトされた${kind}は、全部で${num(total)}のうち、西から${num(n)}番目です。`,
+			`ハイライトされた${kind}は、全部で${num(total)}か所のうち、西から${num(n)}番目です。`,
 		mapChoosePlace: (title, one) => `${title}。${one}を選んでください。`,
 		mapChooseFeature: (title) => `${title}。地形を選んでください。`,
 		mapChoosePosition: (title) => `${title}。マウスかタッチ画面で位置を選んでください。`,

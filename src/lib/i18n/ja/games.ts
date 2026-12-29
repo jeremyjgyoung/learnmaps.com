@@ -20,7 +20,7 @@ const common: Games['common'] = {
 	howHard: 'むずかしさ',
 	levels: { easy: 'やさしい', medium: 'ふつう', hard: 'むずかしい', all: 'すべて' },
 	placesOfLevel: {
-		easy: '最も大きい国々と最もよく知られた国々',
+		easy: '特に大きい国と、特によく知られた国',
 		medium: '中くらいの大きさの国',
 		hard: '小さい国',
 		all: 'すべての国・地域'
@@ -232,7 +232,7 @@ const side = { N: '北緯', S: '南緯', E: '東経', W: '西経' };
 
 const north: Games['north'] = {
 	about:
-		'2つの首都と、1つの方角が出ます。その方角により近い首都を選んでください。答えたあとに、2つの首都が地図に出ます。東と西の問題では、2つの首都はいつも同じ大陸にあります。',
+		'2つの首都と、1つの方角が出ます。もう1つの首都より、その方角にある首都を選んでください。答えたあとに、2つの首都が地図に出ます。東と西の問題では、2つの首都はいつも同じ大陸にあります。',
 	gaps: { easy: '遠く離れている', medium: '少し近い', hard: '数度だけ離れている' },
 	ask: {
 		north: 'より北にある首都はどちらですか？',
@@ -244,16 +244,16 @@ const north: Games['north'] = {
 	degrees: (value, letter) =>
 		`${side[letter]}${num(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}°`,
 	correct: (answer, other) =>
-		`正解です。${answer.capital}は${answer.degrees}です。${other.capital}は${other.degrees}です。`,
+		`正解です。${answer.capital}は${answer.degrees}、${other.capital}は${other.degrees}にあります。`,
 	notCorrect: (answer, other) =>
-		`不正解です。${answer.capital}は${answer.degrees}です。${other.capital}は${other.degrees}です。`,
+		`不正解です。${answer.capital}は${answer.degrees}、${other.capital}は${other.degrees}にあります。`,
 	pointLabel: (capital, degrees) => `${capital} ${degrees}`
 };
 
 const mystery: Games['mystery'] = {
 	about:
 		'ある国・地域についての手がかりが、1つずつ出ます。手がかりは、大きさ、最もめずらしい数値、大陸、隣の国・地域、首都の順です。できるだけ少ない手がかりで、その国・地域を見つけてください。回答が不正解のときは、次の手がかりが出ます。',
-	ask: 'この国・地域はどこですか？',
+	ask: 'これはどの国・地域ですか？',
 	clues: '手がかり',
 	clue: (n) => `手がかり${num(n)}`,
 	hint: (more) =>

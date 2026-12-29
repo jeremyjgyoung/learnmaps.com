@@ -82,7 +82,7 @@ export const naming: Messages['naming'] = {
 			},
 			lives: {
 				name: (n) => `ライフ${num(n)}`,
-				detail: (n) => `不正解の名前が${num(n)}回になると、ラウンドが終わります。`,
+				detail: (n) => `不正解が${num(n)}回になると、ラウンドが終わります。`,
 				notWithAnyOrder: (order) => `「${order}」では使えません。`
 			}
 		}
@@ -95,8 +95,8 @@ export const naming: Messages['naming'] = {
 		everyPlace: 'すべての国・地域の名前を答えてください',
 		everyCapital: 'すべての首都の名前を答えてください',
 		choosePlace: '国・地域を選んで、名前を入力してください。',
-		whichCountry: 'この国はどこですか？',
-		whichPlace: 'この国・地域はどこですか？',
+		whichCountry: 'これはどの国ですか？',
+		whichPlace: 'これはどの国・地域ですか？',
 		capitalOf: (place) => `${place}の首都はどこですか？`,
 		flagCountry: 'この国旗はどの国のものですか？',
 		flagPlace: 'この国旗はどの国・地域のものですか？',

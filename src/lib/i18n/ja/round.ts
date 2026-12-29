@@ -78,7 +78,7 @@ export const round: Messages['round'] = {
 		missed: 'もう一度確認',
 		chose: (names) => `${list(names)}を選びました。`,
 		askedForAnswer: '答えを見ました。',
-		notFirstTry: '1回目では不正解でした。',
+		notFirstTry: '1回目は不正解でした。',
 		replayMissed: (n) => `不正解の${num(n)}問だけもう一度遊ぶ`,
 		again: 'もう一度遊ぶ'
 	},
@@ -180,7 +180,7 @@ export const round: Messages['round'] = {
 				leaderboard: {
 					kicker: '遊ぶ',
 					title: 'ランキング',
-					line: '今日のゲーム、最も長い連続記録、各ゲームの最高のラウンドです。'
+					line: '今日のゲーム、最も長い連続記録、各ゲームの最高の結果です。'
 				},
 				compare: {
 					kicker: '地図帳',
@@ -256,8 +256,8 @@ export const round: Messages['round'] = {
 		playGame: 'ゲームで遊ぶ',
 		later: '後日もう一度出る問題',
 		tomorrow: (n) => `明日：${num(n)}問`,
-		thisWeek: (n) => `今週（あさって以降）：${num(n)}問`,
-		afterThisWeek: (n) => `来週以降：${num(n)}問`,
+		thisWeek: (n) => `2～7日後：${num(n)}問`,
+		afterThisWeek: (n) => `8日後以降：${num(n)}問`,
 		doneKicker: '復習 · 終了',
 		backToPlay: '「遊ぶ」に戻る',
 		progress: (n, total) => `復習 · ${outOf(n, total)}`,
@@ -268,7 +268,7 @@ export const round: Messages['round'] = {
 		capitalOf: (name) => `${name}の${seat(name)}はどこですか？`,
 		whoseFlag: 'この国旗はどこのものですか？',
 		flagAlt: '名前を答える国旗',
-		whichHighlighted: (one) => `ハイライトされた${one}はどこですか？`,
+		whichHighlighted: (one) => `ハイライトされているのはどの${one}ですか？`,
 
 		feedback: {
 			capital: (city, name) => `正解です。${city}は${name}の${seat(name)}です。`,
