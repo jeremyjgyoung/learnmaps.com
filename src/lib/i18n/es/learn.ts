@@ -79,7 +79,7 @@ export const learn: Messages['learn'] = {
 		heading: '¿Qué quieres aprender?',
 		topic: 'Tema',
 		oneAtATime: 'La lección muestra un país a la vez.',
-		inOrder: 'La lección muestra los países en orden, con el dato más alto primero.',
+		inOrder: 'La lección muestra los países en orden, del dato más alto al más bajo.',
 		whichContinent: '¿Qué continente?',
 		worldOrContinent: 'El mundo o un continente',
 		lands: 'Un país en detalle',
@@ -164,7 +164,8 @@ export const learn: Messages['learn'] = {
 		type: 'Tipo',
 		languages: 'Idiomas',
 		joinedIn: (y) => `En ${year(y)}`,
-		joinedInOrder: (y, order, count) => `En ${year(y)}, puesto ${num(order)} de ${num(count)}`,
+		joinedInOrder: (y, order, count) =>
+			`En ${year(y)}, en el puesto ${num(order)} de ${num(count)}`,
 		noNeighbour: (one) => `${fem(one) ? 'Ninguna otra' : 'Ningún otro'} ${one}`,
 		listLabel: (many) => upper(los(many)),
 		quizUnits: (many) => `Empezar el cuestionario sobre ${los(many)}`,

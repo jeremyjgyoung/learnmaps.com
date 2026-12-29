@@ -122,6 +122,15 @@ Every translator of Spanish follows this file. One Spanish for all readers: corr
 | today / tomorrow / this week               | hoy / mañana / esta semana                      |                                                                                                                         |
 | Wait for the map.                          | Espera a que se cargue el mapa.                 |                                                                                                                         |
 | The map did not load. Load the page again. | El mapa no se cargó. Vuelve a cargar la página. |                                                                                                                         |
+| World Heritage (Site)                      | Patrimonio Mundial                              | the name UNESCO uses. Never `Patrimonio de la Humanidad`                                                                |
+| head of state                              | jefe de Estado / jefa de Estado                 | never `jefe del Estado`                                                                                                 |
+| official language                          | idioma oficial                                  | `lengua` is right for a family, a mother tongue or an indigenous language                                               |
+| time zone                                  | huso horario                                    | never `zona horaria`                                                                                                    |
+| limestone                                  | piedra caliza                                   | "a limestone rock" `una roca caliza`                                                                                    |
+| beef                                       | carne de res                                    |                                                                                                                         |
+| independence                               | independizarse / la independencia               | `se independizó en 1979`                                                                                                |
+| Britain (as a ruler, after 1801)           | el Reino Unido                                  | `Gran Bretaña` for the island and for the years before                                                                  |
+| inland province                            | provincia del interior                          | `sin salida al mar` is for countries                                                                                    |
 
 Names that stay: Learn Maps, Google, Natural Earth, Our World in Data, World Bank, FAO, Copernicus, Eurostat, Census Bureau, Statistics Canada, INEGI, IBGE, CC BY 4.0. In a sentence about the world, a body takes its Spanish name: ONU, Naciones Unidas, Unión Europea, OTAN, Organización Mundial de la Salud, Unión Soviética.
 

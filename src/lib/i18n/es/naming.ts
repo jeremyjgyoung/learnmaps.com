@@ -65,13 +65,13 @@ export const naming: Messages['naming'] = {
 		which: 'Cuántos',
 		all: 'Todos',
 		allDetail: (n) => plural(n, { one: `${num(n)} lugar`, other: `${num(n)} lugares` }),
-		missed: 'Fallados en la última ronda',
+		missed: 'Fallos de la última ronda',
 		missedDetail: (n) =>
 			plural(n, {
-				one: `El ${num(n)} lugar de aquí que no nombraste al primer intento en la última ronda.`,
+				one: 'El único lugar de aquí que no nombraste al primer intento en la última ronda.',
 				other: `Los ${num(n)} lugares de aquí que no nombraste al primer intento en la última ronda.`
 			}),
-		missedNone: 'Aquí no hay lugares fallados.',
+		missedNone: 'Aquí no fallaste ningún lugar.',
 
 		typing: 'Cómo escribir',
 		typings: {
@@ -96,7 +96,7 @@ export const naming: Messages['naming'] = {
 				name: 'Con límite de tiempo',
 				detail: (time, n) =>
 					plural(n, {
-						one: `Tienes ${time} para este ${num(n)} lugar.`,
+						one: `Tienes ${time} para este lugar.`,
 						other: `Tienes ${time} para estos ${num(n)} lugares.`
 					})
 			},
@@ -209,7 +209,7 @@ export const naming: Messages['naming'] = {
 		capitalAndPlace: (capital, place) => `${capital}, ${place}`,
 		playMissed: (n) =>
 			plural(n, {
-				one: `Jugar con el ${num(n)} que fallaste`,
+				one: 'Jugar con el que fallaste',
 				other: `Jugar con los ${num(n)} que fallaste`
 			}),
 		playAgain: 'Jugar de nuevo'
@@ -276,6 +276,6 @@ export const naming: Messages['naming'] = {
 				other: 'El mapa los resalta y muestra sus nombres.'
 			}),
 
-		preparing: 'El sitio prepara el juego de hoy.'
+		preparing: 'El sitio está preparando el juego de hoy.'
 	}
 };

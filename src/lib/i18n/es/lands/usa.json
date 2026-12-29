@@ -363,8 +363,8 @@
 			"unit": "% más de habitantes que en 2020",
 			"suffix": " %",
 			"about": "Muestra cuántas personas más viven allí que en el censo de abril de 2020, como porcentaje. Un dato por debajo de 0 significa que el estado perdió habitantes.",
-			"most": "Más crecimiento",
-			"least": "Menos crecimiento"
+			"most": "Mayor crecimiento",
+			"least": "Menor crecimiento"
 		},
 		"usa/cities": {
 			"name": "Población urbana",
@@ -402,7 +402,7 @@
 			"name": "Agua",
 			"unit": "% del estado",
 			"suffix": " %",
-			"about": "Es el porcentaje del estado que son lagos, ríos y aguas costeras, y no tierra.",
+			"about": "Es el porcentaje del estado que ocupan los lagos, los ríos y las aguas costeras, y no la tierra.",
 			"most": "Más agua",
 			"least": "Menos agua"
 		},
@@ -416,7 +416,7 @@
 		},
 		"usa/temperature": {
 			"name": "Temperatura",
-			"unit": "°C, promedio del año",
+			"unit": "°C, promedio de un año",
 			"suffix": " °C",
 			"about": "Es la temperatura promedio del aire de todo el estado en un año. Es el promedio de 30 años.",
 			"most": "Más calor",
@@ -487,8 +487,8 @@
 			"unit": "% de los adultos",
 			"suffix": " %",
 			"about": "Es el porcentaje de personas de 25 años o más que terminaron una carrera universitaria de 4 años.",
-			"most": "Más personas con título",
-			"least": "Menos personas con título"
+			"most": "Más personas con título universitario",
+			"least": "Menos personas con título universitario"
 		},
 		"usa/home-owners": {
 			"name": "Vivienda propia",

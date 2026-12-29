@@ -1752,7 +1752,7 @@
 			"name": "Bosques",
 			"unit": "% de la tierra",
 			"suffix": " %",
-			"about": "Es el porcentaje de la tierra que está cubierto de bosques.",
+			"about": "Es el porcentaje de la tierra que está cubierta de bosques.",
 			"most": "Más bosques",
 			"least": "Menos bosques",
 			"question": "¿Qué lugar tiene un porcentaje mayor de bosques?"
@@ -1761,7 +1761,7 @@
 			"name": "Tierras protegidas",
 			"unit": "% de la tierra",
 			"suffix": " %",
-			"about": "Es el porcentaje de la tierra que está protegido como parques nacionales y reservas.",
+			"about": "Es el porcentaje de la tierra que está protegida en parques nacionales y reservas.",
 			"most": "Más tierras protegidas",
 			"least": "Menos tierras protegidas",
 			"question": "¿Qué lugar tiene un porcentaje mayor de tierras protegidas?"
@@ -1915,7 +1915,7 @@
 			"name": "Mar protegido",
 			"unit": "% del mar cercano a la costa",
 			"suffix": " %",
-			"about": "Es el porcentaje del mar cercano a la costa que está protegido como parques y reservas marinos. Un lugar sin costa no tiene datos.",
+			"about": "Es el porcentaje del mar cercano a la costa que está protegido en parques y reservas marinos. Un lugar sin costa no tiene datos.",
 			"most": "Más mar protegido",
 			"least": "Menos mar protegido",
 			"question": "¿Qué lugar tiene un porcentaje mayor de mar protegido?"
@@ -2391,7 +2391,7 @@
 		"camel": {
 			"name": "Camello bactriano",
 			"homeName": "Mongolia",
-			"about": "Este camello tiene 2 jorobas y vive en el desierto de Gobi. Allí los veranos son calurosos y los inviernos están muy por debajo de 0 °C."
+			"about": "Este camello tiene 2 jorobas y vive en el desierto del Gobi. Allí los veranos son calurosos y los inviernos están muy por debajo de 0 °C."
 		},
 		"puffin": {
 			"name": "Frailecillo",

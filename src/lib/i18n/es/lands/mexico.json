@@ -4,7 +4,7 @@
 			"example": "Sonora",
 			"regionLabel": "Región",
 			"joinedLabel": "Ingreso en la federación",
-			"figuresFrom": "INEGI, la oficina de estadística de México",
+			"figuresFrom": "el INEGI, la oficina de estadística de México",
 			"figuresTitle": "Los datos de los estados de México",
 			"figuresIntro": "Los datos vienen de los archivos del INEGI, la oficina de estadística de México. Algunos están medidos en el mapa.",
 			"figuresLicence": "El INEGI permite a todas las personas usar sus datos si nombran al INEGI como fuente.",
@@ -215,7 +215,7 @@
 			"name": "Población urbana",
 			"unit": "% de la población",
 			"suffix": " %",
-			"about": "Es el porcentaje de personas que viven en una localidad de 2500 personas o más. El censo cuenta una localidad así como urbana.",
+			"about": "Es el porcentaje de personas que viven en una localidad de 2500 personas o más. El censo cuenta esas localidades como urbanas.",
 			"most": "Más población urbana",
 			"least": "Menos población urbana"
 		},

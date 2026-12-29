@@ -3,7 +3,7 @@
 		"brazil": {
 			"example": "Bahía",
 			"regionLabel": "Región",
-			"figuresFrom": "IBGE, la oficina de estadística de Brasil",
+			"figuresFrom": "el IBGE, la oficina de estadística de Brasil",
 			"figuresTitle": "Los datos de los estados de Brasil",
 			"figuresIntro": "Los datos vienen de las tablas del IBGE, la oficina de estadística de Brasil.",
 			"figuresLicence": "Un decreto de 2016 permite a todas las personas usar los datos que publica el gobierno federal de Brasil, si nombran la fuente.",

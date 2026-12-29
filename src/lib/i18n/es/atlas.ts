@@ -410,7 +410,7 @@ export const atlas: Messages['atlas'] = {
 			`${lat === null ? 'En el ecuador' : `A ${parallel(lat)}`}, el mapa lo dibuja con ${times === null ? 'su tamaño real' : timesReal(times)}.`,
 		note: 'La medida es para el centro del país. El mapa estira más sus bordes lejanos.',
 		toEquator: 'Mover al ecuador',
-		back: 'Mover de vuelta',
+		back: 'Devolver a su posición',
 		orChoose: 'O elige un país en el mapa.',
 		map: 'Mapa del mundo en la proyección de Mercator. Elige un país.',
 		piece: (name) =>
@@ -460,7 +460,7 @@ export const atlas: Messages['atlas'] = {
 				name: 'Globo terráqueo',
 				short: 'No estira nada',
 				keeps:
-					'Mantiene correctas todas las cosas: las superficies, las formas, las distancias y las direcciones. Un globo terráqueo real hace lo mismo.',
+					'Mantiene todo correcto: las superficies, las formas, las distancias y las direcciones. Un globo terráqueo real hace lo mismo.',
 				stretches:
 					'No estira nada. Pero muestra solo la mitad del mundo a la vez y los bordes se ven de lado. Arrastra el globo para girarlo.'
 			}

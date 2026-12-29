@@ -20,6 +20,12 @@ const neighbours = (n: number) =>
 		? 'No tiene vecinos.'
 		: plural(n, { one: `Tiene ${num(n)} vecino.`, other: `Tiene ${num(n)} vecinos.` });
 
+const firstTry = (correct: number, total: number) =>
+	plural(total, {
+		one: `${num(correct)} de ${num(total)} correcta al primer intento`,
+		other: `${num(correct)} de ${num(total)} correctas al primer intento`
+	});
+
 const days = (n: number) => plural(n, { one: `${num(n)} día`, other: `${num(n)} días` });
 
 const players = (n: number) =>
@@ -74,7 +80,7 @@ export const quiz: Messages['quiz'] = {
 		quit: 'Salir',
 		changeGame: 'Cambiar el juego',
 		showAnswer: 'Mostrar la respuesta',
-		preparingToday: 'El sitio prepara el juego de hoy.',
+		preparingToday: 'El sitio está preparando el juego de hoy.',
 		learnUnits: (many) => `Aprender ${los(many)}`
 	},
 
@@ -114,7 +120,7 @@ export const quiz: Messages['quiz'] = {
 			`Casi. Elegiste ${chosen}. Limita con ${target}. Busca el contorno que parpadea.`,
 		learnContinent: (continent) => `Lección: ${continent}`,
 		changeQuiz: 'Cambiar el cuestionario',
-		preparing: 'El sitio prepara tu cuestionario.'
+		preparing: 'El sitio está preparando tu cuestionario.'
 	},
 
 	shapes: {
@@ -226,10 +232,10 @@ export const quiz: Messages['quiz'] = {
 
 	jigsaw: {
 		about:
-			'El tablero muestra un continente sin ningún país en su posición. El juego te da los países de uno en uno, cada uno a su tamaño real. Arrastra cada país a su posición. El juego no usa los países que son demasiado pequeños para arrastrarlos.',
+			'El tablero muestra un continente sin ningún país en su posición. El juego te da los países de uno en uno, cada uno con su tamaño real. Arrastra cada país a su posición. El juego no usa los países que son demasiado pequeños para arrastrarlos.',
 		// With the word "piezas", "una a una" does not have to agree with the noun of the land.
 		aboutLand: (land, many) =>
-			`El tablero muestra ${land} sin ${los(many)} en su posición. ${upper(los(many))} son las piezas. El juego te da las piezas una a una, cada una a su tamaño real en el mapa. Arrastra cada pieza a su posición.`,
+			`El tablero muestra ${land} sin ${los(many)} en su posición. ${upper(los(many))} son las piezas. El juego te da las piezas una a una, cada una con su tamaño real en el mapa. Arrastra cada pieza a su posición.`,
 		levels: {
 			easy: 'Fácil',
 			hard: 'Difícil'
@@ -246,7 +252,7 @@ export const quiz: Messages['quiz'] = {
 		board: 'Tablero del rompecabezas',
 		loosePiece: (name) =>
 			`${name}, una pieza que no está en su posición. Arrástrala a su posición. Con un teclado, pulsa las teclas de flecha para moverla y Entrar para soltarla.`,
-		loading: 'El sitio prepara el tablero.',
+		loading: 'El sitio está preparando el tablero.',
 		failed: 'El tablero no se cargó. Vuelve a cargar la página.',
 		correct: (name) => `Correcto. ${name} está en su posición.`,
 		notCorrect: 'No es correcto. Inténtalo de nuevo.',
@@ -270,7 +276,7 @@ export const quiz: Messages['quiz'] = {
 		zoomIn: 'Acercar',
 		zoomOut: 'Alejar',
 		reset: 'Restablecer',
-		loading: 'El sitio dibuja el mapa.',
+		loading: 'El sitio está dibujando el mapa.',
 		failed: 'El mapa no se cargó. Vuelve a cargar la página.',
 		noData: 'Sin datos',
 		nameAndFigure: (name, figure) => `${name} · ${figure}`,
@@ -278,7 +284,7 @@ export const quiz: Messages['quiz'] = {
 		aUnit: (one) => upper(un(one)),
 		aFeature: 'Un elemento geográfico',
 		outlineToName: (one) => `Contorno ${fem(one) ? 'de la' : 'del'} ${one} que hay que nombrar`,
-		outlineLoading: 'El sitio dibuja el contorno.',
+		outlineLoading: 'El sitio está dibujando el contorno.',
 		outlineFailed: 'El contorno no se cargó. Vuelve a cargar la página.'
 	},
 
@@ -308,9 +314,8 @@ export const quiz: Messages['quiz'] = {
 		secondsLeft: (s) =>
 			plural(s, { one: `Queda ${num(s)} segundo.`, other: `Quedan ${num(s)} segundos.` }),
 		outOf: (correct, total) => `${num(correct)} de ${num(total)}`,
-		firstTry: (correct, total) => `${num(correct)} de ${num(total)} correctas al primer intento`,
-		roundOver: (heading, correct, total) =>
-			`${heading}. ${num(correct)} de ${num(total)} correctas al primer intento.`,
+		firstTry,
+		roundOver: (heading, correct, total) => `${heading}. ${firstTry(correct, total)}.`,
 		namingOver: (heading, named, total) => `${heading}. Nombraste ${num(named)} de ${num(total)}.`,
 		unnamedInRegion: (region, one, n, total) =>
 			`${region}: ${one} ${num(n)} de ${num(total)}, de oeste a este`,

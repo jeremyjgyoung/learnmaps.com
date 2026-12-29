@@ -23,7 +23,7 @@ const conDe = (text: string) =>
 const common: Games['common'] = {
 	quit: 'Salir',
 	changeGame: 'Cambiar el juego',
-	preparing: 'Espera un momento. El sitio prepara el juego de hoy.',
+	preparing: 'Espera un momento. El sitio está preparando el juego de hoy.',
 	showAnswer: 'Mostrar la respuesta',
 	answerIs: (name) => `La respuesta es ${name}.`,
 
@@ -170,7 +170,11 @@ const route: Games['route'] = {
 	notConnected: (name) => `${name} no conecta con la ruta en este momento.`,
 	oneRoute: (names) => `Una ruta posible: ${list(names)}.`,
 	askedForRoute: 'Pediste una ruta.',
-	notNecessary: (names) => `No hacía falta: ${list(names)}.`,
+	notNecessary: (names) =>
+		plural(names.length, {
+			one: `No hacía falta: ${list(names)}.`,
+			other: `No hacían falta: ${list(names)}.`
+		}),
 	longer: 'Tu ruta fue más larga que la ruta más corta.',
 	keyTitle: 'Ruta',
 	keyNotConnected: 'No conectado',
@@ -250,7 +254,7 @@ const drawn: Games['resized']['drawn'] = {
 
 const resized: Games['resized'] = {
 	about:
-		'El mapa dibuja cada país tan grande como su parte de un total, por ejemplo de las personas, los bosques o las tierras agrícolas. Un país con una parte grande para su superficie sigue siendo grande. Un país con una parte pequeña se hace pequeño. Elige el total entre 4 nombres.',
+		'El mapa dibuja cada país tan grande como su parte de un total, por ejemplo, la población, los bosques o las tierras agrícolas. Un país con una parte grande para su superficie sigue siendo grande. Un país con una parte pequeña se hace pequeño. Elige el total entre 4 nombres.',
 	ask: '¿Qué muestran los tamaños de este mapa?',
 	note: 'El mapa reduce cada país hasta que su superficie es igual a su parte de un total.',
 	drawn,
@@ -288,7 +292,7 @@ const north: Games['north'] = {
 
 const mystery: Games['mystery'] = {
 	about:
-		'El juego describe un lugar con 1 pista cada vez. Las pistas dan su tamaño, sus datos más inusuales, su continente, sus vecinos y después su capital. Encuentra el lugar con el menor número posible de pistas. Un intento que no es correcto muestra la pista siguiente.',
+		'El juego describe un lugar con 1 pista a la vez. Las pistas dan su tamaño, sus datos más inusuales, su continente, sus vecinos y después su capital. Encuentra el lugar con el menor número posible de pistas. Un intento que no es correcto muestra la pista siguiente.',
 	ask: '¿Qué lugar es?',
 	clues: 'Pistas',
 	clue: (n) => `Pista ${num(n)}`,

@@ -8,7 +8,10 @@ const outOf = (right: number, total: number) => `${num(right)} de ${num(total)}`
 
 /** The adjective goes with "respuestas". */
 const firstTry = (right: number, total: number) =>
-	`${outOf(right, total)} correctas al primer intento`;
+	plural(total, {
+		one: `${outOf(right, total)} correcta al primer intento`,
+		other: `${outOf(right, total)} correctas al primer intento`
+	});
 
 const streakIs = (days: number) =>
 	plural(days, {
@@ -59,7 +62,7 @@ export const round: Messages['round'] = {
 		seeResults: 'Ver los resultados',
 		next: 'Siguiente',
 		progress: (answered, total, right) =>
-			`Respondiste ${outOf(answered, total)} preguntas. ${firstTry(right, answered)}.`
+			`Respondiste ${outOf(answered, total)} ${plural(total, { one: 'pregunta', other: 'preguntas' })}. ${firstTry(right, answered)}.`
 	},
 
 	results: {
@@ -262,7 +265,7 @@ export const round: Messages['round'] = {
 		how: (gaps) =>
 			'Lo que no respondes correctamente al primer intento en un juego se pregunta de nuevo en Repaso al día siguiente. ' +
 			`Cada vez que lo respondes correctamente al primer intento, se pregunta de nuevo más adelante: después de ${list(gaps.map((g) => num(g)))} días. ` +
-			'Después de eso, lo sabes.',
+			'Después de eso, ya lo sabes.',
 		start: (skill, n, total) =>
 			n < total
 				? `Empezar: ${num(n)} de ${theCounted[skill]} ${counted[skill](total)}`
@@ -290,7 +293,7 @@ export const round: Messages['round'] = {
 			`Elige ${el(one)} en el mapa. Con un teclado, pulsa Tab para moverte y pulsa Entrar para elegir.`,
 		capitalOf: (name) => `¿Cuál es la capital de ${name}?`,
 		whoseFlag: '¿De qué lugar es esta bandera?',
-		flagAlt: 'La bandera para nombrar',
+		flagAlt: 'La bandera que hay que nombrar',
 		whichHighlighted: (one) => `¿Qué ${one} está ${allFem(one) ? 'resaltada' : 'resaltado'}?`,
 
 		feedback: {

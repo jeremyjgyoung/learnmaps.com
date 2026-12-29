@@ -3,11 +3,11 @@
 		"japan": {
 			"example": "Nagano",
 			"regionLabel": "Región",
-			"figuresFrom": "Statistics Bureau of Japan",
+			"figuresFrom": "el Statistics Bureau of Japan",
 			"figuresTitle": "Los datos de las prefecturas de Japón",
 			"figuresIntro": "Los datos vienen del Japan Statistical Yearbook 2027, del Statistics Bureau of Japan. El anuario los toma del censo y de otras oficinas del gobierno.",
 			"figuresLicence": "El Statistics Bureau permite a todas las personas usar los datos que publica si nombran la fuente y dicen dónde cambiaron los datos (Public Data License, versión 1.0).",
-			"figuresNote": "Creado por Learn Maps a partir de una edición del Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps calcula el cambio en 10 años y los 3 porcentajes por edad a partir de los recuentos del anuario, y redondea los demás datos. Las banderas son de Wikimedia Commons. Los puntos más altos son de las listas de Wikipedia. Learn Maps escribió las descripciones de las prefecturas."
+			"figuresNote": "Creado por Learn Maps mediante la edición del Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps calcula el cambio en 10 años y los 3 porcentajes por edad a partir de los recuentos del anuario, y redondea los demás datos. Las banderas son de Wikimedia Commons. Los puntos más altos son de las listas de Wikipedia. Learn Maps escribió las descripciones de las prefecturas."
 		}
 	},
 	"land-regions": {

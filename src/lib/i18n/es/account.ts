@@ -25,7 +25,7 @@ export const account: Messages['account'] = {
 		offText:
 			'Este sitio aún no tiene cuentas. El sitio guarda tu progreso en este navegador, como siempre.',
 		backToMap: 'Volver al mapa',
-		checking: 'El sitio comprueba si iniciaste sesión…',
+		checking: 'El sitio está comprobando si iniciaste sesión…',
 		noConnection: 'Sin conexión',
 		unreachable:
 			'El sitio no puede conectar con tu cuenta. Tu progreso está a salvo en este navegador.',
@@ -34,7 +34,7 @@ export const account: Messages['account'] = {
 		saveFailed:
 			'El sitio no pudo guardar tu progreso esta vez. Lo intenta de nuevo automáticamente.',
 		savedAt: (time) => `El sitio guardó tu progreso en tu cuenta. Hora: ${time}.`,
-		saving: 'El sitio guarda tu progreso en tu cuenta…',
+		saving: 'El sitio está guardando tu progreso en tu cuenta…',
 		onBoard: 'En la clasificación',
 		onBoardYes: 'La clasificación muestra tu nombre, tu imagen y tus puntuaciones.',
 		onBoardNo: 'No. Otras personas no ven tu nombre ni tus puntuaciones.',
@@ -88,7 +88,7 @@ export const account: Messages['account'] = {
 		photo: 'Foto',
 		fromGoogle: 'De Google',
 		learntMeans:
-			'Un lugar está aprendido cuando tus respuestas correctas sobre él son tantas como tus respuestas que no son correctas, o más.'
+			'Un lugar está aprendido cuando tienes tantas respuestas correctas sobre él como respuestas que no son correctas, o más.'
 	},
 
 	join: {
@@ -129,8 +129,8 @@ export const account: Messages['account'] = {
 				}),
 			perfect: (n) =>
 				plural(n, {
-					one: `Responder todo bien al primer intento en una ronda de ${num(n)} pregunta o más`,
-					other: `Responder todo bien al primer intento en una ronda de ${num(n)} preguntas o más`
+					one: `Responder todo correctamente al primer intento en una ronda de ${num(n)} pregunta o más`,
+					other: `Responder todo correctamente al primer intento en una ronda de ${num(n)} preguntas o más`
 				}),
 			review: 'Terminar una ronda de Repaso',
 			night: 'Terminar una ronda de noche',
@@ -193,7 +193,7 @@ export const account: Messages['account'] = {
 		thisWeek: 'Esta semana',
 		allTime: 'Desde el principio',
 		playRound: 'Jugar una ronda para la clasificación',
-		loading: 'La tabla se carga…',
+		loading: 'La tabla se está cargando…',
 		failed: 'El sitio no pudo cargar la tabla. Comprueba tu conexión. Después, inténtalo de nuevo.',
 		empty: 'Aún no hay nadie en esta tabla. Ocupa el primer puesto.',
 		rank: (n) => num(n),
@@ -321,7 +321,7 @@ export const account: Messages['account'] = {
 		},
 		firstTitle: 'Quién publicó primero los datos',
 		first:
-			'Our World in Data da una lista de todos los trabajos que un gráfico usó en cualquier momento. La lista de abajo tiene solo los trabajos de los que vienen los datos de este sitio. Todos estos datos son de 2010 o posteriores.',
+			'Our World in Data da una lista de todos los trabajos que un gráfico usó alguna vez. La lista de abajo tiene solo los trabajos de los que vienen los datos de este sitio. Todos estos datos son de 2010 o posteriores.',
 		protectedLand: (owner) =>
 			`El porcentaje de tierra que está protegida viene de los datos de ${owner}. Nadie puede usar estos datos con fines comerciales sin el permiso de ${owner}.`,
 		landFigures: (count) =>
