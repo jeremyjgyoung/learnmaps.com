@@ -140,6 +140,9 @@
 		}
 	},
 	"unit-kinds": {
+		"State": {
+			"name": "राज्य"
+		},
 		"Federal district": {
 			"name": "संघीय ज़िला"
 		}

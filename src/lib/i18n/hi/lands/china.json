@@ -190,6 +190,12 @@
 		}
 	},
 	"unit-kinds": {
+		"Province": {
+			"name": "प्रांत"
+		},
+		"Autonomous region": {
+			"name": "स्वायत्त क्षेत्र"
+		},
 		"Municipality": {
 			"name": "नगरपालिका"
 		},

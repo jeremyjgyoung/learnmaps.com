@@ -22,7 +22,7 @@
 // can put its words in its own order. ./format.ts has the plural, number and list forms.
 
 import { localeOf, SOURCE, type Locale } from './locales.ts';
-import { joined, setOverlay, type Overlay } from './overlay.ts';
+import { joined, setOverlay, wordsOfLand, type Overlay } from './overlay.ts';
 import type { Messages } from './en/index.ts';
 
 export type { Messages, Overlay };
@@ -72,7 +72,7 @@ export function loadLandWords(id: string, code: string = locale.code): Promise<v
 	const fetchIt = lands[`./${code}/lands/${id}.json`];
 	if (!fetchIt) return Promise.resolve();
 	return (landsAsked[`${code}/${id}`] ??= fetchIt().then((more) => {
-		words[code] = joined(words[code] ?? {}, more);
+		words[code] = joined(words[code] ?? {}, wordsOfLand(id, more));
 		if (locale.code === code) setOverlay(words[code]);
 	}));
 }

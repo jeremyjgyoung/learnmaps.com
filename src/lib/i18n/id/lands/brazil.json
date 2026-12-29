@@ -140,6 +140,9 @@
 		}
 	},
 	"unit-kinds": {
+		"State": {
+			"name": "Negara bagian"
+		},
 		"Federal district": {
 			"name": "Distrik federal"
 		}

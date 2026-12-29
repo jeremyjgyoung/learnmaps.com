@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { LANDS } from '../data/lands/index.ts';
 import type { LandTable } from '../data/lands/types.ts';
 import english from './en/index.ts';
-import type { Language, Overlay } from './index.ts';
+import { loadLandWords, loadLanguage, use, type Language, type Overlay } from './index.ts';
 import { LOCALES, SOURCE } from './locales.ts';
 import { OWN_FIELDS, sourceText } from './overlay.ts';
 import { localizeLand } from './tables.ts';
@@ -34,6 +34,12 @@ for (const land of LANDS) {
 		}
 	}
 	ofLand[land.id] = own;
+	// Words that two lands share are each land's own ("State", in Brazil and in Mexico).
+	for (const [table, rows] of Object.entries(own)) {
+		for (const id of Object.keys(rows)) {
+			delete (sourceText() as Record<string, Record<string, unknown>>)[table][id];
+		}
+	}
 }
 
 // The English descriptions, by the file each is in.
@@ -104,6 +110,21 @@ describe('the languages', () => {
 });
 
 const others = LOCALES.filter((l) => l.code !== SOURCE && languages[`./${l.code}/index.ts`]);
+
+describe('a word that two lands share', () => {
+	it('is each land’s own, whichever was opened last', async () => {
+		use('ja', await loadLanguage('ja'));
+		const kindIn = (land: string, id: string) =>
+			tables[`../data/lands/${land}.ts`].units.find((u) => u.id === id)?.kind;
+		await loadLandWords('canada', 'ja');
+		await loadLandWords('china', 'ja');
+		await loadLandWords('brazil', 'ja');
+		expect(kindIn('canada', 'ca-ontario')).toBe('州');
+		expect(kindIn('china', 'cn-sichuan')).toBe('省');
+		expect(kindIn('brazil', 'br-acre')).toBe('州');
+		use('en', english);
+	});
+});
 
 describe.each(others)('$name', ({ code }) => {
 	const language = languages[`./${code}/index.ts`];

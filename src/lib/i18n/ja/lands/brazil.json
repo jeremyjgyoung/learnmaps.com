@@ -140,6 +140,9 @@
 		}
 	},
 	"unit-kinds": {
+		"State": {
+			"name": "州"
+		},
 		"Federal district": {
 			"name": "連邦直轄区"
 		}

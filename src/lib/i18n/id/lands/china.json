@@ -190,6 +190,12 @@
 		}
 	},
 	"unit-kinds": {
+		"Province": {
+			"name": "Provinsi"
+		},
+		"Autonomous region": {
+			"name": "Daerah otonom"
+		},
 		"Municipality": {
 			"name": "Kota setingkat provinsi"
 		},

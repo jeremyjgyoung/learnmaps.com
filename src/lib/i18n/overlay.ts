@@ -72,11 +72,13 @@ export function localize<T extends object>(
  * Makes one field of each row read in the language of the page, where many rows have the
  * same words: a country's status ("UN member state"), a region ("West Africa"). The
  * words are known by their English, so each is translated once and not once for a row.
+ * `land` is the land the rows are of, when they are one land's: see `wordsOfLand`.
  */
 export function localizeShared<T extends object>(
 	table: string,
 	rows: Iterable<T>,
-	field: keyof T & string
+	field: keyof T & string,
+	land?: string
 ): void {
 	const known = (catalogue[table] ??= {});
 	for (const row of rows) {
@@ -87,11 +89,29 @@ export function localizeShared<T extends object>(
 		sources.set(row, english);
 		known[text] = { name: text };
 		Object.defineProperty(row, field, {
-			get: () => data[table]?.[text]?.name ?? text,
+			get: () => data[table]?.[land ? `${land}/${text}` : text]?.name ?? text,
 			enumerable: true,
 			configurable: true
 		});
 	}
+}
+
+/** The tables of words that the rows of one land share, known by their English. */
+const SHARED_IN_LAND = ['unit-kinds', 'unit-languages'];
+
+/**
+ * One land's words, with the land's id before those its rows share. The same English is
+ * not the same word in two lands: a province is 州 in Canada and 省 in China.
+ */
+export function wordsOfLand(land: string, words: Overlay): Overlay {
+	return Object.fromEntries(
+		Object.entries(words).map(([table, rows]) => [
+			table,
+			SHARED_IN_LAND.includes(table)
+				? Object.fromEntries(Object.entries(rows).map(([id, row]) => [`${land}/${id}`, row]))
+				: rows
+		])
+	);
 }
 
 /**

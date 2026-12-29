@@ -190,6 +190,12 @@
 		}
 	},
 	"unit-kinds": {
+		"Province": {
+			"name": "省"
+		},
+		"Autonomous region": {
+			"name": "自治区"
+		},
 		"Municipality": {
 			"name": "直轄市"
 		},

@@ -83,8 +83,8 @@ export function localizeLand(table: LandTable): void {
 	);
 	localize('land-regions', table.regions, ['name']);
 	localize('units', table.units, ['name', 'capital', 'city', 'peak', 'note']);
-	localizeShared('unit-kinds', table.units, 'kind');
-	localizeShared('unit-languages', table.units, 'languages');
+	localizeShared('unit-kinds', table.units, 'kind', table.id);
+	localizeShared('unit-languages', table.units, 'languages', table.id);
 	localize('land-figure-groups', table.groups, ['name'], (group) => of(group.id));
 	localize('land-figures', table.layers, FIGURE, (layer) => of(layer.id));
 }

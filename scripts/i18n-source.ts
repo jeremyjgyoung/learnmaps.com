@@ -56,6 +56,12 @@ for (const land of LANDS) {
 		}
 	}
 	write(`lands/${land.id}.json`, own);
+	// The next land may have some of the same words ("State", in Brazil and in Mexico).
+	// They go in its file too: a page of Brazil never reads the words of Mexico.
+	const source = sourceText() as Record<string, Rows>;
+	for (const [table, rows] of Object.entries(own)) {
+		for (const id of Object.keys(rows)) delete source[table][id];
+	}
 }
 
 // The descriptions: a file for each continent (the Americas share one) and for each land.
