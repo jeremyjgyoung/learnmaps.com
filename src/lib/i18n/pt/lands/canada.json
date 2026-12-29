@@ -7,8 +7,8 @@
 			"figuresFrom": "Statistics Canada",
 			"figuresTitle": "Os indicadores das províncias e dos territórios do Canadá",
 			"figuresIntro": "Os indicadores vêm das tabelas da Statistics Canada.",
-			"figuresLicence": "A Statistics Canada deixa todas as pessoas usarem seus indicadores, segundo a sua Open Licence, se mostrarem um aviso com o nome da fonte.",
-			"figuresNote": "O Learn Maps calcula 5 deles a partir das contagens das tabelas. São eles: Densidade demográfica, Crescimento em 10 anos, PIB per capita, 65 anos ou mais e Francês como primeira língua. A Statistics Canada não fez esses 5 indicadores e não endossa nada disto. As bandeiras são da Wikimedia Commons. Os pontos mais altos são das listas da Wikipedia. O Learn Maps escreveu as descrições."
+			"figuresLicence": "A Statistics Canada deixa todas as pessoas usarem seus indicadores, sob sua Open Licence, se mostrarem um aviso com o nome da fonte.",
+			"figuresNote": "O Learn Maps calcula 5 deles a partir das contagens das tabelas. São eles: Densidade demográfica, Crescimento em 10 anos, PIB per capita, 65 anos ou mais e Francês como primeira língua. A Statistics Canada não fez esses 5 indicadores e não endossa nada disto. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipédia. O Learn Maps escreveu as descrições."
 		}
 	},
 	"land-regions": {
@@ -144,9 +144,9 @@
 		},
 		"canada/growth": {
 			"name": "Crescimento em 10 anos",
-			"unit": "% a mais de habitantes do que 10 anos antes",
+			"unit": "% de aumento da população em 10 anos",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais viviam no lugar do que em 1º de julho de 10 anos antes, em porcentagem.",
+			"about": "Mostra, em porcentagem, quanto a população do lugar aumentou nos 10 anos até 1º de julho.",
 			"most": "Maior crescimento",
 			"least": "Menor crescimento"
 		},
@@ -183,12 +183,12 @@
 			"least": "Menos francês como primeira língua"
 		},
 		"canada/indigenous": {
-			"name": "Indígenas",
+			"name": "População indígena",
 			"unit": "% da população",
 			"suffix": "%",
 			"about": "É a parcela das pessoas que disseram no censo de 2021 que são das Primeiras Nações, métis ou inuítes.",
-			"most": "Mais indígenas",
-			"least": "Menos indígenas"
+			"most": "Mais população indígena",
+			"least": "Menos população indígena"
 		},
 		"canada/area": {
 			"name": "Área terrestre",

@@ -390,9 +390,9 @@
 		},
 		"usa/growth": {
 			"name": "Crescimento desde 2020",
-			"unit": "% a mais de habitantes do que em 2020",
+			"unit": "% de aumento da população desde 2020",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais vivem no estado do que no censo de abril de 2020, em porcentagem. Um indicador abaixo de 0 significa que o estado perdeu habitantes.",
+			"about": "Mostra, em porcentagem, quanto a população do estado aumentou desde o censo de abril de 2020. Um indicador abaixo de 0 significa que o estado perdeu habitantes.",
 			"most": "Maior crescimento",
 			"least": "Menor crescimento"
 		},
@@ -479,19 +479,19 @@
 			"least": "Menor PIB per capita"
 		},
 		"usa/household-income": {
-			"name": "Renda das famílias",
+			"name": "Renda por domicílio",
 			"unit": "dólares por ano",
 			"suffix": "",
 			"prefix": "US$ ",
-			"about": "É a renda mediana de uma família em um ano. Metade das famílias ganha mais, e metade ganha menos.",
-			"most": "Maior renda das famílias",
-			"least": "Menor renda das famílias"
+			"about": "É a renda mediana de um domicílio em um ano. Metade dos domicílios tem renda maior, e metade tem renda menor.",
+			"most": "Maior renda por domicílio",
+			"least": "Menor renda por domicílio"
 		},
 		"usa/poverty": {
 			"name": "Pobreza",
 			"unit": "% da população",
 			"suffix": "%",
-			"about": "É a parcela das pessoas que vivem em uma família com renda abaixo da linha de pobreza nacional.",
+			"about": "É a parcela das pessoas que vivem em um domicílio com renda abaixo da linha de pobreza nacional.",
 			"most": "Mais pobreza",
 			"least": "Menos pobreza"
 		},
@@ -521,12 +521,12 @@
 			"least": "Menos pessoas com diploma superior"
 		},
 		"usa/home-owners": {
-			"name": "Famílias com casa própria",
-			"unit": "% das famílias",
+			"name": "Domicílios próprios",
+			"unit": "% dos domicílios",
 			"suffix": "%",
-			"about": "É a parcela das famílias que são donas da casa em que vivem.",
-			"most": "Mais famílias com casa própria",
-			"least": "Menos famílias com casa própria"
+			"about": "É a parcela dos domicílios em que os moradores são donos da casa.",
+			"most": "Mais domicílios próprios",
+			"least": "Menos domicílios próprios"
 		}
 	}
 }

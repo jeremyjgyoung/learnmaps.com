@@ -43,6 +43,14 @@ const fem = (noun: string) =>
 const o = (noun: string) => `${fem(noun) ? 'a' : 'o'} ${noun}`;
 const os = (noun: string) => `${fem(noun) ? 'as' : 'os'} ${noun}`;
 
+/** The cities that take an article: "a Cidade do México", "o Cairo", "Paris". */
+const cityName = (city: string) =>
+	/^Cidade d/.test(city)
+		? `a ${city}`
+		: /^(?:Cairo|Rio de Janeiro)$/.test(city)
+			? `o ${city}`
+			: city;
+
 export const round: Messages['round'] = {
 	settingUp: 'Preparando sua rodada…',
 
@@ -86,7 +94,7 @@ export const round: Messages['round'] = {
 		where: 'Onde',
 		everywhere: 'O mundo todo',
 		places: counted.place,
-		whichPlaces: 'Que lugares',
+		whichPlaces: 'Quais lugares',
 		countriesOnly: 'Só países',
 		countriesOnlyDetail: 'Membros da ONU, observadores da ONU, Taiwan e Kosovo',
 		withTerritories: 'Com territórios',
@@ -107,7 +115,7 @@ export const round: Messages['round'] = {
 		countsForLeaderboard: 'Sua pontuação conta para o ranking.',
 		leaderboardRound: 'Rodada do ranking',
 		score: (right, total, time) => `${outOf(right, total)} em ${time}.`,
-		sendToFriend: 'Envie o link a um amigo. Seu amigo recebe as mesmas perguntas.',
+		sendToFriend: 'Envie o link para um amigo. Seu amigo recebe as mesmas perguntas.',
 		challengeFriend: 'Desafiar um amigo',
 		anotherLeaderboardRound: 'Jogar outra rodada do ranking',
 		challenge: 'Desafio',
@@ -119,7 +127,7 @@ export const round: Messages['round'] = {
 		youWin: 'Você ganhou.',
 		theyWin: 'Seu amigo ganhou desta vez.',
 		tie: 'Empate.',
-		sendScoreBack: 'Enviar sua pontuação ao seu amigo',
+		sendScoreBack: 'Enviar sua pontuação para seu amigo',
 		shareWords: (right, total, game) =>
 			`Minha pontuação no jogo ${game} no Learn Maps é ${outOf(right, total)}. Você consegue uma pontuação melhor?`,
 		todayKept: 'Sua pontuação de hoje está no ranking.',
@@ -128,7 +136,7 @@ export const round: Messages['round'] = {
 		firstTryCounts: 'Só sua primeira tentativa de hoje conta.',
 		notBest:
 			'Esta não é sua melhor pontuação desta semana. Sua pontuação anterior continua no ranking.',
-		notSent: 'O site não conseguiu enviar esta pontuação ao ranking.',
+		notSent: 'O site não conseguiu enviar esta pontuação para o ranking.',
 		signIn: 'Entre para colocar suas pontuações no ranking'
 	},
 
@@ -185,7 +193,7 @@ export const round: Messages['round'] = {
 				review: {
 					kicker: 'Jogar',
 					title: 'Revisão',
-					line: 'A Revisão pergunta de novo o que não foi correto, até você saber.'
+					line: 'A Revisão pergunta de novo o que você não acertou, até você saber.'
 				},
 				leaderboard: {
 					kicker: 'Jogar',
@@ -195,12 +203,12 @@ export const round: Messages['round'] = {
 				compare: {
 					kicker: 'Atlas',
 					title: 'Dois indicadores',
-					line: 'Cada país é um ponto. Dois indicadores dão sua posição.'
+					line: 'Cada país é um ponto. Dois indicadores dão a posição dele.'
 				},
 				trueSize: {
 					kicker: 'Atlas',
 					title: 'Tamanho real',
-					line: 'Arraste um país ao norte ou ao sul. Veja quanto o mapa o estica.'
+					line: 'Arraste um país para o norte ou o sul. Veja quanto o mapa o estica.'
 				},
 				projections: {
 					kicker: 'Atlas',
@@ -283,7 +291,7 @@ export const round: Messages['round'] = {
 		backToPlay: 'Voltar para Jogar',
 		progress: (n, total) => `Revisão · ${outOf(n, total)}`,
 		quit: 'Sair',
-		find: (name) => `Encontre ${name}`,
+		find: (name) => `Encontre ${name} no mapa`,
 		findHow: (one) =>
 			`Escolha ${o(one)} no mapa. Com o teclado, pressione Tab para se mover e Enter para escolher.`,
 		capitalOf: (name) => `Qual é a capital ${de(name)}?`,
@@ -292,14 +300,14 @@ export const round: Messages['round'] = {
 		whichHighlighted: (one) => `Que ${one} está em destaque?`,
 
 		feedback: {
-			capital: (city, name) => `Correto. ${city} é a capital ${de(name)}.`,
+			capital: (city, name) => `Correto. ${atStart(cityName(city))} é a capital ${de(name)}.`,
 			flag: (name) => `Correto. Esta é a bandeira ${de(name)}.`,
 			placeWithCapital: (name, capital) => `Correto. A resposta é ${name}. Capital: ${capital}.`,
 			place: (name) => `Correto. A resposta é ${name}.`,
 			notThat: (name) => `A resposta não é ${name}. Tente de novo.`,
 			close: (chosen, target, outline) =>
 				withOutline(
-					`Quase. Você escolheu ${chosen}. ${atStart(target)} ${faz(target)} fronteira com esse lugar.`,
+					`Quase. Você escolheu ${chosen}, que ${faz(chosen)} fronteira com ${target}.`,
 					outline
 				),
 			notCorrect: (chosen, outline) => withOutline(`Incorreto. Você escolheu ${chosen}.`, outline)

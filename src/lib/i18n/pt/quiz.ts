@@ -32,6 +32,14 @@ const days = (n: number) => plural(n, { one: `${num(n)} dia`, other: `${num(n)} 
 const players = (n: number) =>
 	plural(n, { one: `${num(n)} jogador`, other: `${num(n)} jogadores` });
 
+/** The cities that take an article: "a Cidade do México", "o Cairo", "Paris". */
+const cityName = (city: string) =>
+	/^Cidade d/.test(city)
+		? `a ${city}`
+		: /^(?:Cairo|Rio de Janeiro)$/.test(city)
+			? `o ${city}`
+			: city;
+
 export const quiz: Messages['quiz'] = {
 	noun: {
 		country: 'país',
@@ -114,7 +122,7 @@ export const quiz: Messages['quiz'] = {
 			`Quase. Você escolheu ${chosen}, que ${faz(chosen)} fronteira com ${target}.`,
 		closeShown: (chosen, target) =>
 			`Quase. Você escolheu ${chosen}, que ${faz(chosen)} fronteira com ${target}. Encontre o contorno que pulsa.`,
-		learnContinent: (continent) => `Aprender sobre a ${continent}`,
+		learnContinent: (continent) => `Lição: ${continent}`,
 		changeQuiz: 'Mudar o quiz',
 		preparing: 'O site está preparando seu quiz.'
 	},
@@ -130,7 +138,7 @@ export const quiz: Messages['quiz'] = {
 		},
 		modeDetails: {
 			type: 'Você recebe uma dica depois de cada palpite incorreto.',
-			pick: 'É mais fácil. Um de 4 nomes está correto.'
+			pick: 'É mais fácil. Um dos 4 nomes está correto.'
 		},
 		levels: {
 			easy: 'Fácil',
@@ -186,14 +194,14 @@ export const quiz: Messages['quiz'] = {
 		capitalDetailLand: (one) => `${atStart(um(one))} está em destaque. Escolha a capital.`,
 		countryDetail: 'A pergunta dá uma capital. Escolha o país dessa capital.',
 		countryDetailLand: (one) => `A pergunta dá uma capital. Escolha ${o(one)} dessa capital.`,
-		pinDetail: (km) => `Coloque um marcador no mapa a até ${num(km)} km da capital.`,
+		pinDetail: (km) => `Coloque um marcador no mapa a no máximo ${num(km)} km da capital.`,
 		whatCapital: (place) => `Qual é a capital ${de(place)}?`,
-		whichCountry: (city) => `${city} é a capital de que país?`,
-		whichUnit: (city, one) => `${city} é a capital de que ${one}?`,
-		whereIs: (city) => `Onde fica ${city}?`,
+		whichCountry: (city) => `${atStart(cityName(city))} é a capital de que país?`,
+		whichUnit: (city, one) => `${atStart(cityName(city))} é a capital de que ${one}?`,
+		whereIs: (city) => `Onde fica ${cityName(city)}?`,
 		pinHelp: (place, km) =>
-			`É a capital ${de(place)}. O mapa mostra ${place} com um contorno. Escolha a posição da capital no mapa. Um marcador a até ${num(km)} km está correto. Este modo precisa de um mouse ou de uma tela sensível ao toque.`,
-		correct: (city, place) => `Correto. ${city} é a capital ${de(place)}.`,
+			`É a capital ${de(place)}. O mapa mostra ${place} com um contorno. Escolha a posição da capital no mapa. Um marcador a no máximo ${num(km)} km está correto. Este modo precisa de um mouse ou de uma tela sensível ao toque.`,
+		correct: (city, place) => `Correto. ${atStart(cityName(city))} é a capital ${de(place)}.`,
 		notCorrect: (choice) => `A resposta não é ${choice}. Tente de novo.`,
 		pinCorrect: (distance, city) => `Correto. Seu marcador está a ${distance} da capital, ${city}.`,
 		pinNotCorrect: (distance, city) =>
@@ -290,14 +298,14 @@ export const quiz: Messages['quiz'] = {
 		yourGuess: 'Seu palpite',
 		yourAnswer: 'Sua resposta',
 		guessLabel: (one) => `Seu palpite: o nome de ${um(one)}`,
-		matches: 'Nomes que correspondem',
-		noMatch: 'Nenhum nome corresponde.',
+		matches: 'Nomes encontrados',
+		noMatch: 'Nenhum nome encontrado.',
 		matchCount: (count) =>
 			count === 0
-				? 'Nenhum nome corresponde.'
+				? 'Nenhum nome encontrado.'
 				: plural(count, {
-						one: `${num(count)} nome corresponde.`,
-						other: `${num(count)} nomes correspondem.`
+						one: `${num(count)} nome encontrado.`,
+						other: `${num(count)} nomes encontrados.`
 					})
 	},
 

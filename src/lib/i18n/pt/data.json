@@ -545,7 +545,7 @@
 		"northern-cyprus": {
 			"name": "Chipre do Norte",
 			"capital": "Nicósia do Norte",
-			"ownName": "República Turca de Chipre do Norte",
+			"ownName": "República Turca do Chipre do Norte",
 			"inSentence": "o Chipre do Norte"
 		},
 		"hong-kong": {
@@ -2679,7 +2679,7 @@
 			"note": "Fornece as bandeiras dos 50 estados, cada uma em sua própria forma. O Learn Maps redesenha as bandeiras como imagens pequenas."
 		},
 		"country-flag-icons": {
-			"note": "Fornece as bandeiras, desenhadas na proporção 3:2. Não tem a bandeira da Somalilândia nem a de Chipre do Norte, por isso os jogos de bandeiras não incluem esses 2 lugares."
+			"note": "Fornece as bandeiras, desenhadas na proporção 3:2. Não tem a bandeira da Somalilândia nem a do Chipre do Norte, por isso os jogos de bandeiras não incluem esses 2 lugares."
 		},
 		"wpp": {},
 		"wup": {},

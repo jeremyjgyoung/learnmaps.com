@@ -179,7 +179,7 @@ const route: Messages['games']['route'] = {
 	notConnected: (name) => `Por enquanto, este país não está ligado à rota: ${name}.`,
 	oneRoute: (names) => `Uma rota possível: ${list(names)}.`,
 	askedForRoute: 'Você pediu uma rota.',
-	notNecessary: (names) => `Sem necessidade: ${list(names)}.`,
+	notNecessary: (names) => `Países a mais: ${list(names)}.`,
 	longer: 'Sua rota foi mais longa do que a rota mais curta.',
 	keyTitle: 'Rota',
 	keyNotConnected: 'Sem ligação',
@@ -255,7 +255,7 @@ const drawn: Messages['games']['resized']['drawn'] = {
 
 const resized: Messages['games']['resized'] = {
 	about:
-		'O mapa desenha cada país com o tamanho da sua parcela de um total, por exemplo pessoas, florestas ou terras agrícolas. Um país com uma parcela grande para sua área continua grande. Um país com uma parcela pequena fica pequeno. Escolha o total entre 4 nomes.',
+		'O mapa desenha cada país com o tamanho da sua parcela de um total, por exemplo habitantes, florestas ou terras agrícolas. Um país com uma parcela grande para sua área continua grande. Um país com uma parcela pequena fica pequeno. Escolha o total entre 4 nomes.',
 	ask: 'O que os tamanhos neste mapa mostram?',
 	note: 'O mapa diminui cada país até a área ficar igual à sua parcela de um total.',
 	drawn,

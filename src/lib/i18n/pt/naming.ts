@@ -1,4 +1,4 @@
-import { num, plural } from '../format.ts';
+import { atStart, num, plural } from '../format.ts';
 import type { Messages } from '../index.ts';
 
 /** A name with its article after a preposition: "do Brasil", "de Cuba". */
@@ -28,6 +28,14 @@ const names = (n: number, total: number) =>
 		one: `${num(n)} de ${num(total)} nome`,
 		other: `${num(n)} de ${num(total)} nomes`
 	});
+
+/** The cities that take an article: "a Cidade do México", "o Cairo", "Paris". */
+const cityName = (city: string) =>
+	/^Cidade d/.test(city)
+		? `a ${city}`
+		: /^(?:Cairo|Rio de Janeiro)$/.test(city)
+			? `o ${city}`
+			: city;
 
 export const naming: Messages['naming'] = {
 	kicker: (game, choices) => `${game} · ${choices.join(', ')}`,
@@ -82,7 +90,7 @@ export const naming: Messages['naming'] = {
 		missed: 'Sem acerto na última rodada',
 		missedDetail: (n) =>
 			plural(n, {
-				one: `O ${num(n)} lugar daqui que você não acertou na primeira tentativa na última rodada.`,
+				one: `${num(n)} lugar daqui que você não acertou na primeira tentativa na última rodada.`,
 				other: `Os ${num(n)} lugares daqui que você não acertou na primeira tentativa na última rodada.`
 			}),
 		missedNone: 'Não há lugares sem acerto aqui.',
@@ -109,7 +117,7 @@ export const naming: Messages['naming'] = {
 				name: 'Com limite de tempo',
 				detail: (time, n) =>
 					plural(n, {
-						one: `Você tem ${time} para este ${num(n)} lugar.`,
+						one: `Você tem ${time} para ${num(n)} lugar.`,
 						other: `Você tem ${time} para estes ${num(n)} lugares.`
 					})
 			},
@@ -158,11 +166,12 @@ export const naming: Messages['naming'] = {
 		typeCapital: 'Digite uma capital',
 
 		correct: (name) => `Correto. A resposta é ${name}.`,
-		correctCapital: (capital, place) => `Correto. ${capital} é a capital ${de(place)}.`,
+		correctCapital: (capital, place) =>
+			`Correto. ${atStart(cityName(capital))} é a capital ${de(place)}.`,
 		notCorrect: (given) => `Incorreto. A resposta não é ${given}. Tente de novo.`,
 		notCorrectTyped: (typed) => `Incorreto. A resposta não é “${typed}”. Tente de novo.`,
 		answerIs: (name) => `A resposta é ${name}.`,
-		capitalIs: (capital, place) => `A capital ${de(place)} é ${capital}.`,
+		capitalIs: (capital, place) => `A capital ${de(place)} é ${cityName(capital)}.`,
 		alreadyDone: (name) => `Este nome já está completo: ${name}.`,
 		capitalAlreadyDone: (capital, place) => `${capital}, a capital ${de(place)}, já está completa.`,
 		notInRound: (typed) => `“${typed}” não é um nome desta rodada.`,

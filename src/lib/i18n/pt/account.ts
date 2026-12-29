@@ -29,7 +29,9 @@ export const account: Messages['account'] = {
 		signedInAs: (email) => `Você entrou como ${email}`,
 		saveFailed:
 			'O site não conseguiu salvar seu progresso desta vez. Ele tenta de novo automaticamente.',
-		savedAt: (time) => `O site salvou seu progresso na sua conta. Horário: ${time}.`,
+		// "às 14:05", but "à 1:05".
+		savedAt: (time) =>
+			`O site salvou seu progresso na sua conta ${/^0?1\b/.test(time) ? 'à' : 'às'} ${time}.`,
 		saving: 'O site está salvando seu progresso na sua conta…',
 		onBoard: 'No ranking',
 		onBoardYes: 'O ranking mostra seu nome, sua imagem e suas pontuações.',
@@ -62,7 +64,7 @@ export const account: Messages['account'] = {
 
 	profile: {
 		nameLabel: 'Nome no ranking',
-		nameNote: 'Use um primeiro nome ou um apelido. Outras pessoas veem esse nome.',
+		nameNote: 'Use só o primeiro nome ou um apelido. Outras pessoas veem esse nome.',
 		name: {
 			short: (n) => `Use pelo menos ${num(n)} caracteres.`,
 			long: (n) => `Use no máximo ${num(n)} caracteres.`,
@@ -75,7 +77,7 @@ export const account: Messages['account'] = {
 		photo: 'Foto',
 		fromGoogle: 'Do Google',
 		learntMeans:
-			'Um lugar está aprendido quando suas respostas corretas sobre ele são tantas quanto as incorretas, ou mais.'
+			'Um lugar conta como aprendido quando o número de respostas corretas sobre ele é igual ou maior que o de incorretas.'
 	},
 
 	join: {
@@ -266,7 +268,7 @@ export const account: Messages['account'] = {
 			before: 'Os mapas e os indicadores vêm das fontes na página ',
 			link: 'Fontes e licenças',
 			after:
-				'. Cada fonte tem sua própria licença. O site é para aprender. Ele pode estar desatualizado ou incorreto. Por isso, não dependa dele para viagens, para navegação ou para assuntos oficiais. O site mostra as fronteiras e os nomes como essas fontes os dão.'
+				'. Cada fonte tem sua própria licença. O site é para aprender. Ele pode estar desatualizado ou incorreto. Por isso, não dependa dele para viagens, para navegação ou para assuntos oficiais. O site mostra as fronteiras e os nomes como essas fontes os apresentam.'
 		},
 		asIsTitle: 'No estado em que está',
 		asIs: 'Fornecemos o site no estado em que está, sem garantia. O site pode mudar, pode ficar indisponível por algum tempo ou pode ser encerrado. Você pode perder o progresso salvo e as pontuações salvas.'
@@ -295,22 +297,22 @@ export const account: Messages['account'] = {
 		downloaded: (count) => ({
 			before: `O Learn Maps baixou todos os ${num(count)} indicadores do `,
 			between:
-				'. O Our World in Data reúne os indicadores dos publicadores abaixo e compartilha seu próprio trabalho com a licença ',
+				'. O Our World in Data reúne os indicadores das organizações abaixo e compartilha seu próprio trabalho sob a licença ',
 			after: '.'
 		}),
 		downloadedOn: (count, date) => ({
 			before: `O Learn Maps baixou todos os ${num(count)} indicadores do `,
-			between: ` em ${date}. O Our World in Data reúne os indicadores dos publicadores abaixo e compartilha seu próprio trabalho com a licença `,
+			between: ` em ${date}. O Our World in Data reúne os indicadores das organizações abaixo e compartilha seu próprio trabalho sob a licença `,
 			after: '.'
 		}),
 		credit: {
 			some: (cite) => ({ before: `${cite} – processado por `, after: '' }),
-			minor: (cite) => ({ before: `${cite} – com pequeno processamento por `, after: '' }),
-			major: (cite) => ({ before: `${cite} – com grande processamento por `, after: '' })
+			minor: (cite) => ({ before: `${cite} – com pouco processamento feito por `, after: '' }),
+			major: (cite) => ({ before: `${cite} – com muito processamento feito por `, after: '' })
 		},
-		firstTitle: 'Os primeiros publicadores dos indicadores',
+		firstTitle: 'Quem publicou primeiro os indicadores',
 		first:
-			'O Our World in Data lista todas as obras que um gráfico usou em qualquer momento. A lista abaixo tem só as obras de onde vêm os indicadores deste site. Todos estes indicadores são de 2010 ou de depois.',
+			'O Our World in Data lista todas as obras que um gráfico usou em qualquer momento. A lista abaixo tem só as obras de onde vêm os indicadores deste site. Todos estes indicadores são de 2010 ou mais recentes.',
 		protectedLand: (owner) =>
 			`A parcela de terra protegida vem dos dados desta organização: ${owner}. Ninguém pode usar estes dados para fins comerciais sem a permissão dela.`,
 		landFigures: (count) =>
@@ -323,7 +325,7 @@ export const account: Messages['account'] = {
 		citedYear: (cite, year) => `${cite}, ${year}.`,
 		changesTitle: 'O que o Learn Maps muda',
 		changes:
-			'O Learn Maps mantém o indicador mais recente de cada lugar e o arredonda. Ele coloca os lugares em ordem e os separa em 5 tons. Os publicadores não verificaram nem aprovaram o resultado. Cada erro no resultado é um erro do Learn Maps.'
+			'O Learn Maps mantém o indicador mais recente de cada lugar e o arredonda. Ele coloca os lugares em ordem e os separa em 5 tons. As organizações que publicaram os dados não verificaram nem aprovaram o resultado. Cada erro no resultado é um erro do Learn Maps.'
 	},
 
 	shared: {
@@ -332,9 +334,9 @@ export const account: Messages['account'] = {
 		heading: (correct, total) =>
 			`Você consegue uma pontuação melhor que ${num(correct)} de ${num(total)}?`,
 		line: (name, correct, total, time) =>
-			`${name} teve uma pontuação de ${num(correct)} de ${num(total)} em ${time}. Jogue a mesma rodada.`,
+			`A pontuação de ${name} foi ${num(correct)} de ${num(total)} em ${time}. Jogue a mesma rodada.`,
 		lineFriend: (correct, total, time) =>
-			`Um amigo teve uma pontuação de ${num(correct)} de ${num(total)} em ${time}. Jogue a mesma rodada.`,
+			`A pontuação de um amigo foi ${num(correct)} de ${num(total)} em ${time}. Jogue a mesma rodada.`,
 		kicker: (game) => `Desafio · ${game}`,
 		friend: 'Um amigo',
 		score: (name, correct, total) => `${name} · ${num(correct)} de ${num(total)}`,

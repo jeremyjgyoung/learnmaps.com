@@ -94,7 +94,7 @@
 			"name": "Ilhas Canárias",
 			"inSentence": "as Ilhas Canárias",
 			"capital": "Las Palmas de Gran Canaria",
-			"note": "Dividida com Santa Cruz de Tenerife"
+			"note": "Compartilhada com Santa Cruz de Tenerife"
 		},
 		"es-ceuta": {
 			"name": "Ceuta"
@@ -164,9 +164,9 @@
 		},
 		"spain/growth": {
 			"name": "Crescimento em 10 anos",
-			"unit": "% de habitantes a mais que 10 anos antes",
+			"unit": "% de aumento da população em 10 anos",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais viviam no lugar do que em 1º de janeiro de 10 anos antes, em porcentagem.",
+			"about": "Mostra, em porcentagem, quanto a população do lugar aumentou nos 10 anos até 1º de janeiro.",
 			"most": "Maior crescimento",
 			"least": "Menor crescimento"
 		},
@@ -217,7 +217,7 @@
 			"unit": "euros por pessoa por ano",
 			"suffix": "",
 			"prefix": "€ ",
-			"about": "É o dinheiro que as famílias do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
+			"about": "É o dinheiro que os moradores do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
 			"most": "Maior renda por pessoa",
 			"least": "Menor renda por pessoa"
 		},
@@ -249,7 +249,7 @@
 			"name": "Domicílios com internet",
 			"unit": "% dos domicílios",
 			"suffix": "%",
-			"about": "É a parcela das famílias que podem usar a internet em casa.",
+			"about": "É a parcela dos domicílios que têm acesso à internet.",
 			"most": "Mais domicílios com internet",
 			"least": "Menos domicílios com internet"
 		}

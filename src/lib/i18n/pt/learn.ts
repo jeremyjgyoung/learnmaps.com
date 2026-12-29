@@ -88,7 +88,7 @@ export const learn: Messages['learn'] = {
 		topic: 'Tema',
 		oneAtATime: 'A lição mostra um país por vez.',
 		inOrder: 'A lição mostra os países em ordem, a partir do indicador mais alto.',
-		whichContinent: 'Que continente?',
+		whichContinent: 'Qual continente?',
 		worldOrContinent: 'O mundo ou um continente',
 		lands: 'Um país em detalhe',
 		landProgress: (tagline, seen, total) => `${tagline} · você viu ${num(seen)} de ${num(total)}`

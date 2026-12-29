@@ -152,9 +152,9 @@ export const atlas: Messages['atlas'] = {
 		yearsMostFrom: (from, to, most) =>
 			`Os indicadores são de ${year(from)} a ${year(to)}. A maioria é de ${year(most)} ou de um ano posterior.`,
 		cardYear: (y) =>
-			`A maioria dos indicadores é de ${year(y)}. Um indicador de outro ano mostra seu ano.`,
+			`A maioria dos indicadores é de ${year(y)}. Quando um indicador é de outro ano, esse ano aparece junto.`,
 		cardYears: (from, to) =>
-			`A maioria dos indicadores é de ${year(from)} a ${year(to)}. Um indicador de outro ano mostra seu ano.`
+			`A maioria dos indicadores é de ${year(from)} a ${year(to)}. Quando um indicador é de outro ano, esse ano aparece junto.`
 	},
 
 	compass: {
@@ -259,7 +259,7 @@ export const atlas: Messages['atlas'] = {
 	figure: {
 		share: 'Compartilhar este mapa',
 		anchor: (name) =>
-			`O tamanho deste lugar não muda: ${name}. É o lugar que tem mais para sua área. Os outros lugares ficam menores.`,
+			`O tamanho deste lugar não muda: ${name}. É o lugar com o maior indicador em relação à área. Os outros lugares ficam menores.`,
 		allFigures: 'Todos os seus indicadores',
 		where: 'Onde',
 		withTerritories: 'Com territórios',
@@ -365,9 +365,9 @@ export const atlas: Messages['atlas'] = {
 	compare: {
 		heading: 'Compare dois indicadores',
 		intro:
-			'Cada país é um ponto. Escolha um indicador da esquerda à direita e um indicador de baixo para cima. Depois veja se os países com um indicador mais alto também têm o outro mais alto.',
+			'Cada país é um ponto. Escolha um indicador que cresce da esquerda para a direita e outro que cresce de baixo para cima. Depois veja se os países com um indicador mais alto também têm o outro mais alto.',
 		up: 'De baixo para cima',
-		across: 'Da esquerda à direita',
+		across: 'Da esquerda para a direita',
 		swap: 'Trocar os dois indicadores',
 		chart: (up, across, pattern) => `Comparação de dois indicadores: ${up} e ${across}. ${pattern}`,
 		highlight: 'Destacar um continente',
@@ -400,7 +400,7 @@ export const atlas: Messages['atlas'] = {
 		linesBoth: (times) =>
 			`Nas duas direções, cada linha vale ${times === 100 ? 'cem' : 'dez'} vezes a anterior.`,
 		linesAcross: (times) =>
-			`Da esquerda à direita, cada linha vale ${times === 100 ? 'cem' : 'dez'} vezes a anterior.`,
+			`Da esquerda para a direita, cada linha vale ${times === 100 ? 'cem' : 'dez'} vezes a anterior.`,
 		linesUp: (times) =>
 			`De baixo para cima, cada linha vale ${times === 100 ? 'cem' : 'dez'} vezes a anterior.`,
 		hidden: (count) =>

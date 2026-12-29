@@ -7,7 +7,7 @@
 			"figuresFrom": "Eurostat e o serviço meteorológico da Alemanha",
 			"figuresTitle": "Os indicadores dos estados da Alemanha",
 			"figuresIntro": "Os indicadores vêm do Eurostat, o serviço de estatística da União Europeia, ou do Deutscher Wetterdienst, o serviço meteorológico da Alemanha.",
-			"figuresLicence": "O Eurostat permite que todas as pessoas usem seus indicadores, se citarem o Eurostat como fonte. O serviço meteorológico oferece seus dados abertos com a licença Creative Commons Attribution 4.0.",
+			"figuresLicence": "O Eurostat permite que todas as pessoas usem seus indicadores, se citarem o Eurostat como fonte. O serviço meteorológico oferece seus dados abertos sob a licença Creative Commons Attribution 4.0.",
 			"figuresNote": "O Learn Maps calcula 5 deles. Calcula a Densidade demográfica e o Crescimento em 10 anos com as contagens do Eurostat. Calcula a Temperatura, a Chuva e neve e as Horas de sol como médias dos indicadores anuais do serviço meteorológico de 1991 a 2020. O Eurostat e o serviço meteorológico não são responsáveis por esses 5 indicadores. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipédia. O Learn Maps escreveu as descrições dos estados."
 		}
 	},
@@ -141,9 +141,9 @@
 		},
 		"germany/growth": {
 			"name": "Crescimento em 10 anos",
-			"unit": "% de habitantes a mais que 10 anos antes",
+			"unit": "% de aumento da população em 10 anos",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais viviam no lugar do que em 1º de janeiro de 10 anos antes, em porcentagem.",
+			"about": "Mostra, em porcentagem, quanto a população do lugar aumentou nos 10 anos até 1º de janeiro.",
 			"most": "Maior crescimento",
 			"least": "Menor crescimento"
 		},
@@ -173,9 +173,9 @@
 		},
 		"germany/temperature": {
 			"name": "Temperatura",
-			"unit": "°C, média do ano",
+			"unit": "°C, média de um ano",
 			"suffix": " °C",
-			"about": "É a temperatura média do ar em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"about": "É a temperatura média do ar em todo o estado durante um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
 			"most": "Temperatura mais alta",
 			"least": "Temperatura mais baixa"
 		},
@@ -183,7 +183,7 @@
 			"name": "Chuva e neve",
 			"unit": "mm por ano",
 			"suffix": " mm",
-			"about": "É a média da chuva e da neve que caem em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"about": "É a média da chuva e da neve que caem em todo o estado durante um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
 			"most": "Mais chuva e neve",
 			"least": "Menos chuva e neve"
 		},
@@ -191,7 +191,7 @@
 			"name": "Horas de sol",
 			"unit": "horas por ano",
 			"suffix": " horas",
-			"about": "É o número médio de horas de sol em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"about": "É o número médio de horas de sol em todo o estado durante um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
 			"most": "Mais horas de sol",
 			"least": "Menos horas de sol"
 		},
@@ -218,7 +218,7 @@
 			"unit": "euros por pessoa por ano",
 			"suffix": "",
 			"prefix": "€ ",
-			"about": "É o dinheiro que as famílias do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
+			"about": "É o dinheiro que os moradores do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
 			"most": "Maior renda por pessoa",
 			"least": "Menor renda por pessoa"
 		},
@@ -250,7 +250,7 @@
 			"name": "Domicílios com internet",
 			"unit": "% dos domicílios",
 			"suffix": "%",
-			"about": "É a parcela das famílias que podem usar a internet em casa.",
+			"about": "É a parcela dos domicílios que têm acesso à internet.",
 			"most": "Mais domicílios com internet",
 			"least": "Menos domicílios com internet"
 		}

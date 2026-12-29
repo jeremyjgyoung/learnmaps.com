@@ -209,9 +209,9 @@
 		},
 		"mexico/growth": {
 			"name": "Crescimento desde 2010",
-			"unit": "% de habitantes a mais que em 2010",
+			"unit": "% de aumento da população desde 2010",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais o censo de 2020 contou no lugar do que o censo de 2010, em porcentagem.",
+			"about": "Mostra, em porcentagem, quanto a população do lugar aumentou entre o censo de 2010 e o censo de 2020.",
 			"most": "Maior crescimento",
 			"least": "Menor crescimento"
 		},

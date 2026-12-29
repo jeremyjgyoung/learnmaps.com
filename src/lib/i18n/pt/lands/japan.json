@@ -3,11 +3,11 @@
 		"japan": {
 			"example": "Nagano",
 			"regionLabel": "Região",
-			"figuresFrom": "o Statistics Bureau of Japan",
+			"figuresFrom": "Statistics Bureau of Japan",
 			"figuresTitle": "Os indicadores das províncias do Japão",
 			"figuresIntro": "Os indicadores vêm do Japan Statistical Yearbook 2027, do Statistics Bureau of Japan. O anuário tira esses indicadores do censo e de outros órgãos do governo.",
 			"figuresLicence": "O Statistics Bureau permite que todas as pessoas usem os dados que ele publica, se elas citarem a fonte e disserem onde mudaram os dados (Public Data License, versão 1.0).",
-			"figuresNote": "Criado pelo Learn Maps por meio da edição do Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). O Learn Maps calcula a Variação em 10 anos e as 3 parcelas por idade com as contagens do anuário e arredonda os outros indicadores. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipedia. O Learn Maps escreveu as descrições das províncias."
+			"figuresNote": "Criado pelo Learn Maps por meio da edição do Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). O Learn Maps calcula a Variação em 10 anos e as 3 parcelas por idade com as contagens do anuário e arredonda os outros indicadores. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipédia. O Learn Maps escreveu as descrições das províncias."
 		}
 	},
 	"land-regions": {
@@ -283,9 +283,9 @@
 		},
 		"japan/growth": {
 			"name": "Variação em 10 anos",
-			"unit": "% de habitantes a mais do que 10 anos antes",
+			"unit": "% de variação da população em 10 anos",
 			"suffix": "%",
-			"about": "Mostra quantas pessoas a mais o censo contou na província do que o censo de 10 anos antes, em porcentagem. Um indicador abaixo de 0 significa menos pessoas. A maioria das províncias do Japão perde habitantes.",
+			"about": "Mostra, em porcentagem, quanto a população da província aumentou do censo de 10 anos antes até este censo. Um indicador abaixo de 0 significa menos pessoas. A maioria das províncias do Japão perde habitantes.",
 			"most": "Maior aumento",
 			"least": "Maior redução"
 		},
