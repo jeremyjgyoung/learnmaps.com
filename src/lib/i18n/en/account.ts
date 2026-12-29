@@ -223,7 +223,7 @@ export const account = {
 		next: 'Next animal',
 		/** A button: closes the window. */
 		continue: 'Continue',
-		/** A sentence with a link to the sign-in in it. "it" is the animal. */
+		/** A sentence above the button "Sign in". Its three parts show as one. "it" is the animal. */
 		signInToUse: {
 			before: '',
 			link: 'Sign in',

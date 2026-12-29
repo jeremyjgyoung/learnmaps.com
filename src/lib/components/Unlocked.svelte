@@ -88,6 +88,10 @@
 	const profile = $derived(account.profile);
 	const wearing = $derived(profile?.picture === 'character' && profile.character === id);
 
+	// Asked once: with more animals to come, the sign-in waits for the last one.
+	const askSignIn = $derived(account.exist && !account.signedIn && more === 0);
+	const toUse = $derived(m.account.animals.signInToUse);
+
 	let dialog = $state<HTMLDialogElement>();
 	let busy = $state(false);
 	let said = $state('');
@@ -188,26 +192,29 @@
 					<button class="btn" disabled={busy} onclick={() => dialog?.close()}>
 						{more > 0 ? m.account.animals.next : m.account.animals.continue}
 					</button>
+				{:else if askSignIn}
+					<p>
+						{toUse.before}{toUse.link}{toUse.after}
+					</p>
+					<a class="btn primary big" href={resolve('/account')} onclick={() => dialog?.close()}>
+						{m.account.common.signIn}
+					</a>
+					<button class="btn" onclick={() => dialog?.close()}>
+						{m.account.animals.continue}
+					</button>
 				{:else}
 					<button class="btn primary" onclick={() => dialog?.close()}>
 						{more > 0 ? m.account.animals.next : m.account.animals.continue}
 					</button>
 				{/if}
 				<p class="fine bad" role="alert">{said}</p>
-				<p class="muted fine">
-					{#if account.exist && !account.signedIn}
-						{m.account.animals.signInToUse.before}<a
-							href={resolve('/account')}
-							onclick={() => dialog?.close()}
-						>
-							{m.account.animals.signInToUse.link}
-						</a>{m.account.animals.signInToUse.after}
-					{:else}
+				{#if !account.exist || account.signedIn}
+					<p class="muted fine">
 						<a href={resolve('/account')} onclick={() => dialog?.close()}>
 							{m.account.animals.seeAll}
 						</a>
-					{/if}
-				</p>
+					</p>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -438,6 +445,11 @@
 
 	.buttons {
 		margin-top: 8px;
+	}
+
+	.big {
+		min-height: 64px;
+		font-size: 21px;
 	}
 
 	.bad {
