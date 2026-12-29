@@ -23,6 +23,9 @@
 	--select: #c2593a;
 	--good: #2f6b4f;
 	--bad: #a8322a;
+	/* Something that cannot be undone: half-way from the map's selection rust to the red of a
+	   wrong answer. Light text on it passes at 5 to 1. */
+	--rust: color-mix(in oklab, var(--select) 50%, var(--bad));
 	/* Data layers: one hue, light to dark, for low to high. Hatching means no figure. */
 	--shade-1: #e2e0d5;
 	--shade-2: #adbdca;
@@ -181,6 +184,19 @@ h2 {
 }
 
 .btn.primary:hover {
+	filter: brightness(1.12);
+}
+
+/* The one button that destroys something: deleting an account. */
+.btn.danger {
+	background: var(--rust);
+	border-color: var(--rust);
+	color: var(--on-primary);
+	font-weight: 900;
+	font-size: 17px;
+}
+
+.btn.danger:hover {
 	filter: brightness(1.12);
 }
 

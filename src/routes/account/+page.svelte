@@ -190,7 +190,7 @@
 					<button class="btn" disabled={busy} onclick={() => (deleting = false)}>Keep it</button>
 				</div>
 			{:else}
-				<button class="btn small" onclick={() => (deleting = true)}>Delete account…</button>
+				<button class="btn danger" onclick={() => (deleting = true)}>Delete account…</button>
 			{/if}
 		</div>
 	</div>
@@ -296,11 +296,5 @@
 		text-align: center;
 		color: var(--good);
 		font-weight: 700;
-	}
-
-	.danger {
-		border-color: var(--bad);
-		background: var(--bad);
-		color: var(--card);
 	}
 </style>
