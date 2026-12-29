@@ -217,6 +217,8 @@
 	dialog {
 		/* "Very slow" is for watching the map move: here it only doubles the time. */
 		--t: min(var(--slow, 1), 2);
+		/* How long the card spins. The sparkles and the words are timed from when it stops. */
+		--spin: 4s;
 		--gold: #f2c84b;
 		--night: color-mix(in oklab, var(--shade-5) 55%, var(--ink));
 		position: fixed;
@@ -289,17 +291,17 @@
 		top: calc(50% + var(--y));
 		translate: -50% -50%;
 		animation:
-			arrive calc(0.3s * var(--t)) calc(2.1s * var(--t)) steps(3, jump-none) both,
-			blink calc(1.4s * var(--t)) calc((2.4s + var(--wait)) * var(--t)) steps(3, jump-none) infinite
-				alternate;
+			arrive calc(0.3s * var(--t)) calc((var(--spin) - 0.2s) * var(--t)) steps(3, jump-none) both,
+			blink calc(1.4s * var(--t)) calc((var(--spin) + 0.1s + var(--wait)) * var(--t))
+				steps(3, jump-none) infinite alternate;
 	}
 
 	.spark {
 		left: 50%;
 		top: 50%;
 		opacity: 0;
-		animation: fly calc(0.9s * var(--t)) calc((2s + var(--wait)) * var(--t)) steps(9, jump-none)
-			both;
+		animation: fly calc(0.9s * var(--t)) calc((var(--spin) - 0.3s + var(--wait)) * var(--t))
+			steps(9, jump-none) both;
 	}
 
 	/* Only how bright it is changes: scaled, a pixel would no longer be a square. */
@@ -344,7 +346,7 @@
 	/* Once the card has stopped it turns a little from side to side. */
 	.float {
 		transform-style: preserve-3d;
-		animation: sway calc(3.4s * var(--t)) calc(2.3s * var(--t)) ease-in-out infinite alternate;
+		animation: sway calc(6.8s * var(--t)) calc(var(--spin) * var(--t)) ease-in-out infinite;
 	}
 
 	.card {
@@ -352,9 +354,9 @@
 		width: 180px;
 		height: 236px;
 		transform-style: preserve-3d;
-		/* Five and a half turns, slowing: it starts on its back and stops on its face. */
+		/* Three and a half turns, slowing: it starts on its back and stops on its face. */
 		animation:
-			turn calc(2.3s * var(--t)) cubic-bezier(0.12, 0.62, 0.18, 1) both,
+			turn calc(var(--spin) * var(--t)) cubic-bezier(0.25, 0.6, 0.35, 1) both,
 			grow calc(0.5s * var(--t)) cubic-bezier(0.3, 1.5, 0.6, 1) both;
 	}
 
@@ -396,7 +398,7 @@
 
 	@keyframes turn {
 		from {
-			rotate: y -1980deg;
+			rotate: y -1260deg;
 		}
 		to {
 			rotate: y 0deg;
@@ -410,12 +412,13 @@
 		}
 	}
 
+	/* It starts and ends face on, so that it goes on from the spin without a jump. */
 	@keyframes sway {
-		from {
+		25% {
 			rotate: y -12deg;
 			translate: 0 -3px;
 		}
-		to {
+		75% {
 			rotate: y 12deg;
 			translate: 0 3px;
 		}
@@ -430,7 +433,7 @@
 		background: var(--card);
 		text-align: center;
 		/* The words come once the card has shown what it is. */
-		animation: rise calc(0.45s * var(--t)) calc(1.9s * var(--t)) both;
+		animation: rise calc(0.45s * var(--t)) calc((var(--spin) - 0.4s) * var(--t)) both;
 	}
 
 	.buttons {
