@@ -26,7 +26,7 @@
 	const CLOSE_UP_NEIGHBOURS = 4; // a close-up shows the country and this many nearest others
 	const CLOSE_UP_MIN = 18; // smallest close-up, in map units from the centre to the edge
 	const RING_GAP = 10; // rings closer together than this are drawn as one
-	const OCEAN_RADIUS = 16;
+	const OCEAN_RADIUS = 22; // how far out to sea a click, and the finger, still means the island
 	const DRAG_THRESHOLD = 4;
 	// How long the map takes over a move, in milliseconds: by how far it has to go (`per`:
 	// from the world in to a continent is about one of these), but never so short as to
