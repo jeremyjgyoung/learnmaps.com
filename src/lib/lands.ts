@@ -87,11 +87,11 @@ function assemble(info: LandInfo, table: LandTable, meta: Meta, flags: Flags): L
 		layer: Object.fromEntries(table.layers.map((l) => [l.id, l])),
 		scopes: [
 			all,
-			...table.regions.map((r) => ({
-				id: r.id,
-				name: r.name,
-				detail: `${table.units.filter((u) => u.region === r.id).length} ${info.many}`
-			}))
+			// A round on a region of one or two units would be no round.
+			...table.regions.flatMap((r) => {
+				const size = table.units.filter((u) => u.region === r.id).length;
+				return size >= 3 ? [{ id: r.id, name: r.name, detail: `${size} ${info.many}` }] : [];
+			})
 		]
 	};
 }

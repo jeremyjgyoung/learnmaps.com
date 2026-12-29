@@ -1,0 +1,390 @@
+{
+	"width": 1000,
+	"height": 1167,
+	"views": {
+		"japan": [0, 0, 1000, 1167],
+		"jp-hokkaido": [651.7, 6, 342.3, 306.4],
+		"jp-tohoku": [648.9, 300.3, 160, 348],
+		"jp-kanto": [604.2, 624, 149.1, 240.7],
+		"jp-chubu": [430.6, 522.3, 257.3, 291.6],
+		"jp-kansai": [359, 725.7, 159.9, 171.4],
+		"jp-chugoku": [152.1, 680.8, 222.9, 185.3],
+		"jp-shikoku": [218.6, 813.5, 168.2, 131.8],
+		"jp-kyushu": [6, 420, 235.5, 740.5]
+	},
+	"points": {
+		"jp-hokkaido": { "x": 820.5, "y": 161.8, "a": 34333.7, "lat": 43.4, "lon": 142.6, "nb": [] },
+		"jp-aomori": {
+			"x": 735.6,
+			"y": 356.4,
+			"a": 4179,
+			"lat": 40.8,
+			"lon": 140.8,
+			"nb": ["jp-akita", "jp-iwate"]
+		},
+		"jp-iwate": {
+			"x": 768.7,
+			"y": 442.1,
+			"a": 6676.6,
+			"lat": 39.6,
+			"lon": 141.4,
+			"nb": ["jp-akita", "jp-aomori", "jp-miyagi"]
+		},
+		"jp-miyagi": {
+			"x": 747.5,
+			"y": 527.4,
+			"a": 3232.8,
+			"lat": 38.4,
+			"lon": 140.9,
+			"nb": ["jp-akita", "jp-fukushima", "jp-iwate", "jp-yamagata"]
+		},
+		"jp-akita": {
+			"x": 714.4,
+			"y": 433.2,
+			"a": 5058.5,
+			"lat": 39.7,
+			"lon": 140.4,
+			"nb": ["jp-aomori", "jp-iwate", "jp-miyagi", "jp-yamagata"]
+		},
+		"jp-yamagata": {
+			"x": 700,
+			"y": 529.4,
+			"a": 3984.7,
+			"lat": 38.4,
+			"lon": 140.1,
+			"nb": ["jp-akita", "jp-fukushima", "jp-miyagi", "jp-niigata"]
+		},
+		"jp-fukushima": {
+			"x": 709.9,
+			"y": 606.7,
+			"a": 6028,
+			"lat": 37.4,
+			"lon": 140.2,
+			"nb": ["jp-gunma", "jp-ibaraki", "jp-miyagi", "jp-niigata", "jp-tochigi", "jp-yamagata"]
+		},
+		"jp-ibaraki": {
+			"x": 718.3,
+			"y": 685.2,
+			"a": 2731.1,
+			"lat": 36.3,
+			"lon": 140.3,
+			"nb": ["jp-chiba", "jp-fukushima", "jp-gunma", "jp-saitama", "jp-tochigi"]
+		},
+		"jp-tochigi": {
+			"x": 687.1,
+			"y": 657.7,
+			"a": 2791.7,
+			"lat": 36.7,
+			"lon": 139.8,
+			"nb": ["jp-fukushima", "jp-gunma", "jp-ibaraki"]
+		},
+		"jp-gunma": {
+			"x": 638.4,
+			"y": 672.6,
+			"a": 2733,
+			"lat": 36.5,
+			"lon": 139,
+			"nb": ["jp-fukushima", "jp-ibaraki", "jp-nagano", "jp-niigata", "jp-saitama", "jp-tochigi"]
+		},
+		"jp-saitama": {
+			"x": 660.6,
+			"y": 709.3,
+			"a": 1674.9,
+			"lat": 36,
+			"lon": 139.3,
+			"nb": ["jp-chiba", "jp-gunma", "jp-ibaraki", "jp-nagano", "jp-tokyo", "jp-yamanashi"]
+		},
+		"jp-chiba": {
+			"x": 713,
+			"y": 742.7,
+			"a": 2205.1,
+			"lat": 35.5,
+			"lon": 140.2,
+			"nb": ["jp-ibaraki", "jp-saitama", "jp-tokyo"]
+		},
+		"jp-tokyo": {
+			"x": 667.4,
+			"y": 730.5,
+			"a": 856,
+			"lat": 35.7,
+			"lon": 139.4,
+			"nb": ["jp-chiba", "jp-kanagawa", "jp-saitama", "jp-yamanashi"]
+		},
+		"jp-kanagawa": {
+			"x": 661.9,
+			"y": 752.1,
+			"a": 1029.7,
+			"lat": 35.4,
+			"lon": 139.3,
+			"nb": ["jp-shizuoka", "jp-tokyo", "jp-yamanashi"]
+		},
+		"jp-niigata": {
+			"x": 635.5,
+			"y": 601.5,
+			"a": 5367.7,
+			"lat": 37.5,
+			"lon": 138.9,
+			"nb": ["jp-fukushima", "jp-gunma", "jp-nagano", "jp-toyama", "jp-yamagata"]
+		},
+		"jp-toyama": {
+			"x": 537.3,
+			"y": 664,
+			"a": 1882.6,
+			"lat": 36.6,
+			"lon": 137.2,
+			"nb": ["jp-gifu", "jp-ishikawa", "jp-nagano", "jp-niigata"]
+		},
+		"jp-ishikawa": {
+			"x": 509.2,
+			"y": 654,
+			"a": 1772,
+			"lat": 36.8,
+			"lon": 136.8,
+			"nb": ["jp-fukui", "jp-gifu", "jp-toyama"]
+		},
+		"jp-fukui": {
+			"x": 475.6,
+			"y": 722.6,
+			"a": 1821.8,
+			"lat": 35.8,
+			"lon": 136.2,
+			"nb": ["jp-gifu", "jp-ishikawa", "jp-kyoto", "jp-shiga"]
+		},
+		"jp-yamanashi": {
+			"x": 617.9,
+			"y": 738.5,
+			"a": 1944.9,
+			"lat": 35.6,
+			"lon": 138.6,
+			"nb": ["jp-kanagawa", "jp-nagano", "jp-saitama", "jp-shizuoka", "jp-tokyo"]
+		},
+		"jp-nagano": {
+			"x": 583.6,
+			"y": 700.8,
+			"a": 5902.4,
+			"lat": 36.1,
+			"lon": 138,
+			"nb": [
+				"jp-aichi",
+				"jp-gifu",
+				"jp-gunma",
+				"jp-niigata",
+				"jp-saitama",
+				"jp-shizuoka",
+				"jp-toyama",
+				"jp-yamanashi"
+			]
+		},
+		"jp-gifu": {
+			"x": 525.3,
+			"y": 727.1,
+			"a": 4607.4,
+			"lat": 35.8,
+			"lon": 137,
+			"nb": ["jp-aichi", "jp-fukui", "jp-ishikawa", "jp-mie", "jp-nagano", "jp-shiga", "jp-toyama"]
+		},
+		"jp-shizuoka": {
+			"x": 602.3,
+			"y": 781.9,
+			"a": 3311.2,
+			"lat": 35,
+			"lon": 138.3,
+			"nb": ["jp-aichi", "jp-kanagawa", "jp-nagano", "jp-yamanashi"]
+		},
+		"jp-aichi": {
+			"x": 535.5,
+			"y": 781.1,
+			"a": 2131.7,
+			"lat": 35,
+			"lon": 137.2,
+			"nb": ["jp-gifu", "jp-mie", "jp-nagano", "jp-shizuoka"]
+		},
+		"jp-mie": {
+			"x": 485.6,
+			"y": 819.1,
+			"a": 2511.6,
+			"lat": 34.5,
+			"lon": 136.4,
+			"nb": ["jp-aichi", "jp-gifu", "jp-kyoto", "jp-nara", "jp-shiga", "jp-wakayama"]
+		},
+		"jp-shiga": {
+			"x": 471,
+			"y": 768.2,
+			"a": 1728.9,
+			"lat": 35.2,
+			"lon": 136.1,
+			"nb": ["jp-fukui", "jp-gifu", "jp-kyoto", "jp-mie"]
+		},
+		"jp-kyoto": {
+			"x": 429.8,
+			"y": 764.3,
+			"a": 1989.7,
+			"lat": 35.2,
+			"lon": 135.4,
+			"nb": ["jp-fukui", "jp-hyogo", "jp-mie", "jp-nara", "jp-osaka", "jp-shiga"]
+		},
+		"jp-osaka": {
+			"x": 432.8,
+			"y": 811.9,
+			"a": 801.2,
+			"lat": 34.6,
+			"lon": 135.5,
+			"nb": ["jp-hyogo", "jp-kyoto", "jp-nara", "jp-wakayama"]
+		},
+		"jp-hyogo": {
+			"x": 393.1,
+			"y": 775,
+			"a": 3617.6,
+			"lat": 35.1,
+			"lon": 134.8,
+			"nb": ["jp-kyoto", "jp-okayama", "jp-osaka", "jp-tottori"]
+		},
+		"jp-nara": {
+			"x": 454.5,
+			"y": 834.3,
+			"a": 1665.4,
+			"lat": 34.3,
+			"lon": 135.9,
+			"nb": ["jp-kyoto", "jp-mie", "jp-osaka", "jp-wakayama"]
+		},
+		"jp-wakayama": {
+			"x": 432.3,
+			"y": 862.5,
+			"a": 1915.6,
+			"lat": 33.9,
+			"lon": 135.5,
+			"nb": ["jp-mie", "jp-nara", "jp-osaka"]
+		},
+		"jp-tottori": {
+			"x": 335.8,
+			"y": 753.9,
+			"a": 1598.2,
+			"lat": 35.4,
+			"lon": 133.8,
+			"nb": ["jp-hiroshima", "jp-hyogo", "jp-okayama", "jp-shimane"]
+		},
+		"jp-shimane": {
+			"x": 255.2,
+			"y": 776.1,
+			"a": 2966.2,
+			"lat": 35,
+			"lon": 132.5,
+			"nb": ["jp-hiroshima", "jp-tottori", "jp-yamaguchi"]
+		},
+		"jp-okayama": {
+			"x": 332.2,
+			"y": 787.4,
+			"a": 2993.4,
+			"lat": 34.9,
+			"lon": 133.8,
+			"nb": ["jp-hiroshima", "jp-hyogo", "jp-tottori"]
+		},
+		"jp-hiroshima": {
+			"x": 270.2,
+			"y": 805.8,
+			"a": 3582,
+			"lat": 34.6,
+			"lon": 132.8,
+			"nb": ["jp-okayama", "jp-shimane", "jp-tottori", "jp-yamaguchi"]
+		},
+		"jp-yamaguchi": {
+			"x": 193.8,
+			"y": 831.9,
+			"a": 2603.1,
+			"lat": 34.2,
+			"lon": 131.5,
+			"nb": ["jp-hiroshima", "jp-shimane"]
+		},
+		"jp-tokushima": {
+			"x": 355.6,
+			"y": 860.1,
+			"a": 1838.7,
+			"lat": 33.9,
+			"lon": 134.2,
+			"nb": ["jp-ehime", "jp-kagawa", "jp-kochi"]
+		},
+		"jp-kagawa": {
+			"x": 340.9,
+			"y": 838.1,
+			"a": 801.2,
+			"lat": 34.2,
+			"lon": 134,
+			"nb": ["jp-ehime", "jp-tokushima"]
+		},
+		"jp-ehime": {
+			"x": 270.5,
+			"y": 879.8,
+			"a": 2436.1,
+			"lat": 33.6,
+			"lon": 132.8,
+			"nb": ["jp-kagawa", "jp-kochi", "jp-tokushima"]
+		},
+		"jp-kochi": {
+			"x": 300.5,
+			"y": 895.2,
+			"a": 3068.4,
+			"lat": 33.4,
+			"lon": 133.3,
+			"nb": ["jp-ehime", "jp-tokushima"]
+		},
+		"jp-fukuoka": {
+			"x": 137.2,
+			"y": 878.1,
+			"a": 2184.7,
+			"lat": 33.5,
+			"lon": 130.7,
+			"nb": ["jp-kumamoto", "jp-oita", "jp-saga"]
+		},
+		"jp-saga": {
+			"x": 102.2,
+			"y": 894,
+			"a": 1061,
+			"lat": 33.3,
+			"lon": 130.1,
+			"nb": ["jp-fukuoka", "jp-nagasaki"]
+		},
+		"jp-nagasaki": {
+			"x": 89.1,
+			"y": 917.4,
+			"a": 1724.1,
+			"lat": 32.9,
+			"lon": 129.9,
+			"nb": ["jp-saga"]
+		},
+		"jp-kumamoto": {
+			"x": 143,
+			"y": 943.7,
+			"a": 3141.9,
+			"lat": 32.6,
+			"lon": 130.8,
+			"nb": ["jp-fukuoka", "jp-kagoshima", "jp-miyazaki", "jp-oita"]
+		},
+		"jp-oita": {
+			"x": 182.5,
+			"y": 905.2,
+			"a": 2837.1,
+			"lat": 33.2,
+			"lon": 131.4,
+			"nb": ["jp-fukuoka", "jp-kumamoto", "jp-miyazaki"]
+		},
+		"jp-miyazaki": {
+			"x": 169.5,
+			"y": 978.6,
+			"a": 3413,
+			"lat": 32.2,
+			"lon": 131.3,
+			"nb": ["jp-kagoshima", "jp-kumamoto", "jp-oita"]
+		},
+		"jp-kagoshima": {
+			"x": 125.7,
+			"y": 1016.5,
+			"a": 3350.3,
+			"lat": 31.6,
+			"lon": 130.6,
+			"nb": ["jp-kumamoto", "jp-miyazaki"]
+		},
+		"jp-okinawa": { "x": 114.3, "y": 558.3, "a": 1108.9, "lat": 26.5, "lon": 128, "nb": [] }
+	},
+	"extras": [],
+	"extraNames": {}
+}

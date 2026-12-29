@@ -145,6 +145,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Spain’s shapes', blurb: 'Name a community from its bare outline.' },
 			jigsaw: { name: 'Spain jigsaw', blurb: 'Drag the communities into place.' }
 		}
+	},
+	{
+		id: 'japan',
+		prefix: 'jp',
+		country: 'japan',
+		name: 'Japan',
+		the: 'Japan',
+		one: 'prefecture',
+		many: 'prefectures',
+		count: 47,
+		title: 'Map of Japan',
+		tagline: 'Its 47 prefectures',
+		// No game of capitals: thirty prefectures are named after theirs.
+		games: {
+			states: { name: 'Japan’s prefectures', blurb: 'Find a prefecture, or name the one lit up.' },
+			shapes: { name: 'Japan’s shapes', blurb: 'Name a prefecture from its bare outline.' },
+			jigsaw: { name: 'Japan jigsaw', blurb: 'Drag the prefectures into place.' }
+		}
 	}
 ];
 

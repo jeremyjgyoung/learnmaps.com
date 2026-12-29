@@ -1,0 +1,61 @@
+{
+	"jp-hokkaido": {
+		"name": "Sapporo",
+		"x": 756.7,
+		"y": 188.5,
+		"lat": 43.06,
+		"lon": 141.35,
+		"k": 1.5
+	},
+	"jp-iwate": { "name": "Morioka", "x": 756.7, "y": 434.8, "lat": 39.7, "lon": 141.15, "k": 1.5 },
+	"jp-miyagi": { "name": "Sendai", "x": 745.2, "y": 539.8, "lat": 38.27, "lon": 140.87, "k": 1.5 },
+	"jp-ibaraki": { "name": "Mito", "x": 726.3, "y": 681.5, "lat": 36.34, "lon": 140.45, "k": 1.5 },
+	"jp-tochigi": {
+		"name": "Utsunomiya",
+		"x": 692.2,
+		"y": 665.9,
+		"lat": 36.57,
+		"lon": 139.88,
+		"k": 1.5
+	},
+	"jp-gunma": { "name": "Maebashi", "x": 644.5, "y": 680.3, "lat": 36.39, "lon": 139.06, "k": 1.5 },
+	"jp-kanagawa": {
+		"name": "Yokohama",
+		"x": 680.4,
+		"y": 748,
+		"lat": 35.45,
+		"lon": 139.64,
+		"k": 1.5
+	},
+	"jp-ishikawa": {
+		"name": "Kanazawa",
+		"x": 501.7,
+		"y": 666.9,
+		"lat": 36.59,
+		"lon": 136.63,
+		"k": 1.5
+	},
+	"jp-yamanashi": { "name": "Kofu", "x": 616.5, "y": 734.1, "lat": 35.66, "lon": 138.57, "k": 1.5 },
+	"jp-aichi": { "name": "Nagoya", "x": 518, "y": 769.9, "lat": 35.18, "lon": 136.91, "k": 1.5 },
+	"jp-mie": { "name": "Tsu", "x": 494, "y": 802.7, "lat": 34.73, "lon": 136.51, "k": 1.5 },
+	"jp-shiga": { "name": "Otsu", "x": 455.8, "y": 782.7, "lat": 35, "lon": 135.87, "k": 1.5 },
+	"jp-hyogo": { "name": "Kobe", "x": 414.1, "y": 804.7, "lat": 34.69, "lon": 135.18, "k": 1.5 },
+	"jp-shimane": { "name": "Matsue", "x": 288.5, "y": 743.9, "lat": 35.47, "lon": 133.05, "k": 1.5 },
+	"jp-kagawa": {
+		"name": "Takamatsu",
+		"x": 345.4,
+		"y": 828.6,
+		"lat": 34.34,
+		"lon": 134.05,
+		"k": 1.5
+	},
+	"jp-ehime": {
+		"name": "Matsuyama",
+		"x": 266.6,
+		"y": 862.2,
+		"lat": 33.84,
+		"lon": 132.77,
+		"k": 1.5
+	},
+	"jp-okinawa": { "name": "Naha", "x": 93.3, "y": 578, "lat": 26.21, "lon": 127.68, "k": 1.5 }
+}

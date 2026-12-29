@@ -12,6 +12,7 @@ export const LICENCES = {
 	'US government work': 'https://www.usa.gov/government-copyright',
 	'INEGI free use': 'https://www.inegi.org.mx/inegi/terminos.html',
 	'Statistics Canada Open Licence': 'https://www.statcan.gc.ca/en/reference/licence',
+	'Public Data License 1.0 (Japan)': 'https://www.stat.go.jp/english/info/riyou.html',
 	'Free use (Brazil, Decree 8.777)':
 		'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm',
 	'Public domain (Wikimedia Commons)':
@@ -177,6 +178,15 @@ export const SOURCES = {
 		licence: 'Free use (Brazil, Decree 8.777)',
 		notice: 'Fonte: IBGE, Produto Interno Bruto dos Municípios.',
 		note: 'The size of the economy of each state, at the prices of the year.'
+	},
+	'japan-yearbook': {
+		by: 'Statistics Bureau of Japan, Ministry of Internal Affairs and Communications',
+		work: 'Japan Statistical Yearbook 2027: tables 1-1, 1-2, 2-3, 2-7, 2-15, 2-17 and 3-10',
+		url: 'https://www.stat.go.jp/english/data/nenkan/76nenkan/index.html',
+		licence: 'Public Data License 1.0 (Japan)',
+		notice:
+			'Created by Learn Maps by editing the Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications) (https://www.stat.go.jp/english/data/nenkan/76nenkan/index.html).',
+		note: 'The people, land and economy of the 47 prefectures of Japan, gathered from the census, the land survey, the records of births and the prefectures’ accounts.'
 	},
 	'eurostat-regions': {
 		by: 'Eurostat, the statistics office of the European Union',
