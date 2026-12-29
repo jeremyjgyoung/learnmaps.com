@@ -363,8 +363,8 @@
 		return at ? `${at.x}px ${at.y}px` : undefined;
 	}
 
-	function resized(id: string): string {
-		return `scale(${map.resize?.(id) ?? 1})`;
+	function resized(id: string): number {
+		return map.resize?.(id) ?? 1;
 	}
 
 	function toMap(e: { clientX: number; clientY: number }): [number, number] {
@@ -547,7 +547,7 @@
 						class:live
 						style:fill={fill(id)}
 						style:transform-origin={pivot(id)}
-						style:transform={resized(id)}
+						style:--size={resized(id)}
 						tabindex={button ? 0 : undefined}
 						role={button ? 'button' : shown ? 'img' : undefined}
 						aria-label={button ? heard(id) : (shown ?? undefined)}
@@ -562,7 +562,7 @@
 							class="outline"
 							d={shapes[id]}
 							style:transform-origin={pivot(id)}
-							style:transform={resized(id)}
+							style:--size={resized(id)}
 						/>
 					{/each}
 					{#each specks as id (id)}
@@ -581,7 +581,7 @@
 								class="halo"
 								d={shapes[id]}
 								style:transform-origin={pivot(id)}
-								style:transform={resized(id)}
+								style:--size={resized(id)}
 							/>
 						{/if}
 						<path
@@ -589,7 +589,7 @@
 							class:pulse={id === map.pulse}
 							d={shapes[id]}
 							style:transform-origin={pivot(id)}
-							style:transform={resized(id)}
+							style:--size={resized(id)}
 						/>
 					{/each}
 					{#each tiny as id (id)}
@@ -768,7 +768,16 @@
 		cursor: pointer;
 	}
 
+	/* How big a country is drawn. The size is what moves, not the transform: Chrome gives a
+	   moving transform to its compositor, which can hang with this many shapes at once. */
+	@property --size {
+		syntax: '<number>';
+		inherits: false;
+		initial-value: 1;
+	}
+
 	path {
+		transform: scale(var(--size));
 		stroke: var(--stroke);
 		stroke-width: 0.6px;
 		stroke-linejoin: round;
@@ -776,7 +785,7 @@
 		/* The slow one is a country growing or shrinking as the map is resized. */
 		transition:
 			fill 0.2s,
-			transform calc(0.7s * var(--slow, 1)) cubic-bezier(0.33, 1, 0.68, 1);
+			--size calc(0.7s * var(--slow, 1)) cubic-bezier(0.33, 1, 0.68, 1);
 	}
 
 	path.live {

@@ -378,21 +378,37 @@ h2 {
 	display: none;
 }
 
+.fold > summary strong {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* The arrow is drawn, not typed: a character does not sit in the middle of its own box, so it
+   moves off its place when it turns. This is the arrow of the menus, on its side. */
 .fold > summary strong::before {
-	content: '›';
-	display: inline-block;
-	width: 1em;
+	content: '';
+	flex: none;
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2l4 4-4 4'/%3E%3C/svg%3E")
+		center / contain no-repeat;
 	transition: rotate 0.15s;
+}
+
+[dir='rtl'] .fold > summary strong::before {
+	rotate: 180deg;
 }
 
 .fold[open] > summary strong::before {
 	rotate: 90deg;
 }
 
-/* The arrow is a character that turns round by itself in a right-to-left line, so there it
-   turns the other way to point down. */
-[dir='rtl'] .fold[open] > summary strong::before {
-	rotate: -90deg;
+@media (forced-colors: active) {
+	.fold > summary strong::before {
+		background: CanvasText;
+	}
 }
 
 /* A few sentences about a place, set to be read. */
