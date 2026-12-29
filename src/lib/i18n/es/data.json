@@ -118,15 +118,18 @@
 		},
 		"central-african-republic": {
 			"name": "República Centroafricana",
-			"capital": "Bangui"
+			"capital": "Bangui",
+			"also": "Centroáfrica"
 		},
 		"dr-congo": {
 			"name": "República Democrática del Congo",
-			"capital": "Kinsasa"
+			"capital": "Kinsasa",
+			"also": "RD Congo, RDC, Congo Kinsasa, Congo Kinshasa"
 		},
 		"republic-of-the-congo": {
 			"name": "República del Congo",
-			"capital": "Brazzaville"
+			"capital": "Brazzaville",
+			"also": "Congo Brazzaville"
 		},
 		"gabon": {
 			"name": "Gabón",
@@ -226,7 +229,8 @@
 		},
 		"south-africa": {
 			"name": "Sudáfrica",
-			"capital": "Pretoria (una de las 3 capitales, con Ciudad del Cabo y Bloemfontein)"
+			"capital": "Pretoria (una de las 3 capitales, con Ciudad del Cabo y Bloemfontein)",
+			"also": "Suráfrica, África del Sur"
 		},
 		"lesotho": {
 			"name": "Lesoto",
@@ -234,7 +238,8 @@
 		},
 		"eswatini": {
 			"name": "Esuatini",
-			"capital": "Mbabane"
+			"capital": "Mbabane",
+			"also": "Suazilandia, Swazilandia"
 		},
 		"western-sahara": {
 			"name": "Sáhara Occidental",
@@ -272,7 +277,8 @@
 		},
 		"kyrgyzstan": {
 			"name": "Kirguistán",
-			"capital": "Biskek"
+			"capital": "Biskek",
+			"also": "Kirguizistán, Kirguisia"
 		},
 		"tajikistan": {
 			"name": "Tayikistán",
@@ -325,7 +331,8 @@
 		},
 		"saudi-arabia": {
 			"name": "Arabia Saudita",
-			"capital": "Riad"
+			"capital": "Riad",
+			"also": "Arabia Saudí"
 		},
 		"yemen": {
 			"name": "Yemen",
@@ -337,7 +344,8 @@
 		},
 		"united-arab-emirates": {
 			"name": "Emiratos Árabes Unidos",
-			"capital": "Abu Dabi"
+			"capital": "Abu Dabi",
+			"also": "EAU, Emiratos"
 		},
 		"qatar": {
 			"name": "Catar",
@@ -389,7 +397,8 @@
 		},
 		"china": {
 			"name": "China",
-			"capital": "Pekín"
+			"capital": "Pekín",
+			"also": "República Popular China"
 		},
 		"mongolia": {
 			"name": "Mongolia",
@@ -401,7 +410,8 @@
 		},
 		"south-korea": {
 			"name": "Corea del Sur",
-			"capital": "Seúl"
+			"capital": "Seúl",
+			"also": "República de Corea"
 		},
 		"north-korea": {
 			"name": "Corea del Norte",
@@ -414,7 +424,8 @@
 		},
 		"myanmar": {
 			"name": "Myanmar",
-			"capital": "Naipyidó"
+			"capital": "Naipyidó",
+			"also": "Birmania"
 		},
 		"thailand": {
 			"name": "Tailandia",
@@ -454,7 +465,8 @@
 		},
 		"timor-leste": {
 			"name": "Timor Oriental",
-			"capital": "Dili"
+			"capital": "Dili",
+			"also": "Timor del Este"
 		},
 		"northern-cyprus": {
 			"name": "Chipre del Norte",
@@ -507,7 +519,8 @@
 		},
 		"united-kingdom": {
 			"name": "Reino Unido",
-			"capital": "Londres"
+			"capital": "Londres",
+			"also": "Gran Bretaña"
 		},
 		"france": {
 			"name": "Francia",
@@ -519,7 +532,8 @@
 		},
 		"netherlands": {
 			"name": "Países Bajos",
-			"capital": "Ámsterdam"
+			"capital": "Ámsterdam",
+			"also": "Holanda"
 		},
 		"belgium": {
 			"name": "Bélgica",
@@ -568,7 +582,8 @@
 		"vatican-city": {
 			"name": "Ciudad del Vaticano",
 			"capital": "Ciudad del Vaticano",
-			"ownName": "Estado de la Ciudad del Vaticano"
+			"ownName": "Estado de la Ciudad del Vaticano",
+			"also": "Vaticano, Santa Sede"
 		},
 		"malta": {
 			"name": "Malta",
@@ -580,7 +595,8 @@
 		},
 		"czechia": {
 			"name": "Chequia",
-			"capital": "Praga"
+			"capital": "Praga",
+			"also": "República Checa"
 		},
 		"slovakia": {
 			"name": "Eslovaquia",
@@ -608,7 +624,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "Bosnia y Herzegovina",
-			"capital": "Sarajevo"
+			"capital": "Sarajevo",
+			"also": "Bosnia, Bosnia-Herzegovina"
 		},
 		"slovenia": {
 			"name": "Eslovenia",
@@ -620,7 +637,8 @@
 		},
 		"north-macedonia": {
 			"name": "Macedonia del Norte",
-			"capital": "Skopie"
+			"capital": "Skopie",
+			"also": "Macedonia"
 		},
 		"greece": {
 			"name": "Grecia",
@@ -645,11 +663,13 @@
 		},
 		"belarus": {
 			"name": "Bielorrusia",
-			"capital": "Minsk"
+			"capital": "Minsk",
+			"also": "Belarús"
 		},
 		"russia": {
 			"name": "Rusia",
-			"capital": "Moscú"
+			"capital": "Moscú",
+			"also": "Federación Rusa"
 		},
 		"faroe-islands": {
 			"name": "Islas Feroe",
@@ -681,7 +701,8 @@
 		},
 		"united-states": {
 			"name": "Estados Unidos",
-			"capital": "Washington D. C."
+			"capital": "Washington D. C.",
+			"also": "EE. UU., EUA, Estados Unidos de América"
 		},
 		"mexico": {
 			"name": "México",
@@ -725,7 +746,8 @@
 		},
 		"dominican-republic": {
 			"name": "República Dominicana",
-			"capital": "Santo Domingo"
+			"capital": "Santo Domingo",
+			"also": "Dominicana"
 		},
 		"jamaica": {
 			"name": "Jamaica",
@@ -741,7 +763,8 @@
 		},
 		"antigua-and-barbuda": {
 			"name": "Antigua y Barbuda",
-			"capital": "Saint John's"
+			"capital": "Saint John's",
+			"also": "Antigua"
 		},
 		"dominica": {
 			"name": "Dominica",
@@ -765,7 +788,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "Trinidad y Tobago",
-			"capital": "Puerto España"
+			"capital": "Puerto España",
+			"also": "Trinidad"
 		},
 		"greenland": {
 			"name": "Groenlandia",
@@ -889,7 +913,8 @@
 		},
 		"falkland-islands": {
 			"name": "Islas Malvinas",
-			"capital": "Stanley"
+			"capital": "Stanley",
+			"also": "Malvinas, Islas Falkland"
 		},
 		"australia": {
 			"name": "Australia",
@@ -897,7 +922,8 @@
 		},
 		"new-zealand": {
 			"name": "Nueva Zelanda",
-			"capital": "Wellington"
+			"capital": "Wellington",
+			"also": "Nueva Zelandia"
 		},
 		"papua-new-guinea": {
 			"name": "Papúa Nueva Guinea",

@@ -66,7 +66,8 @@
 		},
 		"cabo-verde": {
 			"name": "الرأس الأخضر",
-			"capital": "برايا"
+			"capital": "برايا",
+			"also": "كاب فيردي, كابو فيردي"
 		},
 		"gambia": {
 			"name": "غامبيا",
@@ -90,7 +91,8 @@
 		},
 		"cote-d-ivoire": {
 			"name": "ساحل العاج",
-			"capital": "ياموسوكرو"
+			"capital": "ياموسوكرو",
+			"also": "كوت ديفوار"
 		},
 		"ghana": {
 			"name": "غانا",
@@ -118,15 +120,18 @@
 		},
 		"central-african-republic": {
 			"name": "جمهورية أفريقيا الوسطى",
-			"capital": "بانغي"
+			"capital": "بانغي",
+			"also": "أفريقيا الوسطى"
 		},
 		"dr-congo": {
 			"name": "جمهورية الكونغو الديمقراطية",
-			"capital": "كينشاسا"
+			"capital": "كينشاسا",
+			"also": "الكونغو الديمقراطية, الكونغو كينشاسا"
 		},
 		"republic-of-the-congo": {
 			"name": "جمهورية الكونغو",
-			"capital": "برازافيل"
+			"capital": "برازافيل",
+			"also": "الكونغو برازافيل"
 		},
 		"gabon": {
 			"name": "الغابون",
@@ -234,7 +239,8 @@
 		},
 		"eswatini": {
 			"name": "إسواتيني",
-			"capital": "مبابان"
+			"capital": "مبابان",
+			"also": "سوازيلاند"
 		},
 		"western-sahara": {
 			"name": "الصحراء الغربية",
@@ -244,7 +250,8 @@
 		"somaliland": {
 			"name": "أرض الصومال",
 			"capital": "هرجيسا",
-			"ownName": "جمهورية أرض الصومال"
+			"ownName": "جمهورية أرض الصومال",
+			"also": "صوماليلاند"
 		},
 		"saint-helena": {
 			"name": "سانت هيلينا",
@@ -272,7 +279,8 @@
 		},
 		"kyrgyzstan": {
 			"name": "قيرغيزستان",
-			"capital": "بيشكيك"
+			"capital": "بيشكيك",
+			"also": "قرغيزستان"
 		},
 		"tajikistan": {
 			"name": "طاجيكستان",
@@ -296,7 +304,8 @@
 		},
 		"syria": {
 			"name": "سوريا",
-			"capital": "دمشق"
+			"capital": "دمشق",
+			"also": "سورية"
 		},
 		"lebanon": {
 			"name": "لبنان",
@@ -325,7 +334,8 @@
 		},
 		"saudi-arabia": {
 			"name": "السعودية",
-			"capital": "الرياض"
+			"capital": "الرياض",
+			"also": "المملكة العربية السعودية"
 		},
 		"yemen": {
 			"name": "اليمن",
@@ -337,7 +347,8 @@
 		},
 		"united-arab-emirates": {
 			"name": "الإمارات",
-			"capital": "أبوظبي"
+			"capital": "أبوظبي",
+			"also": "الإمارات العربية المتحدة"
 		},
 		"qatar": {
 			"name": "قطر",
@@ -401,7 +412,8 @@
 		},
 		"south-korea": {
 			"name": "كوريا الجنوبية",
-			"capital": "سيول"
+			"capital": "سيول",
+			"also": "جمهورية كوريا"
 		},
 		"north-korea": {
 			"name": "كوريا الشمالية",
@@ -414,11 +426,13 @@
 		},
 		"myanmar": {
 			"name": "ميانمار",
-			"capital": "نايبيداو"
+			"capital": "نايبيداو",
+			"also": "بورما"
 		},
 		"thailand": {
 			"name": "تايلاند",
-			"capital": "بانكوك"
+			"capital": "بانكوك",
+			"also": "تايلند"
 		},
 		"laos": {
 			"name": "لاوس",
@@ -426,7 +440,8 @@
 		},
 		"vietnam": {
 			"name": "فيتنام",
-			"capital": "هانوي"
+			"capital": "هانوي",
+			"also": "فييتنام"
 		},
 		"cambodia": {
 			"name": "كمبوديا",
@@ -454,7 +469,8 @@
 		},
 		"timor-leste": {
 			"name": "تيمور الشرقية",
-			"capital": "ديلي"
+			"capital": "ديلي",
+			"also": "تيمور ليشتي"
 		},
 		"northern-cyprus": {
 			"name": "شمال قبرص",
@@ -507,7 +523,8 @@
 		},
 		"united-kingdom": {
 			"name": "المملكة المتحدة",
-			"capital": "لندن"
+			"capital": "لندن",
+			"also": "بريطانيا, بريطانيا العظمى"
 		},
 		"france": {
 			"name": "فرنسا",
@@ -519,7 +536,8 @@
 		},
 		"netherlands": {
 			"name": "هولندا",
-			"capital": "أمستردام"
+			"capital": "أمستردام",
+			"also": "الأراضي المنخفضة"
 		},
 		"belgium": {
 			"name": "بلجيكا",
@@ -580,7 +598,8 @@
 		},
 		"czechia": {
 			"name": "التشيك",
-			"capital": "براغ"
+			"capital": "براغ",
+			"also": "جمهورية التشيك, تشيكيا"
 		},
 		"slovakia": {
 			"name": "سلوفاكيا",
@@ -588,7 +607,8 @@
 		},
 		"hungary": {
 			"name": "المجر",
-			"capital": "بودابست"
+			"capital": "بودابست",
+			"also": "هنغاريا"
 		},
 		"romania": {
 			"name": "رومانيا",
@@ -608,7 +628,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "البوسنة والهرسك",
-			"capital": "سراييفو"
+			"capital": "سراييفو",
+			"also": "البوسنة"
 		},
 		"slovenia": {
 			"name": "سلوفينيا",
@@ -620,7 +641,8 @@
 		},
 		"north-macedonia": {
 			"name": "مقدونيا الشمالية",
-			"capital": "سكوبيه"
+			"capital": "سكوبيه",
+			"also": "مقدونيا"
 		},
 		"greece": {
 			"name": "اليونان",
@@ -637,7 +659,8 @@
 		},
 		"moldova": {
 			"name": "مولدوفا",
-			"capital": "كيشيناو"
+			"capital": "كيشيناو",
+			"also": "مولدافيا"
 		},
 		"ukraine": {
 			"name": "أوكرانيا",
@@ -645,11 +668,13 @@
 		},
 		"belarus": {
 			"name": "بيلاروسيا",
-			"capital": "مينسك"
+			"capital": "مينسك",
+			"also": "روسيا البيضاء, بيلاروس"
 		},
 		"russia": {
 			"name": "روسيا",
-			"capital": "موسكو"
+			"capital": "موسكو",
+			"also": "روسيا الاتحادية"
 		},
 		"faroe-islands": {
 			"name": "جزر فارو",
@@ -681,7 +706,8 @@
 		},
 		"united-states": {
 			"name": "الولايات المتحدة",
-			"capital": "واشنطن العاصمة"
+			"capital": "واشنطن العاصمة",
+			"also": "أمريكا, الولايات المتحدة الأمريكية"
 		},
 		"mexico": {
 			"name": "المكسيك",
@@ -725,7 +751,8 @@
 		},
 		"dominican-republic": {
 			"name": "جمهورية الدومينيكان",
-			"capital": "سانتو دومينغو"
+			"capital": "سانتو دومينغو",
+			"also": "الدومينيكان"
 		},
 		"jamaica": {
 			"name": "جامايكا",
@@ -741,7 +768,8 @@
 		},
 		"antigua-and-barbuda": {
 			"name": "أنتيغوا وبربودا",
-			"capital": "سانت جونز"
+			"capital": "سانت جونز",
+			"also": "أنتيغوا"
 		},
 		"dominica": {
 			"name": "دومينيكا",
@@ -765,7 +793,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "ترينيداد وتوباغو",
-			"capital": "بورت أوف سبين"
+			"capital": "بورت أوف سبين",
+			"also": "ترينيداد"
 		},
 		"greenland": {
 			"name": "غرينلاند",
@@ -889,7 +918,8 @@
 		},
 		"falkland-islands": {
 			"name": "جزر فوكلاند",
-			"capital": "ستانلي"
+			"capital": "ستانلي",
+			"also": "الفوكلاند, جزر المالفيناس"
 		},
 		"australia": {
 			"name": "أستراليا",

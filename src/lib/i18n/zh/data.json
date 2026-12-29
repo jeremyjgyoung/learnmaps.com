@@ -66,7 +66,8 @@
 		},
 		"cabo-verde": {
 			"name": "佛得角",
-			"capital": "普拉亚"
+			"capital": "普拉亚",
+			"also": "维德角"
 		},
 		"gambia": {
 			"name": "冈比亚",
@@ -90,7 +91,8 @@
 		},
 		"cote-d-ivoire": {
 			"name": "科特迪瓦",
-			"capital": "亚穆苏克罗"
+			"capital": "亚穆苏克罗",
+			"also": "象牙海岸"
 		},
 		"ghana": {
 			"name": "加纳",
@@ -118,15 +120,18 @@
 		},
 		"central-african-republic": {
 			"name": "中非共和国",
-			"capital": "班吉"
+			"capital": "班吉",
+			"also": "中非"
 		},
 		"dr-congo": {
 			"name": "刚果（金）",
-			"capital": "金沙萨"
+			"capital": "金沙萨",
+			"also": "刚果民主共和国, 民主刚果"
 		},
 		"republic-of-the-congo": {
 			"name": "刚果（布）",
-			"capital": "布拉柴维尔"
+			"capital": "布拉柴维尔",
+			"also": "刚果共和国"
 		},
 		"gabon": {
 			"name": "加蓬",
@@ -234,7 +239,8 @@
 		},
 		"eswatini": {
 			"name": "斯威士兰",
-			"capital": "姆巴巴内"
+			"capital": "姆巴巴内",
+			"also": "史瓦帝尼"
 		},
 		"western-sahara": {
 			"name": "西撒哈拉",
@@ -260,27 +266,33 @@
 		},
 		"kazakhstan": {
 			"name": "哈萨克斯坦",
-			"capital": "阿斯塔纳"
+			"capital": "阿斯塔纳",
+			"also": "哈萨克"
 		},
 		"uzbekistan": {
 			"name": "乌兹别克斯坦",
-			"capital": "塔什干"
+			"capital": "塔什干",
+			"also": "乌兹别克"
 		},
 		"turkmenistan": {
 			"name": "土库曼斯坦",
-			"capital": "阿什哈巴德"
+			"capital": "阿什哈巴德",
+			"also": "土库曼"
 		},
 		"kyrgyzstan": {
 			"name": "吉尔吉斯斯坦",
-			"capital": "比什凯克"
+			"capital": "比什凯克",
+			"also": "吉尔吉斯"
 		},
 		"tajikistan": {
 			"name": "塔吉克斯坦",
-			"capital": "杜尚别"
+			"capital": "杜尚别",
+			"also": "塔吉克"
 		},
 		"georgia": {
 			"name": "格鲁吉亚",
-			"capital": "第比利斯"
+			"capital": "第比利斯",
+			"also": "乔治亚"
 		},
 		"armenia": {
 			"name": "亚美尼亚",
@@ -325,7 +337,8 @@
 		},
 		"saudi-arabia": {
 			"name": "沙特阿拉伯",
-			"capital": "利雅得"
+			"capital": "利雅得",
+			"also": "沙特, 沙乌地阿拉伯"
 		},
 		"yemen": {
 			"name": "也门",
@@ -337,7 +350,8 @@
 		},
 		"united-arab-emirates": {
 			"name": "阿联酋",
-			"capital": "阿布扎比"
+			"capital": "阿布扎比",
+			"also": "阿拉伯联合酋长国"
 		},
 		"qatar": {
 			"name": "卡塔尔",
@@ -389,11 +403,13 @@
 		},
 		"china": {
 			"name": "中国",
-			"capital": "北京"
+			"capital": "北京",
+			"also": "中國, 中华人民共和国"
 		},
 		"mongolia": {
 			"name": "蒙古",
-			"capital": "乌兰巴托"
+			"capital": "乌兰巴托",
+			"also": "蒙古国"
 		},
 		"japan": {
 			"name": "日本",
@@ -401,16 +417,19 @@
 		},
 		"south-korea": {
 			"name": "韩国",
-			"capital": "首尔"
+			"capital": "首尔",
+			"also": "南韩, 南韓, 韓國, 大韩民国"
 		},
 		"north-korea": {
 			"name": "朝鲜",
-			"capital": "平壤"
+			"capital": "平壤",
+			"also": "北韩, 北韓, 北朝鲜, 朝鲜民主主义人民共和国"
 		},
 		"taiwan": {
 			"name": "台湾",
 			"capital": "台北",
-			"ownName": "中华民国（台湾）"
+			"ownName": "中华民国（台湾）",
+			"also": "台灣, 臺灣"
 		},
 		"myanmar": {
 			"name": "缅甸",
@@ -422,7 +441,8 @@
 		},
 		"laos": {
 			"name": "老挝",
-			"capital": "万象"
+			"capital": "万象",
+			"also": "寮国"
 		},
 		"vietnam": {
 			"name": "越南",
@@ -430,7 +450,8 @@
 		},
 		"cambodia": {
 			"name": "柬埔寨",
-			"capital": "金边"
+			"capital": "金边",
+			"also": "高棉"
 		},
 		"malaysia": {
 			"name": "马来西亚",
@@ -442,7 +463,8 @@
 		},
 		"indonesia": {
 			"name": "印度尼西亚",
-			"capital": "雅加达"
+			"capital": "雅加达",
+			"also": "印尼"
 		},
 		"philippines": {
 			"name": "菲律宾",
@@ -507,7 +529,8 @@
 		},
 		"united-kingdom": {
 			"name": "英国",
-			"capital": "伦敦"
+			"capital": "伦敦",
+			"also": "英國, 大不列颠, 联合王国"
 		},
 		"france": {
 			"name": "法国",
@@ -519,7 +542,8 @@
 		},
 		"netherlands": {
 			"name": "荷兰",
-			"capital": "阿姆斯特丹"
+			"capital": "阿姆斯特丹",
+			"also": "尼德兰"
 		},
 		"belgium": {
 			"name": "比利时",
@@ -568,7 +592,8 @@
 		"vatican-city": {
 			"name": "梵蒂冈",
 			"capital": "梵蒂冈",
-			"ownName": "梵蒂冈城国"
+			"ownName": "梵蒂冈城国",
+			"also": "梵蒂冈城"
 		},
 		"malta": {
 			"name": "马耳他",
@@ -580,7 +605,8 @@
 		},
 		"czechia": {
 			"name": "捷克",
-			"capital": "布拉格"
+			"capital": "布拉格",
+			"also": "捷克共和国"
 		},
 		"slovakia": {
 			"name": "斯洛伐克",
@@ -608,7 +634,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "波黑",
-			"capital": "萨拉热窝"
+			"capital": "萨拉热窝",
+			"also": "波斯尼亚和黑塞哥维那, 波斯尼亚"
 		},
 		"slovenia": {
 			"name": "斯洛文尼亚",
@@ -620,7 +647,8 @@
 		},
 		"north-macedonia": {
 			"name": "北马其顿",
-			"capital": "斯科普里"
+			"capital": "斯科普里",
+			"also": "马其顿"
 		},
 		"greece": {
 			"name": "希腊",
@@ -649,7 +677,8 @@
 		},
 		"russia": {
 			"name": "俄罗斯",
-			"capital": "莫斯科"
+			"capital": "莫斯科",
+			"also": "俄国, 俄罗斯联邦"
 		},
 		"faroe-islands": {
 			"name": "法罗群岛",
@@ -681,7 +710,8 @@
 		},
 		"united-states": {
 			"name": "美国",
-			"capital": "华盛顿"
+			"capital": "华盛顿",
+			"also": "美國, 美利坚合众国, 美利坚"
 		},
 		"mexico": {
 			"name": "墨西哥",
@@ -889,19 +919,23 @@
 		},
 		"falkland-islands": {
 			"name": "马尔维纳斯群岛（福克兰群岛）",
-			"capital": "斯坦利"
+			"capital": "斯坦利",
+			"also": "马尔维纳斯群岛, 福克兰群岛, 马岛"
 		},
 		"australia": {
 			"name": "澳大利亚",
-			"capital": "堪培拉"
+			"capital": "堪培拉",
+			"also": "澳洲"
 		},
 		"new-zealand": {
 			"name": "新西兰",
-			"capital": "惠灵顿"
+			"capital": "惠灵顿",
+			"also": "纽西兰, 紐西蘭"
 		},
 		"papua-new-guinea": {
 			"name": "巴布亚新几内亚",
-			"capital": "莫尔兹比港"
+			"capital": "莫尔兹比港",
+			"also": "巴新"
 		},
 		"fiji": {
 			"name": "斐济",

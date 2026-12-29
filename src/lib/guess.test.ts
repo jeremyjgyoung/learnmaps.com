@@ -8,14 +8,15 @@ import {
 	levelOf,
 	MEDIUM,
 	opening,
+	otherNames,
 	plain,
 	shapePool,
 	suggest
 } from './guess';
+import { squash } from './games/naming.ts';
 import english from './i18n/en/index.ts';
 import { loadLanguage, use } from './i18n/index.ts';
 import { LOCALES } from './i18n/locales.ts';
-import { own } from './i18n/overlay.ts';
 // The tables read in the language of the page once this is loaded, as on the site.
 import './i18n/tables.ts';
 
@@ -214,7 +215,18 @@ describe('names in the language of the page', () => {
 		expect(first('항')).toBeUndefined();
 	});
 
-	it('may be what people call the country every day, where the language says so', async () => {
+	it.each([
+		['de', 'Großbritannien', 'united-kingdom'],
+		['es', 'Holanda', 'netherlands'],
+		['ja', '米国', 'united-states'],
+		['ru', 'Белоруссия', 'belarus'],
+		['ur', 'انڈیا', 'india']
+	])('may be what people call the country every day: %s %s', async (code, typed, id) => {
+		use(code, await loadLanguage(code));
+		expect(suggest(typed, countries)[0]).toBe(id);
+	});
+
+	it('may be what people call the country every day, in Korean and in English', async () => {
 		use('ko', await loadLanguage('ko'));
 		const first = ['한국', '남아공', '호주', '미국', 'south korea'].map(
 			(t) => suggest(t, countries)[0]
@@ -232,7 +244,7 @@ describe('names in the language of the page', () => {
 		use(code, await loadLanguage(code));
 		const pool = quizPool('world', true);
 		const names = pool.flatMap(({ id, name }) =>
-			[name, ...(own('countries', id, 'also')?.split(', ') ?? [])].map((n) => [plain(fold(n)), id])
+			[...new Set([name, ...otherNames(id)].map(squash))].map((n) => [n, id])
 		);
 		const shared = names.filter(([name, id]) => names.some((n) => n[0] === name && n[1] !== id));
 		expect(shared).toEqual([]);

@@ -143,17 +143,20 @@
 		"central-african-republic": {
 			"name": "République centrafricaine",
 			"capital": "Bangui",
-			"inSentence": "la République centrafricaine"
+			"inSentence": "la République centrafricaine",
+			"also": "Centrafrique, RCA"
 		},
 		"dr-congo": {
 			"name": "RD Congo",
 			"capital": "Kinshasa",
-			"inSentence": "la RD Congo"
+			"inSentence": "la RD Congo",
+			"also": "République démocratique du Congo, RDC, Congo Kinshasa"
 		},
 		"republic-of-the-congo": {
 			"name": "République du Congo",
 			"capital": "Brazzaville",
-			"inSentence": "la République du Congo"
+			"inSentence": "la République du Congo",
+			"also": "Congo Brazzaville"
 		},
 		"gabon": {
 			"name": "Gabon",
@@ -328,7 +331,8 @@
 		"kyrgyzstan": {
 			"name": "Kirghizistan",
 			"capital": "Bichkek",
-			"inSentence": "le Kirghizistan"
+			"inSentence": "le Kirghizistan",
+			"also": "Kirghizie"
 		},
 		"tajikistan": {
 			"name": "Tadjikistan",
@@ -407,7 +411,8 @@
 		"united-arab-emirates": {
 			"name": "Émirats arabes unis",
 			"capital": "Abou Dhabi",
-			"inSentence": "les Émirats arabes unis"
+			"inSentence": "les Émirats arabes unis",
+			"also": "EAU, Émirats"
 		},
 		"qatar": {
 			"name": "Qatar",
@@ -470,7 +475,8 @@
 		"china": {
 			"name": "Chine",
 			"capital": "Pékin",
-			"inSentence": "la Chine"
+			"inSentence": "la Chine",
+			"also": "République populaire de Chine"
 		},
 		"mongolia": {
 			"name": "Mongolie",
@@ -485,7 +491,8 @@
 		"south-korea": {
 			"name": "Corée du Sud",
 			"capital": "Séoul",
-			"inSentence": "la Corée du Sud"
+			"inSentence": "la Corée du Sud",
+			"also": "République de Corée"
 		},
 		"north-korea": {
 			"name": "Corée du Nord",
@@ -549,7 +556,8 @@
 		"timor-leste": {
 			"name": "Timor oriental",
 			"capital": "Dili",
-			"inSentence": "le Timor oriental"
+			"inSentence": "le Timor oriental",
+			"also": "Timor-Leste"
 		},
 		"northern-cyprus": {
 			"name": "Chypre du Nord",
@@ -612,7 +620,8 @@
 		"united-kingdom": {
 			"name": "Royaume-Uni",
 			"capital": "Londres",
-			"inSentence": "le Royaume-Uni"
+			"inSentence": "le Royaume-Uni",
+			"also": "Grande-Bretagne"
 		},
 		"france": {
 			"name": "France",
@@ -627,7 +636,8 @@
 		"netherlands": {
 			"name": "Pays-Bas",
 			"capital": "Amsterdam",
-			"inSentence": "les Pays-Bas"
+			"inSentence": "les Pays-Bas",
+			"also": "Hollande"
 		},
 		"belgium": {
 			"name": "Belgique",
@@ -686,7 +696,8 @@
 			"name": "Vatican",
 			"capital": "Cité du Vatican",
 			"ownName": "État de la Cité du Vatican",
-			"inSentence": "le Vatican"
+			"inSentence": "le Vatican",
+			"also": "Cité du Vatican, Saint-Siège"
 		},
 		"malta": {
 			"name": "Malte",
@@ -700,7 +711,8 @@
 		"czechia": {
 			"name": "Tchéquie",
 			"capital": "Prague",
-			"inSentence": "la Tchéquie"
+			"inSentence": "la Tchéquie",
+			"also": "République tchèque"
 		},
 		"slovakia": {
 			"name": "Slovaquie",
@@ -735,7 +747,8 @@
 		"bosnia-and-herzegovina": {
 			"name": "Bosnie-Herzégovine",
 			"capital": "Sarajevo",
-			"inSentence": "la Bosnie-Herzégovine"
+			"inSentence": "la Bosnie-Herzégovine",
+			"also": "Bosnie"
 		},
 		"slovenia": {
 			"name": "Slovénie",
@@ -750,7 +763,8 @@
 		"north-macedonia": {
 			"name": "Macédoine du Nord",
 			"capital": "Skopje",
-			"inSentence": "la Macédoine du Nord"
+			"inSentence": "la Macédoine du Nord",
+			"also": "Macédoine"
 		},
 		"greece": {
 			"name": "Grèce",
@@ -781,12 +795,14 @@
 		"belarus": {
 			"name": "Biélorussie",
 			"capital": "Minsk",
-			"inSentence": "la Biélorussie"
+			"inSentence": "la Biélorussie",
+			"also": "Bélarus"
 		},
 		"russia": {
 			"name": "Russie",
 			"capital": "Moscou",
-			"inSentence": "la Russie"
+			"inSentence": "la Russie",
+			"also": "Fédération de Russie"
 		},
 		"faroe-islands": {
 			"name": "Îles Féroé",
@@ -823,7 +839,8 @@
 		"united-states": {
 			"name": "États-Unis",
 			"capital": "Washington",
-			"inSentence": "les États-Unis"
+			"inSentence": "les États-Unis",
+			"also": "États-Unis d’Amérique"
 		},
 		"mexico": {
 			"name": "Mexique",
@@ -890,11 +907,13 @@
 		},
 		"saint-kitts-and-nevis": {
 			"name": "Saint-Christophe-et-Niévès",
-			"capital": "Basseterre"
+			"capital": "Basseterre",
+			"also": "Saint-Kitts-et-Nevis"
 		},
 		"antigua-and-barbuda": {
 			"name": "Antigua-et-Barbuda",
-			"capital": "Saint John’s"
+			"capital": "Saint John’s",
+			"also": "Antigua"
 		},
 		"dominica": {
 			"name": "Dominique",
@@ -921,7 +940,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "Trinité-et-Tobago",
-			"capital": "Port-d’Espagne"
+			"capital": "Port-d’Espagne",
+			"also": "Trinidad-et-Tobago, Trinité"
 		},
 		"greenland": {
 			"name": "Groenland",
@@ -1062,12 +1082,14 @@
 		"french-guiana": {
 			"name": "Guyane",
 			"capital": "Cayenne",
-			"inSentence": "la Guyane"
+			"inSentence": "la Guyane",
+			"also": "Guyane française"
 		},
 		"falkland-islands": {
 			"name": "Îles Malouines",
 			"capital": "Stanley",
-			"inSentence": "les îles Malouines"
+			"inSentence": "les îles Malouines",
+			"also": "Malouines, Îles Falkland"
 		},
 		"australia": {
 			"name": "Australie",

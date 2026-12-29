@@ -66,7 +66,8 @@
 		},
 		"cabo-verde": {
 			"name": "カーボベルデ",
-			"capital": "プライア"
+			"capital": "プライア",
+			"also": "カボベルデ, カーボヴェルデ"
 		},
 		"gambia": {
 			"name": "ガンビア",
@@ -90,7 +91,8 @@
 		},
 		"cote-d-ivoire": {
 			"name": "コートジボワール",
-			"capital": "ヤムスクロ"
+			"capital": "ヤムスクロ",
+			"also": "象牙海岸"
 		},
 		"ghana": {
 			"name": "ガーナ",
@@ -118,15 +120,18 @@
 		},
 		"central-african-republic": {
 			"name": "中央アフリカ共和国",
-			"capital": "バンギ"
+			"capital": "バンギ",
+			"also": "中央アフリカ"
 		},
 		"dr-congo": {
 			"name": "コンゴ民主共和国",
-			"capital": "キンシャサ"
+			"capital": "キンシャサ",
+			"also": "コンゴ・キンシャサ"
 		},
 		"republic-of-the-congo": {
 			"name": "コンゴ共和国",
-			"capital": "ブラザビル"
+			"capital": "ブラザビル",
+			"also": "コンゴ・ブラザビル"
 		},
 		"gabon": {
 			"name": "ガボン",
@@ -226,7 +231,8 @@
 		},
 		"south-africa": {
 			"name": "南アフリカ共和国",
-			"capital": "プレトリア（3つの首都の1つ。ほかの2つはケープタウンとブルームフォンテーン）"
+			"capital": "プレトリア（3つの首都の1つ。ほかの2つはケープタウンとブルームフォンテーン）",
+			"also": "南アフリカ, 南ア"
 		},
 		"lesotho": {
 			"name": "レソト",
@@ -234,7 +240,8 @@
 		},
 		"eswatini": {
 			"name": "エスワティニ",
-			"capital": "ムババーネ"
+			"capital": "ムババーネ",
+			"also": "スワジランド"
 		},
 		"western-sahara": {
 			"name": "西サハラ",
@@ -272,7 +279,8 @@
 		},
 		"kyrgyzstan": {
 			"name": "キルギス",
-			"capital": "ビシュケク"
+			"capital": "ビシュケク",
+			"also": "キルギスタン, キルギス共和国"
 		},
 		"tajikistan": {
 			"name": "タジキスタン",
@@ -280,7 +288,8 @@
 		},
 		"georgia": {
 			"name": "ジョージア",
-			"capital": "トビリシ"
+			"capital": "トビリシ",
+			"also": "グルジア"
 		},
 		"armenia": {
 			"name": "アルメニア",
@@ -292,7 +301,8 @@
 		},
 		"turkey": {
 			"name": "トルコ",
-			"capital": "アンカラ"
+			"capital": "アンカラ",
+			"also": "テュルキエ"
 		},
 		"syria": {
 			"name": "シリア",
@@ -325,7 +335,8 @@
 		},
 		"saudi-arabia": {
 			"name": "サウジアラビア",
-			"capital": "リヤド"
+			"capital": "リヤド",
+			"also": "サウジ"
 		},
 		"yemen": {
 			"name": "イエメン",
@@ -389,11 +400,13 @@
 		},
 		"china": {
 			"name": "中国",
-			"capital": "北京"
+			"capital": "北京",
+			"also": "中華人民共和国"
 		},
 		"mongolia": {
 			"name": "モンゴル",
-			"capital": "ウランバートル"
+			"capital": "ウランバートル",
+			"also": "モンゴル国"
 		},
 		"japan": {
 			"name": "日本",
@@ -401,11 +414,13 @@
 		},
 		"south-korea": {
 			"name": "韓国",
-			"capital": "ソウル"
+			"capital": "ソウル",
+			"also": "大韓民国"
 		},
 		"north-korea": {
 			"name": "北朝鮮",
-			"capital": "ピョンヤン"
+			"capital": "ピョンヤン",
+			"also": "朝鮮民主主義人民共和国"
 		},
 		"taiwan": {
 			"name": "台湾",
@@ -414,7 +429,8 @@
 		},
 		"myanmar": {
 			"name": "ミャンマー",
-			"capital": "ネーピードー"
+			"capital": "ネーピードー",
+			"also": "ビルマ"
 		},
 		"thailand": {
 			"name": "タイ",
@@ -426,7 +442,8 @@
 		},
 		"vietnam": {
 			"name": "ベトナム",
-			"capital": "ハノイ"
+			"capital": "ハノイ",
+			"also": "ヴェトナム"
 		},
 		"cambodia": {
 			"name": "カンボジア",
@@ -454,7 +471,8 @@
 		},
 		"timor-leste": {
 			"name": "東ティモール",
-			"capital": "ディリ"
+			"capital": "ディリ",
+			"also": "東チモール"
 		},
 		"northern-cyprus": {
 			"name": "北キプロス",
@@ -507,7 +525,8 @@
 		},
 		"united-kingdom": {
 			"name": "イギリス",
-			"capital": "ロンドン"
+			"capital": "ロンドン",
+			"also": "英国"
 		},
 		"france": {
 			"name": "フランス",
@@ -568,7 +587,8 @@
 		"vatican-city": {
 			"name": "バチカン市国",
 			"capital": "バチカン",
-			"ownName": "バチカン市国"
+			"ownName": "バチカン市国",
+			"also": "バチカン, ヴァチカン"
 		},
 		"malta": {
 			"name": "マルタ",
@@ -580,7 +600,8 @@
 		},
 		"czechia": {
 			"name": "チェコ",
-			"capital": "プラハ"
+			"capital": "プラハ",
+			"also": "チェコ共和国"
 		},
 		"slovakia": {
 			"name": "スロバキア",
@@ -608,7 +629,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "ボスニア・ヘルツェゴビナ",
-			"capital": "サラエボ"
+			"capital": "サラエボ",
+			"also": "ボスニア"
 		},
 		"slovenia": {
 			"name": "スロベニア",
@@ -620,11 +642,13 @@
 		},
 		"north-macedonia": {
 			"name": "北マケドニア",
-			"capital": "スコピエ"
+			"capital": "スコピエ",
+			"also": "マケドニア"
 		},
 		"greece": {
 			"name": "ギリシャ",
-			"capital": "アテネ"
+			"capital": "アテネ",
+			"also": "ギリシア"
 		},
 		"kosovo": {
 			"name": "コソボ",
@@ -649,7 +673,8 @@
 		},
 		"russia": {
 			"name": "ロシア",
-			"capital": "モスクワ"
+			"capital": "モスクワ",
+			"also": "ロシア連邦"
 		},
 		"faroe-islands": {
 			"name": "フェロー諸島",
@@ -681,7 +706,8 @@
 		},
 		"united-states": {
 			"name": "アメリカ合衆国",
-			"capital": "ワシントンD.C."
+			"capital": "ワシントンD.C.",
+			"also": "アメリカ, 米国"
 		},
 		"mexico": {
 			"name": "メキシコ",
@@ -737,11 +763,13 @@
 		},
 		"saint-kitts-and-nevis": {
 			"name": "セントクリストファー・ネービス",
-			"capital": "バセテール"
+			"capital": "バセテール",
+			"also": "セントクリストファー"
 		},
 		"antigua-and-barbuda": {
 			"name": "アンティグア・バーブーダ",
-			"capital": "セントジョンズ"
+			"capital": "セントジョンズ",
+			"also": "アンティグア"
 		},
 		"dominica": {
 			"name": "ドミニカ国",
@@ -753,7 +781,8 @@
 		},
 		"saint-vincent-and-the-grenadines": {
 			"name": "セントビンセント・グレナディーン諸島",
-			"capital": "キングスタウン"
+			"capital": "キングスタウン",
+			"also": "セントビンセント"
 		},
 		"barbados": {
 			"name": "バルバドス",
@@ -765,7 +794,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "トリニダード・トバゴ",
-			"capital": "ポートオブスペイン"
+			"capital": "ポートオブスペイン",
+			"also": "トリニダード"
 		},
 		"greenland": {
 			"name": "グリーンランド",
@@ -889,11 +919,13 @@
 		},
 		"falkland-islands": {
 			"name": "フォークランド諸島",
-			"capital": "スタンリー"
+			"capital": "スタンリー",
+			"also": "フォークランド, マルビナス諸島"
 		},
 		"australia": {
 			"name": "オーストラリア",
-			"capital": "キャンベラ"
+			"capital": "キャンベラ",
+			"also": "豪州"
 		},
 		"new-zealand": {
 			"name": "ニュージーランド",
@@ -921,7 +953,8 @@
 		},
 		"micronesia": {
 			"name": "ミクロネシア連邦",
-			"capital": "パリキール"
+			"capital": "パリキール",
+			"also": "ミクロネシア"
 		},
 		"marshall-islands": {
 			"name": "マーシャル諸島",

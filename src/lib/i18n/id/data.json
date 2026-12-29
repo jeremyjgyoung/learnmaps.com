@@ -118,15 +118,18 @@
 		},
 		"central-african-republic": {
 			"name": "Republik Afrika Tengah",
-			"capital": "Bangui"
+			"capital": "Bangui",
+			"also": "Afrika Tengah"
 		},
 		"dr-congo": {
 			"name": "RD Kongo",
-			"capital": "Kinshasa"
+			"capital": "Kinshasa",
+			"also": "Republik Demokratik Kongo, Kongo Kinshasa"
 		},
 		"republic-of-the-congo": {
 			"name": "Republik Kongo",
-			"capital": "Brazzaville"
+			"capital": "Brazzaville",
+			"also": "Kongo Brazzaville"
 		},
 		"gabon": {
 			"name": "Gabon",
@@ -226,7 +229,8 @@
 		},
 		"south-africa": {
 			"name": "Afrika Selatan",
-			"capital": "Pretoria (salah satu dari 3 ibu kota, bersama Cape Town dan Bloemfontein)"
+			"capital": "Pretoria (salah satu dari 3 ibu kota, bersama Cape Town dan Bloemfontein)",
+			"also": "Afsel"
 		},
 		"lesotho": {
 			"name": "Lesotho",
@@ -272,7 +276,8 @@
 		},
 		"kyrgyzstan": {
 			"name": "Kirgizstan",
-			"capital": "Bishkek"
+			"capital": "Bishkek",
+			"also": "Kirgistan"
 		},
 		"tajikistan": {
 			"name": "Tajikistan",
@@ -296,7 +301,8 @@
 		},
 		"syria": {
 			"name": "Suriah",
-			"capital": "Damaskus"
+			"capital": "Damaskus",
+			"also": "Siria"
 		},
 		"lebanon": {
 			"name": "Lebanon",
@@ -325,7 +331,8 @@
 		},
 		"saudi-arabia": {
 			"name": "Arab Saudi",
-			"capital": "Riyadh"
+			"capital": "Riyadh",
+			"also": "Saudi"
 		},
 		"yemen": {
 			"name": "Yaman",
@@ -337,7 +344,8 @@
 		},
 		"united-arab-emirates": {
 			"name": "Uni Emirat Arab",
-			"capital": "Abu Dhabi"
+			"capital": "Abu Dhabi",
+			"also": "UEA, Emirat Arab"
 		},
 		"qatar": {
 			"name": "Qatar",
@@ -389,7 +397,8 @@
 		},
 		"china": {
 			"name": "Tiongkok",
-			"capital": "Beijing"
+			"capital": "Beijing",
+			"also": "Cina, RRT"
 		},
 		"mongolia": {
 			"name": "Mongolia",
@@ -401,11 +410,13 @@
 		},
 		"south-korea": {
 			"name": "Korea Selatan",
-			"capital": "Seoul"
+			"capital": "Seoul",
+			"also": "Korsel"
 		},
 		"north-korea": {
 			"name": "Korea Utara",
-			"capital": "Pyongyang"
+			"capital": "Pyongyang",
+			"also": "Korut"
 		},
 		"taiwan": {
 			"name": "Taiwan",
@@ -414,7 +425,8 @@
 		},
 		"myanmar": {
 			"name": "Myanmar",
-			"capital": "Naypyidaw"
+			"capital": "Naypyidaw",
+			"also": "Birma"
 		},
 		"thailand": {
 			"name": "Thailand",
@@ -454,7 +466,8 @@
 		},
 		"timor-leste": {
 			"name": "Timor Leste",
-			"capital": "Dili"
+			"capital": "Dili",
+			"also": "Timor Timur, Timtim"
 		},
 		"northern-cyprus": {
 			"name": "Siprus Utara",
@@ -507,11 +520,13 @@
 		},
 		"united-kingdom": {
 			"name": "Inggris Raya",
-			"capital": "London"
+			"capital": "London",
+			"also": "Inggris, Britania Raya"
 		},
 		"france": {
 			"name": "Prancis",
-			"capital": "Paris"
+			"capital": "Paris",
+			"also": "Perancis"
 		},
 		"germany": {
 			"name": "Jerman",
@@ -519,7 +534,8 @@
 		},
 		"netherlands": {
 			"name": "Belanda",
-			"capital": "Amsterdam"
+			"capital": "Amsterdam",
+			"also": "Negeri Belanda"
 		},
 		"belgium": {
 			"name": "Belgia",
@@ -547,7 +563,8 @@
 		},
 		"italy": {
 			"name": "Italia",
-			"capital": "Roma"
+			"capital": "Roma",
+			"also": "Itali"
 		},
 		"andorra": {
 			"name": "Andorra",
@@ -568,7 +585,8 @@
 		"vatican-city": {
 			"name": "Vatikan",
 			"capital": "Kota Vatikan",
-			"ownName": "Negara Kota Vatikan"
+			"ownName": "Negara Kota Vatikan",
+			"also": "Kota Vatikan, Takhta Suci"
 		},
 		"malta": {
 			"name": "Malta",
@@ -580,7 +598,8 @@
 		},
 		"czechia": {
 			"name": "Ceko",
-			"capital": "Praha"
+			"capital": "Praha",
+			"also": "Republik Ceko, Ceska"
 		},
 		"slovakia": {
 			"name": "Slovakia",
@@ -588,7 +607,8 @@
 		},
 		"hungary": {
 			"name": "Hungaria",
-			"capital": "Budapest"
+			"capital": "Budapest",
+			"also": "Hongaria"
 		},
 		"romania": {
 			"name": "Rumania",
@@ -608,7 +628,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "Bosnia dan Herzegovina",
-			"capital": "Sarajevo"
+			"capital": "Sarajevo",
+			"also": "Bosnia"
 		},
 		"slovenia": {
 			"name": "Slovenia",
@@ -620,7 +641,8 @@
 		},
 		"north-macedonia": {
 			"name": "Makedonia Utara",
-			"capital": "Skopje"
+			"capital": "Skopje",
+			"also": "Makedonia"
 		},
 		"greece": {
 			"name": "Yunani",
@@ -645,11 +667,13 @@
 		},
 		"belarus": {
 			"name": "Belarus",
-			"capital": "Minsk"
+			"capital": "Minsk",
+			"also": "Belarusia"
 		},
 		"russia": {
 			"name": "Rusia",
-			"capital": "Moskow"
+			"capital": "Moskow",
+			"also": "Federasi Rusia"
 		},
 		"faroe-islands": {
 			"name": "Kepulauan Faroe",
@@ -681,7 +705,8 @@
 		},
 		"united-states": {
 			"name": "Amerika Serikat",
-			"capital": "Washington, D.C."
+			"capital": "Washington, D.C.",
+			"also": "AS, Amerika"
 		},
 		"mexico": {
 			"name": "Meksiko",
@@ -741,7 +766,8 @@
 		},
 		"antigua-and-barbuda": {
 			"name": "Antigua dan Barbuda",
-			"capital": "St. John's"
+			"capital": "St. John's",
+			"also": "Antigua"
 		},
 		"dominica": {
 			"name": "Dominika",
@@ -765,7 +791,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "Trinidad dan Tobago",
-			"capital": "Port of Spain"
+			"capital": "Port of Spain",
+			"also": "Trinidad"
 		},
 		"greenland": {
 			"name": "Greenland",
@@ -889,7 +916,8 @@
 		},
 		"falkland-islands": {
 			"name": "Kepulauan Falkland",
-			"capital": "Stanley"
+			"capital": "Stanley",
+			"also": "Kepulauan Malvinas"
 		},
 		"australia": {
 			"name": "Australia",
@@ -901,7 +929,8 @@
 		},
 		"papua-new-guinea": {
 			"name": "Papua Nugini",
-			"capital": "Port Moresby"
+			"capital": "Port Moresby",
+			"also": "PNG"
 		},
 		"fiji": {
 			"name": "Fiji",
