@@ -157,21 +157,21 @@
 			<p class="kicker" role="status">{figures.waiting}</p>
 		{/if}
 
-		{#if neighbours.length}
-			<div class="stack-s">
-				<h2 class="kicker">{m.atlas.card.neighbours(neighbours.length)}</h2>
-				<div class="row">
-					{#each neighbours as nb (nb)}
-						{#if land.unit[nb]}
-							<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
-						{:else}
-							<!-- Drawn on the map but not one of the units: the District of Columbia. -->
-							<span class="chip">{nameOf(nb)}</span>
-						{/if}
-					{/each}
-				</div>
+		<div class="stack-s">
+			<h2 class="kicker">
+				{neighbours.length ? m.atlas.card.neighbours(neighbours.length) : m.atlas.card.noNeighbours}
+			</h2>
+			<div class="row">
+				{#each neighbours as nb (nb)}
+					{#if land.unit[nb]}
+						<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
+					{:else}
+						<!-- Drawn on the map but not one of the units: the District of Columbia. -->
+						<span class="chip">{nameOf(nb)}</span>
+					{/if}
+				{/each}
 			</div>
-		{/if}
+		</div>
 
 		<hr class="rule" />
 

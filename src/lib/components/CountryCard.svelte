@@ -72,6 +72,12 @@
 				<dt class="kicker">{m.atlas.card.continent}</dt>
 				<dd>{continentName(country.continent)}</dd>
 			</div>
+			{#if country.landlocked}
+				<div class="tile wide">
+					<dt class="kicker">{m.atlas.card.coast}</dt>
+					<dd class="detail">{m.atlas.card.landlocked}</dd>
+				</div>
+			{/if}
 			{#if english(country, 'status') !== MEMBER}
 				<div class="tile wide">
 					<dt class="kicker">{m.atlas.card.status}</dt>
@@ -125,16 +131,16 @@
 		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}
 
-	{#if neighbours.length}
-		<div class="stack-s">
-			<h2 class="kicker">{m.atlas.card.neighbours(neighbours.length)}</h2>
-			<div class="row">
-				{#each neighbours as nb (nb)}
-					<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
-				{/each}
-			</div>
+	<div class="stack-s">
+		<h2 class="kicker">
+			{neighbours.length ? m.atlas.card.neighbours(neighbours.length) : m.atlas.card.noNeighbours}
+		</h2>
+		<div class="row">
+			{#each neighbours as nb (nb)}
+				<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
+			{/each}
 		</div>
-	{/if}
+	</div>
 
 	<hr class="rule" />
 
