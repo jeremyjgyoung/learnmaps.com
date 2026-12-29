@@ -3,3 +3,10 @@ packages:
 engineStrict: true
 allowBuilds:
   esbuild: true
+# Fixed versions of packages whose users have not moved to them yet (Dependabot, Dec 2026).
+# Neither runs in the site: tar comes with the Vercel adapter's file tracer, and this
+# esbuild with drizzle-kit's loader. Drop a line once `pnpm why` shows the fixed version
+# without it.
+overrides:
+  tar: ^8.0.2
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
