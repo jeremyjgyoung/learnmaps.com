@@ -140,7 +140,7 @@
 			"name": "Wachstum in 10 Jahren",
 			"unit": "% mehr Menschen als 10 Jahre zuvor",
 			"suffix": " %",
-			"about": "Das zeigt in Prozent, wie viel mehr Menschen dort lebten als am 1. Juli 10 Jahre zuvor.",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr dort lebten als am 1. Juli 10 Jahre zuvor.",
 			"most": "Größtes Wachstum",
 			"least": "Kleinstes Wachstum"
 		},
@@ -214,7 +214,7 @@
 			"name": "Lebenserwartung",
 			"unit": "Jahre",
 			"suffix": " Jahre",
-			"about": "So viele Jahre lebt ein Baby, das dort geboren wird, im Durchschnitt, wenn die Sterberaten so bleiben wie in 3 Jahren der jüngsten Zeit. Für Yukon gibt Statistics Canada keinen Wert an.",
+			"about": "So viele Jahre lebt ein Baby, das dort geboren wird, im Durchschnitt, wenn die Sterberaten so bleiben, wie sie in 3 der letzten Jahre waren. Für Yukon gibt Statistics Canada keinen Wert an.",
 			"most": "Höchste Lebenserwartung",
 			"least": "Niedrigste Lebenserwartung"
 		},

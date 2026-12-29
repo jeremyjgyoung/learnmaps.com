@@ -257,8 +257,8 @@
 			"unit": "% der Haushalte",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Haushalte, deren Abwasser bei der Volkszählung 2022 in ein Netz aus Abwasser- oder Regenwasserkanälen floss.",
-			"most": "Meiste Haushalte mit Kanalanschluss",
-			"least": "Wenigste Haushalte mit Kanalanschluss"
+			"most": "Größter Anteil mit Kanalanschluss",
+			"least": "Kleinster Anteil mit Kanalanschluss"
 		}
 	}
 }

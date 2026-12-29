@@ -181,7 +181,7 @@ export const round: Messages['round'] = {
 			site: {
 				kicker: (n) => `Atlas · Lektionen · ${games(n)}`,
 				title: 'Die Welt auf einer Karte lernen',
-				line: 'Sieh jedes Land mit Flagge, Hauptstadt und Werten. Dann teste dich.'
+				line: 'Entdecke jedes Land: Flagge, Hauptstadt, Werte. Dann teste dich.'
 			},
 			play: {
 				kicker: (n) => `Spielen · ${games(n)}`,
@@ -237,13 +237,13 @@ export const round: Messages['round'] = {
 			},
 			atlasKicker: (group) => `Atlas · ${group}`,
 			learnKicker: (n) => `Lernen · ${countries(n)}`,
-			learnLine: 'Sieh ein Land nach dem anderen. Dann teste dich.',
+			learnLine: 'Sieh dir ein Land nach dem anderen an. Dann teste dich.',
 			quizKicker: (quiz, n) => `${quiz} · ${countries(n)}`,
 			quizLine: 'Finde jedes Land auf der Karte oder benenne das markierte Land.',
 			gameKicker: (group) => `Spielen · ${group}`,
 			landLearnKicker: (count, many) => `Lernen · ${num(count)} ${many}`,
 			landLearnTitle: (many, the) => `Die ${many} ${ofLand(the)}`,
-			landLearnLine: (many) => `Sieh die ${many} nacheinander.`,
+			landLearnLine: (many) => `Sieh dir die ${many} nacheinander an.`,
 			landLine: (tagline) => `${tagline}.`,
 			countryKicker: (continent) => `${continent} · Land`,
 			territoryKicker: (continent) => `${continent} · Territorium`,

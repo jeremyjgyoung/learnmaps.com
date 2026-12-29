@@ -240,8 +240,8 @@
 			"unit": "% der Menschen ab 3 Jahren",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen ab 3 Jahren, die eine indigene Sprache sprechen, zum Beispiel Nahuatl oder Maya. Diese Sprachen gab es in Mexiko schon vor dem Spanischen.",
-			"most": "Meiste Menschen mit indigener Sprache",
-			"least": "Wenigste Menschen mit indigener Sprache"
+			"most": "Größter Anteil mit indigener Sprache",
+			"least": "Kleinster Anteil mit indigener Sprache"
 		},
 		"mexico/area": {
 			"name": "Fläche",
@@ -288,16 +288,16 @@
 			"unit": "% der Haushalte",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Haushalte, die bei der Volkszählung 2020 einen Internetanschluss hatten.",
-			"most": "Meiste Haushalte mit Internet",
-			"least": "Wenigste Haushalte mit Internet"
+			"most": "Größter Anteil mit Internet",
+			"least": "Kleinster Anteil mit Internet"
 		},
 		"mexico/no-health-cover": {
 			"name": "Ohne Gesundheitsdienst",
 			"unit": "% der Menschen",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen, die bei der Volkszählung 2020 bei keinem öffentlichen oder privaten Gesundheitsdienst angemeldet waren.",
-			"most": "Meiste Menschen ohne Gesundheitsdienst",
-			"least": "Wenigste Menschen ohne Gesundheitsdienst"
+			"most": "Größter Anteil ohne Gesundheitsdienst",
+			"least": "Kleinster Anteil ohne Gesundheitsdienst"
 		}
 	}
 }

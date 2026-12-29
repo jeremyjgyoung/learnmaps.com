@@ -43,7 +43,7 @@ export const naming: Messages['naming'] = {
 			any: {
 				name: 'Beliebige Reihenfolge',
 				detail:
-					'Gib die Namen in beliebiger Reihenfolge ein. Die Karte färbt jedes Gebiet, wenn du seinen Namen eingibst.'
+					'Gib die Namen in beliebiger Reihenfolge ein. Die Karte färbt jedes Gebiet ein, wenn du seinen Namen eingibst.'
 			},
 			next: {
 				name: 'Eins nach dem anderen',
@@ -57,7 +57,7 @@ export const naming: Messages['naming'] = {
 			flag: {
 				name: 'Nach Flagge',
 				detail:
-					'Das Spiel zeigt eine Flagge. Wenn du das Gebiet dazu benennst, färbt die Karte dieses Gebiet.'
+					'Das Spiel zeigt eine Flagge. Wenn du das Gebiet dazu benennst, färbt die Karte dieses Gebiet ein.'
 			}
 		},
 
@@ -73,7 +73,7 @@ export const naming: Messages['naming'] = {
 		missed: 'In der letzten Runde verpasst',
 		missedDetail: (n) =>
 			plural(n, {
-				one: `Das ${num(n)} Gebiet hier, das du in der letzten Runde nicht beim ersten Versuch benannt hast.`,
+				one: `${num(n)} Gebiet hier, das du in der letzten Runde nicht beim ersten Versuch benannt hast.`,
 				other: `Die ${num(n)} Gebiete hier, die du in der letzten Runde nicht beim ersten Versuch benannt hast.`
 			}),
 		missedNone: 'Hier gibt es keine verpassten Gebiete.',
@@ -101,7 +101,7 @@ export const naming: Messages['naming'] = {
 				name: 'Mit Zeitlimit',
 				detail: (time, n) =>
 					plural(n, {
-						one: `Du hast ${time} Minuten für dieses ${num(n)} Gebiet.`,
+						one: `Du hast ${time} Minuten für ${num(n)} Gebiet.`,
 						other: `Du hast ${time} Minuten für diese ${num(n)} Gebiete.`
 					})
 			},
@@ -133,7 +133,7 @@ export const naming: Messages['naming'] = {
 		flagAlt: 'Die Flagge zum Benennen',
 
 		anyOrder:
-			'Gib die Namen in beliebiger Reihenfolge ein. Die Karte färbt jedes Gebiet, wenn du seinen Namen eingibst.',
+			'Gib die Namen in beliebiger Reihenfolge ein. Die Karte färbt jedes Gebiet ein, wenn du seinen Namen eingibst.',
 		neighboursOpen: (n) =>
 			plural(n, {
 				one: `Du kannst ${num(n)} Gebiet wählen. Es ist ein Nachbar eines Gebiets, das fertig ist.`,

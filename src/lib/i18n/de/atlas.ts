@@ -109,7 +109,8 @@ export const atlas: Messages['atlas'] = {
 			`${nth(place, end === 'top' ? 'höchster' : 'niedrigster')} Wert${joint ? ' (geteilt)' : ''}`,
 		standoutInWorld: (standout, of) => `${standout} von ${num(of)}`,
 		standoutInContinent: (standout, of, continent) => `${standout} von ${num(of)} in ${continent}`,
-		standoutInRegion: (standout, of, region) => `${standout} von ${num(of)} · Region: ${region}`,
+		standoutInRegion: (standout, of, region) =>
+			`${standout} von ${num(of)} · Landesteil: ${region}`,
 		standoutInLand: (standout, of, land) => `${standout} von ${num(of)} ${inLand(land)}`,
 
 		middle: (figure) => `Der mittlere Wert ist ${figure}.`,
@@ -177,7 +178,7 @@ export const atlas: Messages['atlas'] = {
 	},
 
 	find: {
-		placeholder: 'Gib den Namen eines Landes ein',
+		placeholder: 'Namen eines Landes eingeben',
 		show: 'Liste zeigen',
 		hide: 'Liste ausblenden',
 		list: 'Gebiete',
@@ -369,19 +370,19 @@ export const atlas: Messages['atlas'] = {
 
 		tooFew: 'Zu wenige Gebiete haben beide Werte. Deshalb ist kein Muster zu sehen.',
 		same: 'Einer der Werte ist in allen diesen Gebieten gleich. Deshalb gibt es kein Muster.',
-		little: 'Ein höherer Wert beim einen sagt wenig über den anderen Wert.',
+		little: 'Ist der eine Wert höher, sagt das wenig über den anderen Wert.',
 		more: (often) =>
 			often === 3
 				? 'Wo der eine Wert höher ist, ist fast immer auch der andere Wert höher.'
 				: often === 2
 					? 'Wo der eine Wert höher ist, ist meistens auch der andere Wert höher.'
-					: 'Wo der eine Wert höher ist, ist eher auch der andere Wert höher.',
+					: 'Wo der eine Wert höher ist, ist oft auch der andere Wert höher.',
 		less: (often) =>
 			often === 3
 				? 'Wo der eine Wert höher ist, ist der andere Wert fast immer niedriger.'
 				: often === 2
 					? 'Wo der eine Wert höher ist, ist der andere Wert meistens niedriger.'
-					: 'Wo der eine Wert höher ist, ist der andere Wert eher niedriger.',
+					: 'Wo der eine Wert höher ist, ist der andere Wert oft niedriger.',
 
 		linesBoth: (times) =>
 			`In beiden Richtungen hat jede Linie den ${times === 100 ? 'hundertfachen' : 'zehnfachen'} Wert der Linie davor.`,

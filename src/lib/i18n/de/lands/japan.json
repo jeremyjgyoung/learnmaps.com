@@ -44,208 +44,208 @@
 		},
 		"jp-aomori": {
 			"name": "Aomori",
-			"peak": "Mount Iwaki"
+			"peak": "Iwaki-san"
 		},
 		"jp-iwate": {
 			"name": "Iwate",
 			"capital": "Morioka",
-			"peak": "Mount Iwate"
+			"peak": "Iwate-san"
 		},
 		"jp-miyagi": {
 			"name": "Miyagi",
 			"capital": "Sendai",
-			"peak": "Mount Byōbu"
+			"peak": "Byōbu-dake"
 		},
 		"jp-akita": {
 			"name": "Akita",
-			"peak": "Mount Akita-Komagatake"
+			"peak": "Akita-Komagatake"
 		},
 		"jp-yamagata": {
 			"name": "Yamagata",
-			"peak": "Mount Chōkai"
+			"peak": "Chōkai-san"
 		},
 		"jp-fukushima": {
 			"name": "Fukushima",
 			"city": "Iwaki",
-			"peak": "Mount Hiuchigatake"
+			"peak": "Hiuchigatake"
 		},
 		"jp-ibaraki": {
 			"name": "Ibaraki",
 			"capital": "Mito",
-			"peak": "Mount Yamizo"
+			"peak": "Yamizo-san"
 		},
 		"jp-tochigi": {
 			"name": "Tochigi",
 			"capital": "Utsunomiya",
-			"peak": "Mount Nikkō-Shirane"
+			"peak": "Nikkō-Shirane-san"
 		},
 		"jp-gunma": {
 			"name": "Gunma",
 			"capital": "Maebashi",
 			"city": "Takasaki",
-			"peak": "Mount Nikkō-Shirane"
+			"peak": "Nikkō-Shirane-san"
 		},
 		"jp-saitama": {
 			"name": "Saitama",
-			"peak": "Mount Sanpō"
+			"peak": "Sanpō-san"
 		},
 		"jp-chiba": {
 			"name": "Chiba",
-			"peak": "Mount Atago"
+			"peak": "Atago-yama"
 		},
 		"jp-tokyo": {
 			"name": "Tokio",
-			"peak": "Mount Kumotori"
+			"peak": "Kumotori-yama"
 		},
 		"jp-kanagawa": {
 			"name": "Kanagawa",
 			"capital": "Yokohama",
-			"peak": "Mount Hiru"
+			"peak": "Hiru-ga-take"
 		},
 		"jp-niigata": {
 			"name": "Niigata",
-			"peak": "Mount Korenge"
+			"peak": "Korenge-san"
 		},
 		"jp-toyama": {
 			"name": "Toyama",
-			"peak": "Mount Tate"
+			"peak": "Tateyama"
 		},
 		"jp-ishikawa": {
 			"name": "Ishikawa",
 			"capital": "Kanazawa",
-			"peak": "Mount Haku"
+			"peak": "Haku-san"
 		},
 		"jp-fukui": {
 			"name": "Fukui",
-			"peak": "Mount Sannomine"
+			"peak": "Sannomine"
 		},
 		"jp-yamanashi": {
 			"name": "Yamanashi",
 			"capital": "Kofu",
-			"peak": "Mount Fuji"
+			"peak": "Fuji"
 		},
 		"jp-nagano": {
 			"name": "Nagano",
-			"peak": "Mount Hotakadake"
+			"peak": "Hotakadake"
 		},
 		"jp-gifu": {
 			"name": "Gifu",
-			"peak": "Mount Hotakadake"
+			"peak": "Hotakadake"
 		},
 		"jp-shizuoka": {
 			"name": "Shizuoka",
 			"city": "Hamamatsu",
-			"peak": "Mount Fuji"
+			"peak": "Fuji"
 		},
 		"jp-aichi": {
 			"name": "Aichi",
 			"capital": "Nagoya",
-			"peak": "Mount Chausu"
+			"peak": "Chausu-yama"
 		},
 		"jp-mie": {
 			"name": "Mie",
 			"capital": "Tsu",
 			"city": "Yokkaichi",
-			"peak": "Mount Ōdaigahara"
+			"peak": "Ōdaigahara"
 		},
 		"jp-shiga": {
 			"name": "Shiga",
 			"capital": "Otsu",
-			"peak": "Mount Ibuki"
+			"peak": "Ibuki-yama"
 		},
 		"jp-kyoto": {
 			"name": "Kyoto",
-			"peak": "Mount Minago"
+			"peak": "Minago-yama"
 		},
 		"jp-osaka": {
 			"name": "Osaka",
-			"peak": "Mount Yamato Katsuragi"
+			"peak": "Yamato-Katsuragi-san"
 		},
 		"jp-hyogo": {
 			"name": "Hyogo",
 			"capital": "Kobe",
-			"peak": "Mount Hyōno"
+			"peak": "Hyōno-sen"
 		},
 		"jp-nara": {
 			"name": "Nara",
-			"peak": "Mount Hakkyō"
+			"peak": "Hakkyō-ga-take"
 		},
 		"jp-wakayama": {
 			"name": "Wakayama",
-			"peak": "Mount Ryūjin"
+			"peak": "Ryūjin-dake"
 		},
 		"jp-tottori": {
 			"name": "Tottori",
-			"peak": "Mount Daisen"
+			"peak": "Daisen"
 		},
 		"jp-shimane": {
 			"name": "Shimane",
 			"capital": "Matsue",
-			"peak": "Mount Osorakan"
+			"peak": "Osorakan-zan"
 		},
 		"jp-okayama": {
 			"name": "Okayama",
-			"peak": "Mount Ushiro"
+			"peak": "Ushiro-yama"
 		},
 		"jp-hiroshima": {
 			"name": "Hiroshima",
-			"peak": "Mount Osorakan"
+			"peak": "Osorakan-zan"
 		},
 		"jp-yamaguchi": {
 			"name": "Yamaguchi",
 			"city": "Shimonoseki",
-			"peak": "Mount Jakuchi"
+			"peak": "Jakuchi-san"
 		},
 		"jp-tokushima": {
 			"name": "Tokushima",
-			"peak": "Mount Tsurugi"
+			"peak": "Tsurugi-san"
 		},
 		"jp-kagawa": {
 			"name": "Kagawa",
 			"capital": "Takamatsu",
-			"peak": "Mount Ryūō"
+			"peak": "Ryūō-zan"
 		},
 		"jp-ehime": {
 			"name": "Ehime",
 			"capital": "Matsuyama",
-			"peak": "Mount Ishizuchi"
+			"peak": "Ishizuchi-san"
 		},
 		"jp-kochi": {
 			"name": "Kochi",
-			"peak": "Mount Miune"
+			"peak": "Miune"
 		},
 		"jp-fukuoka": {
 			"name": "Fukuoka",
-			"peak": "Mount Shaka"
+			"peak": "Shaka-dake"
 		},
 		"jp-saga": {
 			"name": "Saga",
-			"peak": "Mount Kyō"
+			"peak": "Kyō-ga-take"
 		},
 		"jp-nagasaki": {
 			"name": "Nagasaki",
-			"peak": "Mount Unzen"
+			"peak": "Unzen-dake"
 		},
 		"jp-kumamoto": {
 			"name": "Kumamoto",
-			"peak": "Mount Kunimi"
+			"peak": "Kunimi-dake"
 		},
 		"jp-oita": {
 			"name": "Oita",
-			"peak": "Mount Kujū"
+			"peak": "Kujū-san"
 		},
 		"jp-miyazaki": {
 			"name": "Miyazaki",
-			"peak": "Mount Sobo"
+			"peak": "Sobo-san"
 		},
 		"jp-kagoshima": {
 			"name": "Kagoshima",
-			"peak": "Mount Miyanoura"
+			"peak": "Miyanoura-dake"
 		},
 		"jp-okinawa": {
 			"name": "Okinawa",
 			"capital": "Naha",
-			"peak": "Mount Omoto"
+			"peak": "Omoto-dake"
 		}
 	},
 	"unit-kinds": {
@@ -285,12 +285,12 @@
 			"name": "Veränderung in 10 Jahren",
 			"unit": "% mehr Menschen als 10 Jahre zuvor",
 			"suffix": " %",
-			"about": "Dieser Wert zeigt in Prozent, wie viel mehr Menschen die Volkszählung dort gezählt hat als die Volkszählung 10 Jahre zuvor. Ein Wert unter 0 bedeutet weniger Menschen. In den meisten Präfekturen Japans nimmt die Zahl der Menschen ab.",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr die Volkszählung dort gezählt hat als die Volkszählung 10 Jahre zuvor. Ein Wert unter 0 bedeutet weniger Menschen. In den meisten Präfekturen Japans nimmt die Zahl der Menschen ab.",
 			"most": "Größte Zunahme",
 			"least": "Größte Abnahme"
 		},
 		"japan/under-15": {
-			"name": "Unter 15 Jahren",
+			"name": "Menschen unter 15 Jahren",
 			"unit": "% der Menschen",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen, die jünger als 15 Jahre sind.",
@@ -298,18 +298,18 @@
 			"least": "Kleinster Anteil unter 15 Jahren"
 		},
 		"japan/over-65": {
-			"name": "65 und mehr Jahre",
+			"name": "Menschen ab 65 Jahren",
 			"unit": "% der Menschen",
 			"suffix": " %",
-			"about": "Das ist der Anteil der Menschen, die 65 Jahre oder älter sind.",
+			"about": "Das ist der Anteil der Menschen, die mindestens 65 Jahre alt sind.",
 			"most": "Größter Anteil ab 65 Jahren",
 			"least": "Kleinster Anteil ab 65 Jahren"
 		},
 		"japan/over-75": {
-			"name": "75 und mehr Jahre",
+			"name": "Menschen ab 75 Jahren",
 			"unit": "% der Menschen",
 			"suffix": " %",
-			"about": "Das ist der Anteil der Menschen, die 75 Jahre oder älter sind.",
+			"about": "Das ist der Anteil der Menschen, die mindestens 75 Jahre alt sind.",
 			"most": "Größter Anteil ab 75 Jahren",
 			"least": "Kleinster Anteil ab 75 Jahren"
 		},

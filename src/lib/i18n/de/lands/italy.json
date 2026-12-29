@@ -255,8 +255,8 @@
 			"unit": "% der Haushalte",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Haushalte, die zu Hause das Internet nutzen können.",
-			"most": "Meiste Haushalte mit Internet",
-			"least": "Wenigste Haushalte mit Internet"
+			"most": "Größter Anteil mit Internet",
+			"least": "Kleinster Anteil mit Internet"
 		}
 	}
 }

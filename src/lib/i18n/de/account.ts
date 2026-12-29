@@ -152,7 +152,7 @@ export const account: Messages['account'] = {
 		unlockedMore: (n) => `Tier freigeschaltet · noch ${num(n)} zu sehen`,
 		use: (animal) => `Als Bild verwenden: ${animal}`,
 		next: 'Nächstes Tier',
-		continue: 'Fortsetzen',
+		continue: 'Weiter',
 		signInToUse: {
 			before: '',
 			link: 'Melde dich an',
@@ -362,7 +362,7 @@ export const account: Messages['account'] = {
 		failed: 'Das hat nicht funktioniert. Versuch es noch einmal.',
 		offline: 'Es gibt keine Verbindung. Versuch es noch einmal, wenn du online bist.',
 		signedOut: 'Du bist abgemeldet. Melde dich an. Versuch es dann noch einmal.',
-		tooMany: 'Es gab zu viele Anfragen. Versuch es in kurzer Zeit noch einmal.',
+		tooMany: 'Es gab zu viele Anfragen. Warte kurz und versuch es dann noch einmal.',
 		name: 'Wähle einen anderen Namen.',
 		locked: (animal, how) => `Dieses Tier ist gesperrt: ${animal}. So schaltest du es frei: ${how}.`
 	}

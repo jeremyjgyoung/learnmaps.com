@@ -362,7 +362,7 @@
 			"name": "Wachstum seit 2020",
 			"unit": "% mehr Menschen als 2020",
 			"suffix": " %",
-			"about": "Das zeigt in Prozent, wie viel mehr Menschen dort leben als bei der Volkszählung im April 2020. Ein Wert unter 0 bedeutet, dass dort jetzt weniger Menschen leben.",
+			"about": "Das zeigt in Prozent, wie viele Menschen mehr dort leben als bei der Volkszählung im April 2020. Ein Wert unter 0 bedeutet, dass dort jetzt weniger Menschen leben.",
 			"most": "Größtes Wachstum",
 			"least": "Kleinstes Wachstum"
 		},

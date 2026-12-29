@@ -97,7 +97,7 @@ export const learn: Messages['learn'] = {
 		income: {
 			name: 'Wirtschaftsleistung pro Person',
 			about:
-				'Lerne den Wert von allem, was jedes Land herstellt, pro Person. Lerne auch, wie lange die Menschen dort leben und zur Schule gehen.'
+				'Lerne, welchen Wert alles hat, was ein Land pro Person herstellt. Lerne auch, wie lange die Menschen dort leben und zur Schule gehen.'
 		},
 		climate: {
 			name: 'Klima',

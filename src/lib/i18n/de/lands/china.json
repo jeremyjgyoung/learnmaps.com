@@ -30,7 +30,7 @@
 	"units": {
 		"cn-beijing": {
 			"name": "Peking",
-			"peak": "Mount Ling"
+			"peak": "Ling Shan"
 		},
 		"cn-tianjin": {
 			"name": "Tianjin",
@@ -39,12 +39,12 @@
 		"cn-hebei": {
 			"name": "Hebei",
 			"capital": "Shijiazhuang",
-			"peak": "Mount Xiaowutai"
+			"peak": "Xiaowutai Shan"
 		},
 		"cn-shanxi": {
 			"name": "Shanxi",
 			"capital": "Taiyuan",
-			"peak": "Mount Wutai"
+			"peak": "Wutai Shan"
 		},
 		"cn-inner-mongolia": {
 			"name": "Innere Mongolei",
@@ -54,7 +54,7 @@
 		"cn-liaoning": {
 			"name": "Liaoning",
 			"capital": "Shenyang",
-			"peak": "Mount Huabozi"
+			"peak": "Huabozi Shan"
 		},
 		"cn-jilin": {
 			"name": "Jilin",
@@ -73,7 +73,7 @@
 			"name": "Jiangsu",
 			"capital": "Nanjing",
 			"city": "Suzhou",
-			"peak": "Mount Huaguo"
+			"peak": "Huaguo Shan"
 		},
 		"cn-zhejiang": {
 			"name": "Zhejiang",
@@ -88,18 +88,18 @@
 		"cn-fujian": {
 			"name": "Fujian",
 			"capital": "Fuzhou",
-			"peak": "Mount Huanggang"
+			"peak": "Huanggang Shan"
 		},
 		"cn-jiangxi": {
 			"name": "Jiangxi",
 			"capital": "Nanchang",
-			"peak": "Mount Huanggang"
+			"peak": "Huanggang Shan"
 		},
 		"cn-shandong": {
 			"name": "Shandong",
 			"capital": "Jinan",
 			"city": "Qingdao",
-			"peak": "Mount Tai"
+			"peak": "Tai Shan"
 		},
 		"cn-henan": {
 			"name": "Henan",
@@ -114,7 +114,7 @@
 		"cn-hunan": {
 			"name": "Hunan",
 			"capital": "Changsha",
-			"peak": "Mount Huping"
+			"peak": "Huping Shan"
 		},
 		"cn-guangdong": {
 			"name": "Guangdong",
@@ -124,12 +124,12 @@
 		"cn-guangxi": {
 			"name": "Guangxi",
 			"capital": "Nanning",
-			"peak": "Mount Mao’er"
+			"peak": "Mao’er Shan"
 		},
 		"cn-hainan": {
 			"name": "Hainan",
 			"capital": "Haikou",
-			"peak": "Mount Wuzhi"
+			"peak": "Wuzhi Shan"
 		},
 		"cn-hong-kong": {
 			"name": "Hongkong",
@@ -141,12 +141,12 @@
 		},
 		"cn-chongqing": {
 			"name": "Chongqing",
-			"peak": "Mount Guangtou"
+			"peak": "Guangtou Shan"
 		},
 		"cn-sichuan": {
 			"name": "Sichuan",
 			"capital": "Chengdu",
-			"peak": "Mount Gongga"
+			"peak": "Gongga Shan"
 		},
 		"cn-guizhou": {
 			"name": "Guizhou",
@@ -166,7 +166,7 @@
 		"cn-shaanxi": {
 			"name": "Shaanxi",
 			"capital": "Xi’an",
-			"peak": "Mount Taibai"
+			"peak": "Taibai Shan"
 		},
 		"cn-gansu": {
 			"name": "Gansu",

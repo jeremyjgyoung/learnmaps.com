@@ -1808,8 +1808,8 @@
 			"unit": "% der Beschäftigten",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Beschäftigten, die in Landwirtschaft, Forstwirtschaft oder Fischerei arbeiten.",
-			"most": "Meiste Beschäftigte in der Landwirtschaft",
-			"least": "Wenigste Beschäftigte in der Landwirtschaft",
+			"most": "Größter Anteil an Beschäftigten in der Landwirtschaft",
+			"least": "Kleinster Anteil an Beschäftigten in der Landwirtschaft",
 			"question": "In welchem Gebiet arbeitet ein größerer Anteil der Beschäftigten in der Landwirtschaft?"
 		},
 		"manufacturing": {
@@ -1826,8 +1826,8 @@
 			"unit": "% der Menschen",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen, die von weniger als 3 Dollar am Tag leben, angepasst an die Preise vor Ort. Die Werte stammen aus Umfragen, deshalb gilt für jedes Gebiet ein anderes Jahr.",
-			"most": "Meiste Menschen in extremer Armut",
-			"least": "Wenigste Menschen in extremer Armut",
+			"most": "Größter Anteil in extremer Armut",
+			"least": "Kleinster Anteil in extremer Armut",
 			"question": "In welchem Gebiet lebt ein größerer Anteil der Menschen in extremer Armut?"
 		},
 		"inequality": {
@@ -1862,8 +1862,8 @@
 			"unit": "% der Menschen",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen, die für ein aktives und gesundes Leben nicht genug Nahrung bekommen. Die Quelle nennt keinen Wert unter 2,5 %, deshalb ist der niedrigste Wert „unter 2,5 %“.",
-			"most": "Meiste Menschen mit zu wenig Nahrung",
-			"least": "Wenigste Menschen mit zu wenig Nahrung",
+			"most": "Größter Anteil mit zu wenig Nahrung",
+			"least": "Kleinster Anteil mit zu wenig Nahrung",
 			"question": "In welchem Gebiet hat ein größerer Anteil der Menschen zu wenig Nahrung?"
 		},
 		"electricity": {
@@ -1871,8 +1871,8 @@
 			"unit": "% der Menschen",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Menschen, die zu Hause Strom haben.",
-			"most": "Meiste Menschen mit Strom zu Hause",
-			"least": "Wenigste Menschen mit Strom zu Hause",
+			"most": "Größter Anteil mit Strom zu Hause",
+			"least": "Kleinster Anteil mit Strom zu Hause",
 			"question": "In welchem Gebiet hat ein größerer Anteil der Menschen zu Hause Strom?"
 		},
 		"internet": {
@@ -1889,8 +1889,8 @@
 			"unit": "% der Sitze",
 			"suffix": " %",
 			"about": "Das ist der Anteil der Sitze im nationalen Parlament, die Frauen haben. Wenn das Parlament 2 Kammern hat, ist es der Anteil im Unterhaus.",
-			"most": "Meiste Frauen im Parlament",
-			"least": "Wenigste Frauen im Parlament",
+			"most": "Größter Anteil an Frauen im Parlament",
+			"least": "Kleinster Anteil an Frauen im Parlament",
 			"question": "In welchem Gebiet ist der Anteil der Frauen im Parlament größer?"
 		},
 		"co2": {
@@ -1898,8 +1898,8 @@
 			"unit": "Tonnen pro Person und Jahr",
 			"suffix": " Tonnen",
 			"about": "Das ist das Kohlendioxid, das beim Verbrennen von Kohle, Öl und Gas und beim Herstellen von Zement entsteht, geteilt durch die Zahl der Menschen. Nicht enthalten sind Brennstoffe, die in anderen Ländern für Waren verbrannt werden, die das Gebiet kauft.",
-			"most": "Meistes CO₂ pro Person",
-			"least": "Wenigstes CO₂ pro Person",
+			"most": "Höchster CO₂-Ausstoß pro Person",
+			"least": "Niedrigster CO₂-Ausstoß pro Person",
 			"question": "Welches Gebiet stößt mehr CO₂ pro Person aus?"
 		},
 		"air-pollution": {
@@ -2451,7 +2451,7 @@
 			"note": "Diese Quelle liefert die Zahl der Menschen, die in jedem Bundesstaat leben, und die Zahl bei der Volkszählung 2020."
 		},
 		"us-gazetteer": {
-			"note": "Diese Quelle liefert die Landfläche und die Wasserfläche jedes Bundesstaats."
+			"note": "Diese Quelle liefert die Landfläche und die Wasserfläche jedes Bundesstaates."
 		},
 		"us-acs": {
 			"note": "Das ist eine Umfrage unter einer Stichprobe von Haushalten. Deshalb ist jeder Wert eine Schätzung mit einer Fehlerspanne."
@@ -2464,13 +2464,13 @@
 			"note": "Diese Quelle liefert für jeden Bundesstaat Mexikos die Zahl der Menschen, ihr Alter, ihren Geburtsort, ihre Schulbildung und ihre Wohnungen. Learn Maps berechnet einige Werte aus diesen Zahlen. INEGI hat diese Werte nicht erstellt und unterstützt sie nicht."
 		},
 		"inegi-gdp": {
-			"note": "Diese Quelle liefert die Größe der Wirtschaft jedes Bundesstaats zu den Preisen des Jahres. Der Wert für das neueste Jahr ist vorläufig."
+			"note": "Diese Quelle liefert die Größe der Wirtschaft jedes Bundesstaates zu den Preisen des Jahres. Der Wert für das neueste Jahr ist vorläufig."
 		},
 		"statcan-estimates": {
 			"note": "Diese Quelle liefert die Zahl der Menschen in jeder Provinz und jedem Territorium Kanadas am 1. Juli jedes Jahres und ihr Alter."
 		},
 		"statcan-census": {
-			"note": "Diese Quelle liefert die Landfläche jeder Provinz und jedes Territoriums. Sie liefert auch die Antworten der Menschen in der Volkszählung zu ihrer Erstsprache, ihrem Geburtsort, ihrer indigenen Identität und ihrer Schulbildung."
+			"note": "Diese Quelle liefert die Landfläche jeder Provinz und jedes Territoriums. Sie liefert auch die Antworten der Menschen in der Volkszählung zu ihrer Muttersprache, ihrem Geburtsort, ihrer indigenen Identität und ihrer Schulbildung."
 		},
 		"statcan-accounts": {
 			"note": "Diese Quelle liefert die Größe der Wirtschaft jeder Provinz und jedes Territoriums zu den Preisen des Jahres."
@@ -2479,13 +2479,13 @@
 			"note": "Diese Quelle liefert die Lebenserwartung eines Babys, das in der jeweiligen Provinz oder dem jeweiligen Territorium geboren wird. Statistics Canada nennt keinen Wert für Yukon."
 		},
 		"ibge-census": {
-			"note": "Diese Quelle liefert die Zahl der Menschen in jedem Bundesstaat Brasiliens in den Jahren 2022 und 2010, die Fläche jedes Bundesstaats sowie Alter, Wohnungen und Schulbildung der Menschen dort."
+			"note": "Diese Quelle liefert die Zahl der Menschen in jedem Bundesstaat Brasiliens in den Jahren 2022 und 2010, die Fläche jedes Bundesstaates sowie Alter, Wohnungen und Schulbildung der Menschen dort."
 		},
 		"ibge-estimates": {
 			"note": "Diese Quelle liefert die Schätzung von IBGE für die Zahl der Menschen in jedem Bundesstaat am 1. Juli jedes Jahres."
 		},
 		"ibge-accounts": {
-			"note": "Diese Quelle liefert die Größe der Wirtschaft jedes Bundesstaats zu den Preisen des Jahres."
+			"note": "Diese Quelle liefert die Größe der Wirtschaft jedes Bundesstaates zu den Preisen des Jahres."
 		},
 		"japan-yearbook": {
 			"note": "Diese Quelle liefert Werte zu Menschen, Landschaft und Wirtschaft der 47 Präfekturen Japans. Das Jahrbuch übernimmt sie aus der Volkszählung, der Landvermessung, den Geburtenregistern und den Wirtschaftsrechnungen der Präfekturen."
@@ -2502,7 +2502,7 @@
 		},
 		"nchs-life": {},
 		"usgs-elevations": {
-			"note": "Diese Quelle liefert den höchsten Punkt jedes Bundesstaats. Für den Denali und einige wenige andere Gipfel verwendet Learn Maps spätere Messungen."
+			"note": "Diese Quelle liefert den höchsten Punkt jedes Bundesstaates. Für den Denali und einige wenige andere Gipfel verwendet Learn Maps spätere Messungen."
 		},
 		"commons-state-flags": {
 			"note": "Diese Quelle liefert die Flaggen der 50 Bundesstaaten, jede in ihrer eigenen Form. Learn Maps zeichnet sie als kleine Bilder neu."
