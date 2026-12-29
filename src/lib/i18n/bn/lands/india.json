@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "রাজস্থান",
+			"regionLabel": "বলয়",
+			"figuresTitle": "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল",
+			"figuresNote": "Learn Maps এখন ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চলগুলোর কোনো পরিসংখ্যান দেখায় না। Learn Maps এগুলোর এমন কোনো সরকারি সারণি পায়নি, যা পড়া যায় এবং উৎস হিসেবে উল্লেখ করা যায়। সর্বোচ্চ স্থানগুলো Wikipedia-এর তালিকা থেকে নেওয়া হয়েছে। বিবরণগুলো Learn Maps লিখেছে।"
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "উত্তর"
+		},
+		"in-central": {
+			"name": "মধ্য"
+		},
+		"in-east": {
+			"name": "পূর্ব"
+		},
+		"in-north-east": {
+			"name": "উত্তর-পূর্ব"
+		},
+		"in-west": {
+			"name": "পশ্চিম"
+		},
+		"in-south": {
+			"name": "দক্ষিণ"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "জম্মু ও কাশ্মীর",
+			"capital": "শ্রীনগর",
+			"peak": "নুন শৃঙ্গ",
+			"note": "শীতকালে জম্মু"
+		},
+		"in-ladakh": {
+			"name": "লাদাখ",
+			"capital": "লেহ",
+			"peak": "সালতোরো কাংরি",
+			"note": "কার্গিলের সঙ্গে যৌথভাবে"
+		},
+		"in-himachal-pradesh": {
+			"name": "হিমাচল প্রদেশ",
+			"capital": "শিমলা",
+			"peak": "রেও পুরগিল",
+			"note": "শীতকালে ধর্মশালা"
+		},
+		"in-punjab": {
+			"name": "পাঞ্জাব",
+			"capital": "চণ্ডীগড়",
+			"city": "লুধিয়ানা",
+			"note": "হরিয়ানার সঙ্গে যৌথভাবে"
+		},
+		"in-chandigarh": {
+			"name": "চণ্ডীগড়",
+			"capital": "চণ্ডীগড়"
+		},
+		"in-haryana": {
+			"name": "হরিয়ানা",
+			"capital": "চণ্ডীগড়",
+			"city": "ফরিদাবাদ",
+			"peak": "কারোহ শৃঙ্গ",
+			"note": "পাঞ্জাবের সঙ্গে যৌথভাবে"
+		},
+		"in-delhi": {
+			"name": "দিল্লি",
+			"capital": "নয়াদিল্লি",
+			"peak": "দেহেরি"
+		},
+		"in-rajasthan": {
+			"name": "রাজস্থান",
+			"capital": "জয়পুর",
+			"peak": "গুরু শিখর"
+		},
+		"in-uttarakhand": {
+			"name": "উত্তরাখণ্ড",
+			"capital": "দেরাদুন",
+			"peak": "নন্দাদেবী",
+			"note": "গ্রীষ্মকালে গৈরসৈণ"
+		},
+		"in-uttar-pradesh": {
+			"name": "উত্তরপ্রদেশ",
+			"capital": "লখনউ",
+			"peak": "আমসোত শৃঙ্গ"
+		},
+		"in-madhya-pradesh": {
+			"name": "মধ্যপ্রদেশ",
+			"capital": "ভোপাল",
+			"city": "ইন্দোর",
+			"peak": "ধূপগড়"
+		},
+		"in-chhattisgarh": {
+			"name": "ছত্তিশগড়",
+			"capital": "রায়পুর",
+			"peak": "নন্দীরাজ"
+		},
+		"in-bihar": {
+			"name": "বিহার",
+			"capital": "পাটনা",
+			"peak": "সোমেশ্বর দুর্গ"
+		},
+		"in-jharkhand": {
+			"name": "ঝাড়খণ্ড",
+			"capital": "রাঁচি",
+			"city": "জামশেদপুর",
+			"peak": "পরেশনাথ"
+		},
+		"in-west-bengal": {
+			"name": "পশ্চিমবঙ্গ",
+			"capital": "কলকাতা",
+			"peak": "সান্দাকফু"
+		},
+		"in-odisha": {
+			"name": "ওড়িশা",
+			"capital": "ভুবনেশ্বর",
+			"peak": "দেওমালি"
+		},
+		"in-sikkim": {
+			"name": "সিকিম",
+			"capital": "গ্যাংটক",
+			"peak": "কাঞ্চনজঙ্ঘা"
+		},
+		"in-arunachal-pradesh": {
+			"name": "অরুণাচল প্রদেশ",
+			"capital": "ইটানগর",
+			"peak": "কাংতো"
+		},
+		"in-assam": {
+			"name": "আসাম",
+			"capital": "দিসপুর",
+			"city": "গুয়াহাটি"
+		},
+		"in-nagaland": {
+			"name": "নাগাল্যান্ড",
+			"capital": "কোহিমা",
+			"city": "ডিমাপুর",
+			"peak": "মাউন্ট সারামতী"
+		},
+		"in-manipur": {
+			"name": "মণিপুর",
+			"capital": "ইম্ফল",
+			"peak": "মাউন্ট তেম্পু"
+		},
+		"in-mizoram": {
+			"name": "মিজোরাম",
+			"capital": "আইজল",
+			"peak": "ফংপুই"
+		},
+		"in-tripura": {
+			"name": "ত্রিপুরা",
+			"capital": "আগরতলা",
+			"peak": "বেতলিংছিপ"
+		},
+		"in-meghalaya": {
+			"name": "মেঘালয়",
+			"capital": "শিলং",
+			"peak": "শিলং শৃঙ্গ"
+		},
+		"in-gujarat": {
+			"name": "গুজরাট",
+			"capital": "গান্ধীনগর",
+			"city": "আহমেদাবাদ",
+			"peak": "পালঘাটিয়া ডোঙ্গর"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "দাদরা ও নগর হাভেলি এবং দমন ও দিউ",
+			"capital": "দমন",
+			"city": "সিলভাসা"
+		},
+		"in-maharashtra": {
+			"name": "মহারাষ্ট্র",
+			"capital": "মুম্বাই",
+			"peak": "কালসুবাই",
+			"note": "শীতকালে নাগপুর"
+		},
+		"in-goa": {
+			"name": "গোয়া",
+			"capital": "পানাজি",
+			"city": "ভাস্কো দা গামা",
+			"peak": "সোনসোগোর"
+		},
+		"in-telangana": {
+			"name": "তেলেঙ্গানা",
+			"capital": "হায়দরাবাদ",
+			"peak": "ডোলি গুট্টা"
+		},
+		"in-andhra-pradesh": {
+			"name": "অন্ধ্রপ্রদেশ",
+			"capital": "অমরাবতী",
+			"city": "বিশাখাপত্তনম",
+			"peak": "আরমা কোন্ডা"
+		},
+		"in-karnataka": {
+			"name": "কর্ণাটক",
+			"capital": "বেঙ্গালুরু",
+			"peak": "মুল্লয়নগিরি"
+		},
+		"in-kerala": {
+			"name": "কেরালা",
+			"capital": "তিরুবনন্তপুরম",
+			"peak": "আনাইমুদি"
+		},
+		"in-tamil-nadu": {
+			"name": "তামিলনাড়ু",
+			"capital": "চেন্নাই",
+			"peak": "দোদাবেতা"
+		},
+		"in-puducherry": {
+			"name": "পুদুচেরি",
+			"capital": "পুদুচেরি"
+		},
+		"in-lakshadweep": {
+			"name": "লক্ষদ্বীপ",
+			"capital": "কাভারাত্তি"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "আন্দামান ও নিকোবর দ্বীপপুঞ্জ",
+			"capital": "শ্রী বিজয়পুরম",
+			"peak": "স্যাডল শৃঙ্গ",
+			"note": "২০২৪ সাল পর্যন্ত নাম ছিল পোর্ট ব্লেয়ার"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "কেন্দ্রশাসিত অঞ্চল"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "কাশ্মীরি ও ডোগরি"
+		},
+		"Ladakhi": {
+			"name": "লাদাখি"
+		},
+		"Punjabi": {
+			"name": "পাঞ্জাবি"
+		},
+		"Bengali": {
+			"name": "বাংলা"
+		},
+		"Odia": {
+			"name": "ওড়িয়া"
+		},
+		"Nepali": {
+			"name": "নেপালি"
+		},
+		"Assamese": {
+			"name": "অসমিয়া"
+		},
+		"Meitei": {
+			"name": "মৈতৈ"
+		},
+		"Mizo": {
+			"name": "মিজো"
+		},
+		"Bengali and Kokborok": {
+			"name": "বাংলা ও ককবরক"
+		},
+		"Khasi and Garo": {
+			"name": "খাসি ও গারো"
+		},
+		"Gujarati": {
+			"name": "গুজরাটি"
+		},
+		"Marathi": {
+			"name": "মারাঠি"
+		},
+		"Konkani": {
+			"name": "কোঙ্কণি"
+		},
+		"Telugu": {
+			"name": "তেলুগু"
+		},
+		"Kannada": {
+			"name": "কন্নড়"
+		},
+		"Malayalam": {
+			"name": "মালয়ালম"
+		},
+		"Tamil": {
+			"name": "তামিল"
+		}
+	}
+}

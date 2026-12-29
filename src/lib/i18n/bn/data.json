@@ -1,0 +1,2465 @@
+{
+	"continents": {
+		"africa": {
+			"name": "আফ্রিকা"
+		},
+		"asia": {
+			"name": "এশিয়া"
+		},
+		"europe": {
+			"name": "ইউরোপ"
+		},
+		"north-america": {
+			"name": "উত্তর আমেরিকা"
+		},
+		"south-america": {
+			"name": "দক্ষিণ আমেরিকা"
+		},
+		"oceania": {
+			"name": "ওশেনিয়া"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "মরক্কো",
+			"capital": "রাবাত"
+		},
+		"algeria": {
+			"name": "আলজেরিয়া",
+			"capital": "আলজিয়ার্স"
+		},
+		"tunisia": {
+			"name": "তিউনিসিয়া",
+			"capital": "তিউনিস"
+		},
+		"libya": {
+			"name": "লিবিয়া",
+			"capital": "ত্রিপোলি"
+		},
+		"egypt": {
+			"name": "মিশর",
+			"capital": "কায়রো"
+		},
+		"sudan": {
+			"name": "সুদান",
+			"capital": "খার্তুম"
+		},
+		"mauritania": {
+			"name": "মৌরিতানিয়া",
+			"capital": "নুয়াকশট"
+		},
+		"mali": {
+			"name": "মালি",
+			"capital": "বামাকো"
+		},
+		"niger": {
+			"name": "নাইজার",
+			"capital": "নিয়ামে"
+		},
+		"nigeria": {
+			"name": "নাইজেরিয়া",
+			"capital": "আবুজা"
+		},
+		"senegal": {
+			"name": "সেনেগাল",
+			"capital": "ডাকার"
+		},
+		"cabo-verde": {
+			"name": "কেপ ভার্দে",
+			"capital": "প্রাইয়া"
+		},
+		"gambia": {
+			"name": "গাম্বিয়া",
+			"capital": "বাঞ্জুল"
+		},
+		"guinea-bissau": {
+			"name": "গিনি-বিসাউ",
+			"capital": "বিসাউ"
+		},
+		"guinea": {
+			"name": "গিনি",
+			"capital": "কোনাক্রি"
+		},
+		"sierra-leone": {
+			"name": "সিয়েরা লিওন",
+			"capital": "ফ্রিটাউন"
+		},
+		"liberia": {
+			"name": "লাইবেরিয়া",
+			"capital": "মনরোভিয়া"
+		},
+		"cote-d-ivoire": {
+			"name": "আইভরি কোস্ট",
+			"capital": "ইয়ামুসুক্রো"
+		},
+		"ghana": {
+			"name": "ঘানা",
+			"capital": "আক্রা"
+		},
+		"togo": {
+			"name": "টোগো",
+			"capital": "লোমে"
+		},
+		"benin": {
+			"name": "বেনিন",
+			"capital": "পোর্তো-নোভো"
+		},
+		"burkina-faso": {
+			"name": "বুরকিনা ফাসো",
+			"capital": "ওয়াগাদুগু"
+		},
+		"chad": {
+			"name": "চাদ",
+			"capital": "এনজামেনা"
+		},
+		"cameroon": {
+			"name": "ক্যামেরুন",
+			"capital": "ইয়াউন্দে"
+		},
+		"central-african-republic": {
+			"name": "মধ্য আফ্রিকান প্রজাতন্ত্র",
+			"capital": "বাঙ্গুই"
+		},
+		"dr-congo": {
+			"name": "কঙ্গো গণতান্ত্রিক প্রজাতন্ত্র",
+			"capital": "কিনশাসা"
+		},
+		"republic-of-the-congo": {
+			"name": "কঙ্গো প্রজাতন্ত্র",
+			"capital": "ব্রাজাভিল"
+		},
+		"gabon": {
+			"name": "গ্যাবন",
+			"capital": "লিব্রেভিল"
+		},
+		"equatorial-guinea": {
+			"name": "নিরক্ষীয় গিনি",
+			"capital": "সিউদাদ দে লা পাজ"
+		},
+		"sao-tome-and-principe": {
+			"name": "সাও টোমে ও প্রিন্সিপে",
+			"capital": "সাও টোমে"
+		},
+		"south-sudan": {
+			"name": "দক্ষিণ সুদান",
+			"capital": "জুবা"
+		},
+		"ethiopia": {
+			"name": "ইথিওপিয়া",
+			"capital": "আদ্দিস আবাবা"
+		},
+		"eritrea": {
+			"name": "ইরিত্রিয়া",
+			"capital": "আসমারা"
+		},
+		"djibouti": {
+			"name": "জিবুতি",
+			"capital": "জিবুতি সিটি"
+		},
+		"somalia": {
+			"name": "সোমালিয়া",
+			"capital": "মোগাদিশু"
+		},
+		"kenya": {
+			"name": "কেনিয়া",
+			"capital": "নাইরোবি"
+		},
+		"uganda": {
+			"name": "উগান্ডা",
+			"capital": "কাম্পালা"
+		},
+		"rwanda": {
+			"name": "রুয়ান্ডা",
+			"capital": "কিগালি"
+		},
+		"burundi": {
+			"name": "বুরুন্ডি",
+			"capital": "গিতেগা"
+		},
+		"tanzania": {
+			"name": "তানজানিয়া",
+			"capital": "দোদোমা"
+		},
+		"madagascar": {
+			"name": "মাদাগাস্কার",
+			"capital": "আন্তানানারিভো"
+		},
+		"comoros": {
+			"name": "কমোরোস",
+			"capital": "মোরোনি"
+		},
+		"seychelles": {
+			"name": "সেশেলস",
+			"capital": "ভিক্টোরিয়া"
+		},
+		"mauritius": {
+			"name": "মরিশাস",
+			"capital": "পোর্ট লুইস"
+		},
+		"angola": {
+			"name": "অ্যাঙ্গোলা",
+			"capital": "লুয়ান্ডা"
+		},
+		"zambia": {
+			"name": "জাম্বিয়া",
+			"capital": "লুসাকা"
+		},
+		"malawi": {
+			"name": "মালাউই",
+			"capital": "লিলংওয়ে"
+		},
+		"mozambique": {
+			"name": "মোজাম্বিক",
+			"capital": "মাপুতো"
+		},
+		"zimbabwe": {
+			"name": "জিম্বাবুয়ে",
+			"capital": "হারারে"
+		},
+		"botswana": {
+			"name": "বতসোয়ানা",
+			"capital": "গ্যাবোরোন"
+		},
+		"namibia": {
+			"name": "নামিবিয়া",
+			"capital": "উইন্ডহোক"
+		},
+		"south-africa": {
+			"name": "দক্ষিণ আফ্রিকা",
+			"capital": "প্রিটোরিয়া (৩টি রাজধানীর একটি, অন্য দুটি কেপটাউন ও ব্লুমফন্টেইন)"
+		},
+		"lesotho": {
+			"name": "লেসোথো",
+			"capital": "মাসেরু"
+		},
+		"eswatini": {
+			"name": "ইসোয়াতিনি",
+			"capital": "এমবাবানে"
+		},
+		"western-sahara": {
+			"name": "পশ্চিম সাহারা",
+			"capital": "লাইয়ুন (মরক্কোর নিয়ন্ত্রিত অংশে)",
+			"ownName": "সাহরাউয়ি আরব গণতান্ত্রিক প্রজাতন্ত্র"
+		},
+		"somaliland": {
+			"name": "সোমালিল্যান্ড",
+			"capital": "হারগেইসা",
+			"ownName": "সোমালিল্যান্ড প্রজাতন্ত্র"
+		},
+		"saint-helena": {
+			"name": "সেন্ট হেলেনা",
+			"capital": "জেমসটাউন"
+		},
+		"mayotte": {
+			"name": "মায়োত",
+			"capital": "মামুদজু"
+		},
+		"reunion": {
+			"name": "রিইউনিয়ন",
+			"capital": "সেন্ট-ডেনিস"
+		},
+		"kazakhstan": {
+			"name": "কাজাখস্তান",
+			"capital": "আস্তানা"
+		},
+		"uzbekistan": {
+			"name": "উজবেকিস্তান",
+			"capital": "তাশখন্দ"
+		},
+		"turkmenistan": {
+			"name": "তুর্কমেনিস্তান",
+			"capital": "আশগাবাত"
+		},
+		"kyrgyzstan": {
+			"name": "কিরগিজস্তান",
+			"capital": "বিশকেক"
+		},
+		"tajikistan": {
+			"name": "তাজিকিস্তান",
+			"capital": "দুশানবে"
+		},
+		"georgia": {
+			"name": "জর্জিয়া",
+			"capital": "তিবিলিসি"
+		},
+		"armenia": {
+			"name": "আর্মেনিয়া",
+			"capital": "ইয়েরেভান"
+		},
+		"azerbaijan": {
+			"name": "আজারবাইজান",
+			"capital": "বাকু"
+		},
+		"turkey": {
+			"name": "তুরস্ক",
+			"capital": "আঙ্কারা"
+		},
+		"syria": {
+			"name": "সিরিয়া",
+			"capital": "দামেস্ক"
+		},
+		"lebanon": {
+			"name": "লেবানন",
+			"capital": "বৈরুত"
+		},
+		"israel": {
+			"name": "ইসরায়েল",
+			"capital": "জেরুজালেম (মর্যাদা বিতর্কিত)"
+		},
+		"palestine": {
+			"name": "ফিলিস্তিন",
+			"capital": "রামাল্লা (প্রশাসনিক)",
+			"ownName": "ফিলিস্তিন রাষ্ট্র"
+		},
+		"jordan": {
+			"name": "জর্ডান",
+			"capital": "আম্মান"
+		},
+		"iraq": {
+			"name": "ইরাক",
+			"capital": "বাগদাদ"
+		},
+		"iran": {
+			"name": "ইরান",
+			"capital": "তেহরান"
+		},
+		"saudi-arabia": {
+			"name": "সৌদি আরব",
+			"capital": "রিয়াদ"
+		},
+		"yemen": {
+			"name": "ইয়েমেন",
+			"capital": "সানা"
+		},
+		"oman": {
+			"name": "ওমান",
+			"capital": "মাস্কাট"
+		},
+		"united-arab-emirates": {
+			"name": "সংযুক্ত আরব আমিরাত",
+			"capital": "আবুধাবি"
+		},
+		"qatar": {
+			"name": "কাতার",
+			"capital": "দোহা"
+		},
+		"kuwait": {
+			"name": "কুয়েত",
+			"capital": "কুয়েত সিটি"
+		},
+		"bahrain": {
+			"name": "বাহরাইন",
+			"capital": "মানামা"
+		},
+		"cyprus": {
+			"name": "সাইপ্রাস",
+			"capital": "নিকোসিয়া"
+		},
+		"india": {
+			"name": "ভারত",
+			"capital": "নয়াদিল্লি"
+		},
+		"pakistan": {
+			"name": "পাকিস্তান",
+			"capital": "ইসলামাবাদ"
+		},
+		"afghanistan": {
+			"name": "আফগানিস্তান",
+			"capital": "কাবুল"
+		},
+		"nepal": {
+			"name": "নেপাল",
+			"capital": "কাঠমান্ডু"
+		},
+		"bhutan": {
+			"name": "ভুটান",
+			"capital": "থিম্পু"
+		},
+		"bangladesh": {
+			"name": "বাংলাদেশ",
+			"capital": "ঢাকা"
+		},
+		"sri-lanka": {
+			"name": "শ্রীলঙ্কা",
+			"capital": "শ্রী জয়াবর্ধনেপুরা কোট্টে"
+		},
+		"maldives": {
+			"name": "মালদ্বীপ",
+			"capital": "মালে"
+		},
+		"china": {
+			"name": "চীন",
+			"capital": "বেইজিং"
+		},
+		"mongolia": {
+			"name": "মঙ্গোলিয়া",
+			"capital": "উলানবাটর"
+		},
+		"japan": {
+			"name": "জাপান",
+			"capital": "টোকিও"
+		},
+		"south-korea": {
+			"name": "দক্ষিণ কোরিয়া",
+			"capital": "সিউল"
+		},
+		"north-korea": {
+			"name": "উত্তর কোরিয়া",
+			"capital": "পিয়ংইয়ং"
+		},
+		"taiwan": {
+			"name": "তাইওয়ান",
+			"capital": "তাইপে",
+			"ownName": "চীন প্রজাতন্ত্র (তাইওয়ান)"
+		},
+		"myanmar": {
+			"name": "মিয়ানমার",
+			"capital": "নেপিডো"
+		},
+		"thailand": {
+			"name": "থাইল্যান্ড",
+			"capital": "ব্যাংকক"
+		},
+		"laos": {
+			"name": "লাওস",
+			"capital": "ভিয়েনতিয়েন"
+		},
+		"vietnam": {
+			"name": "ভিয়েতনাম",
+			"capital": "হ্যানয়"
+		},
+		"cambodia": {
+			"name": "কম্বোডিয়া",
+			"capital": "নমপেন"
+		},
+		"malaysia": {
+			"name": "মালয়েশিয়া",
+			"capital": "কুয়ালালামপুর"
+		},
+		"singapore": {
+			"name": "সিঙ্গাপুর",
+			"capital": "সিঙ্গাপুর"
+		},
+		"indonesia": {
+			"name": "ইন্দোনেশিয়া",
+			"capital": "জাকার্তা"
+		},
+		"philippines": {
+			"name": "ফিলিপাইন",
+			"capital": "ম্যানিলা"
+		},
+		"brunei": {
+			"name": "ব্রুনেই",
+			"capital": "বন্দর সেরি বেগাওয়ান"
+		},
+		"timor-leste": {
+			"name": "পূর্ব তিমুর",
+			"capital": "দিলি"
+		},
+		"northern-cyprus": {
+			"name": "উত্তর সাইপ্রাস",
+			"capital": "উত্তর নিকোসিয়া",
+			"ownName": "উত্তর সাইপ্রাস তুর্কি প্রজাতন্ত্র"
+		},
+		"hong-kong": {
+			"name": "হংকং",
+			"capital": "হংকং"
+		},
+		"macao": {
+			"name": "ম্যাকাও",
+			"capital": "ম্যাকাও"
+		},
+		"iceland": {
+			"name": "আইসল্যান্ড",
+			"capital": "রেইকিয়াভিক"
+		},
+		"norway": {
+			"name": "নরওয়ে",
+			"capital": "অসলো"
+		},
+		"sweden": {
+			"name": "সুইডেন",
+			"capital": "স্টকহোম"
+		},
+		"finland": {
+			"name": "ফিনল্যান্ড",
+			"capital": "হেলসিঙ্কি"
+		},
+		"denmark": {
+			"name": "ডেনমার্ক",
+			"capital": "কোপেনহেগেন"
+		},
+		"estonia": {
+			"name": "এস্তোনিয়া",
+			"capital": "তাল্লিন"
+		},
+		"latvia": {
+			"name": "লাটভিয়া",
+			"capital": "রিগা"
+		},
+		"lithuania": {
+			"name": "লিথুয়ানিয়া",
+			"capital": "ভিলনিয়াস"
+		},
+		"ireland": {
+			"name": "আয়ারল্যান্ড",
+			"capital": "ডাবলিন"
+		},
+		"united-kingdom": {
+			"name": "যুক্তরাজ্য",
+			"capital": "লন্ডন"
+		},
+		"france": {
+			"name": "ফ্রান্স",
+			"capital": "প্যারিস"
+		},
+		"germany": {
+			"name": "জার্মানি",
+			"capital": "বার্লিন"
+		},
+		"netherlands": {
+			"name": "নেদারল্যান্ডস",
+			"capital": "আমস্টারডাম"
+		},
+		"belgium": {
+			"name": "বেলজিয়াম",
+			"capital": "ব্রাসেলস"
+		},
+		"luxembourg": {
+			"name": "লুক্সেমবার্গ",
+			"capital": "লুক্সেমবার্গ"
+		},
+		"switzerland": {
+			"name": "সুইজারল্যান্ড",
+			"capital": "বার্ন"
+		},
+		"austria": {
+			"name": "অস্ট্রিয়া",
+			"capital": "ভিয়েনা"
+		},
+		"portugal": {
+			"name": "পর্তুগাল",
+			"capital": "লিসবন"
+		},
+		"spain": {
+			"name": "স্পেন",
+			"capital": "মাদ্রিদ"
+		},
+		"italy": {
+			"name": "ইতালি",
+			"capital": "রোম"
+		},
+		"andorra": {
+			"name": "অ্যান্ডোরা",
+			"capital": "অ্যান্ডোরা লা ভেলা"
+		},
+		"monaco": {
+			"name": "মোনাকো",
+			"capital": "মোনাকো"
+		},
+		"liechtenstein": {
+			"name": "লিচেনস্টাইন",
+			"capital": "ভাদুজ"
+		},
+		"san-marino": {
+			"name": "সান মারিনো",
+			"capital": "সান মারিনো"
+		},
+		"vatican-city": {
+			"name": "ভ্যাটিকান সিটি",
+			"capital": "ভ্যাটিকান সিটি",
+			"ownName": "ভ্যাটিকান সিটি রাষ্ট্র"
+		},
+		"malta": {
+			"name": "মাল্টা",
+			"capital": "ভ্যালেটা"
+		},
+		"poland": {
+			"name": "পোল্যান্ড",
+			"capital": "ওয়ারশ"
+		},
+		"czechia": {
+			"name": "চেক প্রজাতন্ত্র",
+			"capital": "প্রাগ"
+		},
+		"slovakia": {
+			"name": "স্লোভাকিয়া",
+			"capital": "ব্রাতিস্লাভা"
+		},
+		"hungary": {
+			"name": "হাঙ্গেরি",
+			"capital": "বুদাপেস্ট"
+		},
+		"romania": {
+			"name": "রোমানিয়া",
+			"capital": "বুখারেস্ট"
+		},
+		"bulgaria": {
+			"name": "বুলগেরিয়া",
+			"capital": "সোফিয়া"
+		},
+		"serbia": {
+			"name": "সার্বিয়া",
+			"capital": "বেলগ্রেড"
+		},
+		"croatia": {
+			"name": "ক্রোয়েশিয়া",
+			"capital": "জাগ্রেব"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "বসনিয়া ও হার্জেগোভিনা",
+			"capital": "সারায়েভো"
+		},
+		"slovenia": {
+			"name": "স্লোভেনিয়া",
+			"capital": "লুবলিয়ানা"
+		},
+		"albania": {
+			"name": "আলবেনিয়া",
+			"capital": "তিরানা"
+		},
+		"north-macedonia": {
+			"name": "উত্তর মেসিডোনিয়া",
+			"capital": "স্কোপিয়ে"
+		},
+		"greece": {
+			"name": "গ্রিস",
+			"capital": "এথেন্স"
+		},
+		"kosovo": {
+			"name": "কসোভো",
+			"capital": "প্রিস্টিনা",
+			"ownName": "কসোভো প্রজাতন্ত্র"
+		},
+		"montenegro": {
+			"name": "মন্টিনিগ্রো",
+			"capital": "পোদগোরিৎসা"
+		},
+		"moldova": {
+			"name": "মলদোভা",
+			"capital": "কিশিনাউ"
+		},
+		"ukraine": {
+			"name": "ইউক্রেন",
+			"capital": "কিয়েভ"
+		},
+		"belarus": {
+			"name": "বেলারুশ",
+			"capital": "মিনস্ক"
+		},
+		"russia": {
+			"name": "রাশিয়া",
+			"capital": "মস্কো"
+		},
+		"faroe-islands": {
+			"name": "ফ্যারো দ্বীপপুঞ্জ",
+			"capital": "তোর্সহাভন"
+		},
+		"aland": {
+			"name": "ওলান্ড",
+			"capital": "মারিহাম"
+		},
+		"isle-of-man": {
+			"name": "আইল অব ম্যান",
+			"capital": "ডগলাস"
+		},
+		"guernsey": {
+			"name": "গার্নসি",
+			"capital": "সেন্ট পিটার পোর্ট"
+		},
+		"jersey": {
+			"name": "জার্সি",
+			"capital": "সেন্ট হেলিয়ার"
+		},
+		"gibraltar": {
+			"name": "জিব্রাল্টার",
+			"capital": "জিব্রাল্টার"
+		},
+		"canada": {
+			"name": "কানাডা",
+			"capital": "অটোয়া"
+		},
+		"united-states": {
+			"name": "মার্কিন যুক্তরাষ্ট্র",
+			"capital": "ওয়াশিংটন ডিসি"
+		},
+		"mexico": {
+			"name": "মেক্সিকো",
+			"capital": "মেক্সিকো সিটি"
+		},
+		"guatemala": {
+			"name": "গুয়াতেমালা",
+			"capital": "গুয়াতেমালা সিটি"
+		},
+		"belize": {
+			"name": "বেলিজ",
+			"capital": "বেলমোপান"
+		},
+		"honduras": {
+			"name": "হন্ডুরাস",
+			"capital": "তেগুসিগালপা"
+		},
+		"el-salvador": {
+			"name": "এল সালভাদর",
+			"capital": "সান সালভাদর"
+		},
+		"nicaragua": {
+			"name": "নিকারাগুয়া",
+			"capital": "মানাগুয়া"
+		},
+		"costa-rica": {
+			"name": "কোস্টারিকা",
+			"capital": "সান হোসে"
+		},
+		"panama": {
+			"name": "পানামা",
+			"capital": "পানামা সিটি"
+		},
+		"cuba": {
+			"name": "কিউবা",
+			"capital": "হাভানা"
+		},
+		"haiti": {
+			"name": "হাইতি",
+			"capital": "পোর্ট-অ-প্রিন্স"
+		},
+		"dominican-republic": {
+			"name": "ডোমিনিকান প্রজাতন্ত্র",
+			"capital": "সান্তো ডোমিঙ্গো"
+		},
+		"jamaica": {
+			"name": "জ্যামাইকা",
+			"capital": "কিংস্টন"
+		},
+		"bahamas": {
+			"name": "বাহামা",
+			"capital": "নাসাউ"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "সেন্ট কিটস ও নেভিস",
+			"capital": "বাসেতের"
+		},
+		"antigua-and-barbuda": {
+			"name": "অ্যান্টিগুয়া ও বারবুডা",
+			"capital": "সেন্ট জনস"
+		},
+		"dominica": {
+			"name": "ডোমিনিকা",
+			"capital": "রোজো"
+		},
+		"saint-lucia": {
+			"name": "সেন্ট লুসিয়া",
+			"capital": "ক্যাস্ট্রিস"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "সেন্ট ভিনসেন্ট ও গ্রেনাডাইনস",
+			"capital": "কিংসটাউন"
+		},
+		"barbados": {
+			"name": "বার্বাডোজ",
+			"capital": "ব্রিজটাউন"
+		},
+		"grenada": {
+			"name": "গ্রেনাডা",
+			"capital": "সেন্ট জর্জেস"
+		},
+		"trinidad-and-tobago": {
+			"name": "ত্রিনিদাদ ও টোবাগো",
+			"capital": "পোর্ট অব স্পেন"
+		},
+		"greenland": {
+			"name": "গ্রিনল্যান্ড",
+			"capital": "নুক"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "সেন্ট পিয়ের ও মিকেলন",
+			"capital": "সেন্ট-পিয়ের"
+		},
+		"bermuda": {
+			"name": "বারমুডা",
+			"capital": "হ্যামিল্টন"
+		},
+		"turks-and-caicos-islands": {
+			"name": "টার্কস ও কেইকোস দ্বীপপুঞ্জ",
+			"capital": "ককবার্ন টাউন"
+		},
+		"cayman-islands": {
+			"name": "কেম্যান দ্বীপপুঞ্জ",
+			"capital": "জর্জ টাউন"
+		},
+		"puerto-rico": {
+			"name": "পুয়ের্তো রিকো",
+			"capital": "সান হুয়ান"
+		},
+		"u-s-virgin-islands": {
+			"name": "মার্কিন ভার্জিন দ্বীপপুঞ্জ",
+			"capital": "শার্লট অ্যামালি"
+		},
+		"british-virgin-islands": {
+			"name": "ব্রিটিশ ভার্জিন দ্বীপপুঞ্জ",
+			"capital": "রোড টাউন"
+		},
+		"anguilla": {
+			"name": "অ্যাঙ্গুইলা",
+			"capital": "দ্য ভ্যালি"
+		},
+		"saint-martin": {
+			"name": "সেন্ট মার্টিন",
+			"capital": "মারিগো"
+		},
+		"sint-maarten": {
+			"name": "সিন্ট মার্টেন",
+			"capital": "ফিলিপসবার্গ"
+		},
+		"saint-barthelemy": {
+			"name": "সেন্ট বার্থেলেমি",
+			"capital": "গুস্তাভিয়া"
+		},
+		"montserrat": {
+			"name": "মন্টসেরাট",
+			"capital": "ব্রেডস (প্লিমাউথ পরিত্যক্ত)"
+		},
+		"guadeloupe": {
+			"name": "গুয়াদেলুপ",
+			"capital": "বাস-তের"
+		},
+		"martinique": {
+			"name": "মার্তিনিক",
+			"capital": "ফোর-দ্য-ফ্রঁস"
+		},
+		"aruba": {
+			"name": "আরুবা",
+			"capital": "ওরানিয়েস্টাড"
+		},
+		"curacao": {
+			"name": "কুরাসাও",
+			"capital": "উইলেমস্টাড"
+		},
+		"brazil": {
+			"name": "ব্রাজিল",
+			"capital": "ব্রাসিলিয়া"
+		},
+		"argentina": {
+			"name": "আর্জেন্টিনা",
+			"capital": "বুয়েনস আইরেস"
+		},
+		"chile": {
+			"name": "চিলি",
+			"capital": "সান্তিয়াগো"
+		},
+		"peru": {
+			"name": "পেরু",
+			"capital": "লিমা"
+		},
+		"colombia": {
+			"name": "কলম্বিয়া",
+			"capital": "বোগোতা"
+		},
+		"venezuela": {
+			"name": "ভেনেজুয়েলা",
+			"capital": "কারাকাস"
+		},
+		"ecuador": {
+			"name": "ইকুয়েডর",
+			"capital": "কিটো"
+		},
+		"bolivia": {
+			"name": "বলিভিয়া",
+			"capital": "সুক্রে (সরকার লা পাজে)"
+		},
+		"paraguay": {
+			"name": "প্যারাগুয়ে",
+			"capital": "আসুনসিওন"
+		},
+		"uruguay": {
+			"name": "উরুগুয়ে",
+			"capital": "মন্টেভিডিও"
+		},
+		"guyana": {
+			"name": "গায়ানা",
+			"capital": "জর্জটাউন"
+		},
+		"suriname": {
+			"name": "সুরিনাম",
+			"capital": "পারামারিবো"
+		},
+		"french-guiana": {
+			"name": "ফরাসি গায়ানা",
+			"capital": "কায়েন"
+		},
+		"falkland-islands": {
+			"name": "ফকল্যান্ড দ্বীপপুঞ্জ",
+			"capital": "স্ট্যানলি"
+		},
+		"australia": {
+			"name": "অস্ট্রেলিয়া",
+			"capital": "ক্যানবেরা"
+		},
+		"new-zealand": {
+			"name": "নিউজিল্যান্ড",
+			"capital": "ওয়েলিংটন"
+		},
+		"papua-new-guinea": {
+			"name": "পাপুয়া নিউগিনি",
+			"capital": "পোর্ট মোর্সবি"
+		},
+		"fiji": {
+			"name": "ফিজি",
+			"capital": "সুভা"
+		},
+		"solomon-islands": {
+			"name": "সলোমন দ্বীপপুঞ্জ",
+			"capital": "হনিয়ারা"
+		},
+		"vanuatu": {
+			"name": "ভানুয়াতু",
+			"capital": "পোর্ট ভিলা"
+		},
+		"palau": {
+			"name": "পালাউ",
+			"capital": "এনগেরুলমুদ"
+		},
+		"micronesia": {
+			"name": "মাইক্রোনেশিয়া",
+			"capital": "পালিকির"
+		},
+		"marshall-islands": {
+			"name": "মার্শাল দ্বীপপুঞ্জ",
+			"capital": "মাজুরো"
+		},
+		"nauru": {
+			"name": "নাউরু",
+			"capital": "ইয়ারেন (সরকারি রাজধানী নেই)"
+		},
+		"kiribati": {
+			"name": "কিরিবাতি",
+			"capital": "দক্ষিণ তারাওয়া"
+		},
+		"tuvalu": {
+			"name": "টুভালু",
+			"capital": "ফুনাফুতি"
+		},
+		"samoa": {
+			"name": "সামোয়া",
+			"capital": "আপিয়া"
+		},
+		"tonga": {
+			"name": "টোঙ্গা",
+			"capital": "নুকুয়ালোফা"
+		},
+		"new-caledonia": {
+			"name": "নিউ ক্যালেডোনিয়া",
+			"capital": "নুমেয়া"
+		},
+		"norfolk-island": {
+			"name": "নরফোক দ্বীপ",
+			"capital": "কিংস্টন"
+		},
+		"guam": {
+			"name": "গুয়াম",
+			"capital": "হাগাতনা"
+		},
+		"northern-mariana-islands": {
+			"name": "উত্তর মারিয়ানা দ্বীপপুঞ্জ",
+			"capital": "সাইপান"
+		},
+		"wallis-and-futuna": {
+			"name": "ওয়ালিস ও ফুতুনা",
+			"capital": "মাতা-উতু"
+		},
+		"tokelau": {
+			"name": "টোকেলাউ",
+			"capital": "নেই (৩টি প্রবালদ্বীপের প্রতিটি নিজের শাসন নিজে চালায়)"
+		},
+		"american-samoa": {
+			"name": "আমেরিকান সামোয়া",
+			"capital": "পাগো পাগো"
+		},
+		"niue": {
+			"name": "নিউয়ে",
+			"capital": "আলোফি"
+		},
+		"cook-islands": {
+			"name": "কুক দ্বীপপুঞ্জ",
+			"capital": "আভারুয়া"
+		},
+		"french-polynesia": {
+			"name": "ফরাসি পলিনেশিয়া",
+			"capital": "পাপেতে"
+		},
+		"pitcairn-islands": {
+			"name": "পিটকেয়ার্ন দ্বীপপুঞ্জ",
+			"capital": "অ্যাডামসটাউন"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "জাতিসংঘের সদস্য রাষ্ট্র"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "বিতর্কিত ভূখণ্ড: মানচিত্রে শুধু সেই অংশ আছে, যা মরক্কোর নিয়ন্ত্রণে নেই"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "স্বঘোষিত রাষ্ট্র, সোমালিয়া এটি দাবি করে"
+		},
+		"British Overseas Territory": {
+			"name": "সমুদ্রপারের ব্রিটিশ ভূখণ্ড"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "ফ্রান্সের সমুদ্রপারের বিভাগ, কমোরোস এটি দাবি করে"
+		},
+		"Overseas department of France": {
+			"name": "ফ্রান্সের সমুদ্রপারের বিভাগ"
+		},
+		"UN observer state": {
+			"name": "জাতিসংঘের পর্যবেক্ষক রাষ্ট্র"
+		},
+		"Partially recognised state": {
+			"name": "আংশিক স্বীকৃত রাষ্ট্র"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "স্বঘোষিত রাষ্ট্র, শুধু তুরস্ক এটিকে স্বীকৃতি দেয়"
+		},
+		"Special administrative region of China": {
+			"name": "চীনের বিশেষ প্রশাসনিক অঞ্চল"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "ডেনমার্কের স্বায়ত্তশাসিত ভূখণ্ড"
+		},
+		"Autonomous region of Finland": {
+			"name": "ফিনল্যান্ডের স্বায়ত্তশাসিত অঞ্চল"
+		},
+		"British Crown Dependency": {
+			"name": "ব্রিটিশ ক্রাউনের অধীন ভূখণ্ড"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "সমুদ্রপারের ব্রিটিশ ভূখণ্ড, স্পেন এটি দাবি করে"
+		},
+		"Overseas collectivity of France": {
+			"name": "ফ্রান্সের সমুদ্রপারের প্রশাসনিক সমষ্টি"
+		},
+		"Territory of the United States": {
+			"name": "মার্কিন যুক্তরাষ্ট্রের ভূখণ্ড"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "নেদারল্যান্ডস রাজ্যের অন্তর্ভুক্ত দেশ"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "সমুদ্রপারের ব্রিটিশ ভূখণ্ড, আর্জেন্টিনা এটি দাবি করে"
+		},
+		"Special collectivity of France": {
+			"name": "ফ্রান্সের বিশেষ প্রশাসনিক সমষ্টি"
+		},
+		"External territory of Australia": {
+			"name": "অস্ট্রেলিয়ার বহিঃস্থ ভূখণ্ড"
+		},
+		"Territory of New Zealand": {
+			"name": "নিউজিল্যান্ডের ভূখণ্ড"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "স্বশাসিত, নিউজিল্যান্ডের সঙ্গে মুক্তভাবে সংযুক্ত"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "উত্তর আফ্রিকা"
+		},
+		"West Africa": {
+			"name": "পশ্চিম আফ্রিকা"
+		},
+		"Central Africa": {
+			"name": "মধ্য আফ্রিকা"
+		},
+		"East Africa": {
+			"name": "পূর্ব আফ্রিকা"
+		},
+		"Southern Africa": {
+			"name": "দক্ষিণাঞ্চলীয় আফ্রিকা"
+		},
+		"Territories & disputed areas": {
+			"name": "ভূখণ্ড ও বিতর্কিত এলাকা"
+		},
+		"Central Asia & Caucasus": {
+			"name": "মধ্য এশিয়া ও ককেশাস"
+		},
+		"Middle East": {
+			"name": "মধ্যপ্রাচ্য"
+		},
+		"South Asia": {
+			"name": "দক্ষিণ এশিয়া"
+		},
+		"East Asia": {
+			"name": "পূর্ব এশিয়া"
+		},
+		"South-East Asia": {
+			"name": "দক্ষিণ-পূর্ব এশিয়া"
+		},
+		"Northern Europe": {
+			"name": "উত্তর ইউরোপ"
+		},
+		"Western Europe": {
+			"name": "পশ্চিম ইউরোপ"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "পূর্ব ইউরোপ ও বলকান"
+		},
+		"Territories": {
+			"name": "ভূখণ্ড"
+		},
+		"North America": {
+			"name": "উত্তর আমেরিকা"
+		},
+		"Central America & Caribbean": {
+			"name": "মধ্য আমেরিকা ও ক্যারিবীয় অঞ্চল"
+		},
+		"South America": {
+			"name": "দক্ষিণ আমেরিকা"
+		},
+		"Oceania": {
+			"name": "ওশেনিয়া"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "নীলনদ"
+		},
+		"congo-river": {
+			"name": "কঙ্গো",
+			"inSentence": "কঙ্গো নদী"
+		},
+		"niger-river": {
+			"name": "নাইজার",
+			"inSentence": "নাইজার নদী"
+		},
+		"zambezi": {
+			"name": "জাম্বেজি",
+			"inSentence": "জাম্বেজি নদী"
+		},
+		"orange-river": {
+			"name": "অরেঞ্জ",
+			"inSentence": "অরেঞ্জ নদী"
+		},
+		"limpopo": {
+			"name": "লিম্পোপো",
+			"inSentence": "লিম্পোপো নদী"
+		},
+		"lake-victoria": {
+			"name": "ভিক্টোরিয়া হ্রদ"
+		},
+		"lake-tanganyika": {
+			"name": "টাঙ্গানিকা হ্রদ"
+		},
+		"lake-malawi": {
+			"name": "মালাউই হ্রদ"
+		},
+		"lake-chad": {
+			"name": "চাদ হ্রদ"
+		},
+		"lake-volta": {
+			"name": "ভোল্টা হ্রদ"
+		},
+		"atlas-mountains": {
+			"name": "অ্যাটলাস পর্বতমালা"
+		},
+		"ethiopian-highlands": {
+			"name": "ইথিওপীয় উচ্চভূমি"
+		},
+		"drakensberg": {
+			"name": "ড্রাকেন্সবার্গ",
+			"inSentence": "ড্রাকেন্সবার্গ পর্বতমালা"
+		},
+		"sahara": {
+			"name": "সাহারা",
+			"inSentence": "সাহারা মরুভূমি"
+		},
+		"kalahari": {
+			"name": "কালাহারি",
+			"inSentence": "কালাহারি মরুভূমি"
+		},
+		"namib": {
+			"name": "নামিব",
+			"inSentence": "নামিব মরুভূমি"
+		},
+		"gulf-of-guinea": {
+			"name": "গিনি উপসাগর"
+		},
+		"mozambique-channel": {
+			"name": "মোজাম্বিক চ্যানেল"
+		},
+		"yangtze": {
+			"name": "ইয়াংসি",
+			"inSentence": "ইয়াংসি নদী"
+		},
+		"yellow-river": {
+			"name": "হোয়াংহো",
+			"inSentence": "হোয়াংহো নদী"
+		},
+		"mekong": {
+			"name": "মেকং",
+			"inSentence": "মেকং নদী"
+		},
+		"ganges": {
+			"name": "গঙ্গা",
+			"inSentence": "গঙ্গা নদী"
+		},
+		"indus": {
+			"name": "সিন্ধু",
+			"inSentence": "সিন্ধু নদ"
+		},
+		"brahmaputra": {
+			"name": "ব্রহ্মপুত্র",
+			"inSentence": "ব্রহ্মপুত্র নদ"
+		},
+		"euphrates": {
+			"name": "ইউফ্রেটিস",
+			"inSentence": "ইউফ্রেটিস নদী"
+		},
+		"tigris": {
+			"name": "টাইগ্রিস",
+			"inSentence": "টাইগ্রিস নদী"
+		},
+		"ob": {
+			"name": "ওব",
+			"inSentence": "ওব নদী"
+		},
+		"yenisey": {
+			"name": "ইয়েনিসেই",
+			"inSentence": "ইয়েনিসেই নদী"
+		},
+		"lena": {
+			"name": "লেনা",
+			"inSentence": "লেনা নদী"
+		},
+		"amur": {
+			"name": "আমুর",
+			"inSentence": "আমুর নদী"
+		},
+		"irrawaddy": {
+			"name": "ইরাবতী",
+			"inSentence": "ইরাবতী নদী"
+		},
+		"lake-baikal": {
+			"name": "বৈকাল হ্রদ"
+		},
+		"lake-balkhash": {
+			"name": "বলখাশ হ্রদ"
+		},
+		"aral-sea": {
+			"name": "আরাল সাগর"
+		},
+		"dead-sea": {
+			"name": "মৃত সাগর"
+		},
+		"himalayas": {
+			"name": "হিমালয়",
+			"inSentence": "হিমালয় পর্বতমালা"
+		},
+		"hindu-kush": {
+			"name": "হিন্দুকুশ",
+			"inSentence": "হিন্দুকুশ পর্বতমালা"
+		},
+		"tian-shan": {
+			"name": "তিয়েন শান",
+			"inSentence": "তিয়েন শান পর্বতমালা"
+		},
+		"kunlun-mountains": {
+			"name": "কুনলুন পর্বতমালা"
+		},
+		"zagros-mountains": {
+			"name": "জাগ্রোস পর্বতমালা"
+		},
+		"gobi": {
+			"name": "গোবি",
+			"inSentence": "গোবি মরুভূমি"
+		},
+		"arabian-desert": {
+			"name": "রুব আল-খালি",
+			"inSentence": "রুব আল-খালি মরুভূমি"
+		},
+		"thar": {
+			"name": "থর",
+			"inSentence": "থর মরুভূমি"
+		},
+		"karakum": {
+			"name": "কারাকুম",
+			"inSentence": "কারাকুম মরুভূমি"
+		},
+		"syrian-desert": {
+			"name": "সিরীয় মরুভূমি"
+		},
+		"caspian-sea": {
+			"name": "কাস্পিয়ান সাগর"
+		},
+		"red-sea": {
+			"name": "লোহিত সাগর"
+		},
+		"persian-gulf": {
+			"name": "পারস্য উপসাগর"
+		},
+		"arabian-sea": {
+			"name": "আরব সাগর"
+		},
+		"bay-of-bengal": {
+			"name": "বঙ্গোপসাগর"
+		},
+		"south-china-sea": {
+			"name": "দক্ষিণ চীন সাগর"
+		},
+		"east-china-sea": {
+			"name": "পূর্ব চীন সাগর"
+		},
+		"sea-of-japan": {
+			"name": "জাপান সাগর"
+		},
+		"sea-of-okhotsk": {
+			"name": "ওখোটস্ক সাগর"
+		},
+		"philippine-sea": {
+			"name": "ফিলিপাইন সাগর"
+		},
+		"volga": {
+			"name": "ভলগা",
+			"inSentence": "ভলগা নদী"
+		},
+		"danube": {
+			"name": "দানিউব",
+			"inSentence": "দানিউব নদী"
+		},
+		"rhine": {
+			"name": "রাইন",
+			"inSentence": "রাইন নদী"
+		},
+		"dnieper": {
+			"name": "নিপার",
+			"inSentence": "নিপার নদী"
+		},
+		"don": {
+			"name": "ডন",
+			"inSentence": "ডন নদী"
+		},
+		"vistula": {
+			"name": "ভিসলা",
+			"inSentence": "ভিসলা নদী"
+		},
+		"elbe": {
+			"name": "এলবে",
+			"inSentence": "এলবে নদী"
+		},
+		"loire": {
+			"name": "লোয়ার",
+			"inSentence": "লোয়ার নদী"
+		},
+		"thames": {
+			"name": "টেমস",
+			"inSentence": "টেমস নদী"
+		},
+		"lake-ladoga": {
+			"name": "লাদোগা হ্রদ"
+		},
+		"alps": {
+			"name": "আল্পস",
+			"inSentence": "আল্পস পর্বতমালা"
+		},
+		"pyrenees": {
+			"name": "পিরেনিজ",
+			"inSentence": "পিরেনিজ পর্বতমালা"
+		},
+		"carpathians": {
+			"name": "কার্পেথিয়ান",
+			"inSentence": "কার্পেথিয়ান পর্বতমালা"
+		},
+		"caucasus": {
+			"name": "ককেশাস",
+			"inSentence": "ককেশাস পর্বতমালা"
+		},
+		"ural-mountains": {
+			"name": "ইউরাল পর্বতমালা"
+		},
+		"scandinavian-mountains": {
+			"name": "স্ক্যান্ডিনেভীয় পর্বতমালা"
+		},
+		"mediterranean-sea": {
+			"name": "ভূমধ্যসাগর"
+		},
+		"black-sea": {
+			"name": "কৃষ্ণ সাগর"
+		},
+		"baltic-sea": {
+			"name": "বাল্টিক সাগর"
+		},
+		"north-sea": {
+			"name": "উত্তর সাগর"
+		},
+		"adriatic-sea": {
+			"name": "অ্যাড্রিয়াটিক সাগর"
+		},
+		"aegean-sea": {
+			"name": "এজিয়ান সাগর"
+		},
+		"barents-sea": {
+			"name": "ব্যারেন্টস সাগর"
+		},
+		"bay-of-biscay": {
+			"name": "বিস্কে উপসাগর"
+		},
+		"english-channel": {
+			"name": "ইংলিশ চ্যানেল"
+		},
+		"mississippi": {
+			"name": "মিসিসিপি",
+			"inSentence": "মিসিসিপি নদী"
+		},
+		"missouri": {
+			"name": "মিসৌরি",
+			"inSentence": "মিসৌরি নদী"
+		},
+		"st-lawrence": {
+			"name": "সেন্ট লরেন্স",
+			"inSentence": "সেন্ট লরেন্স নদী"
+		},
+		"colorado-river": {
+			"name": "কলোরাডো",
+			"inSentence": "কলোরাডো নদী"
+		},
+		"rio-grande": {
+			"name": "রিও গ্রান্দে",
+			"inSentence": "রিও গ্রান্দে নদী"
+		},
+		"yukon": {
+			"name": "ইউকন",
+			"inSentence": "ইউকন নদী"
+		},
+		"mackenzie": {
+			"name": "ম্যাকেঞ্জি",
+			"inSentence": "ম্যাকেঞ্জি নদী"
+		},
+		"lake-superior": {
+			"name": "সুপিরিয়র হ্রদ"
+		},
+		"lake-michigan": {
+			"name": "মিশিগান হ্রদ"
+		},
+		"lake-huron": {
+			"name": "হিউরন হ্রদ"
+		},
+		"lake-erie": {
+			"name": "ইরি হ্রদ"
+		},
+		"lake-ontario": {
+			"name": "অন্টারিও হ্রদ"
+		},
+		"great-bear-lake": {
+			"name": "গ্রেট বিয়ার হ্রদ"
+		},
+		"great-slave-lake": {
+			"name": "গ্রেট স্লেভ হ্রদ"
+		},
+		"lake-winnipeg": {
+			"name": "উইনিপেগ হ্রদ"
+		},
+		"rocky-mountains": {
+			"name": "রকি পর্বতমালা"
+		},
+		"appalachians": {
+			"name": "অ্যাপালেচিয়ান পর্বতমালা"
+		},
+		"sierra-madre-occidental": {
+			"name": "সিয়েরা মাদ্রে অক্সিদেন্তাল",
+			"inSentence": "সিয়েরা মাদ্রে অক্সিদেন্তাল পর্বতমালা"
+		},
+		"gulf-of-mexico": {
+			"name": "মেক্সিকো উপসাগর"
+		},
+		"caribbean-sea": {
+			"name": "ক্যারিবীয় সাগর"
+		},
+		"hudson-bay": {
+			"name": "হাডসন উপসাগর"
+		},
+		"gulf-of-alaska": {
+			"name": "আলাস্কা উপসাগর"
+		},
+		"gulf-of-california": {
+			"name": "ক্যালিফোর্নিয়া উপসাগর"
+		},
+		"amazon": {
+			"name": "আমাজন",
+			"inSentence": "আমাজন নদী"
+		},
+		"parana": {
+			"name": "পারানা",
+			"inSentence": "পারানা নদী"
+		},
+		"orinoco": {
+			"name": "ওরিনোকো",
+			"inSentence": "ওরিনোকো নদী"
+		},
+		"sao-francisco": {
+			"name": "সাও ফ্রান্সিসকো",
+			"inSentence": "সাও ফ্রান্সিসকো নদী"
+		},
+		"lake-titicaca": {
+			"name": "টিটিকাকা হ্রদ"
+		},
+		"andes": {
+			"name": "আন্দিজ",
+			"inSentence": "আন্দিজ পর্বতমালা"
+		},
+		"atacama": {
+			"name": "আতাকামা",
+			"inSentence": "আতাকামা মরুভূমি"
+		},
+		"rio-de-la-plata": {
+			"name": "রিও দে লা প্লাতা"
+		},
+		"murray": {
+			"name": "মারে",
+			"inSentence": "মারে নদী"
+		},
+		"darling": {
+			"name": "ডার্লিং",
+			"inSentence": "ডার্লিং নদী"
+		},
+		"lake-eyre": {
+			"name": "আয়ার হ্রদ"
+		},
+		"great-dividing-range": {
+			"name": "গ্রেট ডিভাইডিং পর্বতমালা"
+		},
+		"southern-alps": {
+			"name": "সাউদার্ন আল্পস",
+			"inSentence": "সাউদার্ন আল্পস পর্বতমালা"
+		},
+		"great-victoria-desert": {
+			"name": "গ্রেট ভিক্টোরিয়া মরুভূমি"
+		},
+		"great-sandy-desert": {
+			"name": "গ্রেট স্যান্ডি মরুভূমি"
+		},
+		"coral-sea": {
+			"name": "প্রবাল সাগর"
+		},
+		"tasman-sea": {
+			"name": "তাসমান সাগর"
+		},
+		"timor-sea": {
+			"name": "তিমুর সাগর"
+		},
+		"gulf-of-carpentaria": {
+			"name": "কার্পেন্টারিয়া উপসাগর"
+		},
+		"pacific-ocean": {
+			"name": "প্রশান্ত মহাসাগর"
+		},
+		"atlantic-ocean": {
+			"name": "আটলান্টিক মহাসাগর"
+		},
+		"indian-ocean": {
+			"name": "ভারত মহাসাগর"
+		},
+		"arctic-ocean": {
+			"name": "উত্তর মহাসাগর"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "নদী",
+			"many": "নদী"
+		},
+		"lake": {
+			"one": "হ্রদ",
+			"many": "হ্রদ"
+		},
+		"range": {
+			"one": "পর্বতমালা",
+			"many": "পর্বতমালা"
+		},
+		"desert": {
+			"one": "মরুভূমি",
+			"many": "মরুভূমি"
+		},
+		"sea": {
+			"one": "সাগর",
+			"many": "সাগর ও উপসাগর"
+		},
+		"ocean": {
+			"one": "মহাসাগর",
+			"many": "মহাসাগর"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "মানুষ"
+		},
+		"land": {
+			"name": "ভূমি"
+		},
+		"economy": {
+			"name": "অর্থনীতি"
+		},
+		"living": {
+			"name": "জীবনমান"
+		},
+		"air": {
+			"name": "বায়ু ও সমুদ্র"
+		},
+		"grows": {
+			"name": "ফসল ও মাছ"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "জনসংখ্যা",
+			"unit": "মানুষ",
+			"suffix": "",
+			"about": "সেখানে কত মানুষ থাকে, এটি তার সংখ্যা।",
+			"most": "সবচেয়ে বেশি মানুষ",
+			"least": "সবচেয়ে কম মানুষ",
+			"question": "কোন স্থানে মানুষ বেশি?"
+		},
+		"density": {
+			"name": "জনঘনত্ব",
+			"unit": "প্রতি বর্গ কিমিতে মানুষ",
+			"suffix": " জন/বর্গ কিমি",
+			"about": "প্রতি বর্গ কিমি ভূমিতে কত মানুষ থাকে, এটি তার সংখ্যা।",
+			"most": "সবচেয়ে বেশি জনঘনত্ব",
+			"least": "সবচেয়ে কম জনঘনত্ব",
+			"question": "কোন স্থানের জনঘনত্ব বেশি?"
+		},
+		"cities": {
+			"name": "শহরের মানুষ",
+			"unit": "মানুষের %",
+			"suffix": "%",
+			"about": "মানুষের কত অংশ গ্রামে নয়, ছোট বা বড় শহরে থাকে, এটি তার হিসাব।",
+			"most": "শহরে সবচেয়ে বেশি মানুষ",
+			"least": "শহরে সবচেয়ে কম মানুষ",
+			"question": "কোন স্থানে মানুষের বেশি অংশ শহরে থাকে?"
+		},
+		"median-age": {
+			"name": "মধ্যমা বয়স",
+			"unit": "বছর",
+			"suffix": " বছর",
+			"about": "অর্ধেক মানুষের বয়স এর চেয়ে বেশি, আর অর্ধেক মানুষের বয়স এর চেয়ে কম।",
+			"most": "সবচেয়ে বেশি মধ্যমা বয়স",
+			"least": "সবচেয়ে কম মধ্যমা বয়স",
+			"question": "কোন স্থানের মধ্যমা বয়স বেশি?"
+		},
+		"children": {
+			"name": "নারীপ্রতি সন্তান",
+			"unit": "নারীপ্রতি সন্তান",
+			"suffix": " সন্তান/নারী",
+			"about": "আজকের জন্মহারে একজন নারীর সারা জীবনে গড়ে কতজন সন্তান হয়, এটি তার সংখ্যা।",
+			"most": "নারীপ্রতি সবচেয়ে বেশি সন্তান",
+			"least": "নারীপ্রতি সবচেয়ে কম সন্তান",
+			"question": "কোন স্থানে নারীপ্রতি সন্তান বেশি?"
+		},
+		"life-expectancy": {
+			"name": "গড় আয়ু",
+			"unit": "বছর",
+			"suffix": " বছর",
+			"about": "মৃত্যুহার না বদলালে আজ সেখানে জন্ম নেওয়া একটি শিশু গড়ে কত বছর বাঁচবে, এটি তার সংখ্যা।",
+			"most": "সবচেয়ে বেশি গড় আয়ু",
+			"least": "সবচেয়ে কম গড় আয়ু",
+			"question": "কোন স্থানের গড় আয়ু বেশি?"
+		},
+		"area": {
+			"name": "আয়তন",
+			"unit": "বর্গ কিমি",
+			"suffix": " বর্গ কিমি",
+			"about": "Learn Maps এই মানচিত্রে আয়তন মাপে এবং হ্রদগুলোও ধরে। মাপার পক্ষে খুব ছোট স্থানের জন্য World Bank-এর প্রকাশ করা ভূমির আয়তন ব্যবহার করা হয়।",
+			"most": "সবচেয়ে বড়",
+			"least": "সবচেয়ে ছোট",
+			"question": "কোন স্থানের আয়তন বেশি?"
+		},
+		"farmland": {
+			"name": "কৃষিজমি",
+			"unit": "ভূমির %",
+			"suffix": "%",
+			"about": "ভূমির কত অংশ মানুষ ফসল ও খামারের পশুর জন্য ব্যবহার করে, এটি তার হিসাব।",
+			"most": "সবচেয়ে বেশি কৃষিজমি",
+			"least": "সবচেয়ে কম কৃষিজমি",
+			"question": "কোন স্থানে ভূমির বেশি অংশ কৃষিজমি?"
+		},
+		"forest": {
+			"name": "বনভূমি",
+			"unit": "ভূমির %",
+			"suffix": "%",
+			"about": "ভূমির কত অংশ বনে ঢাকা, এটি তার হিসাব।",
+			"most": "সবচেয়ে বেশি বনভূমি",
+			"least": "সবচেয়ে কম বনভূমি",
+			"question": "কোন স্থানে ভূমির বেশি অংশ বনভূমি?"
+		},
+		"protected": {
+			"name": "সংরক্ষিত ভূমি",
+			"unit": "ভূমির %",
+			"suffix": "%",
+			"about": "ভূমির কত অংশ জাতীয় উদ্যান ও অভয়ারণ্য হিসেবে সংরক্ষিত, এটি তার হিসাব।",
+			"most": "সবচেয়ে বেশি সংরক্ষিত ভূমি",
+			"least": "সবচেয়ে কম সংরক্ষিত ভূমি",
+			"question": "কোন স্থানে ভূমির বেশি অংশ সংরক্ষিত?"
+		},
+		"temperature": {
+			"name": "তাপমাত্রা",
+			"unit": "°সে, এক বছরের গড়",
+			"suffix": " °সে",
+			"about": "এটি পুরো স্থানের বাতাসের এক বছরের গড় তাপমাত্রা। এটি অনেক বছরের গড় নয়।",
+			"most": "সবচেয়ে গরম",
+			"least": "সবচেয়ে ঠান্ডা",
+			"question": "কোন স্থানে ওই বছরের গড় তাপমাত্রা বেশি ছিল?"
+		},
+		"rain": {
+			"name": "বৃষ্টি ও তুষার",
+			"unit": "এক বছরে মিমি",
+			"suffix": " মিমি",
+			"about": "পুরো স্থানে এক বছরে গড়ে কত বৃষ্টি ও তুষার পড়েছে, এটি তার পরিমাণ। এটি অনেক বছরের গড় নয়।",
+			"most": "সবচেয়ে বেশি বৃষ্টি ও তুষার",
+			"least": "সবচেয়ে কম বৃষ্টি ও তুষার",
+			"question": "কোন স্থানে ওই বছরে বৃষ্টি ও তুষার বেশি পড়েছে?"
+		},
+		"income": {
+			"name": "মাথাপিছু উৎপাদন",
+			"unit": "বছরে মাথাপিছু আন্তর্জাতিক $",
+			"suffix": "",
+			"prefix": "$",
+			"about": "সেখানে এক বছরে যা কিছু তৈরি হয়, তার মোট মূল্যকে মানুষের সংখ্যা দিয়ে ভাগ করলে এটি পাওয়া যায়। সেখানকার দামের সঙ্গে মিলিয়ে ডলারের হিসাব করা হয়েছে।",
+			"most": "সবচেয়ে বেশি মাথাপিছু উৎপাদন",
+			"least": "সবচেয়ে কম মাথাপিছু উৎপাদন",
+			"question": "কোন স্থানের মাথাপিছু উৎপাদন বেশি?"
+		},
+		"farming": {
+			"name": "কৃষির অংশ",
+			"unit": "অর্থনীতির %",
+			"suffix": "%",
+			"about": "সেখানে যা কিছু তৈরি হয়, তার মূল্যের কত অংশ কৃষি, বনের কাজ ও মাছ ধরা থেকে আসে, এটি তার হিসাব।",
+			"most": "কৃষি থেকে সবচেয়ে বেশি",
+			"least": "কৃষি থেকে সবচেয়ে কম",
+			"question": "কোন স্থানের উৎপাদনের বেশি অংশ কৃষি থেকে আসে?"
+		},
+		"farm-workers": {
+			"name": "কৃষিকর্মী",
+			"unit": "কর্মীদের %",
+			"suffix": "%",
+			"about": "কর্মীদের কত অংশ কৃষি, বনের কাজ বা মাছ ধরার কাজ করে, এটি তার হিসাব।",
+			"most": "সবচেয়ে বেশি কৃষিকর্মী",
+			"least": "সবচেয়ে কম কৃষিকর্মী",
+			"question": "কোন স্থানে কর্মীদের বেশি অংশ কৃষিকর্মী?"
+		},
+		"manufacturing": {
+			"name": "শিল্পপণ্যের অংশ",
+			"unit": "অর্থনীতির %",
+			"suffix": "%",
+			"about": "সেখানে যা কিছু তৈরি হয়, তার মূল্যের কত অংশ কারখানা ও ওয়ার্কশপে তৈরি পণ্য থেকে আসে, এটি তার হিসাব।",
+			"most": "শিল্পপণ্য থেকে সবচেয়ে বেশি",
+			"least": "শিল্পপণ্য থেকে সবচেয়ে কম",
+			"question": "কোন স্থানের উৎপাদনের বেশি অংশ শিল্পপণ্য থেকে আসে?"
+		},
+		"poverty": {
+			"name": "চরম দারিদ্র্য",
+			"unit": "মানুষের %",
+			"suffix": "%",
+			"about": "মানুষের কত অংশ দিনে $৩-এর কম খরচে বাঁচে, এটি তার হিসাব। সেখানকার দামের সঙ্গে মিলিয়ে এই হিসাব করা হয়েছে। পরিসংখ্যানগুলো জরিপ থেকে আসে, তাই একেক স্থানের বছর একেক রকম।",
+			"most": "চরম দারিদ্র্যে সবচেয়ে বেশি মানুষ",
+			"least": "চরম দারিদ্র্যে সবচেয়ে কম মানুষ",
+			"question": "কোন স্থানে মানুষের বেশি অংশ চরম দারিদ্র্যে আছে?"
+		},
+		"inequality": {
+			"name": "আয়ের বৈষম্য",
+			"unit": "জিনি সূচক, ০ থেকে ১",
+			"suffix": "",
+			"about": "মানুষের আয় কতটা অসমান, এটি তা দেখায়। ০ হলে সবার আয় সমান। ১ হলে সব আয় একজনের।",
+			"most": "আয়ের সবচেয়ে বেশি বৈষম্য",
+			"least": "আয়ের সবচেয়ে কম বৈষম্য",
+			"question": "কোন স্থানে আয়ের বৈষম্য বেশি?"
+		},
+		"development": {
+			"name": "মানব উন্নয়ন",
+			"unit": "সূচক, ০ থেকে ১",
+			"suffix": "",
+			"about": "ভালো জীবন মাপতে জাতিসংঘ এই সূচক ব্যবহার করে। এতে ৩টি বিষয় একসঙ্গে ধরা হয়: মানুষ কত দিন বাঁচে, কত দিন স্কুলে যায় এবং কত আয় করে।",
+			"most": "সবচেয়ে বেশি মানব উন্নয়ন",
+			"least": "সবচেয়ে কম মানব উন্নয়ন",
+			"question": "কোন স্থানের মানব উন্নয়ন সূচক বেশি?"
+		},
+		"schooling": {
+			"name": "স্কুলের বছর",
+			"unit": "বছর",
+			"suffix": " বছর",
+			"about": "২৫ বছর ও তার বেশি বয়সের মানুষ গড়ে কত বছর স্কুলে গেছে, এটি তার সংখ্যা।",
+			"most": "স্কুলে সবচেয়ে বেশি বছর",
+			"least": "স্কুলে সবচেয়ে কম বছর",
+			"question": "কোন স্থানের মানুষ বেশি বছর স্কুলে গেছে?"
+		},
+		"hunger": {
+			"name": "যথেষ্ট খাবার নেই",
+			"unit": "মানুষের %",
+			"suffix": "%",
+			"about": "সক্রিয় ও সুস্থ জীবনের জন্য যথেষ্ট খাবার পায় না, এমন মানুষের অংশ এটি। উৎসটি ২.৫%-এর নিচে কোনো পরিসংখ্যান দেয় না। তাই সবচেয়ে কম পরিসংখ্যান হলো “২.৫%-এর কম”।",
+			"most": "যথেষ্ট খাবার নেই: সবচেয়ে বেশি মানুষ",
+			"least": "যথেষ্ট খাবার নেই: সবচেয়ে কম মানুষ",
+			"question": "কোন স্থানে মানুষের বেশি অংশ যথেষ্ট খাবার পায় না?"
+		},
+		"electricity": {
+			"name": "বাড়িতে বিদ্যুৎ",
+			"unit": "মানুষের %",
+			"suffix": "%",
+			"about": "মানুষের কত অংশের বাড়িতে বিদ্যুৎ আছে, এটি তার হিসাব।",
+			"most": "বাড়িতে বিদ্যুৎ সবচেয়ে বেশি",
+			"least": "বাড়িতে বিদ্যুৎ সবচেয়ে কম",
+			"question": "কোন স্থানে মানুষের বেশি অংশের বাড়িতে বিদ্যুৎ আছে?"
+		},
+		"internet": {
+			"name": "ইন্টারনেট ব্যবহারকারী",
+			"unit": "মানুষের %",
+			"suffix": "%",
+			"about": "মানুষের কত অংশ গত ৩ মাসে ইন্টারনেট ব্যবহার করেছে, এটি তার হিসাব। তারা যেকোনো স্থান থেকে ও যেকোনো ডিভাইসে তা করতে পারে।",
+			"most": "সবচেয়ে বেশি ইন্টারনেট ব্যবহারকারী",
+			"least": "সবচেয়ে কম ইন্টারনেট ব্যবহারকারী",
+			"question": "কোন স্থানে মানুষের বেশি অংশ ইন্টারনেট ব্যবহার করে?"
+		},
+		"women-in-parliament": {
+			"name": "সংসদে নারী",
+			"unit": "আসনের %",
+			"suffix": "%",
+			"about": "জাতীয় সংসদের কত অংশ আসনে নারী সদস্য আছেন, এটি তার হিসাব। সংসদে ২টি কক্ষ থাকলে এটি নিম্নকক্ষের হিসাব।",
+			"most": "সংসদে সবচেয়ে বেশি নারী",
+			"least": "সংসদে সবচেয়ে কম নারী",
+			"question": "কোন স্থানের সংসদে নারীর অংশ বেশি?"
+		},
+		"co2": {
+			"name": "মাথাপিছু CO₂",
+			"unit": "বছরে মাথাপিছু টন",
+			"suffix": " টন",
+			"about": "কয়লা, তেল ও গ্যাস পোড়ালে এবং সিমেন্ট তৈরি করলে যে কার্বন ডাই-অক্সাইড বের হয়, তাকে মানুষের সংখ্যা দিয়ে ভাগ করলে এটি পাওয়া যায়। স্থানটি যেসব পণ্য কেনে, সেগুলো তৈরি করতে অন্য দেশে যে জ্বালানি পোড়ে, তা এতে ধরা হয় না।",
+			"most": "সবচেয়ে বেশি মাথাপিছু CO₂",
+			"least": "সবচেয়ে কম মাথাপিছু CO₂",
+			"question": "কোন স্থান থেকে মাথাপিছু CO₂ বেশি বের হয়?"
+		},
+		"air-pollution": {
+			"name": "বায়ুদূষণ",
+			"unit": "প্রতি m³ বায়ুতে সূক্ষ্ম কণা, µg",
+			"suffix": " µg/m³",
+			"about": "বাইরের বায়ুতে কত সূক্ষ্ম কণা আছে, এটি তার পরিমাণ। মানুষ যেখানে থাকে, সেখানকার গড় হিসাব এটি। বিশ্ব স্বাস্থ্য সংস্থার নির্দেশিত মাত্রা ৫।",
+			"most": "সবচেয়ে বেশি বায়ুদূষণ",
+			"least": "সবচেয়ে কম বায়ুদূষণ",
+			"question": "কোন স্থানে বায়ুদূষণ বেশি?"
+		},
+		"protected-sea": {
+			"name": "সংরক্ষিত সমুদ্র",
+			"unit": "উপকূলের কাছের সমুদ্রের %",
+			"suffix": "%",
+			"about": "উপকূলের কাছের সমুদ্রের কত অংশ সামুদ্রিক উদ্যান ও অভয়ারণ্য হিসেবে সংরক্ষিত, এটি তার হিসাব। যে স্থানের উপকূল নেই, তার পরিসংখ্যান নেই।",
+			"most": "সবচেয়ে বেশি সংরক্ষিত সমুদ্র",
+			"least": "সবচেয়ে কম সংরক্ষিত সমুদ্র",
+			"question": "কোন স্থানে সমুদ্রের বেশি অংশ সংরক্ষিত?"
+		},
+		"coffee": {
+			"name": "কফি",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে তোলা সবুজ কফি বিনের ওজন এটি। বিন ভাজার আগে এই ওজন নেওয়া হয়।",
+			"most": "সবচেয়ে বেশি কফি",
+			"least": "সবচেয়ে কম কফি",
+			"question": "কোন স্থানে কফির ফলন বেশি?"
+		},
+		"cocoa": {
+			"name": "কোকো",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে তোলা কোকো বিনের ওজন এটি। কোকো বিন থেকে চকলেট তৈরি হয়।",
+			"most": "সবচেয়ে বেশি কোকো",
+			"least": "সবচেয়ে কম কোকো",
+			"question": "কোন স্থানে কোকোর ফলন বেশি?"
+		},
+		"rice": {
+			"name": "ধান",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে কাটা ধানের ওজন এটি। ধান ভানার আগে এই ওজন নেওয়া হয়।",
+			"most": "সবচেয়ে বেশি ধান",
+			"least": "সবচেয়ে কম ধান",
+			"question": "কোন স্থানে ধানের ফলন বেশি?"
+		},
+		"wheat": {
+			"name": "গম",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে কাটা গমের ওজন এটি।",
+			"most": "সবচেয়ে বেশি গম",
+			"least": "সবচেয়ে কম গম",
+			"question": "কোন স্থানে গমের ফলন বেশি?"
+		},
+		"bananas": {
+			"name": "কলা",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে তোলা কলার ওজন এটি। প্ল্যান্টেন ও রান্নার অন্য কলা এতে ধরা হয় না।",
+			"most": "সবচেয়ে বেশি কলা",
+			"least": "সবচেয়ে কম কলা",
+			"question": "কোন স্থানে কলার ফলন বেশি?"
+		},
+		"sugar-cane": {
+			"name": "আখ",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে কাটা আখের ওজন এটি। বিশ্বের বেশির ভাগ চিনি আখ থেকে তৈরি হয়।",
+			"most": "সবচেয়ে বেশি আখ",
+			"least": "সবচেয়ে কম আখ",
+			"question": "কোন স্থানে আখের ফলন বেশি?"
+		},
+		"palm-oil": {
+			"name": "পাম তেল",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে তেল-পামের ফল থেকে বের করা তেলের ওজন এটি।",
+			"most": "সবচেয়ে বেশি পাম তেল",
+			"least": "সবচেয়ে কম পাম তেল",
+			"question": "কোন স্থানে পাম তেল বেশি তৈরি হয়?"
+		},
+		"fish": {
+			"name": "মাছ ও সামুদ্রিক খাবার",
+			"unit": "বছরে টন",
+			"suffix": " টন",
+			"about": "ওই বছরে সমুদ্র, নদী ও হ্রদে ধরা অথবা খামারে চাষ করা মাছ ও সামুদ্রিক খাবারের ওজন এটি।",
+			"most": "সবচেয়ে বেশি মাছ ও সামুদ্রিক খাবার",
+			"least": "সবচেয়ে কম মাছ ও সামুদ্রিক খাবার",
+			"question": "কোন স্থানে মাছ ও সামুদ্রিক খাবার বেশি ধরা ও চাষ করা হয়?"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "কোন স্থান কোথায়"
+		},
+		"looks": {
+			"name": "আকৃতি ও পতাকা"
+		},
+		"capitals": {
+			"name": "রাজধানী"
+		},
+		"figures": {
+			"name": "পরিসংখ্যান"
+		},
+		"lands": {
+			"name": "একটি দেশ বিস্তারিত"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "কুইজ",
+			"blurb": "একটি দেশ খুঁজুন, অথবা চিহ্নিত দেশটির নাম বলুন।"
+		},
+		"shapes": {
+			"name": "আকৃতি",
+			"blurb": "রূপরেখা দেখে দেশের নাম বলুন।"
+		},
+		"higher-or-lower": {
+			"name": "বেশি না কম",
+			"blurb": "২টি স্থানের তুলনা করুন। যার পরিসংখ্যান বেশি, সেটি বেছে নিন।"
+		},
+		"which-figure": {
+			"name": "মানচিত্র কী দেখায়?",
+			"blurb": "মানচিত্রে একটি পরিসংখ্যান দেখানো হয়। সেটি কোনটি, তা বেছে নিন।"
+		},
+		"hot-and-cold": {
+			"name": "কাছে না দূরে",
+			"blurb": "স্থানটি অনুমান করুন। প্রতিটি অনুমান দেখায়, আপনি কত দূরে আছেন।"
+		},
+		"border-route": {
+			"name": "সীমান্তের পথ",
+			"blurb": "যে প্রতিবেশীরা ২টি দেশকে জুড়ে দেয়, তাদের নাম বলুন।"
+		},
+		"size-sort": {
+			"name": "আকারের ক্রম",
+			"blurb": "৫টি রূপরেখা আকারের ক্রমে সাজান।"
+		},
+		"resized": {
+			"name": "বদলানো আকার",
+			"blurb": "একটি পরিসংখ্যান দিয়ে প্রতিটি দেশের আকার বদলানো হয়েছে। সেটি অনুমান করুন।"
+		},
+		"jigsaw": {
+			"name": "জিগস",
+			"blurb": "প্রতিটি দেশকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"further-north": {
+			"name": "আরও উত্তরে?",
+			"blurb": "যে রাজধানী আরও উত্তরে, সেটি বেছে নিন।"
+		},
+		"capitals": {
+			"name": "রাজধানী",
+			"blurb": "রাজধানী ও দেশ মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"flags": {
+			"name": "পতাকা",
+			"blurb": "পতাকাটি কোন দেশের তা বলুন, অথবা একটি দেশের পতাকা বেছে নিন।"
+		},
+		"land-and-water": {
+			"name": "জল ও স্থল",
+			"blurb": "নদী, পর্বত ও সাগর খুঁজুন অথবা সেগুলোর নাম বলুন।"
+		},
+		"mystery-place": {
+			"name": "রহস্যময় স্থান",
+			"blurb": "পরিসংখ্যানের সূত্র থেকে স্থানের নাম বলুন।"
+		},
+		"name-them-all": {
+			"name": "সব নাম বলুন",
+			"blurb": "মানচিত্র ভরে না যাওয়া পর্যন্ত প্রতিটি নাম টাইপ করুন।"
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "মার্কিন যুক্তরাষ্ট্র",
+			"the": "মার্কিন যুক্তরাষ্ট্র",
+			"one": "রাজ্য",
+			"many": "রাজ্য",
+			"title": "মার্কিন যুক্তরাষ্ট্রের মানচিত্র",
+			"tagline": "৫০টি রাজ্য ও তাদের রাজধানী"
+		},
+		"mexico": {
+			"name": "মেক্সিকো",
+			"the": "মেক্সিকো",
+			"one": "ফেডারেল ইউনিট",
+			"many": "ফেডারেল ইউনিট",
+			"title": "মেক্সিকোর মানচিত্র",
+			"tagline": "৩১টি রাজ্য ও মেক্সিকো সিটি"
+		},
+		"canada": {
+			"name": "কানাডা",
+			"the": "কানাডা",
+			"one": "প্রদেশ বা ভূখণ্ড",
+			"many": "প্রদেশ ও ভূখণ্ড",
+			"title": "কানাডার মানচিত্র",
+			"tagline": "১০টি প্রদেশ ও ৩টি ভূখণ্ড"
+		},
+		"brazil": {
+			"name": "ব্রাজিল",
+			"the": "ব্রাজিল",
+			"one": "ফেডারেল ইউনিট",
+			"many": "ফেডারেল ইউনিট",
+			"title": "ব্রাজিলের মানচিত্র",
+			"tagline": "২৬টি রাজ্য ও ফেডারেল জেলা"
+		},
+		"germany": {
+			"name": "জার্মানি",
+			"the": "জার্মানি",
+			"one": "রাজ্য",
+			"many": "রাজ্য",
+			"title": "জার্মানির মানচিত্র",
+			"tagline": "১৬টি রাজ্য"
+		},
+		"italy": {
+			"name": "ইতালি",
+			"the": "ইতালি",
+			"one": "অঞ্চল",
+			"many": "অঞ্চল",
+			"title": "ইতালির মানচিত্র",
+			"tagline": "২০টি অঞ্চল"
+		},
+		"spain": {
+			"name": "স্পেন",
+			"the": "স্পেন",
+			"one": "অঞ্চল বা শহর",
+			"many": "অঞ্চল ও শহর",
+			"title": "স্পেনের মানচিত্র",
+			"tagline": "১৭টি অঞ্চল ও ২টি শহর"
+		},
+		"japan": {
+			"name": "জাপান",
+			"the": "জাপান",
+			"one": "প্রিফেকচার",
+			"many": "প্রিফেকচার",
+			"title": "জাপানের মানচিত্র",
+			"tagline": "৪৭টি প্রিফেকচার"
+		},
+		"india": {
+			"name": "ভারত",
+			"the": "ভারত",
+			"one": "রাজ্য বা কেন্দ্রশাসিত অঞ্চল",
+			"many": "রাজ্য ও কেন্দ্রশাসিত অঞ্চল",
+			"title": "ভারতের মানচিত্র",
+			"tagline": "২৮টি রাজ্য ও ৮টি কেন্দ্রশাসিত অঞ্চল"
+		},
+		"china": {
+			"name": "চীন",
+			"the": "চীন",
+			"one": "প্রদেশ বা অঞ্চল",
+			"many": "প্রদেশ ও অঞ্চল",
+			"title": "চীনের মানচিত্র",
+			"tagline": "চীনের প্রদেশ ও অঞ্চল, সঙ্গে হংকং ও ম্যাকাও"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "মার্কিন রাজ্য",
+			"blurb": "একটি রাজ্য খুঁজুন, অথবা চিহ্নিত রাজ্যটির নাম বলুন।"
+		},
+		"usa/capitals": {
+			"name": "রাজ্যের রাজধানী",
+			"blurb": "রাজ্য ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"usa/shapes": {
+			"name": "রাজ্যের আকৃতি",
+			"blurb": "রূপরেখা দেখে রাজ্যের নাম বলুন।"
+		},
+		"usa/jigsaw": {
+			"name": "রাজ্যের জিগস",
+			"blurb": "প্রতিটি রাজ্যকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"mexico/states": {
+			"name": "মেক্সিকোর রাজ্য",
+			"blurb": "একটি রাজ্য খুঁজুন, অথবা চিহ্নিত রাজ্যটির নাম বলুন।"
+		},
+		"mexico/capitals": {
+			"name": "মেক্সিকোর রাজধানীগুলো",
+			"blurb": "রাজ্য ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"mexico/shapes": {
+			"name": "মেক্সিকোর আকৃতি",
+			"blurb": "রূপরেখা দেখে রাজ্যের নাম বলুন।"
+		},
+		"mexico/jigsaw": {
+			"name": "মেক্সিকো জিগস",
+			"blurb": "প্রতিটি রাজ্যকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"canada/states": {
+			"name": "কানাডার প্রদেশ",
+			"blurb": "একটি প্রদেশ খুঁজুন, অথবা চিহ্নিত প্রদেশটির নাম বলুন।"
+		},
+		"canada/capitals": {
+			"name": "কানাডার রাজধানীগুলো",
+			"blurb": "প্রদেশ ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"canada/shapes": {
+			"name": "কানাডার আকৃতি",
+			"blurb": "রূপরেখা দেখে প্রদেশের নাম বলুন।"
+		},
+		"canada/jigsaw": {
+			"name": "কানাডা জিগস",
+			"blurb": "প্রতিটি প্রদেশকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"brazil/states": {
+			"name": "ব্রাজিলের রাজ্য",
+			"blurb": "একটি রাজ্য খুঁজুন, অথবা চিহ্নিত রাজ্যটির নাম বলুন।"
+		},
+		"brazil/capitals": {
+			"name": "ব্রাজিলের রাজধানীগুলো",
+			"blurb": "রাজ্য ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"brazil/shapes": {
+			"name": "ব্রাজিলের আকৃতি",
+			"blurb": "রূপরেখা দেখে রাজ্যের নাম বলুন।"
+		},
+		"brazil/jigsaw": {
+			"name": "ব্রাজিল জিগস",
+			"blurb": "প্রতিটি রাজ্যকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"germany/states": {
+			"name": "জার্মানির রাজ্য",
+			"blurb": "একটি রাজ্য খুঁজুন, অথবা চিহ্নিত রাজ্যটির নাম বলুন।"
+		},
+		"germany/capitals": {
+			"name": "জার্মানির রাজধানীগুলো",
+			"blurb": "রাজ্য ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"germany/shapes": {
+			"name": "জার্মানির আকৃতি",
+			"blurb": "রূপরেখা দেখে রাজ্যের নাম বলুন।"
+		},
+		"germany/jigsaw": {
+			"name": "জার্মানি জিগস",
+			"blurb": "প্রতিটি রাজ্যকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"italy/states": {
+			"name": "ইতালির অঞ্চল",
+			"blurb": "একটি অঞ্চল খুঁজুন, অথবা চিহ্নিত অঞ্চলটির নাম বলুন।"
+		},
+		"italy/capitals": {
+			"name": "ইতালির রাজধানীগুলো",
+			"blurb": "অঞ্চল ও রাজধানী মেলান, অথবা মানচিত্রে পিন বসান।"
+		},
+		"italy/shapes": {
+			"name": "ইতালির আকৃতি",
+			"blurb": "রূপরেখা দেখে অঞ্চলের নাম বলুন।"
+		},
+		"italy/jigsaw": {
+			"name": "ইতালি জিগস",
+			"blurb": "প্রতিটি অঞ্চলকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"spain/states": {
+			"name": "স্পেনের অঞ্চল",
+			"blurb": "একটি অঞ্চল খুঁজুন, অথবা চিহ্নিত অঞ্চলটির নাম বলুন।"
+		},
+		"spain/capitals": {
+			"name": "স্পেনের রাজধানীগুলো",
+			"blurb": "অঞ্চল ও রাজধানী মেলান।"
+		},
+		"spain/shapes": {
+			"name": "স্পেনের আকৃতি",
+			"blurb": "রূপরেখা দেখে অঞ্চলের নাম বলুন।"
+		},
+		"spain/jigsaw": {
+			"name": "স্পেন জিগস",
+			"blurb": "প্রতিটি অঞ্চলকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"japan/states": {
+			"name": "জাপানের প্রিফেকচার",
+			"blurb": "একটি প্রিফেকচার খুঁজুন, অথবা চিহ্নিত প্রিফেকচারটির নাম বলুন।"
+		},
+		"japan/shapes": {
+			"name": "জাপানের আকৃতি",
+			"blurb": "রূপরেখা দেখে প্রিফেকচারের নাম বলুন।"
+		},
+		"japan/jigsaw": {
+			"name": "জাপান জিগস",
+			"blurb": "প্রতিটি প্রিফেকচারকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"india/states": {
+			"name": "ভারতের রাজ্য",
+			"blurb": "একটি রাজ্য খুঁজুন, অথবা চিহ্নিত রাজ্যটির নাম বলুন।"
+		},
+		"india/capitals": {
+			"name": "ভারতের রাজধানীগুলো",
+			"blurb": "রাজ্য ও রাজধানী মেলান।"
+		},
+		"india/shapes": {
+			"name": "ভারতের আকৃতি",
+			"blurb": "রূপরেখা দেখে রাজ্যের নাম বলুন।"
+		},
+		"india/jigsaw": {
+			"name": "ভারত জিগস",
+			"blurb": "প্রতিটি রাজ্যকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		},
+		"china/states": {
+			"name": "চীনের প্রদেশ",
+			"blurb": "একটি প্রদেশ খুঁজুন, অথবা চিহ্নিত প্রদেশটির নাম বলুন।"
+		},
+		"china/capitals": {
+			"name": "চীনের রাজধানীগুলো",
+			"blurb": "প্রদেশ ও রাজধানী মেলান।"
+		},
+		"china/shapes": {
+			"name": "চীনের আকৃতি",
+			"blurb": "রূপরেখা দেখে প্রদেশের নাম বলুন।"
+		},
+		"china/jigsaw": {
+			"name": "চীন জিগস",
+			"blurb": "প্রতিটি প্রদেশকে ফাঁকা মানচিত্রে তার অবস্থানে টেনে নিন।"
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "অ্যাক্সোলটল",
+			"homeName": "মেক্সিকো",
+			"about": "বুনো অবস্থায় এটি শুধু সোচিমিলকোর খালগুলোতে থাকে। সোচিমিলকো মেক্সিকো সিটির দক্ষিণ প্রান্তে।"
+		},
+		"beaver": {
+			"name": "বিভার",
+			"homeName": "কানাডা",
+			"about": "এটি কানাডাজুড়ে বনের ছোট নদীতে বাঁধ তৈরি করে। এটি কানাডার জাতীয় পশু।"
+		},
+		"sloth": {
+			"name": "স্লথ",
+			"homeName": "কোস্টারিকা",
+			"about": "এটি কোস্টারিকার বৃষ্টিবনে উঁচু গাছে থাকে। এটি প্রায় সপ্তাহে একবার নিচে নামে।"
+		},
+		"capybara": {
+			"name": "ক্যাপিবারা",
+			"homeName": "ব্রাজিল",
+			"about": "এটি নদী ও জলার কাছে ঘাস খায়। ব্রাজিলের পান্তানাল জলাভূমিতে অনেক ক্যাপিবারা থাকে।"
+		},
+		"llama": {
+			"name": "লামা",
+			"homeName": "পেরু",
+			"about": "হাজার হাজার বছর আগে মানুষ পেরুর আন্দিজ পর্বতমালার উঁচু এলাকায় লামা পালন শুরু করে। এখনো তারা লামা পালন করে।"
+		},
+		"lemur": {
+			"name": "রিং-টেইলড লেমুর",
+			"homeName": "মাদাগাস্কার",
+			"about": "এটি শুধু মাদাগাস্কারে থাকে, দ্বীপের দক্ষিণের শুষ্ক বন ও ঝোপঝাড়ে।"
+		},
+		"fennec": {
+			"name": "ফেনেক শিয়াল",
+			"homeName": "আলজেরিয়া",
+			"about": "এটি সাহারা মরুভূমির বালিতে গর্ত খোঁড়ে। এটি আলজেরিয়ার জাতীয় পশু।"
+		},
+		"lion": {
+			"name": "সিংহ",
+			"homeName": "কেনিয়া",
+			"about": "এটি কেনিয়ার খোলা তৃণভূমিতে শিকার করে, যেমন মাসাই মারায়।"
+		},
+		"elephant": {
+			"name": "হাতি",
+			"homeName": "বতসোয়ানা",
+			"about": "অন্য যেকোনো দেশের চেয়ে বতসোয়ানায় হাতি বেশি। সেগুলোর অনেকগুলো ওকাভাঙ্গো বদ্বীপের কাছে থাকে।"
+		},
+		"penguin": {
+			"name": "আফ্রিকান পেঙ্গুইন",
+			"homeName": "দক্ষিণ আফ্রিকা",
+			"about": "এটি দক্ষিণ আফ্রিকার উপকূলে ও দ্বীপে বাসা বাঁধে। কেপটাউনের কাছে বোল্ডার্স বিচে এদের একটি দল থাকে।"
+		},
+		"panda": {
+			"name": "জায়ান্ট পান্ডা",
+			"homeName": "চীন",
+			"about": "এটি মধ্য চীনের পাহাড়ি বাঁশবনে থাকে। বেশির ভাগ পান্ডা সিচুয়ানে থাকে।"
+		},
+		"red-panda": {
+			"name": "লাল পান্ডা",
+			"homeName": "নেপাল",
+			"about": "এটি পূর্ব হিমালয়ের ঠান্ডা পাহাড়ি বনে গাছে চড়ে, যেমন নেপালে।"
+		},
+		"snow-monkey": {
+			"name": "তুষার বানর",
+			"homeName": "জাপান",
+			"about": "জাপানি ম্যাকাক অন্য সব বানরের চেয়ে বেশি উত্তরে থাকে। শীতকালে এটি উষ্ণ প্রস্রবণে বসে থাকে।"
+		},
+		"tiger": {
+			"name": "বাঘ",
+			"homeName": "ভারত",
+			"about": "বিশ্বের বেশির ভাগ বুনো বাঘ ভারতে থাকে। সেগুলো বনে ও সুন্দরবনের ম্যানগ্রোভ বনে থাকে।"
+		},
+		"orangutan": {
+			"name": "ওরাংওটাং",
+			"homeName": "ইন্দোনেশিয়া",
+			"about": "এটি শুধু ২টি দ্বীপে থাকে, বোর্নিও ও সুমাত্রায়। সেখানে এটি বৃষ্টিবনের উঁচু গাছে থাকে।"
+		},
+		"camel": {
+			"name": "দুই কুঁজের উট",
+			"homeName": "মঙ্গোলিয়া",
+			"about": "এই উটের ২টি কুঁজ আছে এবং এটি গোবি মরুভূমিতে থাকে। সেখানে গ্রীষ্মকাল গরম, আর শীতকালে তাপমাত্রা ০ °সে-এর অনেক নিচে নামে।"
+		},
+		"puffin": {
+			"name": "পাফিন",
+			"homeName": "আইসল্যান্ড",
+			"about": "শীতকালে এটি সমুদ্রে থাকে। অন্য যেকোনো দেশের চেয়ে আইসল্যান্ডের খাড়া পাড়ে বেশি পাফিন বাসা বাঁধে।"
+		},
+		"reindeer": {
+			"name": "বল্গাহরিণ",
+			"homeName": "ফিনল্যান্ড",
+			"about": "এটি ফিনল্যান্ডের উত্তরে ল্যাপল্যান্ডের বনে ও গাছহীন পাহাড়ে থাকে। পশুপালকেরা এদের পাল দেখাশোনা করে।"
+		},
+		"hedgehog": {
+			"name": "কাঁটাচুয়া",
+			"homeName": "যুক্তরাজ্য",
+			"about": "এটি সারা ব্রিটেনে ঝোপের বেড়ায়, বাগানে ও বনের ধারে থাকে। সারা শীতকাল এটি ঘুমায়।"
+		},
+		"brown-bear": {
+			"name": "বাদামি ভালুক",
+			"homeName": "রোমানিয়া",
+			"about": "এটি কার্পেথিয়ান পর্বতমালার বনে থাকে। ইউরোপে শুধু রাশিয়ায় রোমানিয়ার চেয়ে বেশি বাদামি ভালুক আছে।"
+		},
+		"polar-bear": {
+			"name": "মেরু ভালুক",
+			"homeName": "নরওয়ে",
+			"about": "এটি স্বালবার্ডের চারপাশের সমুদ্রের বরফে থাকে। নরওয়ের এই দ্বীপগুলো সুমেরু বৃত্তের অনেক ভেতরে।"
+		},
+		"kiwi": {
+			"name": "কিউই",
+			"homeName": "নিউজিল্যান্ড",
+			"about": "এই পাখি উড়তে পারে না এবং শুধু নিউজিল্যান্ডে থাকে। রাতে এটি বনের মাটিতে খাবার খোঁজে।"
+		},
+		"quokka": {
+			"name": "কোয়োক্কা",
+			"homeName": "অস্ট্রেলিয়া",
+			"about": "বেশির ভাগ কোয়োক্কা রটনেস্ট দ্বীপে থাকে। দ্বীপটি ওয়েস্টার্ন অস্ট্রেলিয়ার উপকূলের কাছে।"
+		},
+		"tree-kangaroo": {
+			"name": "গেছো ক্যাঙ্গারু",
+			"homeName": "পাপুয়া নিউগিনি",
+			"about": "এই ক্যাঙ্গারু গাছে চড়ে। এটি নিউগিনির পাহাড়ি বৃষ্টিবনের গাছে থাকে।"
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "এখান থেকে সীমান্ত ও উপকূলরেখা নেওয়া হয়েছে। Learn Maps ব্যবহার করে world-atlas-এর কপি, যা Mike Bostock-এর তৈরি (ISC লাইসেন্স)।"
+		},
+		"natural-earth-places": {
+			"note": "এখান থেকে প্রতিটি রাজধানীর অবস্থান নেওয়া হয়েছে। এতে ১৮টি ছোট দ্বীপ ও ভূখণ্ডের রাজধানী নেই। Learn Maps সেই ১৮টি রাজধানী হাতে মানচিত্রে বসিয়েছে। নিরক্ষীয় গিনির নতুন রাজধানীও হাতে বসানো হয়েছে।"
+		},
+		"natural-earth-physical": {
+			"note": "এখান থেকে নদী, হ্রদ, পর্বতমালা, মরুভূমি ও সাগর নেওয়া হয়েছে। Learn Maps মহাসাগরগুলোর নাম হাতে মানচিত্রে বসিয়েছে।"
+		},
+		"us-census": {
+			"note": "এখান থেকে ৫০টি রাজ্যের সীমান্ত নেওয়া হয়েছে। Learn Maps ব্যবহার করে us-atlas-এর কপি, যা Mike Bostock-এর তৈরি (ISC লাইসেন্স)। Learn Maps রাজ্যগুলোর রাজধানী হাতে মানচিত্রে বসিয়েছে।"
+		},
+		"us-popest": {
+			"note": "এখান থেকে প্রতিটি রাজ্যের মানুষের সংখ্যা এবং ২০২০ সালের জনগণনার সংখ্যা নেওয়া হয়েছে।"
+		},
+		"us-gazetteer": {
+			"note": "এখান থেকে প্রতিটি রাজ্যের ভূমির আয়তন ও জলভাগের আয়তন নেওয়া হয়েছে।"
+		},
+		"us-acs": {
+			"note": "এটি নমুনা হিসেবে বাছাই করা পরিবারের জরিপ। তাই প্রতিটি পরিসংখ্যান একটি প্রাক্কলন এবং তাতে ত্রুটির সীমা আছে।"
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "যেসব দেশের নিজের মানচিত্র আছে, এখান থেকে তাদের রাজ্য ও প্রদেশের সীমান্ত নেওয়া হয়েছে, তবে মার্কিন যুক্তরাষ্ট্রের নয়। Learn Maps এই সীমান্ত ধরে প্রতিটি আয়তন মাপে। Learn Maps রাজধানীগুলো হাতে মানচিত্রে বসিয়েছে।"
+		},
+		"inegi-census": {
+			"note": "এখান থেকে মেক্সিকোর প্রতিটি রাজ্যের মানুষের সংখ্যা, বয়স, জন্মস্থান, পড়াশোনা ও বাড়ির তথ্য নেওয়া হয়েছে। Learn Maps এই গণনাগুলো থেকে কিছু পরিসংখ্যান হিসাব করে। INEGI সেই পরিসংখ্যানগুলো তৈরি করেনি এবং অনুমোদনও করে না।"
+		},
+		"inegi-gdp": {
+			"note": "এখান থেকে ওই বছরের দামে প্রতিটি রাজ্যের অর্থনীতির আকার নেওয়া হয়েছে। সবচেয়ে নতুন বছরের পরিসংখ্যানটি প্রাথমিক।"
+		},
+		"statcan-estimates": {
+			"note": "এখান থেকে প্রতি বছরের ১ জুলাই কানাডার প্রতিটি প্রদেশ ও ভূখণ্ডের মানুষের সংখ্যা ও বয়স নেওয়া হয়েছে।"
+		},
+		"statcan-census": {
+			"note": "এখান থেকে প্রতিটি প্রদেশ ও ভূখণ্ডের ভূমির আয়তন নেওয়া হয়েছে। জনগণনায় মানুষ তাদের প্রথম ভাষা, জন্মস্থান, আদিবাসী পরিচয় ও পড়াশোনা সম্পর্কে যা জানিয়েছে, তাও এখান থেকে নেওয়া হয়েছে।"
+		},
+		"statcan-accounts": {
+			"note": "এখান থেকে ওই বছরের দামে প্রতিটি প্রদেশ ও ভূখণ্ডের অর্থনীতির আকার নেওয়া হয়েছে।"
+		},
+		"statcan-life": {
+			"note": "এখান থেকে প্রতিটি প্রদেশ ও ভূখণ্ডে জন্ম নেওয়া শিশুর গড় আয়ু নেওয়া হয়েছে। Statistics Canada ইউকনের কোনো পরিসংখ্যান দেয় না।"
+		},
+		"ibge-census": {
+			"note": "এখান থেকে ২০২২ ও ২০১০ সালে ব্রাজিলের প্রতিটি রাজ্যের মানুষের সংখ্যা, প্রতিটি রাজ্যের আয়তন এবং মানুষের বয়স, বাড়ি ও পড়াশোনার তথ্য নেওয়া হয়েছে।"
+		},
+		"ibge-estimates": {
+			"note": "এখান থেকে প্রতি বছরের ১ জুলাই প্রতিটি রাজ্যের মানুষের সংখ্যার প্রাক্কলন নেওয়া হয়েছে। প্রাক্কলনটি IBGE-এর।"
+		},
+		"ibge-accounts": {
+			"note": "এখান থেকে ওই বছরের দামে প্রতিটি রাজ্যের অর্থনীতির আকার নেওয়া হয়েছে।"
+		},
+		"japan-yearbook": {
+			"note": "এখান থেকে জাপানের ৪৭টি প্রিফেকচারের মানুষ, ভূমি ও অর্থনীতির পরিসংখ্যান নেওয়া হয়েছে। বর্ষপঞ্জিটি এগুলো নেয় জনগণনা, ভূমি জরিপ, জন্মের নথি ও প্রিফেকচারগুলোর হিসাব থেকে।"
+		},
+		"eurostat-regions": {
+			"note": "এখান থেকে ইউরোপীয় ইউনিয়নের অঞ্চলগুলোর মানুষ, ভূমি, অর্থনীতি ও জীবনমানের পরিসংখ্যান নেওয়া হয়েছে। Learn Maps এগুলো জার্মানির রাজ্য, ইতালির অঞ্চল ও স্পেনের অঞ্চলের জন্য ব্যবহার করে।"
+		},
+		"dwd-regional": {
+			"note": "এখান থেকে জার্মানির প্রতিটি রাজ্যের প্রতি বছরের গড় আবহাওয়া নেওয়া হয়েছে। Learn Maps ১৯৯১ থেকে ২০২০ সালের গড় হিসাব করে।"
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "এখান থেকে প্রতিটি রাজ্যের প্রতি বছরের গড় তাপমাত্রা এবং বৃষ্টি ও তুষারের পরিমাণ নেওয়া হয়েছে। Learn Maps গত ৩০ বছরের গড় হিসাব করে।"
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "এখান থেকে প্রতিটি রাজ্যের সর্বোচ্চ স্থান নেওয়া হয়েছে। ডেনালি ও অল্প কয়েকটি অন্য শৃঙ্গের জন্য Learn Maps পরের জরিপ ব্যবহার করে।"
+		},
+		"commons-state-flags": {
+			"note": "এখান থেকে ৫০টি রাজ্যের পতাকা নেওয়া হয়েছে, প্রতিটি তার নিজের আকৃতিতে। Learn Maps সেগুলো ছোট ছবি হিসেবে আবার আঁকে।"
+		},
+		"country-flag-icons": {
+			"note": "এখান থেকে ৩:২ অনুপাতে আঁকা পতাকাগুলো নেওয়া হয়েছে। এতে সোমালিল্যান্ড ও উত্তর সাইপ্রাসের পতাকা নেই। তাই পতাকার খেলায় এই ২টি স্থান নেই।"
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps এটি শুধু তাইওয়ানের জন্য ব্যবহার করে, কারণ FAO তাইওয়ানের তথ্য দেয় না।"
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank প্রতিটি দেশের ভূমির অংশ হিসাব করে এবং নিজের লাইসেন্সে তা প্রকাশ করে।"
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

@@ -25,7 +25,7 @@ export const PLANNED = [
 	{ code: 'es', name: 'Español', tag: 'es', dir: 'ltr' },
 	{ code: 'ar', name: 'العربية', tag: 'ar-u-nu-latn', dir: 'rtl' },
 	{ code: 'fr', name: 'Français', tag: 'fr', dir: 'ltr' },
-	{ code: 'bn', name: 'বাংলা', tag: 'bn', dir: 'ltr', soon: true },
+	{ code: 'bn', name: 'বাংলা', tag: 'bn', dir: 'ltr' },
 	{ code: 'pt', name: 'Português', tag: 'pt-BR', dir: 'ltr' },
 	{ code: 'ru', name: 'Русский', tag: 'ru', dir: 'ltr' },
 	{ code: 'id', name: 'Bahasa Indonesia', tag: 'id', dir: 'ltr' },

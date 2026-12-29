@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "সিচুয়ান",
+			"regionLabel": "অঞ্চল",
+			"figuresTitle": "চীনের প্রদেশ ও অঞ্চল",
+			"figuresNote": "Learn Maps এখন চীনের প্রদেশ ও অঞ্চলগুলোর কোনো পরিসংখ্যান দেখায় না। চীনের পরিসংখ্যান দপ্তর তার সারণিগুলো অনলাইনে ছবি হিসেবে প্রকাশ করে, আর Learn Maps ছবি পড়তে পারে না। হংকং ও ম্যাকাওয়ের পতাকা Wikimedia Commons থেকে নেওয়া হয়েছে। সর্বোচ্চ স্থানগুলো Wikipedia-এর তালিকা থেকে নেওয়া হয়েছে। বিবরণগুলো Learn Maps লিখেছে।"
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "উত্তর"
+		},
+		"cn-north-east": {
+			"name": "উত্তর-পূর্ব"
+		},
+		"cn-east": {
+			"name": "পূর্ব"
+		},
+		"cn-south-central": {
+			"name": "মধ্য-দক্ষিণ"
+		},
+		"cn-south-west": {
+			"name": "দক্ষিণ-পশ্চিম"
+		},
+		"cn-north-west": {
+			"name": "উত্তর-পশ্চিম"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "বেইজিং",
+			"peak": "মাউন্ট লিং"
+		},
+		"cn-tianjin": {
+			"name": "তিয়ানজিন",
+			"peak": "জিউশান শৃঙ্গ"
+		},
+		"cn-hebei": {
+			"name": "হেবেই",
+			"capital": "শিজিয়াঝুয়াং",
+			"peak": "মাউন্ট শিয়াওউতাই"
+		},
+		"cn-shanxi": {
+			"name": "শানশি",
+			"capital": "তাইইউয়ান",
+			"peak": "মাউন্ট উতাই"
+		},
+		"cn-inner-mongolia": {
+			"name": "ইনার মঙ্গোলিয়া",
+			"capital": "হোহট",
+			"peak": "হেলান পর্বতমালা"
+		},
+		"cn-liaoning": {
+			"name": "লিয়াওনিং",
+			"capital": "শেনিয়াং",
+			"peak": "মাউন্ট হুয়াবোজি"
+		},
+		"cn-jilin": {
+			"name": "জিলিন",
+			"capital": "চাংচুন",
+			"peak": "বাইয়ুন শৃঙ্গ"
+		},
+		"cn-heilongjiang": {
+			"name": "হেইলংজিয়াং",
+			"capital": "হারবিন",
+			"peak": "দাতুদিংজি পর্বত"
+		},
+		"cn-shanghai": {
+			"name": "সাংহাই"
+		},
+		"cn-jiangsu": {
+			"name": "জিয়াংসু",
+			"capital": "নানজিং",
+			"city": "সুঝৌ",
+			"peak": "মাউন্ট হুয়াগুও"
+		},
+		"cn-zhejiang": {
+			"name": "ঝেজিয়াং",
+			"capital": "হাংঝৌ",
+			"peak": "হুয়াংমাও শৃঙ্গ"
+		},
+		"cn-anhui": {
+			"name": "আনহুই",
+			"capital": "হেফেই",
+			"peak": "লিয়ানহুয়া শৃঙ্গ"
+		},
+		"cn-fujian": {
+			"name": "ফুজিয়ান",
+			"capital": "ফুঝৌ",
+			"peak": "মাউন্ট হুয়াংগাং"
+		},
+		"cn-jiangxi": {
+			"name": "জিয়াংশি",
+			"capital": "নানচাং",
+			"peak": "মাউন্ট হুয়াংগাং"
+		},
+		"cn-shandong": {
+			"name": "শানডং",
+			"capital": "জিনান",
+			"city": "ছিংদাও",
+			"peak": "মাউন্ট তাই"
+		},
+		"cn-henan": {
+			"name": "হেনান",
+			"capital": "ঝেংঝৌ",
+			"peak": "লাওয়াচানাও"
+		},
+		"cn-hubei": {
+			"name": "হুবেই",
+			"capital": "উহান",
+			"peak": "শেননং শৃঙ্গ"
+		},
+		"cn-hunan": {
+			"name": "হুনান",
+			"capital": "চাংশা",
+			"peak": "মাউন্ট হুপিং"
+		},
+		"cn-guangdong": {
+			"name": "গুয়াংডং",
+			"capital": "গুয়াংঝৌ",
+			"peak": "শিকেংকং"
+		},
+		"cn-guangxi": {
+			"name": "গুয়াংশি",
+			"capital": "নাননিং",
+			"peak": "মাউন্ট মাওয়ার"
+		},
+		"cn-hainan": {
+			"name": "হাইনান",
+			"capital": "হাইকোউ",
+			"peak": "মাউন্ট উঝি"
+		},
+		"cn-hong-kong": {
+			"name": "হংকং",
+			"peak": "তাই মো শান"
+		},
+		"cn-macau": {
+			"name": "ম্যাকাও",
+			"peak": "কোলোয়ান আলতো"
+		},
+		"cn-chongqing": {
+			"name": "চংকিং",
+			"peak": "মাউন্ট গুয়াংতোউ"
+		},
+		"cn-sichuan": {
+			"name": "সিচুয়ান",
+			"capital": "চেংদু",
+			"peak": "মাউন্ট গোংগা"
+		},
+		"cn-guizhou": {
+			"name": "গুইঝৌ",
+			"capital": "গুইয়াং",
+			"peak": "জিউচাইপিং"
+		},
+		"cn-yunnan": {
+			"name": "ইউনান",
+			"capital": "কুনমিং",
+			"peak": "কাওয়াগেবো"
+		},
+		"cn-tibet": {
+			"name": "তিব্বত",
+			"capital": "লাসা",
+			"peak": "মাউন্ট এভারেস্ট"
+		},
+		"cn-shaanxi": {
+			"name": "শাআনশি",
+			"capital": "শিয়ান",
+			"peak": "মাউন্ট তাইবাই"
+		},
+		"cn-gansu": {
+			"name": "গানসু",
+			"capital": "লানঝৌ",
+			"peak": "আলতিন-তাগ"
+		},
+		"cn-qinghai": {
+			"name": "ছিংহাই",
+			"capital": "শিনিং",
+			"peak": "বুকাদাবান ফেং"
+		},
+		"cn-ningxia": {
+			"name": "নিংশিয়া",
+			"capital": "ইনচুয়ান",
+			"peak": "হেলান পর্বতমালা"
+		},
+		"cn-xinjiang": {
+			"name": "শিনজিয়াং",
+			"capital": "উরুমচি",
+			"peak": "কে২"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "কেন্দ্রশাসিত মহানগর"
+		},
+		"Province": {
+			"name": "প্রদেশ"
+		},
+		"Autonomous region": {
+			"name": "স্বায়ত্তশাসিত অঞ্চল"
+		},
+		"Special administrative region": {
+			"name": "বিশেষ প্রশাসনিক অঞ্চল"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "ক্যান্টনিজ ও ইংরেজি"
+		},
+		"Cantonese and Portuguese": {
+			"name": "ক্যান্টনিজ ও পর্তুগিজ"
+		},
+		"Tibetan": {
+			"name": "তিব্বতি"
+		},
+		"Uyghur": {
+			"name": "উইঘুর"
+		}
+	}
+}

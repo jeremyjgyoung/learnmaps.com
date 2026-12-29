@@ -35,8 +35,9 @@ describe('the address of a page in a language', () => {
 		}
 	});
 
-	it('gives no address to a language that is not complete', () => {
-		for (const { code } of PLANNED.filter((l) => !LOCALES.some((ready) => ready.code === l.code))) {
+	it('gives no address to a language that is not complete, or that the site does not have', () => {
+		const waiting = PLANNED.filter((l) => !LOCALES.some((ready) => ready.code === l.code));
+		for (const code of ['ko', ...waiting.map((l) => l.code)]) {
 			expect(split(`/${code}/play`)).toEqual({ code: 'en', path: `/${code}/play` });
 		}
 	});
