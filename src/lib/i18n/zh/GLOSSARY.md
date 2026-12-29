@@ -96,7 +96,7 @@ Standard modern Chinese of mainland China, in simplified characters. Every trans
 | share (a part of a total)                                     | 占比                                    | "30% of the total" = 占总数的30%                                                                                                         |
 | copy the link                                                 | 复制链接                                | "The link is copied." = "链接已复制。"                                                                                                   |
 | state / province (unit of a land)                             | 州 / 省                                 | see section e                                                                                                                            |
-| region (a part of the world or of a land; the label "Region") | 区域                                    | Italy's regions are 大区                                                                                                                 |
+| region (a part of the world or of a land; the label "Region") | 区域                                    | in a sentence, 地区 (库尔德地区); Italy's regions are 大区                                                                               |
 | question / answer                                             | 问题 / 答案                             | a number of questions is counted with 题: 10题, 第3题                                                                                    |
 | Show the answer                                               | 显示答案                                | "You asked for the answer." = "你查看了答案。"                                                                                           |
 | more, higher / less, lower                                    | 更多, 更高 / 更少, 更低                 |                                                                                                                                          |
@@ -208,6 +208,7 @@ const seat = (place: string) =>
 ```
 
 - In the descriptions: the capital of a province of China is 省会, of an autonomous region 首府.
+- A label for the parts of every land, with no name beside it, is **行政中心** (`atlas.unit.capitalAndCity`, `learn.landLesson.quizCapitals`): 首府 is wrong for a province of China and for a prefecture of Japan (县厅所在地).
 
 **Measure words.** A noun that comes as a value (`one`, `many`) is always counted with 个: "哪个州", "50个州", "每个州", "没有其他州". The six kinds of feature need their own. Copy this helper:
 

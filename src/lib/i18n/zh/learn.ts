@@ -1,6 +1,6 @@
 import { list, num } from '../format.ts';
 import type { Messages } from '../index.ts';
-import { seatOf } from './seat.ts';
+import { seatCalled, seatOf } from './seat.ts';
 
 /** "非洲", or "全世界" for the whole world. */
 const within = (continent: string | null) => continent ?? '全世界';
@@ -153,7 +153,7 @@ export const learn: Messages['learn'] = {
 		doneAbout: (many) => `你已完成关于各${many}的课程。${playNext}`,
 		backToLand: (the) => `返回${the}`,
 		largestCity: '最大城市',
-		cityIsCapital: (city) => `${city}，也是首府`,
+		cityIsCapital: (city) => `${city}，也是${seatCalled(city)}`,
 		type: '类型',
 		languages: '语言',
 		joinedIn: (y) => `${year(y)}年`,
@@ -161,7 +161,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `没有其他${one}`,
 		listLabel: (many) => `各${many}`,
 		quizUnits: (many) => `开始各${many}的测验`,
-		quizCapitals: '开始首府测验'
+		quizCapitals: '开始行政中心测验'
 	},
 
 	scope: {

@@ -4,7 +4,7 @@
 			"example": "四川",
 			"regionLabel": "区域",
 			"figuresTitle": "中国的省级行政区",
-			"figuresNote": "Learn Maps 目前不显示中国各省级行政区的数据。中国的统计局在网上以图片形式公布表格，而 Learn Maps 无法读取图片。香港和澳门的旗帜来自 Wikimedia Commons。最高点来自 Wikipedia 的列表。描述由 Learn Maps 撰写。"
+			"figuresNote": "Learn Maps 目前不显示中国各省级行政区的数据。中国国家统计局在网上以图片形式公布表格，而 Learn Maps 无法读取图片。香港和澳门的旗帜来自 Wikimedia Commons。最高点来自 Wikipedia 的列表。介绍由 Learn Maps 编写。"
 		}
 	},
 	"land-regions": {

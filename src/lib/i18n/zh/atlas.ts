@@ -94,7 +94,7 @@ export const atlas: Messages['atlas'] = {
 		holderOne: (name, more, whole) => `仅${name}就${half(more)}。${together(whole)}`,
 		holdersFew: (names, more, whole) => `${list(names)}合计${half(more)}。${together(whole)}`,
 		holdersMany: (count, more, whole) =>
-			`最大的${num(count)}个地方合计${half(more)}。${together(whole)}`,
+			`前${num(count)}个地方合计${half(more)}。${together(whole)}`,
 
 		missing: (names) => `${list(names)}没有数据。`,
 		noCrop: (count, among) =>
@@ -174,7 +174,7 @@ export const atlas: Messages['atlas'] = {
 		// China has two words (a province has a 省会) and Japan has its own.
 		capital: (land) =>
 			land === 'china' ? '省会/首府' : land === 'japan' ? '都道府县厅所在地' : '首府',
-		capitalAndCity: '首府和最大城市',
+		capitalAndCity: '行政中心和最大城市',
 		city: '最大城市',
 		joined: (order, count) => `${num(count)}个中的${nth(order)}个`,
 		languages: '其他语言',

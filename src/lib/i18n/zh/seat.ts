@@ -30,6 +30,11 @@ const PROVINCES: Record<string, string> = {
 };
 const SEATS = new Set(Object.values(PROVINCES));
 
+/** The capitals of the prefectures of Japan that do not have the name of their prefecture. */
+const JAPAN = new Set(
+	'盛冈 仙台 水户 宇都宫 前桥 横滨 金泽 甲府 名古屋 津市 大津 神户 松江 高松 松山 那霸'.split(' ')
+);
+
 /** What the capital of a place is called. */
 export const seat = (place: string) =>
 	COUNTRIES.some((c) => c.kind === 'country' && c.name === place)
@@ -42,4 +47,11 @@ export const seat = (place: string) =>
 export const seatOf = (one: string) => (one === '省级行政区' ? '省会或首府' : '首府');
 
 /** What a city that is the capital of a part of a land is called. */
-export const seatCalled = (city: string) => (SEATS.has(city) ? '省会' : '首府');
+export const seatCalled = (city: string) =>
+	SEATS.has(city)
+		? '省会'
+		: JAPAN.has(city)
+			? '县厅所在地'
+			: city === '札幌'
+				? '道厅所在地'
+				: '首府';
