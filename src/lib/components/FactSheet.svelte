@@ -79,8 +79,8 @@
 		<span class="muted fine">{m.atlas.card.chooseOne}</span>
 	</div>
 	{#each groups as group (group.id)}
-		<!-- A crop the place doesn't grow is left out, and so is a group left with nothing. -->
-		{@const listed = layersIn(group.id).filter((l) => l.id in profile.facts || !l.sparse)}
+		<!-- A figure the place doesn't have is left out, and so is a group left with nothing. -->
+		{@const listed = layersIn(group.id).filter((l) => l.id in profile.facts)}
 		{#if listed.length}
 			<details class="fold" bind:open={open[group.id]}>
 				<summary><strong>{group.name}</strong></summary>
@@ -91,20 +91,16 @@
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the card -->
 							<a class="line" href={href(l)}>
 								<span class="what">{l.name}</span>
-								{#if fact}
-									<span class="number">{figure(l, fact)}</span>
-									<!-- Where it stands among the others: the lowest at the left. -->
-									<span class="track" aria-hidden="true">
-										<i style:left="{fact.percentile * 100}%"></i>
-									</span>
-									<span class="muted fine">
-										{rank(fact)}{fact.share !== null
-											? ` · ${m.atlas.numbers.ofTotal(sayShare(fact.share))}`
-											: ''}
-									</span>
-								{:else}
-									<span class="number muted">{m.atlas.common.noData}</span>
-								{/if}
+								<span class="number">{figure(l, fact)}</span>
+								<!-- Where it stands among the others: the lowest at the left. -->
+								<span class="track" aria-hidden="true">
+									<i style:left="{fact.percentile * 100}%"></i>
+								</span>
+								<span class="muted fine">
+									{rank(fact)}{fact.share !== null
+										? ` · ${m.atlas.numbers.ofTotal(sayShare(fact.share))}`
+										: ''}
+								</span>
 							</a>
 						</li>
 					{/each}
@@ -173,11 +169,6 @@
 		font-weight: 600;
 		text-align: end;
 		white-space: nowrap;
-	}
-
-	.number.muted {
-		font-weight: 400;
-		font-size: 13px;
 	}
 
 	.track {
