@@ -45,6 +45,9 @@
 	let boxWidth = $state(0);
 	let boxHeight = $state(0);
 	let hover = $state<string | null>(null);
+	// Whether a click where the pointer is now would pick a country: on one, or in the sea
+	// close enough to a small one to snap to it.
+	let near = $state(false);
 	// The learner's own pan/zoom; null means "follow the page's view".
 	let user = $state.raw<Box | null>(null);
 	let seenView = map.view;
@@ -148,6 +151,7 @@
 			seenView = map.view;
 			user = null;
 			hover = null;
+			near = false;
 			instant = true;
 		}
 		// A new page view always wins over the learner's own pan/zoom.
@@ -363,6 +367,14 @@
 		if (e.pointerType !== 'mouse') return void (hover = null);
 		const id = idAt(e);
 		hover = id && mayName(id) ? id : null;
+		// The pointer says what a click would do, so it turns to a finger all round an
+		// island too small to hit, not only on the island itself.
+		near = map.clickable && map.onpick !== null && !map.onpoint && pickAt(e) !== null;
+	}
+
+	function onleave() {
+		hover = null;
+		near = false;
 	}
 </script>
 
@@ -389,13 +401,14 @@
 				viewBox={box.current.join(' ')}
 				role="group"
 				class:pinning={map.clickable && map.onpoint !== null}
+				class:near
 				aria-label={map.clickable ? `${sheet.title}. Choose a ${sheet.one}.` : sheet.title}
 				{onclick}
 				{onkeydown}
 				{onwheel}
 				{onpointerdown}
 				onpointermove={onhover}
-				onpointerleave={() => (hover = null)}
+				onpointerleave={onleave}
 			>
 				<defs>
 					<!-- Hatching for a country with no figure. Sized in screen pixels. -->
@@ -624,6 +637,11 @@
 	.zoomed svg {
 		touch-action: none;
 		cursor: grab;
+	}
+
+	/* Over the sea beside a small island, where a click still picks the island. */
+	.sea svg.near {
+		cursor: pointer;
 	}
 
 	path {
