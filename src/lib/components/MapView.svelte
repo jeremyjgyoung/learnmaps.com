@@ -178,6 +178,25 @@
 		...new Set([map.selected, map.correct, map.wrong, map.pulse].filter(here))
 	]);
 	const outlined = $derived(map.outline.filter(here));
+	// Marked features are drawn over the plain ones, and a lit one over them all.
+	const height = (f: Feature) => (f.tone === 'lit' ? 2 : f.tone ? 1 : 0);
+	const stacked = (features: readonly Feature[]) =>
+		features.toSorted((a, b) => height(a) - height(b));
+	// A name written on a lit line would hide it, a short river altogether: it goes above
+	// the line's northern end instead.
+	const lifted = $derived(
+		new Map(
+			map.features
+				.filter((f) => f.tone === 'lit' && f.kind === 'line' && f.d)
+				.map((f) => {
+					let top = { x: f.x, y: f.y };
+					for (const [, x, y] of f.d!.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) {
+						if (+y < top.y) top = { x: +x, y: +y };
+					}
+					return [f.id, top] as const;
+				})
+		)
+	);
 	const labels = $derived([...new Set([...map.labels, ...(hover ? [hover] : [])])].filter(here));
 	const named = $derived(new Set(map.named));
 	// With a data layer on, a speck is drawn as a dot in its shade so that it can be read:
@@ -489,7 +508,7 @@
 							{label(id)}
 						</text>
 					{/each}
-					{#each map.features as feature (feature.id)}
+					{#each stacked(map.features) as feature (feature.id)}
 						<!-- An ocean is written, not drawn; until it is named a dot shows where it is. -->
 						{#if feature.kind === 'point' && (feature.look !== 'ocean' || !feature.label)}
 							<circle
@@ -500,11 +519,12 @@
 							/>
 						{/if}
 						{#if feature.label}
+							{@const at = lifted.get(feature.id)}
 							<text
 								class:water={feature.look === 'ocean' || feature.look === 'sea'}
-								x={feature.x}
-								y={feature.y -
-									(feature.kind === 'point' && feature.look !== 'ocean' ? 8 : 0) * unit}
+								x={at?.x ?? feature.x}
+								y={(at?.y ?? feature.y) -
+									(at || (feature.kind === 'point' && feature.look !== 'ocean') ? 8 : 0) * unit}
 								font-size={(feature.look === 'ocean' ? 15 : 13) * unit}
 								stroke-width={3.5 * unit}
 							>
@@ -541,13 +561,18 @@
 
 <!-- Lines and areas among the features. Each can be picked when the page asks: a river
      is hard to hit, so a wide clear stroke is laid along it to catch the pointer. An
-     ocean is a name only, with a clear disc to pick it by. -->
+     ocean is a name only, with a clear disc to pick it by. A lit one has a glow under
+     it, and a lit line a casing of ink, so that a short river shows on a whole world. -->
 {#snippet drawn(features: readonly Feature[])}
 	<g class="physical" class:picking={map.onfeature !== null}>
-		{#each features as f (f.id)}
+		{#each stacked(features) as f (f.id)}
 			{#if f.kind === 'point'}
 				<circle class="catch" data-feature={f.id} cx={f.x} cy={f.y} r={22 * unit} />
 			{:else}
+				{#if f.tone === 'lit'}
+					<path class="glow" class:beat={f.beat} d={f.d} />
+					{#if f.kind === 'line'}<path class="casing" d={f.d} />{/if}
+				{/if}
 				<path
 					class={['shape', f.look, f.tone]}
 					class:line={f.kind === 'line'}
@@ -821,7 +846,44 @@
 
 	.physical .line.lit {
 		fill: none;
-		stroke-width: 3px;
+		stroke-width: 3.5px;
+	}
+
+	.physical .glow,
+	.physical .casing {
+		fill: none;
+		pointer-events: none;
+		vector-effect: non-scaling-stroke;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+
+	.physical .casing {
+		stroke: var(--ink);
+		stroke-width: 7px;
+	}
+
+	/* At rest a soft band; beating, a ring that spreads from the feature and fades. With
+	   motion off the band is what is left. */
+	.physical .glow {
+		stroke: var(--select);
+		stroke-width: 16px;
+		opacity: 0.3;
+	}
+
+	.physical .glow.beat {
+		animation: beat 1.4s ease-out infinite;
+	}
+
+	@keyframes beat {
+		from {
+			stroke-width: 7px;
+			opacity: 0.6;
+		}
+		to {
+			stroke-width: 30px;
+			opacity: 0;
+		}
 	}
 
 	.physical .right {

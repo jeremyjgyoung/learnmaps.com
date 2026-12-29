@@ -39,6 +39,8 @@ export type Feature = {
 	 * 'sea' and so on) get colours of their own; 'lit', 'right' and 'wrong' stand out.
 	 */
 	tone?: 'pin' | 'lit' | 'right' | 'wrong';
+	/** A lit line or area beats, to be found at a glance: the one a question is about. */
+	beat?: boolean;
 	look?: 'river' | 'lake' | 'range' | 'desert' | 'sea' | 'ocean';
 };
 

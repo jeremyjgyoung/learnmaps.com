@@ -129,7 +129,11 @@
 						? 'wrong'
 						: 'right'
 					: undefined;
-			return featureOf(id, all[id], { tone, label: written.includes(id) ? label(id) : undefined });
+			return featureOf(id, all[id], {
+				tone,
+				beat: id === target,
+				label: written.includes(id) ? label(id) : undefined
+			});
 		});
 	}
 
@@ -175,8 +179,14 @@
 				: wrong.includes(id)
 					? 'wrong'
 					: undefined;
-			const named = (mine && done) || wrong.includes(id) || !question;
-			return featureOf(id, all[id], { tone, label: named && question ? label(id) : undefined });
+			// Once a place asked for has been given away, its name goes on it as well.
+			const shownUp = mine && hint && question?.kind === 'find';
+			const named = (mine && done) || shownUp || wrong.includes(id) || !question;
+			return featureOf(id, all[id], {
+				tone,
+				beat: mine && !done,
+				label: named && question ? label(id) : undefined
+			});
 		});
 	}
 
