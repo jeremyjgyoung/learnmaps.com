@@ -1,7 +1,7 @@
 // What syncs between a browser and an account, and how two copies become one. Pure
 // functions, used by the browser and the server alike, so both reach the same answer.
 //
-// Four things sync:
+// Five things sync:
 //   places  how each place has been answered. Seen on either side is seen; each count
 //           takes the larger, so nothing answered is ever lost (and nothing is counted
 //           twice when the same answers arrive from two devices).
@@ -12,6 +12,7 @@
 //           devices each have one, both sides pick the same one.
 //   characters  the characters unlocked, each with the day it was. Unlocked on either
 //           side is unlocked; the earlier day is kept.
+//   lessons  how far each figure's lesson has got. The furthest counts.
 //
 // A game's setup and the motion choice stay on the device.
 
@@ -24,18 +25,21 @@ export type SyncedCard = { box: number; due: string };
 export type Day = { game: string; marks: boolean[]; seconds?: number };
 /** A character that was unlocked, and the day it was. */
 export type Earned = { on: string };
+/** How far a figure's lesson has got: how many of its countries have been shown. */
+export type Studied = { seen: number; of: number };
 
 export type SyncState = {
 	places: Record<string, Place>;
 	cards: Record<string, SyncedCard>;
 	daily: Record<string, Day>;
 	characters: Record<string, Earned>;
+	lessons: Record<string, Studied>;
 };
 
 export type SyncRequest = { state: SyncState };
 export type SyncResponse = { state: SyncState; syncedAt: string };
 
-export const COLLECTIONS = ['places', 'cards', 'daily', 'characters'] as const;
+export const COLLECTIONS = ['places', 'cards', 'daily', 'characters', 'lessons'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
 /** The most items one account keeps of each kind. Far more than the site has to offer. */
@@ -43,7 +47,8 @@ export const LIMITS: Record<Collection, number> = {
 	places: 3000,
 	cards: 9000,
 	daily: 5000,
-	characters: 200
+	characters: 200,
+	lessons: 500
 };
 
 /** The most answers a count holds, and the longest a round is taken to have lasted. */
@@ -53,6 +58,8 @@ const MAX_MARKS = 60;
 
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const CARD_KEY = /^(place|capital|flag):[a-z0-9][a-z0-9-]{0,79}$/;
+/** A topic and where, as `lessonKey` (learn.ts) writes them: "population:africa". */
+const LESSON_KEY = /^[a-z0-9-]{1,40}:[a-z0-9-]{1,40}$/;
 const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -95,6 +102,11 @@ function cleanEarned(v: unknown): Earned | null {
 	return isRecord(v) && isDay(v.on) ? { on: v.on } : null;
 }
 
+function cleanStudied(v: unknown): Studied | null {
+	if (!isRecord(v) || !isCount(v.seen) || !isCount(v.of) || v.seen > v.of) return null;
+	return { seen: v.seen, of: v.of };
+}
+
 /** Only a character that there is, and not one open from the start, can be unlocked. */
 const isUnlockable = (id: string) =>
 	CHARACTER[id] !== undefined && CHARACTER[id].unlock.by !== 'start';
@@ -133,7 +145,8 @@ export function cleanState(v: unknown): SyncState {
 			Object.entries(cleanItems(s.characters, ID, cleanEarned, LIMITS.characters)).filter(([id]) =>
 				isUnlockable(id)
 			)
-		)
+		),
+		lessons: cleanItems(s.lessons, LESSON_KEY, cleanStudied, LIMITS.lessons)
 	};
 }
 
@@ -163,7 +176,7 @@ export function capState(
 	for (const [id, earned] of Object.entries(state.characters)) {
 		characters[id] = earned.on > tomorrow ? { on: tomorrow } : earned;
 	}
-	return { places: state.places, cards, daily, characters };
+	return { places: state.places, cards, daily, characters, lessons: state.lessons };
 }
 
 export function mergePlace(a: Place, b: Place): Place {
@@ -194,6 +207,11 @@ export function mergeEarned(a: Earned, b: Earned): Earned {
 	return a.on <= b.on ? a : b;
 }
 
+/** The furthest either side got. */
+export function mergeStudied(a: Studied, b: Studied): Studied {
+	return { seen: Math.max(a.seen, b.seen), of: Math.max(a.of, b.of) };
+}
+
 function mergeItems<T>(
 	a: Record<string, T>,
 	b: Record<string, T>,
@@ -212,7 +230,8 @@ export function mergeStates(a: SyncState, b: SyncState): SyncState {
 		places: mergeItems(a.places, b.places, mergePlace),
 		cards: mergeItems(a.cards, b.cards, mergeCard),
 		daily: mergeItems(a.daily, b.daily, mergeDay),
-		characters: mergeItems(a.characters, b.characters, mergeEarned)
+		characters: mergeItems(a.characters, b.characters, mergeEarned),
+		lessons: mergeItems(a.lessons, b.lessons, mergeStudied)
 	};
 }
 
@@ -247,4 +266,10 @@ export function changedKeys(
 	);
 }
 
-export const emptyState = (): SyncState => ({ places: {}, cards: {}, daily: {}, characters: {} });
+export const emptyState = (): SyncState => ({
+	places: {},
+	cards: {},
+	daily: {},
+	characters: {},
+	lessons: {}
+});

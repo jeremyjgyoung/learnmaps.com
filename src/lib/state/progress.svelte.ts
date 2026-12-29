@@ -1,4 +1,5 @@
-// What the learner has seen and answered, kept in this browser only.
+// What the learner has seen and answered, kept in this browser. Once someone is signed in
+// it goes to their account too (sync.svelte.ts).
 import { COUNTRIES, countriesIn, type ContinentId } from '#lib/data/countries.ts';
 import {
 	cardKey,
@@ -26,6 +27,8 @@ class Progress {
 	/** True once what was saved has been read, so pages can tell "none" from "not yet". */
 	ready = $state(false);
 
+	/** Where it is saved, for the layout to tell which of them another tab wrote. */
+	readonly key = KEY;
 	#loaded = false;
 
 	/**
@@ -50,6 +53,12 @@ class Progress {
 			// Private mode or corrupt data: start fresh rather than fail.
 		}
 		this.ready = true;
+	}
+
+	/** Another tab has saved something: take it in, so that this tab does not undo it. */
+	reread() {
+		this.#loaded = false;
+		this.load();
 	}
 
 	#save() {

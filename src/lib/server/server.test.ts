@@ -52,6 +52,28 @@ describe('the migrations', () => {
 	});
 });
 
+describe('a first sign-in', () => {
+	it('brings what was played signed out: the progress, then the score and its streak', async () => {
+		await testUser(db, 'ana');
+		const played = { game: GAME, marks: Array<boolean>(LENGTH).fill(true), seconds: 40 };
+		const synced = await syncUser(
+			db,
+			'ana',
+			{
+				state: state({
+					daily: { '2026-12-26': played, '2026-12-27': played, [TODAY]: played },
+					lessons: { 'population:africa': { seen: 12, of: 54 } }
+				})
+			},
+			NOW
+		);
+		expect(synced.state.lessons).toEqual({ 'population:africa': { seen: 12, of: 54 } });
+		const score = { kind: 'daily', game: GAME, day: TODAY, right: LENGTH, total: LENGTH };
+		const answer = await submitScore(db, who('ana'), { ...score, seconds: 40 }, NOW);
+		expect(answer).toEqual({ kept: true, streak: 3 });
+	});
+});
+
 describe('syncUser', () => {
 	it('stores a first device’s progress and gives a second device both', async () => {
 		await testUser(db, 'ana');

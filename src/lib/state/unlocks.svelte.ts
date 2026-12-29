@@ -24,6 +24,8 @@ class Unlocks {
 	ready = $state(false);
 
 	#shown = $state<string[]>([]);
+	/** Where it is saved, for the layout to tell which of them another tab wrote. */
+	readonly key = KEY;
 	#loaded = false;
 
 	/** The characters unlocked and not shown yet, the first unlocked first. */
@@ -45,6 +47,12 @@ class Unlocks {
 			// Private mode or corrupt data: start fresh rather than fail.
 		}
 		this.ready = true;
+	}
+
+	/** Another tab has saved something: take it in, so that this tab does not undo it. */
+	reread() {
+		this.#loaded = false;
+		this.load();
 	}
 
 	#save() {

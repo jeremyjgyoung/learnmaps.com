@@ -27,6 +27,8 @@ import {
 import { account } from './account.svelte.ts';
 import { daily } from './daily.svelte.ts';
 import { progress } from './progress.svelte.ts';
+import { recent } from './recent.svelte.ts';
+import { forgetScores, sendWaiting } from './scores.ts';
 import { unlocks } from './unlocks.svelte.ts';
 
 /** Wait this long after the last change before sending, so a burst is one request. */
@@ -74,6 +76,7 @@ function localState(saved: Saved): SyncState {
 	progress.load();
 	daily.load();
 	unlocks.load();
+	recent.load();
 	const cards: SyncState['cards'] = { ...$state.snapshot(progress.cards) };
 	const today = dayOf(new Date());
 	for (const key of saved.known) {
@@ -89,7 +92,8 @@ function localState(saved: Saved): SyncState {
 		places: $state.snapshot(progress.countries),
 		cards,
 		daily: $state.snapshot(daily.days),
-		characters: $state.snapshot(unlocks.earned)
+		characters: $state.snapshot(unlocks.earned),
+		lessons: $state.snapshot(recent.lessons)
 	};
 }
 
@@ -100,16 +104,19 @@ function applyState(state: SyncState) {
 	progress.adopt(state.places, cards);
 	daily.adopt(state.daily);
 	unlocks.adopt(state.characters);
+	recent.adopt(state.lessons);
 }
 
-/** What the progress in this browser looks like, to tell a change from none. */
+/**
+ * What the progress in this browser looks like, to tell a change from none. In order of
+ * key: two tabs can hold the same things in a different order, and that is no change.
+ */
 const fingerprint = () =>
-	JSON.stringify([
-		$state.snapshot(progress.countries),
-		$state.snapshot(progress.cards),
-		$state.snapshot(daily.days),
-		$state.snapshot(unlocks.earned)
-	]);
+	JSON.stringify(
+		[progress.countries, progress.cards, daily.days, unlocks.earned, recent.lessons].map((items) =>
+			Object.entries($state.snapshot(items)).sort(([a], [b]) => (a < b ? -1 : 1))
+		)
+	);
 
 export type SyncHealth = 'idle' | 'syncing' | 'ok' | 'error';
 
@@ -166,6 +173,8 @@ class Sync {
 			progress.adopt({}, {});
 			daily.adopt({});
 			unlocks.adopt({});
+			recent.adopt({});
+			forgetScores();
 			saved.known = [];
 			saved.gone = {};
 		}
@@ -231,6 +240,8 @@ class Sync {
 			this.#failures = 0;
 			this.health = 'ok';
 			this.lastSyncedAt = Date.now();
+			// After the days played are in the account, since the streak counts them.
+			void sendWaiting();
 			return 'ok';
 		} catch (err) {
 			console.warn('[sync] failed', err);

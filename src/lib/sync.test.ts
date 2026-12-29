@@ -31,6 +31,18 @@ describe('cleanState', () => {
 		expect(cleanState(good)).toEqual(good);
 	});
 
+	it('keeps how far a lesson got only when it could have got there', () => {
+		const cleaned = cleanState({
+			lessons: {
+				'population:africa': { seen: 12, of: 54 },
+				'size:world': { seen: 200, of: 197 },
+				africa: { seen: 1, of: 54 },
+				'income:asia': 7
+			}
+		});
+		expect(cleaned.lessons).toEqual({ 'population:africa': { seen: 12, of: 54 } });
+	});
+
 	it('keeps an unlocked character only when there is one to unlock', () => {
 		const cleaned = cleanState({
 			characters: {
@@ -84,6 +96,16 @@ describe('cleanState', () => {
 });
 
 describe('mergeStates', () => {
+	it('keeps the furthest a lesson got on either side', () => {
+		const a = state({ lessons: { 'size:asia': { seen: 5, of: 48 } } });
+		const b = state({
+			lessons: { 'size:asia': { seen: 20, of: 48 }, 'size:europe': { seen: 3, of: 45 } }
+		});
+		const both = { 'size:asia': { seen: 20, of: 48 }, 'size:europe': { seen: 3, of: 45 } };
+		expect(mergeStates(a, b).lessons).toEqual(both);
+		expect(mergeStates(b, a).lessons).toEqual(both);
+	});
+
 	const a = state({
 		places: { chad: { seen: true, right: 3, wrong: 0 }, mali: { seen: false, right: 0, wrong: 2 } },
 		cards: {

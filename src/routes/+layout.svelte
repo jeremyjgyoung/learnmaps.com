@@ -84,6 +84,17 @@
 		account.wake();
 	});
 
+	// Every tab holds the progress and saves all of it. One that did not hear of what
+	// another saved would write over it.
+	const stores = [progress, daily, recent, unlocks];
+	function onstorage(event: StorageEvent) {
+		stores.find((store) => store.key === event.key)?.reread();
+	}
+	/** A page the browser had put away hears nothing while it is: it reads everything again. */
+	function onpageshow(event: PageTransitionEvent) {
+		if (event.persisted) for (const store of stores) store.reread();
+	}
+
 	// The sync code is fetched once someone is signed in, and never by anyone else.
 	$effect(() => {
 		if (account.signedIn) void import('#lib/state/sync.svelte.ts').then((m) => m.sync.start());
@@ -114,6 +125,8 @@
 	const shared = $derived(page.route.id?.startsWith('/s/') ?? false);
 	const card = $derived(shareCardFor(path));
 </script>
+
+<svelte:window {onstorage} {onpageshow} />
 
 <svelte:head>
 	<link rel="icon" href={favicon} />

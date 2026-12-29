@@ -1,17 +1,17 @@
-// What the learner last opened, kept in this browser only: the lesson to carry on with,
-// the game to play again, and how each game's round was last set up.
+// What the learner last opened, kept in this browser: the lesson to carry on with, the
+// game to play again, and how each game's round was last set up. How far each figure's
+// lesson has got is kept here too; only that goes to an account (sync.svelte.ts).
 import { onMount } from 'svelte';
 import { page } from '$app/state';
 import { isContinent, type ContinentId } from '#lib/data/countries.ts';
 import { ALL_GAMES, type GameId } from '#lib/games/registry.ts';
 import { lessonKey, PLACES } from '#lib/learn.ts';
+import type { Studied } from '#lib/sync.ts';
 
 /** The choices a game's setup offers, by name: where, how hard, how many. */
 export type Setup = Record<string, string | boolean>;
 
 type Played = { id: GameId; summary: string };
-/** How far a figure's lesson has got: how many of its countries have been shown. */
-type Studied = { seen: number; of: number };
 type Saved = {
 	v: 1;
 	lesson: ContinentId | null;
@@ -36,6 +36,8 @@ class Recent {
 	game = $state<Played | null>(null);
 	setups = $state<Partial<Record<GameId, Setup>>>({});
 
+	/** Where it is saved, for the layout to tell which of them another tab wrote. */
+	readonly key = KEY;
 	#loaded = false;
 
 	/** Read what was kept. Safe to call more than once; every write calls it first. */
@@ -53,6 +55,12 @@ class Recent {
 		} catch {
 			// Private mode or corrupt data: nothing is remembered, and nothing breaks.
 		}
+	}
+
+	/** Another tab has saved something: take it in, so that this tab does not undo it. */
+	reread() {
+		this.#loaded = false;
+		this.load();
 	}
 
 	#save() {
@@ -92,6 +100,13 @@ class Recent {
 		if (this.last === key && kept?.seen === most && kept.of === of) return;
 		this.last = key;
 		this.lessons[key] = { seen: most, of };
+		this.#save();
+	}
+
+	/** Take the lessons merged with an account's as this browser's own (sync.svelte.ts). */
+	adopt(lessons: Record<string, Studied>) {
+		this.load();
+		this.lessons = lessons;
 		this.#save();
 	}
 

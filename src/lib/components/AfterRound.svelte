@@ -7,7 +7,7 @@
 	import { resolve } from '#lib/i18n/paths.ts';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
-	import type { ScoreAnswer, ScoreSent } from '#lib/account.ts';
+	import type { ScoreSent } from '#lib/account.ts';
 	import { beats, clock } from '#lib/games/ranked.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { isFirstTry } from '#lib/quiz.ts';
@@ -15,6 +15,7 @@
 	import { account } from '#lib/state/account.svelte.ts';
 	import type { DailyRound } from '#lib/state/daily.svelte.ts';
 	import type { Round } from '#lib/state/round.svelte.ts';
+	import { keepScore, sendScore } from '#lib/state/scores.ts';
 
 	let { game, link, round }: { game: string; link: DailyRound; round: Round } = $props();
 
@@ -55,22 +56,16 @@
 	onMount(() => {
 		// A challenge is a round whose questions a friend has already seen: it stays
 		// between the two of them. Only the day's round and a ranked one are sent.
-		if ((kind !== 'daily' && kind !== 'ranked') || !account.signedIn) return;
+		if ((kind !== 'daily' && kind !== 'ranked') || !account.exist) return;
 		const score: ScoreSent = { kind, game, right, total, seconds: Math.max(seconds, total) };
 		if (kind === 'daily' && link.day) score.day = link.day;
+		// Made signed out, it waits in this browser and goes to the account at sign-in.
+		const next = keepScore(score);
+		if (!account.signedIn) return;
 		sent = 'sending';
-		fetch('/api/scores', {
-			method: 'POST',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify(score)
-		})
-			.then(async (response) => {
-				if (!response.ok) throw new Error(`scores answered ${response.status}`);
-				sent = ((await response.json()) as ScoreAnswer).kept ? 'kept' : 'not-best';
-			})
-			.catch(() => {
-				sent = 'failed';
-			});
+		void sendScore(next).then((answer) => {
+			sent = answer === 'refused' ? 'failed' : answer;
+		});
 	});
 </script>
 
