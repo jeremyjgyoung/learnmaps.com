@@ -1,10 +1,13 @@
 <script lang="ts">
 	// The end of a round of naming them all: how many were named, what was not, and what
 	// to do next. A page adds its own buttons as content.
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
 	import { clock } from '#lib/games/naming.ts';
 	import type { Naming } from '#lib/state/naming.svelte.ts';
+	import { unlocks } from '#lib/state/unlocks.svelte.ts';
+	import { gameAt } from '#lib/unlocks.ts';
 
 	let {
 		naming,
@@ -36,6 +39,18 @@
 		if (!over || over === 'done') return tally.missed.length ? 'Map complete' : 'Perfect round';
 		return TITLES[over];
 	});
+	// A round that ends can unlock a character: for the kind of game, or for the moment.
+	// One given up with nothing named is not a round played.
+	onMount(() =>
+		unlocks.roundDone({
+			group: gameAt(page.url.pathname)?.group ?? null,
+			review: false,
+			right: tally.named,
+			total: named > 0 ? tally.total : 0,
+			at: new Date()
+		})
+	);
+
 	const sorted = (ids: readonly string[]) => ids.map(name).sort((a, b) => a.localeCompare(b, 'en'));
 	const left = $derived(sorted(tally.left));
 	const helped = $derived(

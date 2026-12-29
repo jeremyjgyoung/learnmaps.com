@@ -1,13 +1,13 @@
 <script lang="ts">
 	// The name and picture someone goes by on the leaderboards. The account page and the
 	// "Join the leaderboard?" question both ask with this.
-	import { resolve } from '$app/paths';
 	import Character from '#lib/components/Character.svelte';
 	import Face from '#lib/components/Face.svelte';
+	import LockedAnimals from '#lib/components/LockedAnimals.svelte';
 	import type { Picture } from '#lib/account.ts';
 	import { CHARACTER, CHARACTERS, isOpen } from '#lib/data/characters.ts';
 	import { NAME_MAX, nameProblem } from '#lib/names.ts';
-	import { progress } from '#lib/state/progress.svelte.ts';
+	import { unlocks } from '#lib/state/unlocks.svelte.ts';
 
 	let {
 		name = $bindable(),
@@ -22,14 +22,13 @@
 		character: string;
 		/** Their Google photo, when they have one. */
 		image: string | null;
-		/** The character they wear already: theirs whatever else is unlocked. */
+		/** The character they wear already: theirs whether or not it is unlocked. */
 		worn: string;
-		/** Show the locked characters too, each with the place that unlocks it. */
+		/** Show the locked characters too, each with what unlocks it. */
 		all?: boolean;
 	} = $props();
 
-	const open = (id: string) =>
-		id === worn || isOpen(CHARACTER[id], (place) => progress.mastery(place) === 1);
+	const open = (id: string) => id === worn || isOpen(CHARACTER[id], (c) => unlocks.has(c));
 	const mine = $derived(CHARACTERS.filter((c) => open(c.id)));
 	const locked = $derived(CHARACTERS.filter((c) => !open(c.id)));
 	const problem = $derived(name.trim() ? nameProblem(name) : null);
@@ -90,23 +89,11 @@
 			</p>
 		{/if}
 		{#if all && locked.length}
-			<p class="kicker">Rare · learn their home to unlock</p>
-			<ul class="faces">
-				{#each locked as c (c.id)}
-					<li>
-						<a
-							class="face locked"
-							href="{resolve('/')}?at={c.home}"
-							title="{c.name}: learn {c.homeName}. {c.about}"
-						>
-							<Character id={c.id} size={48} locked label="{c.name}, locked" />
-							<span class="fine muted">{c.homeName}</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
+			<p class="kicker">Locked · {locked.length} to unlock</p>
+			<LockedAnimals {locked} />
 			<p class="muted fine">
-				A place counts as learned once you have answered it right at least as often as wrong.
+				You have learned a place when your right answers for it are as many as your wrong answers,
+				or more.
 			</p>
 		{/if}
 	</fieldset>
@@ -207,19 +194,5 @@
 
 	.about strong {
 		color: var(--ink);
-	}
-
-	.face.locked {
-		border-style: dashed;
-		background: none;
-	}
-
-	.face.locked span {
-		font-size: 11px;
-		line-height: 1.2;
-	}
-
-	.face.locked:hover {
-		border-color: var(--ink);
 	}
 </style>

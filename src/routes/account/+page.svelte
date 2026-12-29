@@ -3,13 +3,17 @@
 	// their profile, whether they are on the leaderboards, and the ways out.
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import Character from '#lib/components/Character.svelte';
+	import LockedAnimals from '#lib/components/LockedAnimals.svelte';
 	import ProfileFields from '#lib/components/ProfileFields.svelte';
 	import type { Picture } from '#lib/account.ts';
+	import { CHARACTERS, isOpen } from '#lib/data/characters.ts';
 	import { nameProblem } from '#lib/names.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
+	import { unlocks } from '#lib/state/unlocks.svelte.ts';
 
 	$effect(() => {
 		setMap({ view: 'world', colour: 'progress' });
@@ -43,6 +47,9 @@
 	const failed = $derived(page.url.searchParams.has('error'));
 	const places = $derived(Object.values(progress.countries).filter((e) => e.seen).length);
 	const cards = $derived(Object.keys(progress.cards).length);
+	// The animals this browser has: shown to someone who is not signed in.
+	const mine = $derived(CHARACTERS.filter((c) => isOpen(c, (id) => unlocks.has(id))));
+	const locked = $derived(CHARACTERS.filter((c) => !isOpen(c, (id) => unlocks.has(id))));
 
 	// When this browser last synced. The sync code is loaded only once someone is signed in.
 	let syncedAt = $state<number | null>(null);
@@ -102,15 +109,35 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-{#if !account.exist || account.status === 'off' || account.status === 'no-sign-in'}
+{#snippet animals()}
 	<div class="stack-s">
-		<p class="kicker">Account</p>
-		<h1>Not switched on yet</h1>
-		<p class="muted">
-			Accounts are not set up on this site yet. Your progress is saved in this browser, as it always
-			has been.
-		</p>
-		<a class="btn" href={resolve('/')}>Back to the map</a>
+		<h2>Your animals · {mine.length} of {CHARACTERS.length}</h2>
+		<ul class="row">
+			{#each mine as c (c.id)}
+				<li title="{c.name}, {c.homeName}">
+					<Character id={c.id} size={48} label="{c.name}, from {c.homeName}" />
+				</li>
+			{/each}
+		</ul>
+		{#if locked.length}
+			<p class="kicker">Locked · {locked.length} to unlock</p>
+			<LockedAnimals {locked} />
+		{/if}
+	</div>
+{/snippet}
+
+{#if !account.exist || account.status === 'off' || account.status === 'no-sign-in'}
+	<div class="stack">
+		<div class="stack-s">
+			<p class="kicker">Account</p>
+			<h1>Not switched on yet</h1>
+			<p class="muted">
+				Accounts are not set up on this site yet. Your progress is saved in this browser, as it
+				always has been.
+			</p>
+			<a class="btn" href={resolve('/')}>Back to the map</a>
+		</div>
+		{@render animals()}
 	</div>
 {:else if account.status === 'unknown'}
 	<p class="kicker" role="status">Checking who is signed in…</p>
@@ -245,6 +272,10 @@
 			<a href={resolve('/privacy')}>What is kept, and how to delete it</a>.
 			<a href={resolve('/terms')}>Terms</a>.
 		</p>
+
+		<hr class="rule" />
+
+		{@render animals()}
 	</div>
 {/if}
 

@@ -25,9 +25,24 @@ describe('cleanState', () => {
 				'place:chad': { box: 2, due: '2026-12-30' },
 				'flag:mali': { box: 0, due: '2026-12-28' }
 			},
-			daily: { '2026-12-28': { game: 'flags', marks: [true, false, true], seconds: 41 } }
+			daily: { '2026-12-28': { game: 'flags', marks: [true, false, true], seconds: 41 } },
+			characters: { axolotl: { on: '2026-12-28' } }
 		});
 		expect(cleanState(good)).toEqual(good);
+	});
+
+	it('keeps an unlocked character only when there is one to unlock', () => {
+		const cleaned = cleanState({
+			characters: {
+				tiger: { on: '2026-12-20' },
+				// A starter is open to all, a dragon is no character, and a day must be a day.
+				lion: { on: '2026-12-20' },
+				dragon: { on: '2026-12-20' },
+				panda: { on: 'yesterday' },
+				puffin: true
+			}
+		});
+		expect(cleaned.characters).toEqual({ tiger: { on: '2026-12-20' } });
 	});
 
 	it('drops what is not, and never throws', () => {
@@ -103,6 +118,18 @@ describe('mergeStates', () => {
 		expect(mergeStates(b, a)).toEqual(m);
 		expect(mergeStates(m, a)).toEqual(m);
 		expect(mergeStates(m, b)).toEqual(m);
+	});
+
+	it('keeps a character unlocked on either side, with the earlier day', () => {
+		const a = state({ characters: { tiger: { on: '2026-12-20' }, panda: { on: '2026-12-25' } } });
+		const b = state({ characters: { tiger: { on: '2026-12-22' }, puffin: { on: '2026-12-21' } } });
+		const m = mergeStates(a, b);
+		expect(m.characters).toEqual({
+			tiger: { on: '2026-12-20' },
+			panda: { on: '2026-12-25' },
+			puffin: { on: '2026-12-21' }
+		});
+		expect(mergeStates(b, a)).toEqual(m);
 	});
 
 	it('lets a finished card stand against one still due that day, and a later miss replace it', () => {

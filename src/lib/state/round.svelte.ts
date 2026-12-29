@@ -20,6 +20,7 @@ import type { Skill } from '#lib/review.ts';
 import { isSheet, sheetOf } from '#lib/sheets.ts';
 import type { MapState } from './map.svelte.ts';
 import { progress } from './progress.svelte.ts';
+import { unlocks } from './unlocks.svelte.ts';
 
 export type Note = { tone: 'good' | 'bad'; text: string };
 
@@ -65,6 +66,8 @@ export class Round {
 		this.#record = record ?? (() => null);
 		this.#skill = skill ?? 'place';
 		this.#startedAt = Date.now();
+		// A character unlocked from here on is shown when the round has ended.
+		unlocks.busy = questions.length > 0;
 	}
 
 	/**
@@ -95,6 +98,7 @@ export class Round {
 		this.questions = [];
 		this.state = startRound();
 		this.note = null;
+		unlocks.busy = false;
 	}
 
 	/** Take a pick as the answer. Null when it changes nothing: no question, or tried before. */
@@ -119,7 +123,10 @@ export class Round {
 	next() {
 		this.state = advance(this.state);
 		this.note = null;
-		if (this.finished) this.seconds = Math.round((Date.now() - this.#startedAt) / 1000);
+		if (this.finished) {
+			this.seconds = Math.round((Date.now() - this.#startedAt) / 1000);
+			unlocks.busy = false;
+		}
 	}
 
 	/** What was missed, marked on the map between rounds. */

@@ -1,7 +1,7 @@
 // What syncs between a browser and an account, and how two copies become one. Pure
 // functions, used by the browser and the server alike, so both reach the same answer.
 //
-// Three things sync:
+// Four things sync:
 //   places  how each place has been answered. Seen on either side is seen; each count
 //           takes the larger, so nothing answered is ever lost (and nothing is counted
 //           twice when the same answers arrive from two devices).
@@ -10,30 +10,41 @@
 //           as a card in box 0, so that it does not come back from another device.
 //   daily   how each day's challenge went. The first go of a day counts; when two
 //           devices each have one, both sides pick the same one.
+//   characters  the characters unlocked, each with the day it was. Unlocked on either
+//           side is unlocked; the earlier day is kept.
 //
 // A game's setup and the motion choice stay on the device.
 
+import { CHARACTER } from './data/characters.ts';
 import { GAPS } from './review.ts';
 
 export type Place = { seen: boolean; right: number; wrong: number };
 /** A review card. Box 0 means there is none: it was finished, on the day given. */
 export type SyncedCard = { box: number; due: string };
 export type Day = { game: string; marks: boolean[]; seconds?: number };
+/** A character that was unlocked, and the day it was. */
+export type Earned = { on: string };
 
 export type SyncState = {
 	places: Record<string, Place>;
 	cards: Record<string, SyncedCard>;
 	daily: Record<string, Day>;
+	characters: Record<string, Earned>;
 };
 
 export type SyncRequest = { state: SyncState };
 export type SyncResponse = { state: SyncState; syncedAt: string };
 
-export const COLLECTIONS = ['places', 'cards', 'daily'] as const;
+export const COLLECTIONS = ['places', 'cards', 'daily', 'characters'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
 /** The most items one account keeps of each kind. Far more than the site has to offer. */
-export const LIMITS: Record<Collection, number> = { places: 3000, cards: 9000, daily: 5000 };
+export const LIMITS: Record<Collection, number> = {
+	places: 3000,
+	cards: 9000,
+	daily: 5000,
+	characters: 200
+};
 
 /** The most answers a count holds, and the longest a round is taken to have lasted. */
 const MAX_COUNT = 100_000;
@@ -80,6 +91,14 @@ function cleanDay(v: unknown): Day | null {
 	return day;
 }
 
+function cleanEarned(v: unknown): Earned | null {
+	return isRecord(v) && isDay(v.on) ? { on: v.on } : null;
+}
+
+/** Only a character that there is, and not one open from the start, can be unlocked. */
+const isUnlockable = (id: string) =>
+	CHARACTER[id] !== undefined && CHARACTER[id].unlock.by !== 'start';
+
 function cleanItems<T>(
 	v: unknown,
 	key: RegExp,
@@ -109,13 +128,19 @@ export function cleanState(v: unknown): SyncState {
 	return {
 		places: cleanItems(s.places, ID, cleanPlace, LIMITS.places),
 		cards: cleanItems(s.cards, CARD_KEY, cleanCard, LIMITS.cards),
-		daily: cleanItems(s.daily, DAY, cleanDay, LIMITS.daily)
+		daily: cleanItems(s.daily, DAY, cleanDay, LIMITS.daily),
+		characters: Object.fromEntries(
+			Object.entries(cleanItems(s.characters, ID, cleanEarned, LIMITS.characters)).filter(([id]) =>
+				isUnlockable(id)
+			)
+		)
 	};
 }
 
 /**
  * A state with nothing dated later than it could honestly be: no card due further off
- * than the longest gap from tomorrow, and no day's challenge played after tomorrow.
+ * than the longest gap from tomorrow, no day's challenge played after tomorrow, and no
+ * character unlocked after tomorrow.
  * (Tomorrow, because the sender's day can be a day ahead of the server's.) A browser
  * with its clock set forward cannot then pin a card so that no answer ever replaces it.
  */
@@ -134,7 +159,11 @@ export function capState(
 	for (const [day, played] of Object.entries(state.daily)) {
 		if (day <= tomorrow) daily[day] = played;
 	}
-	return { places: state.places, cards, daily };
+	const characters: SyncState['characters'] = {};
+	for (const [id, earned] of Object.entries(state.characters)) {
+		characters[id] = earned.on > tomorrow ? { on: tomorrow } : earned;
+	}
+	return { places: state.places, cards, daily, characters };
 }
 
 export function mergePlace(a: Place, b: Place): Place {
@@ -160,6 +189,11 @@ export function mergeDay(a: Day, b: Day): Day {
 	return x <= y ? a : b;
 }
 
+/** The earlier of the two days a character was unlocked. */
+export function mergeEarned(a: Earned, b: Earned): Earned {
+	return a.on <= b.on ? a : b;
+}
+
 function mergeItems<T>(
 	a: Record<string, T>,
 	b: Record<string, T>,
@@ -177,7 +211,8 @@ export function mergeStates(a: SyncState, b: SyncState): SyncState {
 	return {
 		places: mergeItems(a.places, b.places, mergePlace),
 		cards: mergeItems(a.cards, b.cards, mergeCard),
-		daily: mergeItems(a.daily, b.daily, mergeDay)
+		daily: mergeItems(a.daily, b.daily, mergeDay),
+		characters: mergeItems(a.characters, b.characters, mergeEarned)
 	};
 }
 
@@ -186,7 +221,7 @@ export function mergeStates(a: SyncState, b: SyncState): SyncState {
  * stored are always let through, so a full account still updates what it has.
  */
 export function withinLimit(stored: SyncState, incoming: SyncState): SyncState {
-	const out = { places: {}, cards: {}, daily: {} };
+	const out = emptyState();
 	for (const name of COLLECTIONS) {
 		const have = stored[name] as Record<string, unknown>;
 		const kept = out[name] as Record<string, unknown>;
@@ -212,4 +247,4 @@ export function changedKeys(
 	);
 }
 
-export const emptyState = (): SyncState => ({ places: {}, cards: {}, daily: {} });
+export const emptyState = (): SyncState => ({ places: {}, cards: {}, daily: {}, characters: {} });

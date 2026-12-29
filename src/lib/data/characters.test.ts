@@ -7,9 +7,11 @@ import {
 	SHARED,
 	SIZE,
 	starterFor,
-	STARTERS
+	STARTERS,
+	type Character
 } from './characters.ts';
-import { COUNTRY } from './countries.ts';
+import { GAME_GROUPS } from '../games/registry.ts';
+import { CONTINENTS, COUNTRY } from './countries.ts';
 
 describe('the characters', () => {
 	it('each has an id of its own and lives in a country on the map', () => {
@@ -39,25 +41,46 @@ describe('the characters', () => {
 		}
 	});
 
-	it('opens the familiar ones to everyone and the rare ones to whoever knows their home', () => {
+	const continents = (ids: readonly Character[]) =>
+		ids.map((c) => COUNTRY[c.home].continent).sort();
+	const ALL_SIX = CONTINENTS.map((c) => c.id).sort();
+
+	it('opens six to everyone, one from each continent', () => {
 		expect(STARTERS.map((c) => c.id)).toEqual([
 			'beaver',
 			'llama',
 			'lion',
-			'elephant',
 			'camel',
-			'reindeer',
 			'hedgehog',
-			'brown-bear'
+			'kiwi'
 		]);
+		expect(continents(STARTERS)).toEqual(ALL_SIX);
+	});
+
+	it('unlocks six by learning their home, one from each continent', () => {
+		expect(continents(CHARACTERS.filter((c) => c.unlock.by === 'learn'))).toEqual(ALL_SIX);
+	});
+
+	it('unlocks one for each kind of game', () => {
+		const groups = CHARACTERS.flatMap((c) => (c.unlock.by === 'play' ? [c.unlock.group] : []));
+		expect(groups.sort()).toEqual(GAME_GROUPS.map((g) => g.id).sort());
+	});
+
+	it('unlocks each of the others at a moment of its own', () => {
+		const moments = CHARACTERS.flatMap((c) => (c.unlock.by === 'moment' ? [c.unlock.moment] : []));
+		expect(moments).toHaveLength(CHARACTERS.length - 6 - 6 - GAME_GROUPS.length);
+		expect(new Set(moments).size).toBe(moments.length);
+	});
+
+	it('lets a starter be worn by anyone and another only once it is unlocked', () => {
 		const axolotl = CHARACTERS.find((c) => c.id === 'axolotl')!;
 		expect(isOpen(axolotl, () => false)).toBe(false);
-		expect(isOpen(axolotl, (place) => place === 'mexico')).toBe(true);
+		expect(isOpen(axolotl, (id) => id === 'axolotl')).toBe(true);
 		expect(isOpen(STARTERS[0], () => false)).toBe(true);
 	});
 
 	it('gives the same person the same starter', () => {
 		expect(starterFor('abc')).toBe(starterFor('abc'));
-		expect(starterFor('abc').starter).toBe(true);
+		expect(starterFor('abc').unlock.by).toBe('start');
 	});
 });

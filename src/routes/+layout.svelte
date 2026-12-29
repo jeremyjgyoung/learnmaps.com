@@ -1,7 +1,8 @@
 <script lang="ts">
 	import '../app.css';
 	import headingFont from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { beforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { countView } from '#lib/analytics.ts';
@@ -19,6 +20,8 @@
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
+	import { unlocks } from '#lib/state/unlocks.svelte.ts';
+	import { earnedByStanding } from '#lib/unlocks.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -67,6 +70,7 @@
 		progress.load();
 		daily.load();
 		recent.load();
+		unlocks.load();
 		// Asks who is signed in only on a browser someone has signed in from.
 		account.wake();
 	});
@@ -77,6 +81,24 @@
 	});
 	// Asked once, after the first sign-in.
 	const asking = $derived(account.signedIn && account.profile?.asked === false);
+
+	// A character is unlocked as soon as the learner's progress has earned it. The ones a
+	// round earns as it ends are unlocked by the round's results.
+	$effect(() => {
+		if (!progress.ready || !daily.ready || !unlocks.ready) return;
+		const knows = (place: string) => progress.mastery(place) === 1;
+		const earned = earnedByStanding({
+			knows,
+			known: Object.keys(progress.countries).filter(knows).length,
+			dailies: Object.keys(daily.days).length,
+			streak: daily.streak
+		});
+		untrack(() => unlocks.earn(earned));
+	});
+	// A round that was left by going to another page is over.
+	beforeNavigate(({ from, to }) => {
+		if (to && from?.url.pathname !== to.url.pathname) unlocks.busy = false;
+	});
 
 	// What a pasted link to this page shows. The pages under /s/ are links made to be
 	// shared, and write tags of their own.
@@ -164,9 +186,18 @@
 	</footer>
 </div>
 
+<!-- One window at a time: a new character waits for the answer to "Join the leaderboard?". -->
 {#if asking}
 	{#await import('#lib/components/JoinBoard.svelte') then { default: JoinBoard }}
 		<JoinBoard />
+	{/await}
+{:else if unlocks.next}
+	{#await import('#lib/components/Unlocked.svelte') then { default: Unlocked }}
+		{#key unlocks.next}
+			{#if unlocks.next}
+				<Unlocked id={unlocks.next} more={unlocks.waiting.length - 1} />
+			{/if}
+		{/key}
 	{/await}
 {/if}
 

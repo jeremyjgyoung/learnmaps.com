@@ -27,6 +27,7 @@ import {
 import { account } from './account.svelte.ts';
 import { daily } from './daily.svelte.ts';
 import { progress } from './progress.svelte.ts';
+import { unlocks } from './unlocks.svelte.ts';
 
 /** Wait this long after the last change before sending, so a burst is one request. */
 const PUSH_AFTER_MS = 4000;
@@ -72,6 +73,7 @@ function write(saved: Saved) {
 function localState(saved: Saved): SyncState {
 	progress.load();
 	daily.load();
+	unlocks.load();
 	const cards: SyncState['cards'] = { ...$state.snapshot(progress.cards) };
 	const today = dayOf(new Date());
 	for (const key of saved.known) {
@@ -86,7 +88,8 @@ function localState(saved: Saved): SyncState {
 	return {
 		places: $state.snapshot(progress.countries),
 		cards,
-		daily: $state.snapshot(daily.days)
+		daily: $state.snapshot(daily.days),
+		characters: $state.snapshot(unlocks.earned)
 	};
 }
 
@@ -96,6 +99,7 @@ function applyState(state: SyncState) {
 	for (const [key, card] of Object.entries(state.cards)) if (card.box > 0) cards[key] = card;
 	progress.adopt(state.places, cards);
 	daily.adopt(state.daily);
+	unlocks.adopt(state.characters);
 }
 
 /** What the progress in this browser looks like, to tell a change from none. */
@@ -103,7 +107,8 @@ const fingerprint = () =>
 	JSON.stringify([
 		$state.snapshot(progress.countries),
 		$state.snapshot(progress.cards),
-		$state.snapshot(daily.days)
+		$state.snapshot(daily.days),
+		$state.snapshot(unlocks.earned)
 	]);
 
 export type SyncHealth = 'idle' | 'syncing' | 'ok' | 'error';
@@ -160,6 +165,7 @@ class Sync {
 		if (saved.owner && saved.owner !== id) {
 			progress.adopt({}, {});
 			daily.adopt({});
+			unlocks.adopt({});
 			saved.known = [];
 			saved.gone = {};
 		}

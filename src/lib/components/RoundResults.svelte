@@ -1,10 +1,13 @@
 <script lang="ts">
 	// The end of a round: the score, what was missed and what to do next. A page adds
 	// its own links (change the settings, go and learn) as content.
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
 	import { nameOf } from '#lib/geo.ts';
 	import type { Result, summarize } from '#lib/quiz.ts';
+	import { unlocks } from '#lib/state/unlocks.svelte.ts';
+	import { gameAt } from '#lib/unlocks.ts';
 
 	let {
 		kicker,
@@ -33,6 +36,17 @@
 		if (miss.wrong.length) return `you picked ${miss.wrong.map((id) => label(id)).join(', ')}`;
 		return miss.shown ? 'you asked for the answer' : 'not right first time';
 	}
+
+	// A round that ends can unlock a character: for the kind of game, or for the moment.
+	onMount(() =>
+		unlocks.roundDone({
+			group: gameAt(page.url.pathname)?.group ?? null,
+			review: page.route.id === '/review',
+			right: summary.firstTry,
+			total: summary.total,
+			at: new Date()
+		})
+	);
 
 	const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 </script>

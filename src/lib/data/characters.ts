@@ -1,12 +1,38 @@
 // The pixel characters a player can wear on the leaderboards: each an animal from a real
-// place. The familiar ones are open from the start; the rare ones are unlocked by
-// learning where the animal lives. Add to the end and leave the order alone: a challenge
-// link names a character by its place in this list (sharecode.ts).
+// place. Six are open from the start, one from each continent. The others are unlocked:
+// six by learning where the animal lives (one from each continent), five by playing a game
+// of each kind, and seven at a special moment. Add to the end and leave the order alone: a
+// challenge link names a character by its place in this list (sharecode.ts).
 //
 // Each is a face 16 squares across and 16 down. A row of 8 letters is the left half,
 // mirrored to make the right; a row of 16 is drawn as written. A letter is a colour from
 // the character's own palette or the shared one; a dot is clear.
 // Keep this file free of imports: the server reads it too.
+
+/** The kinds of game, as games/registry.ts groups them. A test keeps the two in step. */
+export type PlayGroup = 'places' | 'looks' | 'capitals' | 'figures' | 'lands';
+
+/**
+ * The special moments that unlock a character:
+ *   daily     the first daily challenge played
+ *   streak    the daily challenge played STREAK_DAYS days in a row
+ *   perfect   a round of PERFECT_LENGTH questions or more, each right first time
+ *   review    a review round finished
+ *   night     a round finished at night
+ *   december  a round finished in December
+ *   fifty     KNOWN_PLACES places known
+ */
+export type Moment = 'daily' | 'streak' | 'perfect' | 'review' | 'night' | 'december' | 'fifty';
+
+/** How a character is unlocked. */
+export type Unlock =
+	/** Open to everyone from the start. */
+	| { by: 'start' }
+	/** Learn the place it lives: answer `home` right at least as often as wrong. */
+	| { by: 'learn' }
+	/** Finish a game of one kind. */
+	| { by: 'play'; group: PlayGroup }
+	| { by: 'moment'; moment: Moment };
 
 export type Character = {
 	id: string;
@@ -16,8 +42,8 @@ export type Character = {
 	homeName: string;
 	/** A sentence on where it lives, shown when it is picked. */
 	about: string;
-	/** Open to everyone from the start. The others are unlocked by learning `home`. */
-	starter: boolean;
+	/** How it is unlocked. The rules are worked out in unlocks.ts. */
+	unlock: Unlock;
 	/** The colour behind it. */
 	bg: string;
 	pal: Record<string, string>;
@@ -35,7 +61,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Mexico',
 		about:
 			'In the wild it lives in one place only: the canals of Xochimilco, on the southern edge of Mexico City.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#dee6e5',
 		pal: { P: '#f3a7bd', G: '#d85f86', D: '#b8456c' },
 		// prettier-ignore
@@ -48,7 +74,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Canada',
 		about:
 			'It dams streams and ponds in forests all across Canada, where it is the national animal.',
-		starter: true,
+		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { N: '#8b5e3c', T: '#c9a27a', E: '#6b4429' },
 		// prettier-ignore
@@ -61,7 +87,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Costa Rica',
 		about:
 			'It hangs in the treetops of Costa Rica’s rainforests and climbs down about once a week.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'review' },
 		bg: '#d8e3d2',
 		pal: { F: '#9a7b5a', C: '#ead9b8', P: '#6b4a2f', M: '#8a6a4a' },
 		// prettier-ignore
@@ -73,7 +99,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'brazil',
 		homeName: 'Brazil',
 		about: 'It grazes beside rivers and marshes; the Pantanal wetlands of Brazil are full of them.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#dee6e5',
 		pal: { C: '#b58a5a', D: '#9a7146', N: '#5a3d26', O: '#f0a030', L: '#4f7a3a' },
 		// prettier-ignore
@@ -86,7 +112,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Peru',
 		about:
 			'It is kept high in the Andes of Peru, where people have herded llamas for thousands of years.',
-		starter: true,
+		unlock: { by: 'start' },
 		bg: '#adbdca',
 		pal: { Y: '#f4ead2', L: '#fffaf0', N: '#c98a7a', E: '#e3c9a0', R: '#c2593a', T: '#27476e' },
 		// prettier-ignore
@@ -98,7 +124,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'madagascar',
 		homeName: 'Madagascar',
 		about: 'It is found only on Madagascar, in the dry forests and scrub of the island’s south.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#f0d9c8',
 		pal: { G: '#9a9a96', O: '#e8902a' },
 		// prettier-ignore
@@ -110,7 +136,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'algeria',
 		homeName: 'Algeria',
 		about: 'It digs its burrow in the sand of the Sahara, and is the national animal of Algeria.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'night' },
 		bg: '#dee6e5',
 		pal: { S: '#e8c58a', P: '#f2a9a0' },
 		// prettier-ignore
@@ -122,7 +148,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'kenya',
 		homeName: 'Kenya',
 		about: 'It hunts on the open grasslands of Kenya, such as the Maasai Mara.',
-		starter: true,
+		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { M: '#b5651d', F: '#efc266', N: '#7a4a2a' },
 		// prettier-ignore
@@ -135,7 +161,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Botswana',
 		about:
 			'Botswana has more elephants than any other country, many of them around the Okavango Delta.',
-		starter: true,
+		unlock: { by: 'play', group: 'places' },
 		bg: '#f0d9c8',
 		pal: { G: '#9aa3ad', E: '#858e99', P: '#e5b3b0' },
 		// prettier-ignore
@@ -148,7 +174,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'South Africa',
 		about:
 			'It nests on the coast and islands of South Africa; one colony lives on Boulders Beach, near Cape Town.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'daily' },
 		bg: '#dee6e5',
 		pal: { O: '#e8902a', P: '#f2a9a0' },
 		// prettier-ignore
@@ -161,7 +187,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'China',
 		about:
 			'It lives in the bamboo forests of the mountains of central China, most of all in Sichuan.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#d8e3d2',
 		pal: {},
 		// prettier-ignore
@@ -173,7 +199,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'nepal',
 		homeName: 'Nepal',
 		about: 'It climbs in the cool mountain forests of the eastern Himalayas, Nepal’s among them.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'perfect' },
 		bg: '#dee6e5',
 		pal: { R: '#c8552b', D: '#8a3519' },
 		// prettier-ignore
@@ -186,7 +212,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Japan',
 		about:
 			'The Japanese macaque lives further north than any other monkey, and sits in hot springs through the winter.',
-		starter: false,
+		unlock: { by: 'play', group: 'lands' },
 		bg: '#d5dce3',
 		pal: { F: '#cfc6b4', P: '#e8756a', D: '#a8443c' },
 		// prettier-ignore
@@ -199,7 +225,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'India',
 		about:
 			'Most of the world’s wild tigers live in India, in its forests and in the mangroves of the Sundarbans.',
-		starter: false,
+		unlock: { by: 'play', group: 'looks' },
 		bg: '#d8e3d2',
 		pal: { O: '#f08a24', P: '#f2a9a0' },
 		// prettier-ignore
@@ -212,7 +238,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Indonesia',
 		about:
 			'It lives in the rainforest treetops of two islands, Borneo and Sumatra, and nowhere else.',
-		starter: false,
+		unlock: { by: 'play', group: 'figures' },
 		bg: '#d8e3d2',
 		pal: { H: '#c8642a', F: '#d9a878', M: '#f0d0a8', D: '#7a4a2a' },
 		// prettier-ignore
@@ -225,7 +251,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Mongolia',
 		about:
 			'This two-humped camel is at home in the Gobi Desert, where summers are hot and winters far below freezing.',
-		starter: true,
+		unlock: { by: 'start' },
 		bg: '#dee6e5',
 		pal: { C: '#c9a06a', T: '#8a6a3f', L: '#e3c9a0', D: '#7a5a3a' },
 		// prettier-ignore
@@ -238,7 +264,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Iceland',
 		about:
 			'It spends the winter out at sea and comes to Iceland’s cliffs to nest, in greater numbers than anywhere else.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#d5dce3',
 		pal: { O: '#f08a24', R: '#c2392a', Y: '#f2c84b' },
 		// prettier-ignore
@@ -251,7 +277,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Finland',
 		about:
 			'It roams the forests and fells of Lapland, in the north of Finland, where herders look after the herds.',
-		starter: true,
+		unlock: { by: 'moment', moment: 'december' },
 		bg: '#d5dce3',
 		pal: { A: '#d9c7a0', N: '#9a6b45', L: '#d9bb92', R: '#c2392a' },
 		// prettier-ignore
@@ -264,7 +290,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'United Kingdom',
 		about:
 			'It lives in hedges, gardens and the edges of woods across Britain, and sleeps through the winter.',
-		starter: true,
+		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { S: '#7a5a3a', T: '#b08a5c', F: '#f0dcb8' },
 		// prettier-ignore
@@ -277,7 +303,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Romania',
 		about:
 			'It lives in the forests of the Carpathian Mountains. Only Russia has more brown bears in Europe than Romania.',
-		starter: true,
+		unlock: { by: 'play', group: 'capitals' },
 		bg: '#f0d9c8',
 		pal: { N: '#7b4f2e', T: '#c9a27a', D: '#4a2f1a' },
 		// prettier-ignore
@@ -290,7 +316,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Norway',
 		about:
 			'It lives on the sea ice around Svalbard, Norway’s islands far inside the Arctic Circle.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'streak' },
 		bg: '#27476e',
 		pal: { S: '#d5dce3' },
 		// prettier-ignore
@@ -303,7 +329,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'New Zealand',
 		about:
 			'This bird cannot fly and is found only in New Zealand, where it feeds on the forest floor at night.',
-		starter: false,
+		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { N: '#94623f', D: '#74482c', E: '#c98a6a', O: '#e8902a' },
 		// prettier-ignore
@@ -315,7 +341,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'australia',
 		homeName: 'Australia',
 		about: 'Most quokkas live on Rottnest Island, off the coast of Western Australia.',
-		starter: false,
+		unlock: { by: 'learn' },
 		bg: '#f0d9c8',
 		pal: { Q: '#a87f56', L: '#dcc09a', P: '#f2a9a0', D: '#5a3d26' },
 		// prettier-ignore
@@ -328,7 +354,7 @@ export const CHARACTERS: readonly Character[] = [
 		homeName: 'Papua New Guinea',
 		about:
 			'A kangaroo that climbs: it lives in the trees of the mountain rainforests of New Guinea.',
-		starter: false,
+		unlock: { by: 'moment', moment: 'fifty' },
 		bg: '#dee6e5',
 		pal: { C: '#a5522a', Y: '#efc266', N: '#c98a7a', D: '#7a3a1a' },
 		// prettier-ignore
@@ -340,7 +366,7 @@ export const CHARACTER: Record<string, Character> = Object.fromEntries(
 	CHARACTERS.map((c) => [c.id, c])
 );
 
-export const STARTERS: readonly Character[] = CHARACTERS.filter((c) => c.starter);
+export const STARTERS: readonly Character[] = CHARACTERS.filter((c) => c.unlock.by === 'start');
 
 /** How many squares a character is across and down. */
 export const SIZE = 16;
@@ -368,11 +394,11 @@ export function runsOf(c: Character): { x: number; y: number; w: number; fill: s
 }
 
 /**
- * Whether a player may wear a character: a starter, or one whose home they know.
- * `knows` says whether a place has been answered right more often than wrong.
+ * Whether a player may wear a character: a starter, or one they have unlocked.
+ * `earned` says whether they have unlocked a character, by its id.
  */
-export function isOpen(c: Character, knows: (place: string) => boolean): boolean {
-	return c.starter || knows(c.home);
+export function isOpen(c: Character, earned: (id: string) => boolean): boolean {
+	return c.unlock.by === 'start' || earned(c.id);
 }
 
 /** A starter for someone who has not chosen: the same one for the same person every time. */

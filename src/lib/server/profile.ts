@@ -6,6 +6,7 @@ import { and, eq } from 'drizzle-orm';
 import type { Picture, Profile } from '#lib/account.ts';
 import { CHARACTER, starterFor } from '#lib/data/characters.ts';
 import { firstName, nameProblem, tidyName } from '#lib/names.ts';
+import { howOf } from '#lib/unlocks.ts';
 import type { AnyDb } from './db/anyDb.ts';
 import { learnerItems, profiles, user } from './db/schema.ts';
 import { countUse, type Limit } from './limits.ts';
@@ -57,22 +58,19 @@ export async function profileOf(db: AnyDb, who: { id: string; name: string }): P
 	return shown(await ensureProfile(db, who));
 }
 
-/** Whether an account's synced progress says a place is known: right more often than wrong. */
-async function knows(db: AnyDb, userId: string, place: string): Promise<boolean> {
+/** Whether an account's synced progress says a character is unlocked. */
+async function unlocked(db: AnyDb, userId: string, character: string): Promise<boolean> {
 	const [row] = await db
-		.select({ data: learnerItems.data })
+		.select({ itemKey: learnerItems.itemKey })
 		.from(learnerItems)
 		.where(
 			and(
 				eq(learnerItems.userId, userId),
-				eq(learnerItems.collection, 'places'),
-				eq(learnerItems.itemKey, place)
+				eq(learnerItems.collection, 'characters'),
+				eq(learnerItems.itemKey, character)
 			)
 		);
-	const tally = row?.data as { right?: unknown; wrong?: unknown } | undefined;
-	const right = typeof tally?.right === 'number' ? tally.right : 0;
-	const wrong = typeof tally?.wrong === 'number' ? tally.wrong : 0;
-	return right > 0 && right >= wrong;
+	return row !== undefined;
 }
 
 /**
@@ -103,11 +101,11 @@ export async function changeProfile(
 	return db.transaction(async (tx) => {
 		await countUse(tx, who.id, 'profile', PROFILE_LIMIT, now);
 		const have = await ensureProfile(tx, who);
-		// A rare character is worn only by someone who knows its home. One they already
-		// wear stays theirs.
-		if (!character.starter && character.id !== have.character) {
-			if (!(await knows(tx, who.id, character.home))) {
-				throw new BadProfile(`Learn ${character.homeName} to unlock the ${character.name}.`);
+		// A character that is not a starter is worn only by someone who has unlocked it.
+		// One they already wear stays theirs.
+		if (character.unlock.by !== 'start' && character.id !== have.character) {
+			if (!(await unlocked(tx, who.id, character.id))) {
+				throw new BadProfile(`${howOf(character)} to unlock the ${character.name}.`);
 			}
 		}
 		const [saved] = await tx

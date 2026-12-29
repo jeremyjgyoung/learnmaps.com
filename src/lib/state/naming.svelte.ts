@@ -18,6 +18,7 @@ import {
 	type Verdict
 } from '#lib/games/naming.ts';
 import type { Note } from './round.svelte.ts';
+import { unlocks } from './unlocks.svelte.ts';
 
 const IDLE: Play = {
 	marks: {},
@@ -91,6 +92,8 @@ export class Naming {
 		this.left = this.#limit;
 		this.seconds = 0;
 		this.#set(begin(rules));
+		// A character unlocked from here on is shown when the round has ended.
+		unlocks.busy = this.playing;
 		if (this.#limit !== null && this.playing) {
 			this.#tick = setInterval(() => this.#time(), 250);
 		}
@@ -103,6 +106,7 @@ export class Naming {
 		this.play = IDLE;
 		this.note = null;
 		this.left = null;
+		unlocks.busy = false;
 	}
 
 	/** Pick a place on the map to name. False when it is not open. */
@@ -196,6 +200,7 @@ export class Naming {
 		if (play.over && !before.over) {
 			this.#stopClock();
 			this.seconds = Math.round((Date.now() - this.#startedAt) / 1000);
+			unlocks.busy = false;
 			this.#options.onover?.(this);
 		}
 	}

@@ -187,15 +187,31 @@ describe('profiles', () => {
 		}
 	});
 
-	it('lets a rare character be worn only by someone who knows its home', async () => {
+	it('lets a locked character be worn only by someone who has unlocked it', async () => {
 		await testUser(db, 'ana');
 		const axolotl = { name: 'Ana', picture: 'character', character: 'axolotl', onBoard: false };
-		await expect(changeProfile(db, who('ana'), axolotl, NOW)).rejects.toThrow(/Learn Mexico/);
+		await expect(changeProfile(db, who('ana'), axolotl, NOW)).rejects.toThrow(
+			'Learn Mexico to unlock the Axolotl.'
+		);
+		// Knowing the place is not enough: the browser says when the character is unlocked.
 		await syncUser(
 			db,
 			'ana',
 			{ state: state({ places: { mexico: { seen: true, right: 2, wrong: 1 } } }) },
 			NOW
+		);
+		await expect(changeProfile(db, who('ana'), axolotl, NOW)).rejects.toBeInstanceOf(BadProfile);
+		await syncUser(
+			db,
+			'ana',
+			{ state: state({ characters: { axolotl: { on: '2026-12-28' } } }) },
+			NOW
+		);
+		expect((await changeProfile(db, who('ana'), axolotl, NOW)).character).toBe('axolotl');
+		// One that is worn stays theirs.
+		const fennec = { ...axolotl, character: 'fennec' };
+		await expect(changeProfile(db, who('ana'), fennec, NOW)).rejects.toThrow(
+			'Finish a round at night to unlock the Fennec fox.'
 		);
 		expect((await changeProfile(db, who('ana'), axolotl, NOW)).character).toBe('axolotl');
 	});
