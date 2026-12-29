@@ -11,7 +11,7 @@
 	import NamingResults from '#lib/components/NamingResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { hasFlag } from '#lib/data/codes.ts';
-	import { placesName, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { quizPool } from '#lib/data/countries.ts';
 	import {
 		capitalItems,
 		clock,
@@ -26,6 +26,7 @@
 	import { GAMES } from '#lib/games/registry.ts';
 	import { m } from '#lib/i18n/index.ts';
 	import { nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { placesName, scopeName } from '#lib/scope.ts';
 	import { setMap, type Shade } from '#lib/state/map.svelte.ts';
 	import { Naming } from '#lib/state/naming.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';

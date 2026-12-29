@@ -10,12 +10,13 @@
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
-	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { CONTINENTS, quizPool } from '#lib/data/countries.ts';
 	import { GROUPS, LAYER, LAYERS, type GroupId } from '#lib/data/layers.ts';
 	import { shadeBy } from '#lib/figures.ts';
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
 	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { m } from '#lib/i18n/index.ts';
+	import { scopeName } from '#lib/scope.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';

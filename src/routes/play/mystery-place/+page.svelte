@@ -11,7 +11,7 @@
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { COUNTRY, quizPool } from '#lib/data/countries.ts';
 	import { LAYER } from '#lib/data/layers.ts';
 	import { buildMystery, cluesFor, describable } from '#lib/games/mystery.ts';
 	import { ALL_GAMES } from '#lib/games/registry.ts';
@@ -19,6 +19,7 @@
 	import { m } from '#lib/i18n/index.ts';
 	import { shapePool, type Level } from '#lib/guess.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
+	import { placesName, scopeName } from '#lib/scope.ts';
 	import { DailyRound } from '#lib/state/daily.svelte.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';

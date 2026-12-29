@@ -8,12 +8,13 @@
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
-	import { COUNTRY, quizPool, scopeName, type Country } from '#lib/data/countries.ts';
+	import { COUNTRY, quizPool, type Country } from '#lib/data/countries.ts';
 	import { DROPS, HINT_AFTER, piecesFor, type Level } from '#lib/games/jigsaw.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { nameInSentence, POINTS, VIEWS } from '#lib/geo.ts';
 	import { m } from '#lib/i18n/index.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
+	import { scopeName } from '#lib/scope.ts';
 	import { towards as whichWay } from '#lib/spoken.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';

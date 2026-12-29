@@ -9,7 +9,7 @@
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
-	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { COUNTRY, quizPool } from '#lib/data/countries.ts';
 	import {
 		BETWEEN,
 		buildRoutes,
@@ -23,6 +23,7 @@
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
 	import { m } from '#lib/i18n/index.ts';
 	import type { Result } from '#lib/quiz.ts';
+	import { placesName, scopeName } from '#lib/scope.ts';
 	import { DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';

@@ -4,12 +4,13 @@
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { placesName, quizPool } from '#lib/data/countries.ts';
+	import { quizPool } from '#lib/data/countries.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { nameInSentence } from '#lib/geo.ts';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { roundLength, type QuizType } from '#lib/quiz.ts';
+	import { placesName } from '#lib/scope.ts';
 
 	const game = GAMES.find((g) => g.id === 'quiz')!;
 	const TYPES: { id: QuizType; name: string; detail: string }[] = [

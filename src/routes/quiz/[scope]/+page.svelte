@@ -6,10 +6,11 @@
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
-	import { COUNTRY, isContinent, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { COUNTRY, isContinent, quizPool } from '#lib/data/countries.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { nameInSentence, nameOf } from '#lib/geo.ts';
 	import { REVEAL_AFTER, roundLength, type QuizType } from '#lib/quiz.ts';
+	import { scopeName } from '#lib/scope.ts';
 	import { highlightedPlace } from '#lib/spoken.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';

@@ -10,11 +10,12 @@
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { amountsOf, cartogram, TOTAL, TOTALS } from '#lib/cartogram.ts';
-	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
+	import { CONTINENTS, quizPool } from '#lib/data/countries.ts';
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
 	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { nameOf, POINTS } from '#lib/geo.ts';
 	import { m } from '#lib/i18n/index.ts';
+	import { scopeName } from '#lib/scope.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
