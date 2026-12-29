@@ -26,6 +26,9 @@ const ofMany = (many: string) => OBLIQUE[many] ?? many;
 /** Feminine nouns among the values: "50 ریاستیں دیکھی گئیں". */
 const fem = (noun: string) => /^(ریاست|وفاقی اکائی|کمیونٹی|جگہ|جھیل)/.test(noun);
 
+/** The verb follows the last noun: "ریاستیں اور علاقے" is masculine. */
+const femAll = (many: string) => fem(many) && !many.includes(' اور ');
+
 /** "افریقہ", or "دنیا" for the whole world. */
 const where = (continent: string | null) => continent ?? 'دنیا';
 
@@ -169,7 +172,7 @@ export const learn: Messages['learn'] = {
 		seen: (seen, count, many) =>
 			plural(seen, {
 				one: `${num(count)} ${ofMany(many)} میں سے ${num(seen)} ${fem(many) ? 'دیکھی گئی' : 'دیکھا گیا'}`,
-				other: `${num(count)} میں سے ${num(seen)} ${many} ${fem(many) ? 'دیکھی گئیں' : 'دیکھے گئے'}`
+				other: `${num(count)} میں سے ${num(seen)} ${many} ${femAll(many) ? 'دیکھی گئیں' : 'دیکھے گئے'}`
 			}),
 		intro: (tagline, one) =>
 			`${tagline}۔ نقشے پر کوئی بھی ${one} منتخب کریں۔ یا سبق شروع کریں، یا کوئی کھیل کھیلیں۔`,
@@ -189,7 +192,7 @@ export const learn: Messages['learn'] = {
 		backTo: (name) => `‹ ${name}`,
 		at: (many, n, total) => `${ofMany(many)} کو جانیں · ${outOf(n, total)}`,
 		done: (many) => `${ofMany(many)} کو جانیں · مکمل`,
-		sawAll: (n, many) => `آپ نے تمام ${num(n)} ${many} ${fem(many) ? 'دیکھ لیں' : 'دیکھ لیے'}`,
+		sawAll: (n, many) => `آپ نے تمام ${num(n)} ${many} ${femAll(many) ? 'دیکھ لیں' : 'دیکھ لیے'}`,
 		doneAbout: (many) =>
 			`آپ نے ${ofMany(many)} کا سبق مکمل کیا۔ آپ کو کتنا یاد ہے، یہ دیکھنے کے لیے کوئی کھیل کھیلیں۔`,
 		backToLand: (the) => `${the} پر واپس جائیں`,
