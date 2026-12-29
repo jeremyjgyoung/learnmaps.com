@@ -1,5 +1,6 @@
 import { list, num } from '../format.ts';
 import type { Messages } from '../index.ts';
+import { unitSeat } from './atlas.ts';
 
 /** A year with no mark between the thousands: "2011". */
 const year = (y: number) => num(y, { useGrouping: false });
@@ -160,7 +161,7 @@ export const learn: Messages['learn'] = {
 		backToLand: (the) => `${the}に戻る`,
 		largestCity: '最大の都市',
 		// Every land uses this: 州都, 省都 or 都道府県庁所在地.
-		cityIsCapital: (city) => `${city}（行政の中心でもあります）`,
+		cityIsCapital: (city, land) => `${city}（${unitSeat(land)}でもあります）`,
 		type: '種類',
 		languages: '言語',
 		joinedIn: (y) => `${year(y)}年`,
@@ -169,7 +170,7 @@ export const learn: Messages['learn'] = {
 		listLabel: (many) => `${many}の一覧`,
 		quizUnits: (many) => `${many}のクイズをスタート`,
 		// China has 省都, the other lands with this quiz have 州都.
-		quizCapitals: '州都・省都のクイズをスタート'
+		quizCapitals: (land) => `${unitSeat(land)}のクイズをスタート`
 	},
 
 	scope: {

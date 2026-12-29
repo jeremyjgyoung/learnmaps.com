@@ -253,6 +253,9 @@ export const quiz = {
 			country: 'Name the country',
 			pin: 'Put a pin on the capital'
 		},
+		/** The same two modes for a land. `one` is its noun ("state"): some languages have another word for the capital of a state. */
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
+		modesLand: (one: string) => ({ capital: 'Name the capital', pin: 'Put a pin on the capital' }),
 		/** The mode "Name the country" for a land: "Name the state". */
 		nameUnit: (one: string) => `Name the ${one}`,
 		/** Explains the mode "Name the capital". */
@@ -263,6 +266,9 @@ export const quiz = {
 		countryDetailLand: (one: string) => `The question gives a capital. Choose its ${one}.`,
 		/** Explains the mode "Put a pin on the capital". `km` is a distance in kilometres. */
 		pinDetail: (km: number) => `Put a pin on the map within ${num(km)} km of the capital.`,
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
+		pinDetailLand: (km: number, one: string) =>
+			`Put a pin on the map within ${num(km)} km of the capital.`,
 		/** A question. `place` is the name of a country or of a part of a land. */
 		whatCapital: (place: string) => `What is the capital of ${place}?`,
 		/** A question. `city` is the name of a capital. */

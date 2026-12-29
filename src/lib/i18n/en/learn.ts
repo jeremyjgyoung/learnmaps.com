@@ -276,7 +276,8 @@ export const learn = {
 		/** The label of the city with the most people. */
 		largestCity: 'Largest city',
 		/** Shows when the largest city is also the capital. */
-		cityIsCapital: (city: string) => `${city}, which is also the capital`,
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
+		cityIsCapital: (city: string, land: string) => `${city}, which is also the capital`,
 		/** The label of what a unit is, in a land that has more than one type: "Territory". */
 		type: 'Type',
 		/** The label of the languages of a state or province that are not the language of the land. */
@@ -293,7 +294,8 @@ export const learn = {
 		/** A link to the quiz on the states or provinces: "Start the quiz on the states". */
 		quizUnits: (many: string) => `Start the quiz on the ${many}`,
 		/** A link to the quiz on their capitals. */
-		quizCapitals: 'Start the quiz on capitals'
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
+		quizCapitals: (land: string) => 'Start the quiz on capitals'
 	},
 
 	/**

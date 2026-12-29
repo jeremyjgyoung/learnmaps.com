@@ -223,7 +223,7 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => atStart(les(many)),
 		kind: (kind) => atStart(kind),
 		capital: () => 'Capitale',
-		capitalAndCity: 'Capitale et plus grande ville',
+		capitalAndCity: () => 'Capitale et plus grande ville',
 		city: 'Plus grande ville',
 		joined: (order, total) => `${nth(order)} sur ${num(total)}`,
 		languages: 'Autres langues',

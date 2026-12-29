@@ -33,9 +33,13 @@
 	// world's capitals: a state or province is a smaller place to aim in than a country.
 	const NEAR_KM = land.pinWithin;
 	const MODES: { id: Mode; name: string; detail: string }[] = [
-		{ id: 'capital', name: say.modes.capital, detail: say.capitalDetailLand(land.one) },
+		{
+			id: 'capital',
+			name: say.modesLand(land.one).capital,
+			detail: say.capitalDetailLand(land.one)
+		},
 		{ id: 'state', name: say.nameUnit(land.one), detail: say.countryDetailLand(land.one) },
-		{ id: 'pin', name: say.modes.pin, detail: say.pinDetail(NEAR_KM) }
+		{ id: 'pin', name: say.modesLand(land.one).pin, detail: say.pinDetailLand(NEAR_KM, land.one) }
 	];
 	const modeName = (id: Mode) => MODES.find((o) => o.id === id)!.name;
 	const ADVANCE_MS = 1600;

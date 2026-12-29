@@ -187,7 +187,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `कोई और ${one} नहीं`,
 		listLabel: (many) => `${of(many)} की सूची`,
 		quizUnits: (many) => `${of(many)} पर क्विज़ शुरू करें`,
-		quizCapitals: 'राजधानियों पर क्विज़ शुरू करें'
+		quizCapitals: () => 'राजधानियों पर क्विज़ शुरू करें'
 	},
 
 	scope: {

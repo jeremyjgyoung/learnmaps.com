@@ -184,7 +184,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => atStart(noOther(one)),
 		listLabel: (many) => atStart(les(many)),
 		quizUnits: (many) => `Commencer le quiz sur ${les(many)}`,
-		quizCapitals: 'Commencer le quiz sur les capitales'
+		quizCapitals: () => 'Commencer le quiz sur les capitales'
 	},
 
 	scope: {

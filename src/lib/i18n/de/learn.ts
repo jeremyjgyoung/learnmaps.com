@@ -206,7 +206,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => put(one, 'Kein anderer', 'Keine andere', 'Kein anderes'),
 		listLabel: (many) => `Die ${many}`,
 		quizUnits: (many) => `Quiz zu den ${dative(many)} starten`,
-		quizCapitals: 'Quiz zu den Hauptstädten starten'
+		quizCapitals: () => 'Quiz zu den Hauptstädten starten'
 	},
 
 	scope: {

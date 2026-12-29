@@ -25,6 +25,10 @@ const drawnBy = (total: string) => `地图上每个地方的大小，对应它�
 const half = (more: boolean) => (more ? '占总数的一半以上' : '占总数的一半');
 const together = (whole: string) => `列出的所有地方共有${whole}。`;
 
+/** What the seat of a unit is called, by the id of its land. */
+export const unitSeat = (land: string) =>
+	land === 'china' ? '省会/首府' : land === 'japan' ? '都道府县厅所在地' : '首府';
+
 export const atlas: Messages['atlas'] = {
 	common: {
 		atlas: '地图集',
@@ -169,9 +173,8 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => `全部${many}`,
 		kind: (kind) => kind,
 		// China has two words (a province has a 省会) and Japan has its own.
-		capital: (land) =>
-			land === 'china' ? '省会/首府' : land === 'japan' ? '都道府县厅所在地' : '首府',
-		capitalAndCity: '行政中心和最大城市',
+		capital: (land) => unitSeat(land),
+		capitalAndCity: (land) => `${unitSeat(land)}和最大城市`,
 		city: '最大城市',
 		joined: (order, count) => `${num(count)}个中的${nth(order)}个`,
 		languages: '其他语言',

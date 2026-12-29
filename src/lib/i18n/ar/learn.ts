@@ -236,7 +236,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `لا ${one} ${fem(one) ? 'أخرى' : 'آخر'}`,
 		listLabel: (many) => the(many),
 		quizUnits: (many) => `ابدأ الاختبار عن ${the(many)}`,
-		quizCapitals: 'ابدأ الاختبار عن العواصم'
+		quizCapitals: () => 'ابدأ الاختبار عن العواصم'
 	},
 
 	scope: {

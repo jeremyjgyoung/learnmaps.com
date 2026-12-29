@@ -143,7 +143,7 @@
 					<dt class="kicker">{say.largestCity}</dt>
 					<dd class="detail">
 						{english(current, 'city') === english(current, 'capital')
-							? say.cityIsCapital(current.city)
+							? say.cityIsCapital(current.city, land.id)
 							: current.city}
 					</dd>
 				</div>
@@ -220,7 +220,9 @@
 				{say.quizUnits(land.many)}
 			</a>
 			{#if land.games.capitals}
-				<a class="btn" href={resolve(`/[land]/capitals`, { land: land.id })}>{say.quizCapitals}</a>
+				<a class="btn" href={resolve(`/[land]/capitals`, { land: land.id })}>
+					{say.quizCapitals(land.id)}
+				</a>
 			{/if}
 		</div>
 	{/if}

@@ -161,7 +161,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `Tidak ada ${one} lain`,
 		listLabel: (many) => capital(many),
 		quizUnits: (many) => `Mulai kuis tentang ${many}`,
-		quizCapitals: 'Mulai kuis tentang ibu kota'
+		quizCapitals: () => 'Mulai kuis tentang ibu kota'
 	},
 
 	scope: {

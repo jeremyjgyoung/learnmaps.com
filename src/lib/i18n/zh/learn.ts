@@ -1,5 +1,6 @@
 import { list, num } from '../format.ts';
 import type { Messages } from '../index.ts';
+import { unitSeat } from './atlas.ts';
 import { seatCalled, seatOf } from './seat.ts';
 
 /** "非洲", or "全世界" for the whole world. */
@@ -161,7 +162,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `没有其他${one}`,
 		listLabel: (many) => `各${many}`,
 		quizUnits: (many) => `开始各${many}的测验`,
-		quizCapitals: '开始行政中心测验'
+		quizCapitals: (land) => `开始${unitSeat(land)}测验`
 	},
 
 	scope: {

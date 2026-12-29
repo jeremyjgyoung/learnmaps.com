@@ -213,6 +213,7 @@ export const quiz: Messages['quiz'] = {
 			country: 'Land benennen',
 			pin: 'Pin auf die Hauptstadt setzen'
 		},
+		modesLand: () => ({ capital: 'Hauptstadt benennen', pin: 'Pin auf die Hauptstadt setzen' }),
 		nameUnit: (one) => `${one} benennen`,
 		capitalDetail: 'Ein Land ist markiert. Wähle seine Hauptstadt.',
 		capitalDetailLand: (one) =>
@@ -221,6 +222,8 @@ export const quiz: Messages['quiz'] = {
 		countryDetailLand: (one) =>
 			`Die Frage nennt eine Hauptstadt. Wähle ${put(one, 'den', 'die', 'das')} dazu.`,
 		pinDetail: (km) =>
+			`Setze auf der Karte einen Pin, der höchstens ${num(km)}\u00a0km von der Hauptstadt entfernt ist.`,
+		pinDetailLand: (km) =>
 			`Setze auf der Karte einen Pin, der höchstens ${num(km)}\u00a0km von der Hauptstadt entfernt ist.`,
 		whatCapital: (place) => `${place}: Wie heißt die Hauptstadt?`,
 		whichCountry: (city) => `${city}: Zu welchem Land gehört diese Hauptstadt?`,

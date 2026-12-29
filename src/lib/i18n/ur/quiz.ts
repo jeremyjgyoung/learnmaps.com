@@ -180,6 +180,7 @@ export const quiz: Messages['quiz'] = {
 			country: 'ملک کا نام بتائیں',
 			pin: 'دارالحکومت پر پن لگائیں'
 		},
+		modesLand: () => ({ capital: 'دارالحکومت کا نام بتائیں', pin: 'دارالحکومت پر پن لگائیں' }),
 		nameUnit: (one) => `${ofOne(one)} کا نام بتائیں`,
 		capitalDetail: 'ایک ملک نمایاں ہے۔ اس کا دارالحکومت منتخب کریں۔',
 		capitalDetailLand: (one) => `ایک ${one} نمایاں ہے۔ اس کا دارالحکومت منتخب کریں۔`,
@@ -187,6 +188,7 @@ export const quiz: Messages['quiz'] = {
 		countryDetailLand: (one) =>
 			`سوال میں ایک دارالحکومت دیا جاتا ہے۔ ${fem(one) ? 'اس کی' : 'اس کا'} ${one} منتخب کریں۔`,
 		pinDetail: (km) => `نقشے پر دارالحکومت سے ${num(km)} کلومیٹر کے اندر پن لگائیں۔`,
+		pinDetailLand: (km) => `نقشے پر دارالحکومت سے ${num(km)} کلومیٹر کے اندر پن لگائیں۔`,
 		whatCapital: (place) => `${place} کا دارالحکومت کیا ہے؟`,
 		whichCountry: (city) => `${city} کس ملک کا دارالحکومت ہے؟`,
 		whichUnit: (city, one) => `${city} کس ${ofOne(one)} کا دارالحکومت ہے؟`,

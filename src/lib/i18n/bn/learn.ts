@@ -188,7 +188,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `আর কোনো ${one} নেই`,
 		listLabel: (many) => `${many}গুলো`,
 		quizUnits: (many) => `${many}গুলো নিয়ে কুইজ শুরু করুন`,
-		quizCapitals: 'রাজধানী নিয়ে কুইজ শুরু করুন'
+		quizCapitals: () => 'রাজধানী নিয়ে কুইজ শুরু করুন'
 	},
 
 	scope: {

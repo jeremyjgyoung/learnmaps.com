@@ -209,7 +209,7 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => `${fem(many) ? 'Todas' : 'Todos'} ${los(many)}`,
 		kind: (kind) => upper(kind),
 		capital: () => 'Capital',
-		capitalAndCity: 'Capital y ciudad más grande',
+		capitalAndCity: () => 'Capital y ciudad más grande',
 		city: 'Ciudad más grande',
 		joined: (order, count) => `puesto ${num(order)} de ${num(count)}`,
 		languages: 'También se habla',

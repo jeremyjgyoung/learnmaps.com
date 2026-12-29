@@ -23,6 +23,10 @@ const where = (lat: number | null) => (lat === null ? '赤道上' : parallel(lat
 const drawnBy = (whole: string) =>
 	`地図はそれぞれの国・地域を、${whole}に占める割合に応じた大きさで示します。`;
 
+/** What the seat of a unit is called, by the id of its land. */
+export const unitSeat = (land: string) =>
+	land === 'japan' ? '都道府県庁所在地' : land === 'china' ? '省都' : '州都';
+
 export const atlas: Messages['atlas'] = {
 	common: {
 		atlas: '地図帳',
@@ -171,9 +175,9 @@ export const atlas: Messages['atlas'] = {
 	unit: {
 		all: (many) => `すべての${many}`,
 		kind: (kind) => kind,
-		capital: (land) => (land === 'japan' ? '都道府県庁所在地' : land === 'china' ? '省都' : '州都'),
+		capital: (land) => unitSeat(land),
 		// The card of every land uses this: 州都, 省都 or 都道府県庁所在地.
-		capitalAndCity: '行政の中心・最大の都市',
+		capitalAndCity: (land) => `${unitSeat(land)}・最大の都市`,
 		city: '最大の都市',
 		joined: (order, count) => `${num(count)}か所中${num(order)}番目`,
 		languages: 'ほかに話される言語',

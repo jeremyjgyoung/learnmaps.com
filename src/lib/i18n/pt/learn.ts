@@ -175,7 +175,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `${fem(one) ? 'Nenhuma outra' : 'Nenhum outro'} ${one}`,
 		listLabel: (many) => large(os(many)),
 		quizUnits: (many) => `Começar o quiz sobre ${os(many)}`,
-		quizCapitals: 'Começar o quiz sobre capitais'
+		quizCapitals: () => 'Começar o quiz sobre capitais'
 	},
 
 	scope: {

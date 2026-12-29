@@ -288,7 +288,7 @@ export const learn: Messages['learn'] = {
 		listLabel: (many) => upper(many),
 		quizUnits: (many) =>
 			BY_MANY[many] ? `Начать викторину по ${BY_MANY[many].datPl}` : `Начать викторину: ${many}`,
-		quizCapitals: 'Начать викторину по столицам'
+		quizCapitals: () => 'Начать викторину по столицам'
 	},
 
 	scope: {

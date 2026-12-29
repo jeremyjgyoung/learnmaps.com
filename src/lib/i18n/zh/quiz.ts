@@ -148,16 +148,18 @@ export const quiz: Messages['quiz'] = {
 			`这个游戏有3种模式：答出一个${one}的${seatOf(one)}，答出一个${seatOf(one)}所属的${one}，或者在地图上的${seatOf(one)}位置放图钉。如果你的答案不正确，这个城市会在复习中再次出现。`,
 		// The modes `capital` and `pin` serve the countries and the lands: both words.
 		modes: {
-			capital: '答出首都/首府',
+			capital: '答出首都',
 			country: '答出国家',
-			pin: '在首都/首府放图钉'
+			pin: '在首都放图钉'
 		},
+		modesLand: (one) => ({ capital: `答出${seatOf(one)}`, pin: `在${seatOf(one)}放图钉` }),
 		nameUnit: (one) => `答出${one}`,
 		capitalDetail: '一个国家高亮显示。选择它的首都。',
 		capitalDetailLand: (one) => `一个${one}高亮显示。选择它的${seatOf(one)}。`,
 		countryDetail: '问题给出一个首都。选择它所属的国家。',
 		countryDetailLand: (one) => `问题给出一个${seatOf(one)}。选择它所属的${one}。`,
-		pinDetail: (km) => `在地图上放图钉，离首都/首府不超过${num(km)}千米。`,
+		pinDetail: (km) => `在地图上放图钉，离首都不超过${num(km)}千米。`,
+		pinDetailLand: (km, one) => `在地图上放图钉，离${seatOf(one)}不超过${num(km)}千米。`,
 		whatCapital: (place) => `${place}的${seat(place)}是哪里？`,
 		whichCountry: (city) => `${city}是${seatOfWhich(city)}？`,
 		whichUnit: (city, one) => `${city}是哪个${one}的${seatCalled(city)}？`,

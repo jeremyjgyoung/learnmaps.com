@@ -169,7 +169,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `${fem(one) ? 'Ninguna otra' : 'Ningún otro'} ${one}`,
 		listLabel: (many) => upper(los(many)),
 		quizUnits: (many) => `Empezar el cuestionario sobre ${los(many)}`,
-		quizCapitals: 'Empezar el cuestionario sobre las capitales'
+		quizCapitals: () => 'Empezar el cuestionario sobre las capitales'
 	},
 
 	scope: {

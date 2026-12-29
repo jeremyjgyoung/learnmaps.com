@@ -259,7 +259,7 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => `Все ${many}`,
 		kind: (kind) => upper(kind),
 		capital: () => 'Столица',
-		capitalAndCity: 'Столица и крупнейший город',
+		capitalAndCity: () => 'Столица и крупнейший город',
 		city: 'Крупнейший город',
 		// "№" because a position would need the gender of the unit: "17-й штат", "17-я земля".
 		joined: (order, count) => `№\u00a0${num(order)} из ${num(count)} по порядку`,

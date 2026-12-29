@@ -222,7 +222,7 @@ export const atlas: Messages['atlas'] = {
 		kind: (kind) => kind.charAt(0).toUpperCase() + kind.slice(1),
 		// One word for the capital of a state, a province or a region.
 		capital: () => 'Capital',
-		capitalAndCity: 'Capital e maior cidade',
+		capitalAndCity: () => 'Capital e maior cidade',
 		city: 'Maior cidade',
 		joined: (order, count) => `${nth(order)} de ${num(count)}`,
 		languages: 'Também se fala',

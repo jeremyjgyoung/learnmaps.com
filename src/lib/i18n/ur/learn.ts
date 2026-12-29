@@ -205,7 +205,7 @@ export const learn: Messages['learn'] = {
 		noNeighbour: (one) => `${fem(one) ? 'کوئی دوسری' : 'کوئی دوسرا'} ${one} نہیں`,
 		listLabel: (many) => many,
 		quizUnits: (many) => `${ofMany(many)} کے بارے میں کوئز شروع کریں`,
-		quizCapitals: 'دارالحکومتوں کے بارے میں کوئز شروع کریں'
+		quizCapitals: () => 'دارالحکومتوں کے بارے میں کوئز شروع کریں'
 	},
 
 	scope: {

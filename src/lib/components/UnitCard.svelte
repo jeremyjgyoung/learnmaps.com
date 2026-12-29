@@ -68,7 +68,7 @@
 		<dl class="grid-2">
 			{#if place.capital && english(place, 'city') === english(place, 'capital')}
 				<div class="tile wide">
-					<dt class="kicker">{m.atlas.unit.capitalAndCity}</dt>
+					<dt class="kicker">{m.atlas.unit.capitalAndCity(land.id)}</dt>
 					<dd>{place.capital}</dd>
 					{#if place.note}<dd class="muted fine">{place.note}</dd>{/if}
 				</div>

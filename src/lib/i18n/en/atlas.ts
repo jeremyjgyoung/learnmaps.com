@@ -308,7 +308,8 @@ export const atlas = {
 		 */
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
 		capital: (land: string) => 'Capital',
-		capitalAndCity: 'Capital and biggest city',
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- other languages use it
+		capitalAndCity: (land: string) => 'Capital and biggest city',
 		city: 'Biggest city',
 		/**
 		 * Below the year that a unit joined its country: "the 26th of the 50". `order` is its

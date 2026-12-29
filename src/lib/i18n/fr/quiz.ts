@@ -211,12 +211,15 @@ export const quiz: Messages['quiz'] = {
 			country: 'Nommer le pays',
 			pin: 'Placer un repère sur la capitale'
 		},
+		modesLand: () => ({ capital: 'Nommer la capitale', pin: 'Placer un repère sur la capitale' }),
 		nameUnit: (one) => `Nommer ${le(one)}`,
 		capitalDetail: 'Un pays est en surbrillance. Choisissez sa capitale.',
 		capitalDetailLand: (one) => `${atStart(un(one))} est en surbrillance. Choisissez sa capitale.`,
 		countryDetail: 'La question donne une capitale. Choisissez son pays.',
 		countryDetailLand: (one) => `La question donne une capitale. Choisissez ${son(one)}.`,
 		pinDetail: (km) =>
+			`Placez un repère sur la carte, à ${num(km)}\u00a0km ou moins de la capitale.`,
+		pinDetailLand: (km) =>
 			`Placez un repère sur la carte, à ${num(km)}\u00a0km ou moins de la capitale.`,
 		whatCapital: (place) => `Quelle est la capitale ${de(place)}\u00a0?`,
 		whichCountry: (city) => `${city} est la capitale de quel pays\u00a0?`,

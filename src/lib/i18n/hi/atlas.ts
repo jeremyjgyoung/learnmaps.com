@@ -209,7 +209,7 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => `सभी ${many}`,
 		kind: (kind) => kind,
 		capital: () => 'राजधानी',
-		capitalAndCity: 'राजधानी और सबसे बड़ा शहर',
+		capitalAndCity: () => 'राजधानी और सबसे बड़ा शहर',
 		city: 'सबसे बड़ा शहर',
 		joined: (order, count) => `${num(count)} में नंबर ${num(order)}`,
 		languages: 'अन्य भाषाएँ',

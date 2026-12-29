@@ -168,7 +168,7 @@ export const atlas: Messages['atlas'] = {
 		all: (many) => `Semua ${many}`,
 		kind: capital,
 		capital: () => 'Ibu kota',
-		capitalAndCity: 'Ibu kota dan kota terbesar',
+		capitalAndCity: () => 'Ibu kota dan kota terbesar',
 		city: 'Kota terbesar',
 		joined: (order, count) => `ke-${num(order)} dari ${num(count)}`,
 		languages: 'Bahasa lain',

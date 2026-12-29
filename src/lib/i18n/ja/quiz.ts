@@ -151,16 +151,18 @@ export const quiz: Messages['quiz'] = {
 			`このゲームには3つのモードがあります。${one}の${seat(one)}を答えるモード、${seat(one)}から${one}を答えるモード、地図で${seat(one)}にピンを立てるモードです。不正解だった${seat(one)}は、復習でもう一度出ます。`,
 		// The modes `capital` and `pin` serve the countries and the lands: both words.
 		modes: {
-			capital: '首都・州都を答える',
+			capital: '首都を答える',
 			country: '国の名前を答える',
-			pin: '首都・州都にピンを立てる'
+			pin: '首都にピンを立てる'
 		},
+		modesLand: (one) => ({ capital: `${seat(one)}を答える`, pin: `${seat(one)}にピンを立てる` }),
 		nameUnit: (one) => `${one}の名前を答える`,
 		capitalDetail: '国が1つハイライトされます。その首都を選びます。',
 		capitalDetailLand: (one) => `${one}が1つハイライトされます。その${seat(one)}を選びます。`,
 		countryDetail: '問題に首都が出ます。その国を選びます。',
 		countryDetailLand: (one) => `問題に${seat(one)}が出ます。その${one}を選びます。`,
-		pinDetail: (km) => `首都・州都から${num(km)}km以内の位置に、地図でピンを立てます。`,
+		pinDetail: (km) => `首都から${num(km)}km以内の位置に、地図でピンを立てます。`,
+		pinDetailLand: (km, one) => `${seat(one)}から${num(km)}km以内の位置に、地図でピンを立てます。`,
 		whatCapital: (place) => `${place}の${seat(place)}はどこですか？`,
 		whichCountry: (city) => `${city}はどの国の首都ですか？`,
 		whichUnit: (city, one) => `${city}はどの${one}の${seat(one)}ですか？`,
