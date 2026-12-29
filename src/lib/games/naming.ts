@@ -1,9 +1,9 @@
 // Name them all: every place in a pool is to be named by typing, until the map is full.
 // The same rules play a game of countries, of capitals, or of rivers and seas: a thing
 // to name is an `Item`, whatever it is. Pure functions only.
-import { fold, otherNames, plain } from '#lib/guess.ts';
+import { fold, lettersOf, opening, otherNames, plain } from '#lib/guess.ts';
 import { english } from '#lib/i18n/overlay.ts';
-import { lang, m } from '#lib/i18n/index.ts';
+import { m } from '#lib/i18n/index.ts';
 import { shuffle, type Rng } from '#lib/quiz.ts';
 
 /** Something to name: its id, the name that is typed, and other names that count. */
@@ -297,17 +297,10 @@ export function stop(play: Play, why: 'quit' | 'time'): Play {
 	return play.over ? play : { ...play, target: null, over: why };
 }
 
-// A letter as a reader counts it, in any script: an accent or a vowel sign is part of the
-// letter it is written on.
-const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-
-/** What a hint says of a name: its first letter, how many letters it has, and in how many words. */
+/** What a hint says of a name: what it starts with, how many letters it has, and in how many words. */
 function hintParts(name: string): [first: string, letters: number, words: number] {
-	const letters = Array.from(graphemes.segment(name), (g) => g.segment).filter((g) =>
-		/\p{L}/u.test(g)
-	);
 	const words = name.trim().split(/\s+/).length;
-	return [letters[0]?.toLocaleUpperCase(lang().tag) ?? '?', letters.length, words];
+	return [opening(name) || '?', lettersOf(name).length, words];
 }
 
 /** The first letter of a name and how long it is: "The name starts with B. It has 7 letters." */

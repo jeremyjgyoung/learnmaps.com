@@ -160,6 +160,34 @@ export function plain(folded: string): string {
 	return the ? name.replace(the, '') : name;
 }
 
+// A letter as a reader counts it, in any script: an accent or a vowel sign is part of the
+// letter it is written on, and a syllable block is one letter.
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
+/** The letters of a name, without its spaces and marks. */
+export function lettersOf(name: string): string[] {
+	return Array.from(graphemes.segment(name), (g) => g.segment).filter((g) => /\p{L}/u.test(g));
+}
+
+/**
+ * What a name starts with, for a hint. That is its first letter; but many Arabic names
+ * start with the word for "the", which says nothing, so the letter after it comes too.
+ */
+export function opening(name: string): string {
+	const letters = lettersOf(name);
+	const the = lang().code === 'ar' && /^ال(?=..)/.test(name);
+	return letters
+		.slice(0, the ? 3 : 1)
+		.join('')
+		.toLocaleUpperCase(lang().tag);
+}
+
+/** A country's other names: the ones in `ALSO`, and its name in English. */
+export function otherNames(id: string): string[] {
+	const country = COUNTRY[id];
+	return [...(ALSO[id] ?? []), ...(country ? [english(country, 'name')] : [])];
+}
+
 /**
  * Ids of the places that match what has been typed so far, best first: a name that
  * starts with it, then a word in a name that starts with it, then a name containing it.
@@ -167,12 +195,6 @@ export function plain(folded: string): string {
  * too: its own `also` when it has one (a capital's, say), or else the country's in `ALSO`
  * and its English name, which many people know and type in any language.
  */
-/** A country's other names: the ones in `ALSO`, and its name in English. */
-export function otherNames(id: string): string[] {
-	const country = COUNTRY[id];
-	return [...(ALSO[id] ?? []), ...(country ? [english(country, 'name')] : [])];
-}
-
 export function suggest(
 	typed: string,
 	places: readonly { id: string; name: string; also?: readonly string[] }[],

@@ -1,6 +1,17 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { CONTINENTS, COUNTRY, quizPool } from './data/countries';
-import { ALSO, EASY, fold, hintsFor, levelOf, MEDIUM, plain, shapePool, suggest } from './guess';
+import {
+	ALSO,
+	EASY,
+	fold,
+	hintsFor,
+	levelOf,
+	MEDIUM,
+	opening,
+	plain,
+	shapePool,
+	suggest
+} from './guess';
 import english from './i18n/en/index.ts';
 import { loadLanguage, use } from './i18n/index.ts';
 import { LOCALES } from './i18n/locales.ts';
@@ -183,6 +194,11 @@ describe('names in the language of the page', () => {
 		expect(suggest('salvador', countries)[0]).toBe('el-salvador');
 		use('pt', await loadLanguage('pt'));
 		expect(suggest('o Brasil', countries)[0]).toBe('brazil');
+	});
+
+	it('start with the letter after "the" too in Arabic, where so many have it', async () => {
+		use('ar', await loadLanguage('ar'));
+		expect(['المغرب', 'مصر', 'ألمانيا'].map(opening)).toEqual(['الم', 'م', 'أ']);
 	});
 
 	it.each(LOCALES.map((l) => l.code))('are all different without it: %s', async (code) => {

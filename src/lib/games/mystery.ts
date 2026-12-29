@@ -4,7 +4,8 @@
 import { COUNTRY } from '../data/countries.ts';
 import type { Layer } from '../data/layers.ts';
 import { sayShare, write } from '../figures.ts';
-import { lang, m } from '../i18n/index.ts';
+import { lettersOf, opening } from '../guess.ts';
+import { m } from '../i18n/index.ts';
 import { english } from '../i18n/overlay.ts';
 import type { Fact, Profile } from '../profile.ts';
 import { shuffle, type Question, type Rng } from '../quiz.ts';
@@ -27,16 +28,6 @@ const fold = (text: string) =>
 /** Whether saying `text` would give `name` away. */
 function says(text: string, name: string): boolean {
 	return fold(text).includes(fold(name));
-}
-
-/**
- * The first letter of a name as its script counts letters: a letter with its marks, or a
- * whole syllable block, and never half of one.
- */
-export function firstLetter(name: string): string {
-	const letters = new Intl.Segmenter(lang().tag, { granularity: 'grapheme' });
-	for (const { segment } of letters.segment(name)) return segment;
-	return '';
 }
 
 /** Whether a place has enough figures to be described by them. */
@@ -161,12 +152,11 @@ export function cluesFor(
 	const none = country && /^none\b/i.test(english(country, 'capital'));
 	const capital =
 		!none && !says(profile.capital, profile.name) && !says(profile.name, profile.capital);
-	const letters = profile.name.replace(/[^\p{L}]/gu, '').length;
 	clues.push({
 		kind: 'name',
 		text: capital
 			? say.capital(profile.capital)
-			: say.firstLetter(firstLetter(profile.name), letters)
+			: say.firstLetter(opening(profile.name), lettersOf(profile.name).length)
 	});
 
 	return clues;

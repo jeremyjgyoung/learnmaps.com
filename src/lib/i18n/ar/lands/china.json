@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "سيتشوان",
+			"regionLabel": "المنطقة",
+			"figuresTitle": "مقاطعات الصين ومناطقها",
+			"figuresNote": "لا يعرض Learn Maps مؤشرات عن مقاطعات الصين ومناطقها في الوقت الحالي. فمكتب الإحصاء الصيني ينشر جداوله على الإنترنت كصور، ولا يستطيع Learn Maps أن يقرأ الصور. وعلما هونغ كونغ وماكاو من Wikimedia Commons. وأعلى النقاط من القوائم في Wikipedia. وكتب Learn Maps النبذات."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "الشمال"
+		},
+		"cn-north-east": {
+			"name": "الشمال الشرقي"
+		},
+		"cn-east": {
+			"name": "الشرق"
+		},
+		"cn-south-central": {
+			"name": "الجنوب الأوسط"
+		},
+		"cn-south-west": {
+			"name": "الجنوب الغربي"
+		},
+		"cn-north-west": {
+			"name": "الشمال الغربي"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "بكين",
+			"peak": "جبل لينغ"
+		},
+		"cn-tianjin": {
+			"name": "تيانجين",
+			"peak": "قمة جيوشان"
+		},
+		"cn-hebei": {
+			"name": "هيبي",
+			"capital": "شيجياتشوانغ",
+			"peak": "جبل شياو ووتاي"
+		},
+		"cn-shanxi": {
+			"name": "شانشي",
+			"capital": "تاييوان",
+			"peak": "جبل ووتاي"
+		},
+		"cn-inner-mongolia": {
+			"name": "منغوليا الداخلية",
+			"capital": "هوهوت",
+			"peak": "جبال هيلان"
+		},
+		"cn-liaoning": {
+			"name": "لياونينغ",
+			"capital": "شنيانغ",
+			"peak": "جبل هوابوتسي"
+		},
+		"cn-jilin": {
+			"name": "جيلين",
+			"capital": "تشانغتشون",
+			"peak": "قمة بايون"
+		},
+		"cn-heilongjiang": {
+			"name": "هيلونغجيانغ",
+			"capital": "هاربين",
+			"peak": "جبل داتودينغتسي"
+		},
+		"cn-shanghai": {
+			"name": "شنغهاي"
+		},
+		"cn-jiangsu": {
+			"name": "جيانغسو",
+			"capital": "نانجينغ",
+			"city": "سوتشو",
+			"peak": "جبل هواغو"
+		},
+		"cn-zhejiang": {
+			"name": "تشجيانغ",
+			"capital": "هانغتشو",
+			"peak": "قمة هوانغماو"
+		},
+		"cn-anhui": {
+			"name": "آنهوي",
+			"capital": "هيفي",
+			"peak": "قمة ليانهوا"
+		},
+		"cn-fujian": {
+			"name": "فوجيان",
+			"capital": "فوتشو",
+			"peak": "جبل هوانغغانغ"
+		},
+		"cn-jiangxi": {
+			"name": "جيانغشي",
+			"capital": "نانتشانغ",
+			"peak": "جبل هوانغغانغ"
+		},
+		"cn-shandong": {
+			"name": "شاندونغ",
+			"capital": "جينان",
+			"city": "تشينغداو",
+			"peak": "جبل تاي"
+		},
+		"cn-henan": {
+			"name": "هينان",
+			"capital": "تشنغتشو",
+			"peak": "لاوياتشان آو"
+		},
+		"cn-hubei": {
+			"name": "هوبي",
+			"capital": "ووهان",
+			"peak": "قمة شننونغ"
+		},
+		"cn-hunan": {
+			"name": "هونان",
+			"capital": "تشانغشا",
+			"peak": "جبل هوبينغ"
+		},
+		"cn-guangdong": {
+			"name": "غوانغدونغ",
+			"capital": "غوانغتشو",
+			"peak": "شيكنغكونغ"
+		},
+		"cn-guangxi": {
+			"name": "غوانغشي",
+			"capital": "ناننينغ",
+			"peak": "جبل ماو إر"
+		},
+		"cn-hainan": {
+			"name": "هاينان",
+			"capital": "هايكو",
+			"peak": "جبل ووتشي"
+		},
+		"cn-hong-kong": {
+			"name": "هونغ كونغ",
+			"peak": "تاي مو شان"
+		},
+		"cn-macau": {
+			"name": "ماكاو",
+			"peak": "كولواني ألتو"
+		},
+		"cn-chongqing": {
+			"name": "تشونغتشينغ",
+			"peak": "جبل غوانغتو"
+		},
+		"cn-sichuan": {
+			"name": "سيتشوان",
+			"capital": "تشنغدو",
+			"peak": "جبل غونغا"
+		},
+		"cn-guizhou": {
+			"name": "غويتشو",
+			"capital": "غوييانغ",
+			"peak": "جيوتسايبينغ"
+		},
+		"cn-yunnan": {
+			"name": "يونان",
+			"capital": "كونمينغ",
+			"peak": "كاواغيبو"
+		},
+		"cn-tibet": {
+			"name": "التبت",
+			"capital": "لاسا",
+			"peak": "جبل إيفرست"
+		},
+		"cn-shaanxi": {
+			"name": "شنشي",
+			"capital": "شيآن",
+			"peak": "جبل تايباي"
+		},
+		"cn-gansu": {
+			"name": "غانسو",
+			"capital": "لانتشو",
+			"peak": "ألتين تاغ"
+		},
+		"cn-qinghai": {
+			"name": "تشينغهاي",
+			"capital": "شينينغ",
+			"peak": "بوكادابان فنغ"
+		},
+		"cn-ningxia": {
+			"name": "نينغشيا",
+			"capital": "ينتشوان",
+			"peak": "جبال هيلان"
+		},
+		"cn-xinjiang": {
+			"name": "شينجيانغ",
+			"capital": "أورومتشي",
+			"peak": "كي 2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "بلدية"
+		},
+		"Province": {
+			"name": "مقاطعة"
+		},
+		"Autonomous region": {
+			"name": "منطقة ذاتية الحكم"
+		},
+		"Special administrative region": {
+			"name": "منطقة إدارية خاصة"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "الكانتونية والإنجليزية"
+		},
+		"Cantonese and Portuguese": {
+			"name": "الكانتونية والبرتغالية"
+		},
+		"Tibetan": {
+			"name": "التبتية"
+		},
+		"Uyghur": {
+			"name": "الأويغورية"
+		}
+	}
+}

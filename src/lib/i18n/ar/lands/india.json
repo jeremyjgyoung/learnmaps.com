@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "راجستان",
+			"regionLabel": "النطاق",
+			"figuresTitle": "ولايات الهند وأقاليمها",
+			"figuresNote": "لا يعرض Learn Maps مؤشرات عن ولايات الهند وأقاليمها في الوقت الحالي. فهو لم يجد جدولًا رسميًا لها يستطيع أن يقرأه وأن يذكر مصدره. وأعلى النقاط من القوائم في Wikipedia. وكتب Learn Maps النبذات."
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "الشمال"
+		},
+		"in-central": {
+			"name": "الوسط"
+		},
+		"in-east": {
+			"name": "الشرق"
+		},
+		"in-north-east": {
+			"name": "الشمال الشرقي"
+		},
+		"in-west": {
+			"name": "الغرب"
+		},
+		"in-south": {
+			"name": "الجنوب"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "جامو وكشمير",
+			"capital": "سريناغار",
+			"peak": "قمة نون",
+			"note": "جامو في الشتاء"
+		},
+		"in-ladakh": {
+			"name": "لداخ",
+			"capital": "ليه",
+			"peak": "سالتورو كانغري",
+			"note": "مشتركة مع كارغيل"
+		},
+		"in-himachal-pradesh": {
+			"name": "هيماجل برديش",
+			"capital": "شيملا",
+			"peak": "ريو بورغيل",
+			"note": "دارامسالا في الشتاء"
+		},
+		"in-punjab": {
+			"name": "البنجاب",
+			"capital": "تشانديغار",
+			"city": "لوديانا",
+			"note": "مشتركة مع هاريانا"
+		},
+		"in-chandigarh": {
+			"name": "تشانديغار",
+			"capital": "تشانديغار"
+		},
+		"in-haryana": {
+			"name": "هاريانا",
+			"capital": "تشانديغار",
+			"city": "فريد آباد",
+			"peak": "قمة كاروه",
+			"note": "مشتركة مع البنجاب"
+		},
+		"in-delhi": {
+			"name": "دلهي",
+			"capital": "نيودلهي",
+			"peak": "ديهيري"
+		},
+		"in-rajasthan": {
+			"name": "راجستان",
+			"capital": "جايبور",
+			"peak": "غورو شيخار"
+		},
+		"in-uttarakhand": {
+			"name": "أوتاراخاند",
+			"capital": "دهرادون",
+			"peak": "ناندا ديفي",
+			"note": "غايرساين في الصيف"
+		},
+		"in-uttar-pradesh": {
+			"name": "أتر برديش",
+			"capital": "لكناو",
+			"peak": "قمة أمسوت"
+		},
+		"in-madhya-pradesh": {
+			"name": "ماديا برديش",
+			"capital": "بوبال",
+			"city": "إندور",
+			"peak": "دوبغار"
+		},
+		"in-chhattisgarh": {
+			"name": "تشاتيسغار",
+			"capital": "رايبور",
+			"peak": "نانديراج"
+		},
+		"in-bihar": {
+			"name": "بيهار",
+			"capital": "باتنا",
+			"peak": "حصن سوميشوار"
+		},
+		"in-jharkhand": {
+			"name": "جهارخاند",
+			"capital": "رانتشي",
+			"city": "جمشيدبور",
+			"peak": "باراسناث"
+		},
+		"in-west-bengal": {
+			"name": "البنغال الغربية",
+			"capital": "كلكتا",
+			"peak": "سانداكفو"
+		},
+		"in-odisha": {
+			"name": "أوديشا",
+			"capital": "بوبانيسوار",
+			"peak": "ديومالي"
+		},
+		"in-sikkim": {
+			"name": "سيكيم",
+			"capital": "غانغتوك",
+			"peak": "كانغتشينجونغا"
+		},
+		"in-arunachal-pradesh": {
+			"name": "أروناجل برديش",
+			"capital": "إيتاناغار",
+			"peak": "كانغتو"
+		},
+		"in-assam": {
+			"name": "آسام",
+			"capital": "ديسبور",
+			"city": "غواهاتي"
+		},
+		"in-nagaland": {
+			"name": "ناغالاند",
+			"capital": "كوهيما",
+			"city": "ديمابور",
+			"peak": "جبل ساراماتي"
+		},
+		"in-manipur": {
+			"name": "مانيبور",
+			"capital": "إمفال",
+			"peak": "جبل تيمبو"
+		},
+		"in-mizoram": {
+			"name": "ميزورام",
+			"capital": "أيزاول",
+			"peak": "فاونغبوي"
+		},
+		"in-tripura": {
+			"name": "تريبورا",
+			"capital": "أغارتالا",
+			"peak": "بيتلينغتشيب"
+		},
+		"in-meghalaya": {
+			"name": "ميغالايا",
+			"capital": "شيلونغ",
+			"peak": "قمة شيلونغ"
+		},
+		"in-gujarat": {
+			"name": "غوجارات",
+			"capital": "غانديناغار",
+			"city": "أحمد آباد",
+			"peak": "بالغاتيا دونغار"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "دادرا وناغار هافيلي ودامان وديو",
+			"capital": "دامان",
+			"city": "سيلفاسا"
+		},
+		"in-maharashtra": {
+			"name": "ماهاراشترا",
+			"capital": "مومباي",
+			"peak": "كالسوباي",
+			"note": "ناغبور في الشتاء"
+		},
+		"in-goa": {
+			"name": "غوا",
+			"capital": "باناجي",
+			"city": "فاسكو دا غاما",
+			"peak": "سونسوغور"
+		},
+		"in-telangana": {
+			"name": "تيلانغانا",
+			"capital": "حيدر آباد",
+			"peak": "دولي غوتا"
+		},
+		"in-andhra-pradesh": {
+			"name": "أندرا برديش",
+			"capital": "أمارافاتي",
+			"city": "فيساخاباتنام",
+			"peak": "أرما كوندا"
+		},
+		"in-karnataka": {
+			"name": "كارناتاكا",
+			"capital": "بنغالورو",
+			"peak": "مولاياناغيري"
+		},
+		"in-kerala": {
+			"name": "كيرالا",
+			"capital": "تيروفانانتابورام",
+			"peak": "أنامودي"
+		},
+		"in-tamil-nadu": {
+			"name": "تاميل نادو",
+			"capital": "تشيناي",
+			"peak": "دودابيتا"
+		},
+		"in-puducherry": {
+			"name": "بودوتشيري",
+			"capital": "بودوتشيري"
+		},
+		"in-lakshadweep": {
+			"name": "لاكشادويب",
+			"capital": "كافاراتي"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "جزر أندمان ونيكوبار",
+			"capital": "سري فيجايا بورام",
+			"peak": "قمة سادل",
+			"note": "كان اسمها بورت بلير حتى عام 2024"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "إقليم اتحادي"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "الكشميرية والدوغرية"
+		},
+		"Ladakhi": {
+			"name": "اللداخية"
+		},
+		"Punjabi": {
+			"name": "البنجابية"
+		},
+		"Bengali": {
+			"name": "البنغالية"
+		},
+		"Odia": {
+			"name": "الأودية"
+		},
+		"Nepali": {
+			"name": "النيبالية"
+		},
+		"Assamese": {
+			"name": "الآسامية"
+		},
+		"Meitei": {
+			"name": "الميتية"
+		},
+		"Mizo": {
+			"name": "الميزوية"
+		},
+		"Bengali and Kokborok": {
+			"name": "البنغالية والكوكبوروكية"
+		},
+		"Khasi and Garo": {
+			"name": "الخاسية والغاروية"
+		},
+		"Gujarati": {
+			"name": "الغوجاراتية"
+		},
+		"Marathi": {
+			"name": "الماراثية"
+		},
+		"Konkani": {
+			"name": "الكونكانية"
+		},
+		"Telugu": {
+			"name": "التيلوغوية"
+		},
+		"Kannada": {
+			"name": "الكنّادية"
+		},
+		"Malayalam": {
+			"name": "المالايالامية"
+		},
+		"Tamil": {
+			"name": "التاميلية"
+		}
+	}
+}

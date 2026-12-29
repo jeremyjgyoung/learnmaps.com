@@ -6,7 +6,8 @@ import { unpack } from '../figures';
 import { nameOf } from '../geo';
 import { buildWorld } from '../profile';
 import { mulberry32 } from '../quiz';
-import { buildMystery, cluesFor, describable, firstLetter, tellingFacts } from './mystery';
+import { opening } from '../guess';
+import { buildMystery, cluesFor, describable, tellingFacts } from './mystery';
 
 const world = buildWorld(unpack(packed));
 const layer = (id: string) => LAYER[id];
@@ -64,12 +65,12 @@ describe('cluesFor', () => {
 	});
 
 	it('takes the first letter of a name whole, in any script', () => {
-		expect(firstLetter('Mexico')).toBe('M');
-		expect(firstLetter('Åland')).toBe('Å');
-		expect(firstLetter('A\u030aland')).toBe('A\u030a');
-		expect(firstLetter('मेक्सिको')).toBe('मे');
-		expect(firstLetter('멕시코')).toBe('멕');
-		expect(firstLetter('')).toBe('');
+		expect(opening('Mexico')).toBe('M');
+		expect(opening('Åland')).toBe('Å');
+		expect(opening('A\u030aland')).toBe('A\u030a');
+		expect(opening('मेक्सिको')).toBe('मे');
+		expect(opening('멕시코')).toBe('멕');
+		expect(opening('')).toBe('');
 	});
 
 	it('never says the place’s own name', () => {
