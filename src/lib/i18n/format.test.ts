@@ -34,5 +34,8 @@ describe('a number with its unit', () => {
 		expect(measured('17.100', '$')).toBe('17.100\u00a0$');
 		use('fr', english);
 		expect(measured('4,3 billions', '$')).toBe('4,3 billions\u00a0$');
+		use('es', english);
+		expect(measured('40.000', '€')).toBe('40.000\u00a0€');
+		expect(measured('17.100', '$')).toBe('$17.100');
 	});
 });

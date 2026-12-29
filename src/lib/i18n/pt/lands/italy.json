@@ -1,0 +1,282 @@
+{
+	"land-tables": {
+		"italy": {
+			"example": "Úmbria",
+			"regionLabel": "Parte da Itália",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Os indicadores das regiões da Itália",
+			"figuresIntro": "Os indicadores vêm do Eurostat, o serviço de estatística da União Europeia.",
+			"figuresLicence": "O Eurostat permite que todas as pessoas usem seus indicadores, se citarem o Eurostat como fonte.",
+			"figuresNote": "O Learn Maps calcula 2 deles com as contagens do Eurostat. São eles: Densidade demográfica e Crescimento em 10 anos. O Eurostat conta o Trentino-Alto Ádige como 2 províncias, Bolzano e Trento. O Learn Maps soma as 2 províncias quando o indicador da região resulta exatamente dos indicadores delas. Não mostra um indicador quando isso não acontece: Expectativa de vida, Pessoas com diploma superior e Domicílios com internet. O Eurostat não é responsável por esses indicadores. As bandeiras são do Wikimedia Commons, para as regiões com bandeira em domínio público lá. Os pontos mais altos são das listas da Wikipédia. O Learn Maps escreveu as descrições das regiões."
+		}
+	},
+	"land-regions": {
+		"it-north-west": {
+			"name": "Noroeste"
+		},
+		"it-north-east": {
+			"name": "Nordeste"
+		},
+		"it-centre": {
+			"name": "Centro"
+		},
+		"it-south": {
+			"name": "Sul"
+		},
+		"it-islands": {
+			"name": "Ilhas"
+		}
+	},
+	"units": {
+		"it-aosta-valley": {
+			"name": "Vale de Aosta",
+			"inSentence": "o Vale de Aosta",
+			"capital": "Aosta",
+			"peak": "Mont Blanc"
+		},
+		"it-piedmont": {
+			"name": "Piemonte",
+			"inSentence": "o Piemonte",
+			"capital": "Turim",
+			"peak": "Monte Rosa"
+		},
+		"it-liguria": {
+			"name": "Ligúria",
+			"inSentence": "a Ligúria",
+			"capital": "Gênova",
+			"peak": "Monte Saccarello"
+		},
+		"it-lombardy": {
+			"name": "Lombardia",
+			"inSentence": "a Lombardia",
+			"capital": "Milão",
+			"peak": "Piz Bernina"
+		},
+		"it-trentino-alto-adige": {
+			"name": "Trentino-Alto Ádige",
+			"inSentence": "o Trentino-Alto Ádige",
+			"capital": "Trento",
+			"peak": "Ortler"
+		},
+		"it-veneto": {
+			"name": "Vêneto",
+			"inSentence": "o Vêneto",
+			"capital": "Veneza",
+			"peak": "Marmolada"
+		},
+		"it-friuli-venezia-giulia": {
+			"name": "Friuli-Venezia Giulia",
+			"inSentence": "o Friuli-Venezia Giulia",
+			"capital": "Trieste",
+			"peak": "Monte Coglians"
+		},
+		"it-emilia-romagna": {
+			"name": "Emília-Romanha",
+			"inSentence": "a Emília-Romanha",
+			"capital": "Bolonha",
+			"peak": "Monte Cimone"
+		},
+		"it-tuscany": {
+			"name": "Toscana",
+			"inSentence": "a Toscana",
+			"capital": "Florença",
+			"peak": "Monte Prado"
+		},
+		"it-umbria": {
+			"name": "Úmbria",
+			"inSentence": "a Úmbria",
+			"capital": "Perúgia",
+			"peak": "Cima del Redentore"
+		},
+		"it-marche": {
+			"name": "Marcas",
+			"inSentence": "as Marcas",
+			"capital": "Ancona",
+			"peak": "Monte Vettore"
+		},
+		"it-lazio": {
+			"name": "Lácio",
+			"inSentence": "o Lácio",
+			"capital": "Roma",
+			"peak": "Monte Gorzano"
+		},
+		"it-abruzzo": {
+			"name": "Abruzo",
+			"inSentence": "o Abruzo",
+			"capital": "L’Aquila",
+			"city": "Pescara",
+			"peak": "Corno Grande"
+		},
+		"it-molise": {
+			"name": "Molise",
+			"inSentence": "o Molise",
+			"capital": "Campobasso",
+			"peak": "La Meta"
+		},
+		"it-campania": {
+			"name": "Campânia",
+			"inSentence": "a Campânia",
+			"capital": "Nápoles",
+			"peak": "La Gallinola"
+		},
+		"it-apulia": {
+			"name": "Apúlia",
+			"inSentence": "a Apúlia",
+			"capital": "Bari",
+			"peak": "Monte Cornacchia"
+		},
+		"it-basilicata": {
+			"name": "Basilicata",
+			"inSentence": "a Basilicata",
+			"capital": "Potenza",
+			"peak": "Monte Pollino"
+		},
+		"it-calabria": {
+			"name": "Calábria",
+			"inSentence": "a Calábria",
+			"capital": "Catanzaro",
+			"city": "Reggio Calabria",
+			"peak": "Serra Dolcedorme"
+		},
+		"it-sicily": {
+			"name": "Sicília",
+			"inSentence": "a Sicília",
+			"capital": "Palermo",
+			"peak": "Monte Etna"
+		},
+		"it-sardinia": {
+			"name": "Sardenha",
+			"inSentence": "a Sardenha",
+			"capital": "Cagliari",
+			"peak": "Punta La Marmora"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous region": {
+			"name": "Região autônoma"
+		}
+	},
+	"land-figure-groups": {
+		"italy/people": {
+			"name": "Pessoas"
+		},
+		"italy/land": {
+			"name": "Terra"
+		},
+		"italy/economy": {
+			"name": "Economia"
+		},
+		"italy/living": {
+			"name": "Qualidade de vida"
+		}
+	},
+	"land-figures": {
+		"italy/population": {
+			"name": "População",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "É o número de pessoas que viviam no lugar em 1º de janeiro.",
+			"most": "Mais habitantes",
+			"least": "Menos habitantes"
+		},
+		"italy/density": {
+			"name": "Densidade demográfica",
+			"unit": "habitantes por km²",
+			"suffix": " por km²",
+			"about": "É o número de habitantes para cada km² da região.",
+			"most": "Maior densidade",
+			"least": "Menor densidade"
+		},
+		"italy/growth": {
+			"name": "Crescimento em 10 anos",
+			"unit": "% de habitantes a mais que 10 anos antes",
+			"suffix": "%",
+			"about": "Mostra quantas pessoas a mais viviam no lugar do que em 1º de janeiro de 10 anos antes, em porcentagem.",
+			"most": "Maior crescimento",
+			"least": "Menor crescimento"
+		},
+		"italy/median-age": {
+			"name": "Idade mediana",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "Metade das pessoas tem mais do que esta idade, e metade tem menos.",
+			"most": "Maior idade mediana",
+			"least": "Menor idade mediana"
+		},
+		"italy/over-65": {
+			"name": "65 anos ou mais",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm 65 anos ou mais.",
+			"most": "Mais pessoas com 65 anos ou mais",
+			"least": "Menos pessoas com 65 anos ou mais"
+		},
+		"italy/area": {
+			"name": "Área",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "É a área total da região.",
+			"most": "Maior área",
+			"least": "Menor área"
+		},
+		"italy/gdp": {
+			"name": "Tamanho da economia",
+			"unit": "euros por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o valor de tudo o que o lugar produz e de todos os serviços que vende em um ano, em euros desse ano.",
+			"most": "Maior economia",
+			"least": "Menor economia"
+		},
+		"italy/gdp-per-person": {
+			"name": "PIB per capita",
+			"unit": "euros por pessoa por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o tamanho da economia, dividido pelo número de pessoas que vivem no lugar.",
+			"most": "Maior PIB per capita",
+			"least": "Menor PIB per capita"
+		},
+		"italy/income": {
+			"name": "Renda por pessoa",
+			"unit": "euros por pessoa por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o dinheiro que as famílias do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
+			"most": "Maior renda por pessoa",
+			"least": "Menor renda por pessoa"
+		},
+		"italy/unemployment": {
+			"name": "Desemprego",
+			"unit": "% das pessoas que trabalham ou procuram trabalho",
+			"suffix": "%",
+			"about": "É a parcela das pessoas de 15 a 74 anos que não têm emprego, entre as que trabalham ou procuram trabalho.",
+			"most": "Mais desemprego",
+			"least": "Menos desemprego"
+		},
+		"italy/life-expectancy": {
+			"name": "Expectativa de vida",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "É o número médio de anos que um bebê nascido hoje no lugar vai viver, se as taxas de mortalidade não mudarem.",
+			"most": "Maior expectativa de vida",
+			"least": "Menor expectativa de vida"
+		},
+		"italy/degree": {
+			"name": "Pessoas com diploma superior",
+			"unit": "% das pessoas de 25 a 64 anos",
+			"suffix": "%",
+			"about": "É a parcela das pessoas de 25 a 64 anos que concluíram a universidade ou outro curso do mesmo nível.",
+			"most": "Mais pessoas com diploma superior",
+			"least": "Menos pessoas com diploma superior"
+		},
+		"italy/internet": {
+			"name": "Domicílios com internet",
+			"unit": "% dos domicílios",
+			"suffix": "%",
+			"about": "É a parcela das famílias que podem usar a internet em casa.",
+			"most": "Mais domicílios com internet",
+			"least": "Menos domicílios com internet"
+		}
+	}
+}

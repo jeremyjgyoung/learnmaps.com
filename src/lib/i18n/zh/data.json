@@ -1,0 +1,2406 @@
+{
+	"continents": {
+		"africa": {
+			"name": "非洲"
+		},
+		"asia": {
+			"name": "亚洲"
+		},
+		"europe": {
+			"name": "欧洲"
+		},
+		"north-america": {
+			"name": "北美洲"
+		},
+		"south-america": {
+			"name": "南美洲"
+		},
+		"oceania": {
+			"name": "大洋洲"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "摩洛哥",
+			"capital": "拉巴特"
+		},
+		"algeria": {
+			"name": "阿尔及利亚",
+			"capital": "阿尔及尔"
+		},
+		"tunisia": {
+			"name": "突尼斯",
+			"capital": "突尼斯市"
+		},
+		"libya": {
+			"name": "利比亚",
+			"capital": "的黎波里"
+		},
+		"egypt": {
+			"name": "埃及",
+			"capital": "开罗"
+		},
+		"sudan": {
+			"name": "苏丹",
+			"capital": "喀土穆"
+		},
+		"mauritania": {
+			"name": "毛里塔尼亚",
+			"capital": "努瓦克肖特"
+		},
+		"mali": {
+			"name": "马里",
+			"capital": "巴马科"
+		},
+		"niger": {
+			"name": "尼日尔",
+			"capital": "尼亚美"
+		},
+		"nigeria": {
+			"name": "尼日利亚",
+			"capital": "阿布贾"
+		},
+		"senegal": {
+			"name": "塞内加尔",
+			"capital": "达喀尔"
+		},
+		"cabo-verde": {
+			"name": "佛得角",
+			"capital": "普拉亚"
+		},
+		"gambia": {
+			"name": "冈比亚",
+			"capital": "班珠尔"
+		},
+		"guinea-bissau": {
+			"name": "几内亚比绍",
+			"capital": "比绍"
+		},
+		"guinea": {
+			"name": "几内亚",
+			"capital": "科纳克里"
+		},
+		"sierra-leone": {
+			"name": "塞拉利昂",
+			"capital": "弗里敦"
+		},
+		"liberia": {
+			"name": "利比里亚",
+			"capital": "蒙罗维亚"
+		},
+		"cote-d-ivoire": {
+			"name": "科特迪瓦",
+			"capital": "亚穆苏克罗"
+		},
+		"ghana": {
+			"name": "加纳",
+			"capital": "阿克拉"
+		},
+		"togo": {
+			"name": "多哥",
+			"capital": "洛美"
+		},
+		"benin": {
+			"name": "贝宁",
+			"capital": "波多诺伏"
+		},
+		"burkina-faso": {
+			"name": "布基纳法索",
+			"capital": "瓦加杜古"
+		},
+		"chad": {
+			"name": "乍得",
+			"capital": "恩贾梅纳"
+		},
+		"cameroon": {
+			"name": "喀麦隆",
+			"capital": "雅温得"
+		},
+		"central-african-republic": {
+			"name": "中非共和国",
+			"capital": "班吉"
+		},
+		"dr-congo": {
+			"name": "刚果（金）",
+			"capital": "金沙萨"
+		},
+		"republic-of-the-congo": {
+			"name": "刚果（布）",
+			"capital": "布拉柴维尔"
+		},
+		"gabon": {
+			"name": "加蓬",
+			"capital": "利伯维尔"
+		},
+		"equatorial-guinea": {
+			"name": "赤道几内亚",
+			"capital": "和平城"
+		},
+		"sao-tome-and-principe": {
+			"name": "圣多美和普林西比",
+			"capital": "圣多美"
+		},
+		"south-sudan": {
+			"name": "南苏丹",
+			"capital": "朱巴"
+		},
+		"ethiopia": {
+			"name": "埃塞俄比亚",
+			"capital": "亚的斯亚贝巴"
+		},
+		"eritrea": {
+			"name": "厄立特里亚",
+			"capital": "阿斯马拉"
+		},
+		"djibouti": {
+			"name": "吉布提",
+			"capital": "吉布提市"
+		},
+		"somalia": {
+			"name": "索马里",
+			"capital": "摩加迪沙"
+		},
+		"kenya": {
+			"name": "肯尼亚",
+			"capital": "内罗毕"
+		},
+		"uganda": {
+			"name": "乌干达",
+			"capital": "坎帕拉"
+		},
+		"rwanda": {
+			"name": "卢旺达",
+			"capital": "基加利"
+		},
+		"burundi": {
+			"name": "布隆迪",
+			"capital": "基特加"
+		},
+		"tanzania": {
+			"name": "坦桑尼亚",
+			"capital": "多多马"
+		},
+		"madagascar": {
+			"name": "马达加斯加",
+			"capital": "塔那那利佛"
+		},
+		"comoros": {
+			"name": "科摩罗",
+			"capital": "莫罗尼"
+		},
+		"seychelles": {
+			"name": "塞舌尔",
+			"capital": "维多利亚"
+		},
+		"mauritius": {
+			"name": "毛里求斯",
+			"capital": "路易港"
+		},
+		"angola": {
+			"name": "安哥拉",
+			"capital": "罗安达"
+		},
+		"zambia": {
+			"name": "赞比亚",
+			"capital": "卢萨卡"
+		},
+		"malawi": {
+			"name": "马拉维",
+			"capital": "利隆圭"
+		},
+		"mozambique": {
+			"name": "莫桑比克",
+			"capital": "马普托"
+		},
+		"zimbabwe": {
+			"name": "津巴布韦",
+			"capital": "哈拉雷"
+		},
+		"botswana": {
+			"name": "博茨瓦纳",
+			"capital": "哈博罗内"
+		},
+		"namibia": {
+			"name": "纳米比亚",
+			"capital": "温得和克"
+		},
+		"south-africa": {
+			"name": "南非",
+			"capital": "比勒陀利亚（3个首都之一，另外两个是开普敦和布隆方丹）"
+		},
+		"lesotho": {
+			"name": "莱索托",
+			"capital": "马塞卢"
+		},
+		"eswatini": {
+			"name": "斯威士兰",
+			"capital": "姆巴巴内"
+		},
+		"western-sahara": {
+			"name": "西撒哈拉",
+			"capital": "阿尤恩（位于摩洛哥控制的部分）",
+			"ownName": "阿拉伯撒哈拉民主共和国"
+		},
+		"somaliland": {
+			"name": "索马里兰",
+			"capital": "哈尔格萨",
+			"ownName": "索马里兰共和国"
+		},
+		"saint-helena": {
+			"name": "圣赫勒拿",
+			"capital": "詹姆斯敦"
+		},
+		"mayotte": {
+			"name": "马约特",
+			"capital": "马穆楚"
+		},
+		"reunion": {
+			"name": "留尼汪",
+			"capital": "圣但尼"
+		},
+		"kazakhstan": {
+			"name": "哈萨克斯坦",
+			"capital": "阿斯塔纳"
+		},
+		"uzbekistan": {
+			"name": "乌兹别克斯坦",
+			"capital": "塔什干"
+		},
+		"turkmenistan": {
+			"name": "土库曼斯坦",
+			"capital": "阿什哈巴德"
+		},
+		"kyrgyzstan": {
+			"name": "吉尔吉斯斯坦",
+			"capital": "比什凯克"
+		},
+		"tajikistan": {
+			"name": "塔吉克斯坦",
+			"capital": "杜尚别"
+		},
+		"georgia": {
+			"name": "格鲁吉亚",
+			"capital": "第比利斯"
+		},
+		"armenia": {
+			"name": "亚美尼亚",
+			"capital": "埃里温"
+		},
+		"azerbaijan": {
+			"name": "阿塞拜疆",
+			"capital": "巴库"
+		},
+		"turkey": {
+			"name": "土耳其",
+			"capital": "安卡拉"
+		},
+		"syria": {
+			"name": "叙利亚",
+			"capital": "大马士革"
+		},
+		"lebanon": {
+			"name": "黎巴嫩",
+			"capital": "贝鲁特"
+		},
+		"israel": {
+			"name": "以色列",
+			"capital": "耶路撒冷（地位有争议）"
+		},
+		"palestine": {
+			"name": "巴勒斯坦",
+			"capital": "拉姆安拉（行政中心）",
+			"ownName": "巴勒斯坦国"
+		},
+		"jordan": {
+			"name": "约旦",
+			"capital": "安曼"
+		},
+		"iraq": {
+			"name": "伊拉克",
+			"capital": "巴格达"
+		},
+		"iran": {
+			"name": "伊朗",
+			"capital": "德黑兰"
+		},
+		"saudi-arabia": {
+			"name": "沙特阿拉伯",
+			"capital": "利雅得"
+		},
+		"yemen": {
+			"name": "也门",
+			"capital": "萨那"
+		},
+		"oman": {
+			"name": "阿曼",
+			"capital": "马斯喀特"
+		},
+		"united-arab-emirates": {
+			"name": "阿联酋",
+			"capital": "阿布扎比"
+		},
+		"qatar": {
+			"name": "卡塔尔",
+			"capital": "多哈"
+		},
+		"kuwait": {
+			"name": "科威特",
+			"capital": "科威特城"
+		},
+		"bahrain": {
+			"name": "巴林",
+			"capital": "麦纳麦"
+		},
+		"cyprus": {
+			"name": "塞浦路斯",
+			"capital": "尼科西亚"
+		},
+		"india": {
+			"name": "印度",
+			"capital": "新德里"
+		},
+		"pakistan": {
+			"name": "巴基斯坦",
+			"capital": "伊斯兰堡"
+		},
+		"afghanistan": {
+			"name": "阿富汗",
+			"capital": "喀布尔"
+		},
+		"nepal": {
+			"name": "尼泊尔",
+			"capital": "加德满都"
+		},
+		"bhutan": {
+			"name": "不丹",
+			"capital": "廷布"
+		},
+		"bangladesh": {
+			"name": "孟加拉国",
+			"capital": "达卡"
+		},
+		"sri-lanka": {
+			"name": "斯里兰卡",
+			"capital": "斯里贾亚瓦德纳普拉科特"
+		},
+		"maldives": {
+			"name": "马尔代夫",
+			"capital": "马累"
+		},
+		"china": {
+			"name": "中国",
+			"capital": "北京"
+		},
+		"mongolia": {
+			"name": "蒙古",
+			"capital": "乌兰巴托"
+		},
+		"japan": {
+			"name": "日本",
+			"capital": "东京"
+		},
+		"south-korea": {
+			"name": "韩国",
+			"capital": "首尔"
+		},
+		"north-korea": {
+			"name": "朝鲜",
+			"capital": "平壤"
+		},
+		"taiwan": {
+			"name": "台湾",
+			"capital": "台北",
+			"ownName": "中华民国（台湾）"
+		},
+		"myanmar": {
+			"name": "缅甸",
+			"capital": "内比都"
+		},
+		"thailand": {
+			"name": "泰国",
+			"capital": "曼谷"
+		},
+		"laos": {
+			"name": "老挝",
+			"capital": "万象"
+		},
+		"vietnam": {
+			"name": "越南",
+			"capital": "河内"
+		},
+		"cambodia": {
+			"name": "柬埔寨",
+			"capital": "金边"
+		},
+		"malaysia": {
+			"name": "马来西亚",
+			"capital": "吉隆坡"
+		},
+		"singapore": {
+			"name": "新加坡",
+			"capital": "新加坡"
+		},
+		"indonesia": {
+			"name": "印度尼西亚",
+			"capital": "雅加达"
+		},
+		"philippines": {
+			"name": "菲律宾",
+			"capital": "马尼拉"
+		},
+		"brunei": {
+			"name": "文莱",
+			"capital": "斯里巴加湾市"
+		},
+		"timor-leste": {
+			"name": "东帝汶",
+			"capital": "帝力"
+		},
+		"northern-cyprus": {
+			"name": "北塞浦路斯",
+			"capital": "北尼科西亚",
+			"ownName": "北塞浦路斯土耳其共和国"
+		},
+		"hong-kong": {
+			"name": "香港",
+			"capital": "香港"
+		},
+		"macao": {
+			"name": "澳门",
+			"capital": "澳门"
+		},
+		"iceland": {
+			"name": "冰岛",
+			"capital": "雷克雅未克"
+		},
+		"norway": {
+			"name": "挪威",
+			"capital": "奥斯陆"
+		},
+		"sweden": {
+			"name": "瑞典",
+			"capital": "斯德哥尔摩"
+		},
+		"finland": {
+			"name": "芬兰",
+			"capital": "赫尔辛基"
+		},
+		"denmark": {
+			"name": "丹麦",
+			"capital": "哥本哈根"
+		},
+		"estonia": {
+			"name": "爱沙尼亚",
+			"capital": "塔林"
+		},
+		"latvia": {
+			"name": "拉脱维亚",
+			"capital": "里加"
+		},
+		"lithuania": {
+			"name": "立陶宛",
+			"capital": "维尔纽斯"
+		},
+		"ireland": {
+			"name": "爱尔兰",
+			"capital": "都柏林"
+		},
+		"united-kingdom": {
+			"name": "英国",
+			"capital": "伦敦"
+		},
+		"france": {
+			"name": "法国",
+			"capital": "巴黎"
+		},
+		"germany": {
+			"name": "德国",
+			"capital": "柏林"
+		},
+		"netherlands": {
+			"name": "荷兰",
+			"capital": "阿姆斯特丹"
+		},
+		"belgium": {
+			"name": "比利时",
+			"capital": "布鲁塞尔"
+		},
+		"luxembourg": {
+			"name": "卢森堡",
+			"capital": "卢森堡"
+		},
+		"switzerland": {
+			"name": "瑞士",
+			"capital": "伯尔尼"
+		},
+		"austria": {
+			"name": "奥地利",
+			"capital": "维也纳"
+		},
+		"portugal": {
+			"name": "葡萄牙",
+			"capital": "里斯本"
+		},
+		"spain": {
+			"name": "西班牙",
+			"capital": "马德里"
+		},
+		"italy": {
+			"name": "意大利",
+			"capital": "罗马"
+		},
+		"andorra": {
+			"name": "安道尔",
+			"capital": "安道尔城"
+		},
+		"monaco": {
+			"name": "摩纳哥",
+			"capital": "摩纳哥"
+		},
+		"liechtenstein": {
+			"name": "列支敦士登",
+			"capital": "瓦杜兹"
+		},
+		"san-marino": {
+			"name": "圣马力诺",
+			"capital": "圣马力诺"
+		},
+		"vatican-city": {
+			"name": "梵蒂冈",
+			"capital": "梵蒂冈",
+			"ownName": "梵蒂冈城国"
+		},
+		"malta": {
+			"name": "马耳他",
+			"capital": "瓦莱塔"
+		},
+		"poland": {
+			"name": "波兰",
+			"capital": "华沙"
+		},
+		"czechia": {
+			"name": "捷克",
+			"capital": "布拉格"
+		},
+		"slovakia": {
+			"name": "斯洛伐克",
+			"capital": "布拉迪斯拉发"
+		},
+		"hungary": {
+			"name": "匈牙利",
+			"capital": "布达佩斯"
+		},
+		"romania": {
+			"name": "罗马尼亚",
+			"capital": "布加勒斯特"
+		},
+		"bulgaria": {
+			"name": "保加利亚",
+			"capital": "索非亚"
+		},
+		"serbia": {
+			"name": "塞尔维亚",
+			"capital": "贝尔格莱德"
+		},
+		"croatia": {
+			"name": "克罗地亚",
+			"capital": "萨格勒布"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "波黑",
+			"capital": "萨拉热窝"
+		},
+		"slovenia": {
+			"name": "斯洛文尼亚",
+			"capital": "卢布尔雅那"
+		},
+		"albania": {
+			"name": "阿尔巴尼亚",
+			"capital": "地拉那"
+		},
+		"north-macedonia": {
+			"name": "北马其顿",
+			"capital": "斯科普里"
+		},
+		"greece": {
+			"name": "希腊",
+			"capital": "雅典"
+		},
+		"kosovo": {
+			"name": "科索沃",
+			"capital": "普里什蒂纳",
+			"ownName": "科索沃共和国"
+		},
+		"montenegro": {
+			"name": "黑山",
+			"capital": "波德戈里察"
+		},
+		"moldova": {
+			"name": "摩尔多瓦",
+			"capital": "基希讷乌"
+		},
+		"ukraine": {
+			"name": "乌克兰",
+			"capital": "基辅"
+		},
+		"belarus": {
+			"name": "白俄罗斯",
+			"capital": "明斯克"
+		},
+		"russia": {
+			"name": "俄罗斯",
+			"capital": "莫斯科"
+		},
+		"faroe-islands": {
+			"name": "法罗群岛",
+			"capital": "托尔斯港"
+		},
+		"aland": {
+			"name": "奥兰群岛",
+			"capital": "玛丽港"
+		},
+		"isle-of-man": {
+			"name": "马恩岛",
+			"capital": "道格拉斯"
+		},
+		"guernsey": {
+			"name": "根西岛",
+			"capital": "圣彼得港"
+		},
+		"jersey": {
+			"name": "泽西岛",
+			"capital": "圣赫利尔"
+		},
+		"gibraltar": {
+			"name": "直布罗陀",
+			"capital": "直布罗陀"
+		},
+		"canada": {
+			"name": "加拿大",
+			"capital": "渥太华"
+		},
+		"united-states": {
+			"name": "美国",
+			"capital": "华盛顿"
+		},
+		"mexico": {
+			"name": "墨西哥",
+			"capital": "墨西哥城"
+		},
+		"guatemala": {
+			"name": "危地马拉",
+			"capital": "危地马拉城"
+		},
+		"belize": {
+			"name": "伯利兹",
+			"capital": "贝尔莫潘"
+		},
+		"honduras": {
+			"name": "洪都拉斯",
+			"capital": "特古西加尔巴"
+		},
+		"el-salvador": {
+			"name": "萨尔瓦多",
+			"capital": "圣萨尔瓦多"
+		},
+		"nicaragua": {
+			"name": "尼加拉瓜",
+			"capital": "马那瓜"
+		},
+		"costa-rica": {
+			"name": "哥斯达黎加",
+			"capital": "圣何塞"
+		},
+		"panama": {
+			"name": "巴拿马",
+			"capital": "巴拿马城"
+		},
+		"cuba": {
+			"name": "古巴",
+			"capital": "哈瓦那"
+		},
+		"haiti": {
+			"name": "海地",
+			"capital": "太子港"
+		},
+		"dominican-republic": {
+			"name": "多米尼加共和国",
+			"capital": "圣多明各"
+		},
+		"jamaica": {
+			"name": "牙买加",
+			"capital": "金斯敦"
+		},
+		"bahamas": {
+			"name": "巴哈马",
+			"capital": "拿骚"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "圣基茨和尼维斯",
+			"capital": "巴斯特尔"
+		},
+		"antigua-and-barbuda": {
+			"name": "安提瓜和巴布达",
+			"capital": "圣约翰"
+		},
+		"dominica": {
+			"name": "多米尼克",
+			"capital": "罗索"
+		},
+		"saint-lucia": {
+			"name": "圣卢西亚",
+			"capital": "卡斯特里"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "圣文森特和格林纳丁斯",
+			"capital": "金斯敦城"
+		},
+		"barbados": {
+			"name": "巴巴多斯",
+			"capital": "布里奇敦"
+		},
+		"grenada": {
+			"name": "格林纳达",
+			"capital": "圣乔治"
+		},
+		"trinidad-and-tobago": {
+			"name": "特立尼达和多巴哥",
+			"capital": "西班牙港"
+		},
+		"greenland": {
+			"name": "格陵兰",
+			"capital": "努克"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "圣皮埃尔和密克隆",
+			"capital": "圣皮埃尔"
+		},
+		"bermuda": {
+			"name": "百慕大",
+			"capital": "哈密尔顿"
+		},
+		"turks-and-caicos-islands": {
+			"name": "特克斯和凯科斯群岛",
+			"capital": "科伯恩城"
+		},
+		"cayman-islands": {
+			"name": "开曼群岛",
+			"capital": "乔治城"
+		},
+		"puerto-rico": {
+			"name": "波多黎各",
+			"capital": "圣胡安"
+		},
+		"u-s-virgin-islands": {
+			"name": "美属维尔京群岛",
+			"capital": "夏洛特阿马利亚"
+		},
+		"british-virgin-islands": {
+			"name": "英属维尔京群岛",
+			"capital": "罗德城"
+		},
+		"anguilla": {
+			"name": "安圭拉",
+			"capital": "瓦利"
+		},
+		"saint-martin": {
+			"name": "法属圣马丁",
+			"capital": "马里戈特"
+		},
+		"sint-maarten": {
+			"name": "荷属圣马丁",
+			"capital": "菲利普斯堡"
+		},
+		"saint-barthelemy": {
+			"name": "圣巴泰勒米",
+			"capital": "古斯塔维亚"
+		},
+		"montserrat": {
+			"name": "蒙特塞拉特",
+			"capital": "布莱兹（普利茅斯已被废弃）"
+		},
+		"guadeloupe": {
+			"name": "瓜德罗普",
+			"capital": "巴斯泰尔"
+		},
+		"martinique": {
+			"name": "马提尼克",
+			"capital": "法兰西堡"
+		},
+		"aruba": {
+			"name": "阿鲁巴",
+			"capital": "奥拉涅斯塔德"
+		},
+		"curacao": {
+			"name": "库拉索",
+			"capital": "威廉斯塔德"
+		},
+		"brazil": {
+			"name": "巴西",
+			"capital": "巴西利亚"
+		},
+		"argentina": {
+			"name": "阿根廷",
+			"capital": "布宜诺斯艾利斯"
+		},
+		"chile": {
+			"name": "智利",
+			"capital": "圣地亚哥"
+		},
+		"peru": {
+			"name": "秘鲁",
+			"capital": "利马"
+		},
+		"colombia": {
+			"name": "哥伦比亚",
+			"capital": "波哥大"
+		},
+		"venezuela": {
+			"name": "委内瑞拉",
+			"capital": "加拉加斯"
+		},
+		"ecuador": {
+			"name": "厄瓜多尔",
+			"capital": "基多"
+		},
+		"bolivia": {
+			"name": "玻利维亚",
+			"capital": "苏克雷（政府位于拉巴斯）"
+		},
+		"paraguay": {
+			"name": "巴拉圭",
+			"capital": "亚松森"
+		},
+		"uruguay": {
+			"name": "乌拉圭",
+			"capital": "蒙得维的亚"
+		},
+		"guyana": {
+			"name": "圭亚那",
+			"capital": "乔治敦"
+		},
+		"suriname": {
+			"name": "苏里南",
+			"capital": "帕拉马里博"
+		},
+		"french-guiana": {
+			"name": "法属圭亚那",
+			"capital": "卡宴"
+		},
+		"falkland-islands": {
+			"name": "马尔维纳斯群岛（福克兰群岛）",
+			"capital": "斯坦利"
+		},
+		"australia": {
+			"name": "澳大利亚",
+			"capital": "堪培拉"
+		},
+		"new-zealand": {
+			"name": "新西兰",
+			"capital": "惠灵顿"
+		},
+		"papua-new-guinea": {
+			"name": "巴布亚新几内亚",
+			"capital": "莫尔兹比港"
+		},
+		"fiji": {
+			"name": "斐济",
+			"capital": "苏瓦"
+		},
+		"solomon-islands": {
+			"name": "所罗门群岛",
+			"capital": "霍尼亚拉"
+		},
+		"vanuatu": {
+			"name": "瓦努阿图",
+			"capital": "维拉港"
+		},
+		"palau": {
+			"name": "帕劳",
+			"capital": "恩吉鲁穆德"
+		},
+		"micronesia": {
+			"name": "密克罗尼西亚",
+			"capital": "帕利基尔"
+		},
+		"marshall-islands": {
+			"name": "马绍尔群岛",
+			"capital": "马朱罗"
+		},
+		"nauru": {
+			"name": "瑙鲁",
+			"capital": "亚伦（没有官方首都）"
+		},
+		"kiribati": {
+			"name": "基里巴斯",
+			"capital": "南塔拉瓦"
+		},
+		"tuvalu": {
+			"name": "图瓦卢",
+			"capital": "富纳富提"
+		},
+		"samoa": {
+			"name": "萨摩亚",
+			"capital": "阿皮亚"
+		},
+		"tonga": {
+			"name": "汤加",
+			"capital": "努库阿洛法"
+		},
+		"new-caledonia": {
+			"name": "新喀里多尼亚",
+			"capital": "努美阿"
+		},
+		"norfolk-island": {
+			"name": "诺福克岛",
+			"capital": "金斯敦"
+		},
+		"guam": {
+			"name": "关岛",
+			"capital": "阿加尼亚"
+		},
+		"northern-mariana-islands": {
+			"name": "北马里亚纳群岛",
+			"capital": "塞班"
+		},
+		"wallis-and-futuna": {
+			"name": "瓦利斯和富图纳",
+			"capital": "马塔乌图"
+		},
+		"tokelau": {
+			"name": "托克劳",
+			"capital": "无（3个环礁各自管理）"
+		},
+		"american-samoa": {
+			"name": "美属萨摩亚",
+			"capital": "帕果帕果"
+		},
+		"niue": {
+			"name": "纽埃",
+			"capital": "阿洛菲"
+		},
+		"cook-islands": {
+			"name": "库克群岛",
+			"capital": "阿瓦鲁阿"
+		},
+		"french-polynesia": {
+			"name": "法属波利尼西亚",
+			"capital": "帕皮提"
+		},
+		"pitcairn-islands": {
+			"name": "皮特凯恩群岛",
+			"capital": "亚当斯敦"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "联合国会员国"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "争议地区：地图只显示摩洛哥没有控制的部分"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "自行宣布成立的国家，索马里主张主权"
+		},
+		"British Overseas Territory": {
+			"name": "英国海外领地"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "法国海外省，科摩罗主张主权"
+		},
+		"Overseas department of France": {
+			"name": "法国海外省"
+		},
+		"UN observer state": {
+			"name": "联合国观察员国"
+		},
+		"Partially recognised state": {
+			"name": "获部分国家承认的国家"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "自行宣布成立的国家，仅土耳其承认"
+		},
+		"Special administrative region of China": {
+			"name": "中国特别行政区"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "丹麦自治领地"
+		},
+		"Autonomous region of Finland": {
+			"name": "芬兰自治区"
+		},
+		"British Crown Dependency": {
+			"name": "英国皇家属地"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "英国海外领地，西班牙主张主权"
+		},
+		"Overseas collectivity of France": {
+			"name": "法国海外集体"
+		},
+		"Territory of the United States": {
+			"name": "美国领地"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "荷兰王国的构成国"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "英国海外领地，阿根廷主张主权"
+		},
+		"Special collectivity of France": {
+			"name": "法国特别集体"
+		},
+		"External territory of Australia": {
+			"name": "澳大利亚海外领地"
+		},
+		"Territory of New Zealand": {
+			"name": "新西兰领地"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "自治，与新西兰自由联合"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "北非"
+		},
+		"West Africa": {
+			"name": "西非"
+		},
+		"Central Africa": {
+			"name": "中部非洲"
+		},
+		"East Africa": {
+			"name": "东非"
+		},
+		"Southern Africa": {
+			"name": "南部非洲"
+		},
+		"Territories & disputed areas": {
+			"name": "地区与争议地区"
+		},
+		"Central Asia & Caucasus": {
+			"name": "中亚与高加索"
+		},
+		"Middle East": {
+			"name": "中东"
+		},
+		"South Asia": {
+			"name": "南亚"
+		},
+		"East Asia": {
+			"name": "东亚"
+		},
+		"South-East Asia": {
+			"name": "东南亚"
+		},
+		"Northern Europe": {
+			"name": "北欧"
+		},
+		"Western Europe": {
+			"name": "西欧"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "东欧与巴尔干"
+		},
+		"Territories": {
+			"name": "地区"
+		},
+		"North America": {
+			"name": "北美洲"
+		},
+		"Central America & Caribbean": {
+			"name": "中美洲与加勒比"
+		},
+		"South America": {
+			"name": "南美洲"
+		},
+		"Oceania": {
+			"name": "大洋洲"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "尼罗河"
+		},
+		"congo-river": {
+			"name": "刚果河"
+		},
+		"niger-river": {
+			"name": "尼日尔河"
+		},
+		"zambezi": {
+			"name": "赞比西河"
+		},
+		"orange-river": {
+			"name": "奥兰治河"
+		},
+		"limpopo": {
+			"name": "林波波河"
+		},
+		"lake-victoria": {
+			"name": "维多利亚湖"
+		},
+		"lake-tanganyika": {
+			"name": "坦噶尼喀湖"
+		},
+		"lake-malawi": {
+			"name": "马拉维湖"
+		},
+		"lake-chad": {
+			"name": "乍得湖"
+		},
+		"lake-volta": {
+			"name": "沃尔特湖"
+		},
+		"atlas-mountains": {
+			"name": "阿特拉斯山脉"
+		},
+		"ethiopian-highlands": {
+			"name": "埃塞俄比亚高原"
+		},
+		"drakensberg": {
+			"name": "德拉肯斯山脉"
+		},
+		"sahara": {
+			"name": "撒哈拉沙漠"
+		},
+		"kalahari": {
+			"name": "卡拉哈迪沙漠"
+		},
+		"namib": {
+			"name": "纳米布沙漠"
+		},
+		"gulf-of-guinea": {
+			"name": "几内亚湾"
+		},
+		"mozambique-channel": {
+			"name": "莫桑比克海峡"
+		},
+		"yangtze": {
+			"name": "长江"
+		},
+		"yellow-river": {
+			"name": "黄河"
+		},
+		"mekong": {
+			"name": "湄公河"
+		},
+		"ganges": {
+			"name": "恒河"
+		},
+		"indus": {
+			"name": "印度河"
+		},
+		"brahmaputra": {
+			"name": "布拉马普特拉河"
+		},
+		"euphrates": {
+			"name": "幼发拉底河"
+		},
+		"tigris": {
+			"name": "底格里斯河"
+		},
+		"ob": {
+			"name": "鄂毕河"
+		},
+		"yenisey": {
+			"name": "叶尼塞河"
+		},
+		"lena": {
+			"name": "勒拿河"
+		},
+		"amur": {
+			"name": "黑龙江"
+		},
+		"irrawaddy": {
+			"name": "伊洛瓦底江"
+		},
+		"lake-baikal": {
+			"name": "贝加尔湖"
+		},
+		"lake-balkhash": {
+			"name": "巴尔喀什湖"
+		},
+		"aral-sea": {
+			"name": "咸海"
+		},
+		"dead-sea": {
+			"name": "死海"
+		},
+		"himalayas": {
+			"name": "喜马拉雅山脉"
+		},
+		"hindu-kush": {
+			"name": "兴都库什山脉"
+		},
+		"tian-shan": {
+			"name": "天山山脉"
+		},
+		"kunlun-mountains": {
+			"name": "昆仑山脉"
+		},
+		"zagros-mountains": {
+			"name": "扎格罗斯山脉"
+		},
+		"gobi": {
+			"name": "戈壁沙漠"
+		},
+		"arabian-desert": {
+			"name": "鲁卜哈利沙漠"
+		},
+		"thar": {
+			"name": "塔尔沙漠"
+		},
+		"karakum": {
+			"name": "卡拉库姆沙漠"
+		},
+		"syrian-desert": {
+			"name": "叙利亚沙漠"
+		},
+		"caspian-sea": {
+			"name": "里海"
+		},
+		"red-sea": {
+			"name": "红海"
+		},
+		"persian-gulf": {
+			"name": "波斯湾"
+		},
+		"arabian-sea": {
+			"name": "阿拉伯海"
+		},
+		"bay-of-bengal": {
+			"name": "孟加拉湾"
+		},
+		"south-china-sea": {
+			"name": "南海"
+		},
+		"east-china-sea": {
+			"name": "东海"
+		},
+		"sea-of-japan": {
+			"name": "日本海"
+		},
+		"sea-of-okhotsk": {
+			"name": "鄂霍次克海"
+		},
+		"philippine-sea": {
+			"name": "菲律宾海"
+		},
+		"volga": {
+			"name": "伏尔加河"
+		},
+		"danube": {
+			"name": "多瑙河"
+		},
+		"rhine": {
+			"name": "莱茵河"
+		},
+		"dnieper": {
+			"name": "第聂伯河"
+		},
+		"don": {
+			"name": "顿河"
+		},
+		"vistula": {
+			"name": "维斯瓦河"
+		},
+		"elbe": {
+			"name": "易北河"
+		},
+		"loire": {
+			"name": "卢瓦尔河"
+		},
+		"thames": {
+			"name": "泰晤士河"
+		},
+		"lake-ladoga": {
+			"name": "拉多加湖"
+		},
+		"alps": {
+			"name": "阿尔卑斯山脉"
+		},
+		"pyrenees": {
+			"name": "比利牛斯山脉"
+		},
+		"carpathians": {
+			"name": "喀尔巴阡山脉"
+		},
+		"caucasus": {
+			"name": "高加索山脉"
+		},
+		"ural-mountains": {
+			"name": "乌拉尔山脉"
+		},
+		"scandinavian-mountains": {
+			"name": "斯堪的纳维亚山脉"
+		},
+		"mediterranean-sea": {
+			"name": "地中海"
+		},
+		"black-sea": {
+			"name": "黑海"
+		},
+		"baltic-sea": {
+			"name": "波罗的海"
+		},
+		"north-sea": {
+			"name": "北海"
+		},
+		"adriatic-sea": {
+			"name": "亚得里亚海"
+		},
+		"aegean-sea": {
+			"name": "爱琴海"
+		},
+		"barents-sea": {
+			"name": "巴伦支海"
+		},
+		"bay-of-biscay": {
+			"name": "比斯开湾"
+		},
+		"english-channel": {
+			"name": "英吉利海峡"
+		},
+		"mississippi": {
+			"name": "密西西比河"
+		},
+		"missouri": {
+			"name": "密苏里河"
+		},
+		"st-lawrence": {
+			"name": "圣劳伦斯河"
+		},
+		"colorado-river": {
+			"name": "科罗拉多河"
+		},
+		"rio-grande": {
+			"name": "格兰德河"
+		},
+		"yukon": {
+			"name": "育空河"
+		},
+		"mackenzie": {
+			"name": "马更些河"
+		},
+		"lake-superior": {
+			"name": "苏必利尔湖"
+		},
+		"lake-michigan": {
+			"name": "密歇根湖"
+		},
+		"lake-huron": {
+			"name": "休伦湖"
+		},
+		"lake-erie": {
+			"name": "伊利湖"
+		},
+		"lake-ontario": {
+			"name": "安大略湖"
+		},
+		"great-bear-lake": {
+			"name": "大熊湖"
+		},
+		"great-slave-lake": {
+			"name": "大奴湖"
+		},
+		"lake-winnipeg": {
+			"name": "温尼伯湖"
+		},
+		"rocky-mountains": {
+			"name": "落基山脉"
+		},
+		"appalachians": {
+			"name": "阿巴拉契亚山脉"
+		},
+		"sierra-madre-occidental": {
+			"name": "西马德雷山脉"
+		},
+		"gulf-of-mexico": {
+			"name": "墨西哥湾"
+		},
+		"caribbean-sea": {
+			"name": "加勒比海"
+		},
+		"hudson-bay": {
+			"name": "哈得孙湾"
+		},
+		"gulf-of-alaska": {
+			"name": "阿拉斯加湾"
+		},
+		"gulf-of-california": {
+			"name": "加利福尼亚湾"
+		},
+		"amazon": {
+			"name": "亚马孙河"
+		},
+		"parana": {
+			"name": "巴拉那河"
+		},
+		"orinoco": {
+			"name": "奥里诺科河"
+		},
+		"sao-francisco": {
+			"name": "圣弗朗西斯科河"
+		},
+		"lake-titicaca": {
+			"name": "的的喀喀湖"
+		},
+		"andes": {
+			"name": "安第斯山脉"
+		},
+		"atacama": {
+			"name": "阿塔卡马沙漠"
+		},
+		"rio-de-la-plata": {
+			"name": "拉普拉塔河口"
+		},
+		"murray": {
+			"name": "墨累河"
+		},
+		"darling": {
+			"name": "达令河"
+		},
+		"lake-eyre": {
+			"name": "艾尔湖"
+		},
+		"great-dividing-range": {
+			"name": "大分水岭"
+		},
+		"southern-alps": {
+			"name": "南阿尔卑斯山脉"
+		},
+		"great-victoria-desert": {
+			"name": "维多利亚大沙漠"
+		},
+		"great-sandy-desert": {
+			"name": "大沙沙漠"
+		},
+		"coral-sea": {
+			"name": "珊瑚海"
+		},
+		"tasman-sea": {
+			"name": "塔斯曼海"
+		},
+		"timor-sea": {
+			"name": "帝汶海"
+		},
+		"gulf-of-carpentaria": {
+			"name": "卡奔塔利亚湾"
+		},
+		"pacific-ocean": {
+			"name": "太平洋"
+		},
+		"atlantic-ocean": {
+			"name": "大西洋"
+		},
+		"indian-ocean": {
+			"name": "印度洋"
+		},
+		"arctic-ocean": {
+			"name": "北冰洋"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "河流",
+			"many": "河流"
+		},
+		"lake": {
+			"one": "湖泊",
+			"many": "湖泊"
+		},
+		"range": {
+			"one": "山脉",
+			"many": "山脉"
+		},
+		"desert": {
+			"one": "沙漠",
+			"many": "沙漠"
+		},
+		"sea": {
+			"one": "海域",
+			"many": "海与海湾"
+		},
+		"ocean": {
+			"one": "大洋",
+			"many": "大洋"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "人口"
+		},
+		"land": {
+			"name": "土地"
+		},
+		"economy": {
+			"name": "经济"
+		},
+		"living": {
+			"name": "生活质量"
+		},
+		"air": {
+			"name": "空气与海洋"
+		},
+		"grows": {
+			"name": "农作物与渔业"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是居住在该地的人数。",
+			"most": "人口最多",
+			"least": "人口最少",
+			"question": "哪个地方的人口更多？"
+		},
+		"density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是每平方千米陆地上的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低",
+			"question": "哪个地方的人口密度更高？"
+		},
+		"cities": {
+			"name": "城镇人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是居住在城镇而不是乡村的人口占比。",
+			"most": "城镇人口占比最高",
+			"least": "城镇人口占比最低",
+			"question": "哪个地方的城镇人口占比更高？"
+		},
+		"median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低",
+			"question": "哪个地方的年龄中位数更高？"
+		},
+		"children": {
+			"name": "每位女性的子女数",
+			"unit": "个孩子（每位女性）",
+			"suffix": "个孩子",
+			"about": "这是按照目前的出生率，一位女性一生中平均生育的子女数。",
+			"most": "子女数最多",
+			"least": "子女数最少",
+			"question": "哪个地方每位女性的子女数更多？"
+		},
+		"life-expectancy": {
+			"name": "预期寿命",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "这是在死亡率不变的情况下，今天在该地出生的婴儿平均能活到的岁数。",
+			"most": "预期寿命最长",
+			"least": "预期寿命最短",
+			"question": "哪个地方的预期寿命更长？"
+		},
+		"area": {
+			"name": "面积",
+			"unit": "平方千米",
+			"suffix": "平方千米",
+			"about": "Learn Maps 在本站的地图上测量面积，湖泊也计算在内。有的地方太小，无法测量，这时使用 World Bank 公布的陆地面积。",
+			"most": "面积最大",
+			"least": "面积最小",
+			"question": "哪个地方的面积更大？"
+		},
+		"farmland": {
+			"name": "农业用地",
+			"unit": "%（占土地）",
+			"suffix": "%",
+			"about": "这是用来种植作物和饲养牲畜的土地占比。",
+			"most": "农业用地占比最高",
+			"least": "农业用地占比最低",
+			"question": "哪个地方的农业用地占比更高？"
+		},
+		"forest": {
+			"name": "森林",
+			"unit": "%（占土地）",
+			"suffix": "%",
+			"about": "这是森林覆盖的土地占比。",
+			"most": "森林占比最高",
+			"least": "森林占比最低",
+			"question": "哪个地方的森林占比更高？"
+		},
+		"protected": {
+			"name": "受保护土地",
+			"unit": "%（占土地）",
+			"suffix": "%",
+			"about": "这是作为国家公园和保护区受到保护的土地占比。",
+			"most": "受保护土地占比最高",
+			"least": "受保护土地占比最低",
+			"question": "哪个地方的受保护土地占比更高？"
+		},
+		"temperature": {
+			"name": "气温",
+			"unit": "℃（全年平均）",
+			"suffix": "℃",
+			"about": "这是整个地方一年的平均气温，不是多年的平均值。",
+			"most": "气温最高",
+			"least": "气温最低",
+			"question": "哪个地方当年的平均气温更高？"
+		},
+		"rain": {
+			"name": "降水",
+			"unit": "毫米（全年）",
+			"suffix": "毫米",
+			"about": "这是整个地方一年的平均降雨和降雪量，不是多年的平均值。",
+			"most": "降水最多",
+			"least": "降水最少",
+			"question": "哪个地方当年的降水更多？"
+		},
+		"income": {
+			"name": "人均 GDP",
+			"unit": "国际元（每人每年）",
+			"suffix": "",
+			"about": "这是该地一年内生产的全部东西的价值，除以人口数。这里的美元已按当地物价调整。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低",
+			"question": "哪个地方的人均 GDP 更高？",
+			"prefix": "$"
+		},
+		"farming": {
+			"name": "农业占比",
+			"unit": "%（占经济）",
+			"suffix": "%",
+			"about": "这是在该地生产的全部东西的价值中，来自农业、林业和渔业的占比。",
+			"most": "农业占比最高",
+			"least": "农业占比最低",
+			"question": "哪个地方的经济中农业占比更高？"
+		},
+		"farm-workers": {
+			"name": "农业劳动者",
+			"unit": "%（占劳动者）",
+			"suffix": "%",
+			"about": "这是从事农业、林业或渔业的劳动者占比。",
+			"most": "农业劳动者占比最高",
+			"least": "农业劳动者占比最低",
+			"question": "哪个地方的农业劳动者占比更高？"
+		},
+		"manufacturing": {
+			"name": "制造业占比",
+			"unit": "%（占经济）",
+			"suffix": "%",
+			"about": "这是在该地生产的全部东西的价值中，来自工厂和作坊所造产品的占比。",
+			"most": "制造业占比最高",
+			"least": "制造业占比最低",
+			"question": "哪个地方的经济中制造业占比更高？"
+		},
+		"poverty": {
+			"name": "极端贫困",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是每天生活费不到3美元的人口占比，金额已按当地物价调整。数据来自调查，所以每个地方的年份不同。",
+			"most": "极端贫困人口占比最高",
+			"least": "极端贫困人口占比最低",
+			"question": "哪个地方的极端贫困人口占比更高？"
+		},
+		"inequality": {
+			"name": "收入不平等",
+			"unit": "基尼系数，0至1",
+			"suffix": "",
+			"about": "这显示收入不平等的程度。0表示所有人的收入相同，1表示一个人拥有全部收入。",
+			"most": "收入不平等程度最高",
+			"least": "收入不平等程度最低",
+			"question": "哪个地方的收入不平等程度更高？"
+		},
+		"development": {
+			"name": "人类发展",
+			"unit": "指数，0至1",
+			"suffix": "",
+			"about": "这是联合国用来衡量美好生活的指标。它包括3个方面：人们的寿命、上学的年数和收入。",
+			"most": "人类发展指数最高",
+			"least": "人类发展指数最低",
+			"question": "哪个地方的人类发展指数更高？"
+		},
+		"schooling": {
+			"name": "上学年数",
+			"unit": "年",
+			"suffix": "年",
+			"about": "这是25岁及以上的成年人平均上学的年数。",
+			"most": "上学年数最多",
+			"least": "上学年数最少",
+			"question": "哪个地方的上学年数更多？"
+		},
+		"hunger": {
+			"name": "食物不足",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是没有足够食物来保持活力和健康的人口占比。来源不提供低于2.5%的具体数据，所以最低的数据是“低于2.5%”。",
+			"most": "食物不足人口占比最高",
+			"least": "食物不足人口占比最低",
+			"question": "哪个地方的食物不足人口占比更高？"
+		},
+		"electricity": {
+			"name": "家庭用电",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是家中有电的人口占比。",
+			"most": "家中有电的人口占比最高",
+			"least": "家中有电的人口占比最低",
+			"question": "哪个地方家中有电的人口占比更高？"
+		},
+		"internet": {
+			"name": "互联网用户",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是最近3个月内使用过互联网的人口占比，不限地点和设备。",
+			"most": "互联网用户占比最高",
+			"least": "互联网用户占比最低",
+			"question": "哪个地方的互联网用户占比更高？"
+		},
+		"women-in-parliament": {
+			"name": "女性议员",
+			"unit": "%（占席位）",
+			"suffix": "%",
+			"about": "这是女性在国家议会中所占席位的占比。如果议会有两院，这是下议院的占比。",
+			"most": "女性议员占比最高",
+			"least": "女性议员占比最低",
+			"question": "哪个地方的议会中女性议员占比更高？"
+		},
+		"co2": {
+			"name": "人均 CO₂ 排放量",
+			"unit": "吨（每人每年）",
+			"suffix": "吨",
+			"about": "这是燃烧煤、石油和天然气以及生产水泥时释放的二氧化碳，除以人口数。有些商品由该地购买，但在其他国家制造。制造这些商品所用的燃料不计算在内。",
+			"most": "人均 CO₂ 排放量最高",
+			"least": "人均 CO₂ 排放量最低",
+			"question": "哪个地方的人均 CO₂ 排放量更高？"
+		},
+		"air-pollution": {
+			"name": "空气污染",
+			"unit": "微克细颗粒物/立方米",
+			"suffix": "微克/立方米",
+			"about": "这是人们居住地区室外空气中细颗粒物的平均含量。世界卫生组织的指导值是5。",
+			"most": "空气污染最重",
+			"least": "空气污染最轻",
+			"question": "哪个地方的空气污染更重？"
+		},
+		"protected-sea": {
+			"name": "受保护海域",
+			"unit": "%（占近海）",
+			"suffix": "%",
+			"about": "这是作为海洋公园和保护区受到保护的近海占比。没有海岸的地方没有这项数据。",
+			"most": "受保护海域占比最高",
+			"least": "受保护海域占比最低",
+			"question": "哪个地方的受保护海域占比更高？"
+		},
+		"coffee": {
+			"name": "咖啡",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的咖啡生豆的重量，也就是烘焙前的重量。",
+			"most": "咖啡产量最高",
+			"least": "咖啡产量最低",
+			"question": "哪个地方收获的咖啡更多？"
+		},
+		"cocoa": {
+			"name": "可可",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的可可豆的重量。巧克力是用可可豆做的。",
+			"most": "可可产量最高",
+			"least": "可可产量最低",
+			"question": "哪个地方收获的可可更多？"
+		},
+		"rice": {
+			"name": "稻谷",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的稻谷的重量，也就是碾米前的重量。",
+			"most": "稻谷产量最高",
+			"least": "稻谷产量最低",
+			"question": "哪个地方收获的稻谷更多？"
+		},
+		"wheat": {
+			"name": "小麦",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的小麦的重量。",
+			"most": "小麦产量最高",
+			"least": "小麦产量最低",
+			"question": "哪个地方收获的小麦更多？"
+		},
+		"bananas": {
+			"name": "香蕉",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的香蕉的重量，不包括大蕉和其他用来烹饪的香蕉。",
+			"most": "香蕉产量最高",
+			"least": "香蕉产量最低",
+			"question": "哪个地方收获的香蕉更多？"
+		},
+		"sugar-cane": {
+			"name": "甘蔗",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年收获的甘蔗的重量。世界上大部分的糖是用甘蔗做的。",
+			"most": "甘蔗产量最高",
+			"least": "甘蔗产量最低",
+			"question": "哪个地方收获的甘蔗更多？"
+		},
+		"palm-oil": {
+			"name": "棕榈油",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年用油棕果实榨出的油的重量。",
+			"most": "棕榈油产量最高",
+			"least": "棕榈油产量最低",
+			"question": "哪个地方生产的棕榈油更多？"
+		},
+		"fish": {
+			"name": "水产品",
+			"unit": "吨（每年）",
+			"suffix": "吨",
+			"about": "这是当年在海洋、河流和湖泊中捕捞的，以及在养殖场养殖的水产品的重量。",
+			"most": "水产品产量最高",
+			"least": "水产品产量最低",
+			"question": "哪个地方捕捞和养殖的水产品更多？"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "地理位置"
+		},
+		"looks": {
+			"name": "形状与旗帜"
+		},
+		"capitals": {
+			"name": "首都"
+		},
+		"figures": {
+			"name": "数据"
+		},
+		"lands": {
+			"name": "细看一个国家"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "测验",
+			"blurb": "找到一个国家，或者答出高亮的国家。"
+		},
+		"shapes": {
+			"name": "形状",
+			"blurb": "根据轮廓答出国家。"
+		},
+		"higher-or-lower": {
+			"name": "比高低",
+			"blurb": "比较2个地方。选择数据更高的地方。"
+		},
+		"which-figure": {
+			"name": "地图显示什么？",
+			"blurb": "地图显示一项数据。选择这项数据。"
+		},
+		"hot-and-cold": {
+			"name": "猜远近",
+			"blurb": "猜一个地方。每次猜测都会显示你离答案有多远。"
+		},
+		"border-route": {
+			"name": "边界路线",
+			"blurb": "答出把2个国家连接起来的邻居。"
+		},
+		"size-sort": {
+			"name": "大小排序",
+			"blurb": "把5个轮廓按大小排序。"
+		},
+		"resized": {
+			"name": "变形地图",
+			"blurb": "每个国家的大小按一项数据改变。猜出这项数据。"
+		},
+		"jigsaw": {
+			"name": "拼图",
+			"blurb": "把每个国家拖到空白地图上的位置。"
+		},
+		"further-north": {
+			"name": "谁更靠北？",
+			"blurb": "选择更靠北的首都。"
+		},
+		"capitals": {
+			"name": "首都",
+			"blurb": "把首都和国家配对，或者在地图上放图钉。"
+		},
+		"flags": {
+			"name": "旗帜",
+			"blurb": "根据旗帜答出国家，或者选择一个国家的旗帜。"
+		},
+		"land-and-water": {
+			"name": "山川湖海",
+			"blurb": "找到或答出河流、山脉和海域。"
+		},
+		"mystery-place": {
+			"name": "神秘地方",
+			"blurb": "根据数据线索答出一个地方。"
+		},
+		"name-them-all": {
+			"name": "全部答出",
+			"blurb": "输入每个名称，直到填满地图。"
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "美国",
+			"the": "美国",
+			"one": "州",
+			"many": "州",
+			"title": "美国地图",
+			"tagline": "50个州及其首府"
+		},
+		"mexico": {
+			"name": "墨西哥",
+			"the": "墨西哥",
+			"one": "联邦实体",
+			"many": "联邦实体",
+			"title": "墨西哥地图",
+			"tagline": "31个州和墨西哥城"
+		},
+		"canada": {
+			"name": "加拿大",
+			"the": "加拿大",
+			"one": "省或地区",
+			"many": "省和地区",
+			"title": "加拿大地图",
+			"tagline": "10个省和3个地区"
+		},
+		"brazil": {
+			"name": "巴西",
+			"the": "巴西",
+			"one": "联邦单位",
+			"many": "联邦单位",
+			"title": "巴西地图",
+			"tagline": "26个州和联邦区"
+		},
+		"germany": {
+			"name": "德国",
+			"the": "德国",
+			"one": "州",
+			"many": "州",
+			"title": "德国地图",
+			"tagline": "16个州"
+		},
+		"italy": {
+			"name": "意大利",
+			"the": "意大利",
+			"one": "大区",
+			"many": "大区",
+			"title": "意大利地图",
+			"tagline": "20个大区"
+		},
+		"spain": {
+			"name": "西班牙",
+			"the": "西班牙",
+			"one": "自治区或自治市",
+			"many": "自治区和自治市",
+			"title": "西班牙地图",
+			"tagline": "17个自治区和2个自治市"
+		},
+		"japan": {
+			"name": "日本",
+			"the": "日本",
+			"one": "都道府县",
+			"many": "都道府县",
+			"title": "日本地图",
+			"tagline": "47个都道府县"
+		},
+		"india": {
+			"name": "印度",
+			"the": "印度",
+			"one": "邦或中央直辖区",
+			"many": "邦和中央直辖区",
+			"title": "印度地图",
+			"tagline": "28个邦和8个中央直辖区"
+		},
+		"china": {
+			"name": "中国",
+			"the": "中国",
+			"one": "省级行政区",
+			"many": "省级行政区",
+			"title": "中国地图",
+			"tagline": "各省级行政区，包括香港和澳门"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "美国各州",
+			"blurb": "找到一个州，或者答出高亮的州。"
+		},
+		"usa/capitals": {
+			"name": "美国各州首府",
+			"blurb": "把州和首府配对，或者在地图上放图钉。"
+		},
+		"usa/shapes": {
+			"name": "美国各州形状",
+			"blurb": "根据轮廓答出州。"
+		},
+		"usa/jigsaw": {
+			"name": "美国拼图",
+			"blurb": "把每个州拖到空白地图上的位置。"
+		},
+		"mexico/states": {
+			"name": "墨西哥各州",
+			"blurb": "找到一个州，或者答出高亮的州。"
+		},
+		"mexico/capitals": {
+			"name": "墨西哥各州首府",
+			"blurb": "把州和首府配对，或者在地图上放图钉。"
+		},
+		"mexico/shapes": {
+			"name": "墨西哥各州形状",
+			"blurb": "根据轮廓答出州。"
+		},
+		"mexico/jigsaw": {
+			"name": "墨西哥拼图",
+			"blurb": "把每个州拖到空白地图上的位置。"
+		},
+		"canada/states": {
+			"name": "加拿大各省",
+			"blurb": "找到一个省，或者答出高亮的省。"
+		},
+		"canada/capitals": {
+			"name": "加拿大各省首府",
+			"blurb": "把省和首府配对，或者在地图上放图钉。"
+		},
+		"canada/shapes": {
+			"name": "加拿大各省形状",
+			"blurb": "根据轮廓答出省。"
+		},
+		"canada/jigsaw": {
+			"name": "加拿大拼图",
+			"blurb": "把每个省拖到空白地图上的位置。"
+		},
+		"brazil/states": {
+			"name": "巴西各州",
+			"blurb": "找到一个州，或者答出高亮的州。"
+		},
+		"brazil/capitals": {
+			"name": "巴西各州首府",
+			"blurb": "把州和首府配对，或者在地图上放图钉。"
+		},
+		"brazil/shapes": {
+			"name": "巴西各州形状",
+			"blurb": "根据轮廓答出州。"
+		},
+		"brazil/jigsaw": {
+			"name": "巴西拼图",
+			"blurb": "把每个州拖到空白地图上的位置。"
+		},
+		"germany/states": {
+			"name": "德国各州",
+			"blurb": "找到一个州，或者答出高亮的州。"
+		},
+		"germany/capitals": {
+			"name": "德国各州首府",
+			"blurb": "把州和首府配对，或者在地图上放图钉。"
+		},
+		"germany/shapes": {
+			"name": "德国各州形状",
+			"blurb": "根据轮廓答出州。"
+		},
+		"germany/jigsaw": {
+			"name": "德国拼图",
+			"blurb": "把每个州拖到空白地图上的位置。"
+		},
+		"italy/states": {
+			"name": "意大利各大区",
+			"blurb": "找到一个大区，或者答出高亮的大区。"
+		},
+		"italy/capitals": {
+			"name": "意大利各大区首府",
+			"blurb": "把大区和首府配对，或者在地图上放图钉。"
+		},
+		"italy/shapes": {
+			"name": "意大利各大区形状",
+			"blurb": "根据轮廓答出大区。"
+		},
+		"italy/jigsaw": {
+			"name": "意大利拼图",
+			"blurb": "把每个大区拖到空白地图上的位置。"
+		},
+		"spain/states": {
+			"name": "西班牙各自治区",
+			"blurb": "找到一个自治区，或者答出高亮的自治区。"
+		},
+		"spain/capitals": {
+			"name": "西班牙各自治区首府",
+			"blurb": "把自治区和首府配对。"
+		},
+		"spain/shapes": {
+			"name": "西班牙各自治区形状",
+			"blurb": "根据轮廓答出自治区。"
+		},
+		"spain/jigsaw": {
+			"name": "西班牙拼图",
+			"blurb": "把每个自治区拖到空白地图上的位置。"
+		},
+		"japan/states": {
+			"name": "日本都道府县",
+			"blurb": "找到一个都道府县，或者答出高亮的都道府县。"
+		},
+		"japan/shapes": {
+			"name": "日本都道府县形状",
+			"blurb": "根据轮廓答出都道府县。"
+		},
+		"japan/jigsaw": {
+			"name": "日本拼图",
+			"blurb": "把每个都道府县拖到空白地图上的位置。"
+		},
+		"india/states": {
+			"name": "印度各邦",
+			"blurb": "找到一个邦，或者答出高亮的邦。"
+		},
+		"india/capitals": {
+			"name": "印度各邦首府",
+			"blurb": "把邦和首府配对。"
+		},
+		"india/shapes": {
+			"name": "印度各邦形状",
+			"blurb": "根据轮廓答出邦。"
+		},
+		"india/jigsaw": {
+			"name": "印度拼图",
+			"blurb": "把每个邦拖到空白地图上的位置。"
+		},
+		"china/states": {
+			"name": "中国各省",
+			"blurb": "找到一个省，或者答出高亮的省。"
+		},
+		"china/capitals": {
+			"name": "中国省会",
+			"blurb": "把省和省会配对。"
+		},
+		"china/shapes": {
+			"name": "中国各省形状",
+			"blurb": "根据轮廓答出省。"
+		},
+		"china/jigsaw": {
+			"name": "中国拼图",
+			"blurb": "把每个省拖到空白地图上的位置。"
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "美西螈",
+			"homeName": "墨西哥",
+			"about": "野生的美西螈只生活在霍奇米尔科的运河里。那里位于墨西哥城的南部边缘。"
+		},
+		"beaver": {
+			"name": "河狸",
+			"homeName": "加拿大",
+			"about": "它在加拿大各地森林的溪流上筑坝。它是加拿大的国家动物。"
+		},
+		"sloth": {
+			"name": "树懒",
+			"homeName": "哥斯达黎加",
+			"about": "它生活在哥斯达黎加雨林的高树上。它大约每周爬下来一次。"
+		},
+		"capybara": {
+			"name": "水豚",
+			"homeName": "巴西",
+			"about": "它在河流和沼泽附近吃草。巴西的潘塔纳尔湿地有许多水豚。"
+		},
+		"llama": {
+			"name": "美洲驼",
+			"homeName": "秘鲁",
+			"about": "几千年前，人们开始在秘鲁的安第斯山脉高处饲养美洲驼，现在仍在饲养。"
+		},
+		"lemur": {
+			"name": "环尾狐猴",
+			"homeName": "马达加斯加",
+			"about": "它只生活在马达加斯加，栖息在岛屿南部的干燥森林和灌木丛中。"
+		},
+		"fennec": {
+			"name": "耳廓狐",
+			"homeName": "阿尔及利亚",
+			"about": "它在撒哈拉沙漠的沙地里挖洞。它是阿尔及利亚的国家动物。"
+		},
+		"lion": {
+			"name": "狮子",
+			"homeName": "肯尼亚",
+			"about": "它在肯尼亚开阔的草原上捕猎，例如马赛马拉。"
+		},
+		"elephant": {
+			"name": "大象",
+			"homeName": "博茨瓦纳",
+			"about": "博茨瓦纳的大象比其他任何国家都多。许多大象生活在奥卡万戈三角洲附近。"
+		},
+		"penguin": {
+			"name": "非洲企鹅",
+			"homeName": "南非",
+			"about": "它在南非的海岸和岛屿上筑巢。有一群生活在开普敦附近的博尔德斯海滩。"
+		},
+		"panda": {
+			"name": "大熊猫",
+			"homeName": "中国",
+			"about": "它生活在中国中部山区的竹林里。大多数大熊猫生活在四川。"
+		},
+		"red-panda": {
+			"name": "小熊猫",
+			"homeName": "尼泊尔",
+			"about": "它在喜马拉雅山脉东部凉爽的山地森林里爬树，例如在尼泊尔。"
+		},
+		"snow-monkey": {
+			"name": "雪猴",
+			"homeName": "日本",
+			"about": "雪猴就是日本猕猴。它的生活区域比其他任何猴子都更靠北。冬天，它会泡在温泉里。"
+		},
+		"tiger": {
+			"name": "老虎",
+			"homeName": "印度",
+			"about": "世界上大多数野生老虎生活在印度的森林里，以及孙德尔本斯的红树林里。"
+		},
+		"orangutan": {
+			"name": "红毛猩猩",
+			"homeName": "印度尼西亚",
+			"about": "它只生活在婆罗洲和苏门答腊这2个岛上，栖息在雨林的高树上。"
+		},
+		"camel": {
+			"name": "双峰驼",
+			"homeName": "蒙古",
+			"about": "这种骆驼有2个驼峰，生活在戈壁沙漠。那里夏天炎热，冬天气温远低于0℃。"
+		},
+		"puffin": {
+			"name": "海鹦",
+			"homeName": "冰岛",
+			"about": "它冬天留在海上。在冰岛悬崖上筑巢的海鹦比其他任何国家都多。"
+		},
+		"reindeer": {
+			"name": "驯鹿",
+			"homeName": "芬兰",
+			"about": "它生活在芬兰北部拉普兰的森林和光秃的山丘上。牧民看管鹿群。"
+		},
+		"hedgehog": {
+			"name": "刺猬",
+			"homeName": "英国",
+			"about": "它生活在英国各地的树篱、花园和树林边缘。它整个冬天都在睡觉。"
+		},
+		"brown-bear": {
+			"name": "棕熊",
+			"homeName": "罗马尼亚",
+			"about": "它生活在喀尔巴阡山脉的森林里。在欧洲，只有俄罗斯的棕熊比罗马尼亚多。"
+		},
+		"polar-bear": {
+			"name": "北极熊",
+			"homeName": "挪威",
+			"about": "它生活在斯瓦尔巴群岛周围的海冰上。这些岛屿属于挪威，位于北极圈以北很远的地方。"
+		},
+		"kiwi": {
+			"name": "几维鸟",
+			"homeName": "新西兰",
+			"about": "这种鸟不会飞，只生活在新西兰。夜里，它在森林的地面上寻找食物。"
+		},
+		"quokka": {
+			"name": "短尾矮袋鼠",
+			"homeName": "澳大利亚",
+			"about": "大多数短尾矮袋鼠生活在西澳大利亚州海岸外的罗特内斯特岛。"
+		},
+		"tree-kangaroo": {
+			"name": "树袋鼠",
+			"homeName": "巴布亚新几内亚",
+			"about": "这种袋鼠会爬树。它生活在新几内亚岛山地雨林的树上。"
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "提供边界和海岸线。Learn Maps 使用 Mike Bostock 的 world-atlas 中的版本（ISC 许可）。"
+		},
+		"natural-earth-places": {
+			"note": "提供每个首都的位置。它没有列出18个小岛屿和地区的首府。Learn Maps 手动把这18个首府放到地图上，也手动放上了赤道几内亚的新首都。"
+		},
+		"natural-earth-physical": {
+			"note": "提供河流、湖泊、山脉、沙漠和海域。Learn Maps 手动把各大洋的名称放到地图上。"
+		},
+		"us-census": {
+			"note": "提供50个州的边界。Learn Maps 使用 Mike Bostock 的 us-atlas 中的版本（ISC 许可）。Learn Maps 手动把各州首府放到地图上。"
+		},
+		"us-popest": {
+			"note": "提供每个州的居住人数，以及2020年人口普查时的人数。"
+		},
+		"us-gazetteer": {
+			"note": "提供每个州的陆地面积和水域面积。"
+		},
+		"us-acs": {
+			"note": "这是对一部分家庭的抽样调查，所以每项数据都是有误差范围的估计值。"
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "提供每个有单独地图的国家的州和省的边界，但不包括美国。Learn Maps 根据这些边界测量每个面积。Learn Maps 手动把各首府放到地图上。"
+		},
+		"inegi-census": {
+			"note": "提供墨西哥每个州的人数，以及人们的年龄、出生地、受教育情况和住房。Learn Maps 用这些统计数计算出一些数据。INEGI 没有制作这些数据，也不为其背书。"
+		},
+		"inegi-gdp": {
+			"note": "提供每个州按当年价格计算的经济规模。最新一年的数据是初步数据。"
+		},
+		"statcan-estimates": {
+			"note": "提供加拿大每个省和地区每年7月1日的人数，以及人们的年龄。"
+		},
+		"statcan-census": {
+			"note": "提供每个省和地区的陆地面积。它还提供人们在人口普查中的回答，包括第一语言、出生地、原住民身份和受教育情况。"
+		},
+		"statcan-accounts": {
+			"note": "提供每个省和地区按当年价格计算的经济规模。"
+		},
+		"statcan-life": {
+			"note": "提供在每个省和地区出生的婴儿的预期寿命。Statistics Canada 不提供育空地区的数据。"
+		},
+		"ibge-census": {
+			"note": "提供巴西每个州2022年和2010年的人数、每个州的面积，以及人们的年龄、住房和受教育情况。"
+		},
+		"ibge-estimates": {
+			"note": "提供 IBGE 对每个州每年7月1日人数的估计值。"
+		},
+		"ibge-accounts": {
+			"note": "提供每个州按当年价格计算的经济规模。"
+		},
+		"japan-yearbook": {
+			"note": "提供日本47个都道府县的人口、土地和经济数据。这本年鉴的数据取自人口普查、土地调查、出生登记和都道府县的经济核算。"
+		},
+		"eurostat-regions": {
+			"note": "提供欧盟各地区的人口、土地、经济和生活质量数据。Learn Maps 把这些数据用于德国的州、意大利的大区和西班牙的自治区。"
+		},
+		"dwd-regional": {
+			"note": "提供德国每个州每年的平均天气。Learn Maps 计算1991年至2020年的平均值。"
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "提供每个州每年的平均气温和降水量。Learn Maps 计算最近30年的平均值。"
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "提供每个州的最高点。对于迪纳利山和其他少数山峰，Learn Maps 使用较新的测量结果。"
+		},
+		"commons-state-flags": {
+			"note": "提供50个州的旗帜，每面旗帜保持自己的形状。Learn Maps 把它们重新绘制成小图片。"
+		},
+		"country-flag-icons": {
+			"note": "提供按3:2绘制的旗帜。它没有索马里兰和北塞浦路斯的旗帜，所以旗帜游戏不包括这2个地方。"
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps 只把它用于台湾，因为 FAO 不发布关于台湾的数据。"
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank 计算每个国家的土地占比，并按照自己的许可发布。"
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

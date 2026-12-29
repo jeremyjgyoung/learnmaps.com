@@ -1,0 +1,502 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "Ohio",
+			"regionLabel": "Región",
+			"joinedLabel": "Estado desde",
+			"figuresFrom": "el Census Bureau y otras agencias de Estados Unidos",
+			"figuresTitle": "Los datos de los estados de Estados Unidos",
+			"figuresIntro": "Los datos vienen de las agencias de Estados Unidos que los publican.",
+			"figuresLicence": "Las obras del gobierno nacional son de dominio público.",
+			"figuresNote": "Learn Maps calcula 4 de ellos a partir de los otros. Son Densidad de población, Crecimiento desde 2020, Agua y Producción por persona. Temperatura y Lluvia y nieve son promedios de 30 años. Learn Maps escribió las descripciones de los estados."
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "Noreste"
+		},
+		"us-midwest": {
+			"name": "Medio Oeste"
+		},
+		"us-south": {
+			"name": "Sur"
+		},
+		"us-west": {
+			"name": "Oeste"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "Maine",
+			"capital": "Augusta",
+			"city": "Portland",
+			"peak": "Monte Katahdin"
+		},
+		"us-new-hampshire": {
+			"name": "Nuevo Hampshire",
+			"capital": "Concord",
+			"city": "Manchester",
+			"peak": "Monte Washington"
+		},
+		"us-vermont": {
+			"name": "Vermont",
+			"capital": "Montpelier",
+			"city": "Burlington",
+			"peak": "Monte Mansfield"
+		},
+		"us-massachusetts": {
+			"name": "Massachusetts",
+			"capital": "Boston",
+			"city": "Boston",
+			"peak": "Monte Greylock"
+		},
+		"us-rhode-island": {
+			"name": "Rhode Island",
+			"capital": "Providence",
+			"city": "Providence",
+			"peak": "Jerimoth Hill"
+		},
+		"us-connecticut": {
+			"name": "Connecticut",
+			"capital": "Hartford",
+			"city": "Bridgeport",
+			"peak": "Ladera sur del monte Frissell"
+		},
+		"us-new-york": {
+			"name": "Nueva York",
+			"capital": "Albany",
+			"city": "Nueva York",
+			"peak": "Monte Marcy"
+		},
+		"us-new-jersey": {
+			"name": "Nueva Jersey",
+			"capital": "Trenton",
+			"city": "Newark",
+			"peak": "High Point"
+		},
+		"us-pennsylvania": {
+			"name": "Pensilvania",
+			"capital": "Harrisburg",
+			"city": "Filadelfia",
+			"peak": "Monte Davis"
+		},
+		"us-ohio": {
+			"name": "Ohio",
+			"capital": "Columbus",
+			"city": "Columbus",
+			"peak": "Campbell Hill"
+		},
+		"us-michigan": {
+			"name": "Míchigan",
+			"capital": "Lansing",
+			"city": "Detroit",
+			"peak": "Monte Arvon"
+		},
+		"us-indiana": {
+			"name": "Indiana",
+			"capital": "Indianápolis",
+			"city": "Indianápolis",
+			"peak": "Hoosier Hill"
+		},
+		"us-illinois": {
+			"name": "Illinois",
+			"capital": "Springfield",
+			"city": "Chicago",
+			"peak": "Charles Mound"
+		},
+		"us-wisconsin": {
+			"name": "Wisconsin",
+			"capital": "Madison",
+			"city": "Milwaukee",
+			"peak": "Timms Hill"
+		},
+		"us-minnesota": {
+			"name": "Minnesota",
+			"capital": "Saint Paul",
+			"city": "Minneapolis",
+			"peak": "Eagle Mountain"
+		},
+		"us-iowa": {
+			"name": "Iowa",
+			"capital": "Des Moines",
+			"city": "Des Moines",
+			"peak": "Hawkeye Point"
+		},
+		"us-missouri": {
+			"name": "Misuri",
+			"capital": "Jefferson City",
+			"city": "Kansas City",
+			"peak": "Monte Taum Sauk"
+		},
+		"us-north-dakota": {
+			"name": "Dakota del Norte",
+			"capital": "Bismarck",
+			"city": "Fargo",
+			"peak": "White Butte"
+		},
+		"us-south-dakota": {
+			"name": "Dakota del Sur",
+			"capital": "Pierre",
+			"city": "Sioux Falls",
+			"peak": "Pico Black Elk"
+		},
+		"us-nebraska": {
+			"name": "Nebraska",
+			"capital": "Lincoln",
+			"city": "Omaha",
+			"peak": "Panorama Point"
+		},
+		"us-kansas": {
+			"name": "Kansas",
+			"capital": "Topeka",
+			"city": "Wichita",
+			"peak": "Monte Sunflower"
+		},
+		"us-delaware": {
+			"name": "Delaware",
+			"capital": "Dover",
+			"city": "Wilmington",
+			"peak": "Ebright Azimuth"
+		},
+		"us-maryland": {
+			"name": "Maryland",
+			"capital": "Annapolis",
+			"city": "Baltimore",
+			"peak": "Hoye-Crest, en Backbone Mountain"
+		},
+		"us-virginia": {
+			"name": "Virginia",
+			"capital": "Richmond",
+			"city": "Virginia Beach",
+			"peak": "Monte Rogers"
+		},
+		"us-west-virginia": {
+			"name": "Virginia Occidental",
+			"capital": "Charleston",
+			"city": "Charleston",
+			"peak": "Spruce Knob"
+		},
+		"us-kentucky": {
+			"name": "Kentucky",
+			"capital": "Frankfort",
+			"city": "Louisville",
+			"peak": "Black Mountain"
+		},
+		"us-north-carolina": {
+			"name": "Carolina del Norte",
+			"capital": "Raleigh",
+			"city": "Charlotte",
+			"peak": "Monte Mitchell"
+		},
+		"us-south-carolina": {
+			"name": "Carolina del Sur",
+			"capital": "Columbia",
+			"city": "Charleston",
+			"peak": "Monte Sassafras"
+		},
+		"us-tennessee": {
+			"name": "Tennessee",
+			"capital": "Nashville",
+			"city": "Nashville",
+			"peak": "Kuwohi (Clingmans Dome)"
+		},
+		"us-georgia": {
+			"name": "Georgia",
+			"capital": "Atlanta",
+			"city": "Atlanta",
+			"peak": "Brasstown Bald"
+		},
+		"us-florida": {
+			"name": "Florida",
+			"capital": "Tallahassee",
+			"city": "Jacksonville",
+			"peak": "Britton Hill"
+		},
+		"us-alabama": {
+			"name": "Alabama",
+			"capital": "Montgomery",
+			"city": "Huntsville",
+			"peak": "Monte Cheaha"
+		},
+		"us-mississippi": {
+			"name": "Misisipi",
+			"capital": "Jackson",
+			"city": "Jackson",
+			"peak": "Monte Woodall"
+		},
+		"us-arkansas": {
+			"name": "Arkansas",
+			"capital": "Little Rock",
+			"city": "Little Rock",
+			"peak": "Monte Magazine"
+		},
+		"us-louisiana": {
+			"name": "Luisiana",
+			"capital": "Baton Rouge",
+			"city": "Nueva Orleans",
+			"peak": "Monte Driskill"
+		},
+		"us-oklahoma": {
+			"name": "Oklahoma",
+			"capital": "Oklahoma City",
+			"city": "Oklahoma City",
+			"peak": "Black Mesa"
+		},
+		"us-texas": {
+			"name": "Texas",
+			"capital": "Austin",
+			"city": "Houston",
+			"peak": "Pico Guadalupe"
+		},
+		"us-montana": {
+			"name": "Montana",
+			"capital": "Helena",
+			"city": "Billings",
+			"peak": "Pico Granite"
+		},
+		"us-idaho": {
+			"name": "Idaho",
+			"capital": "Boise",
+			"city": "Boise",
+			"peak": "Pico Borah"
+		},
+		"us-wyoming": {
+			"name": "Wyoming",
+			"capital": "Cheyenne",
+			"city": "Cheyenne",
+			"peak": "Pico Gannett"
+		},
+		"us-colorado": {
+			"name": "Colorado",
+			"capital": "Denver",
+			"city": "Denver",
+			"peak": "Monte Elbert"
+		},
+		"us-new-mexico": {
+			"name": "Nuevo México",
+			"capital": "Santa Fe",
+			"city": "Albuquerque",
+			"peak": "Pico Wheeler"
+		},
+		"us-arizona": {
+			"name": "Arizona",
+			"capital": "Phoenix",
+			"city": "Phoenix",
+			"peak": "Pico Humphreys"
+		},
+		"us-utah": {
+			"name": "Utah",
+			"capital": "Salt Lake City",
+			"city": "Salt Lake City",
+			"peak": "Pico Kings"
+		},
+		"us-nevada": {
+			"name": "Nevada",
+			"capital": "Carson City",
+			"city": "Las Vegas",
+			"peak": "Pico Boundary"
+		},
+		"us-washington": {
+			"name": "Washington",
+			"capital": "Olympia",
+			"city": "Seattle",
+			"peak": "Monte Rainier"
+		},
+		"us-oregon": {
+			"name": "Oregón",
+			"capital": "Salem",
+			"city": "Portland",
+			"peak": "Monte Hood"
+		},
+		"us-california": {
+			"name": "California",
+			"capital": "Sacramento",
+			"city": "Los Ángeles",
+			"peak": "Monte Whitney"
+		},
+		"us-alaska": {
+			"name": "Alaska",
+			"capital": "Juneau",
+			"city": "Anchorage",
+			"peak": "Denali (monte McKinley)"
+		},
+		"us-hawaii": {
+			"name": "Hawái",
+			"capital": "Honolulu",
+			"city": "Honolulu",
+			"peak": "Mauna Kea"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "Personas"
+		},
+		"usa/land": {
+			"name": "Tierra"
+		},
+		"usa/economy": {
+			"name": "Economía"
+		},
+		"usa/living": {
+			"name": "Calidad de vida"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "Población",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "Es el número de personas que viven allí.",
+			"most": "Más habitantes",
+			"least": "Menos habitantes"
+		},
+		"usa/density": {
+			"name": "Densidad de población",
+			"unit": "habitantes por km²",
+			"suffix": " hab./km²",
+			"about": "Es el número de personas por cada km² de tierra.",
+			"most": "Mayor densidad",
+			"least": "Menor densidad"
+		},
+		"usa/growth": {
+			"name": "Crecimiento desde 2020",
+			"unit": "% más de habitantes que en 2020",
+			"suffix": " %",
+			"about": "Muestra cuántas personas más viven allí que en el censo de abril de 2020, como porcentaje. Un dato por debajo de 0 significa que el estado perdió habitantes.",
+			"most": "Más crecimiento",
+			"least": "Menos crecimiento"
+		},
+		"usa/cities": {
+			"name": "Población urbana",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que viven en ciudades grandes y pequeñas, y no en el campo.",
+			"most": "Más población urbana",
+			"least": "Menos población urbana"
+		},
+		"usa/median-age": {
+			"name": "Edad mediana",
+			"unit": "años",
+			"suffix": " años",
+			"about": "La mitad de las personas es mayor que esta edad y la otra mitad es menor.",
+			"most": "Mayor edad mediana",
+			"least": "Menor edad mediana"
+		},
+		"usa/born-abroad": {
+			"name": "Nacidos en otro país",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que nacieron en otro país y se mudaron a Estados Unidos.",
+			"most": "Más nacidos en otro país",
+			"least": "Menos nacidos en otro país"
+		},
+		"usa/area": {
+			"name": "Superficie de tierra",
+			"unit": "km² de tierra",
+			"suffix": " km²",
+			"about": "Es la superficie de la tierra del estado. No incluye los lagos, los ríos ni las aguas costeras.",
+			"most": "Mayor superficie",
+			"least": "Menor superficie"
+		},
+		"usa/water": {
+			"name": "Agua",
+			"unit": "% del estado",
+			"suffix": " %",
+			"about": "Es el porcentaje del estado que son lagos, ríos y aguas costeras, y no tierra.",
+			"most": "Más agua",
+			"least": "Menos agua"
+		},
+		"usa/highest-point": {
+			"name": "Punto más alto",
+			"unit": "m sobre el nivel del mar",
+			"suffix": " m",
+			"about": "Es la altura del punto más alto del estado sobre el nivel del mar.",
+			"most": "Más alto",
+			"least": "Más bajo"
+		},
+		"usa/temperature": {
+			"name": "Temperatura",
+			"unit": "°C, promedio del año",
+			"suffix": " °C",
+			"about": "Es la temperatura promedio del aire de todo el estado en un año. Es el promedio de 30 años.",
+			"most": "Más calor",
+			"least": "Más frío"
+		},
+		"usa/rain": {
+			"name": "Lluvia y nieve",
+			"unit": "mm al año",
+			"suffix": " mm",
+			"about": "Es la cantidad promedio de lluvia y nieve que cae en todo el estado en un año. Es el promedio de 30 años.",
+			"most": "Más lluvia y nieve",
+			"least": "Menos lluvia y nieve"
+		},
+		"usa/economy": {
+			"name": "Tamaño de la economía",
+			"unit": "dólares al año",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Es el valor de todo lo que se produce y de todos los servicios que se venden en el estado en un año.",
+			"most": "Economía más grande",
+			"least": "Economía más pequeña"
+		},
+		"usa/output": {
+			"name": "Producción por persona",
+			"unit": "dólares por persona al año",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Es el tamaño de la economía del estado, dividido entre el número de personas que viven allí.",
+			"most": "Mayor producción por persona",
+			"least": "Menor producción por persona"
+		},
+		"usa/household-income": {
+			"name": "Ingresos del hogar",
+			"unit": "dólares al año",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Es la mediana de los ingresos de un hogar en un año. La mitad de los hogares gana más y la otra mitad gana menos.",
+			"most": "Mayores ingresos del hogar",
+			"least": "Menores ingresos del hogar"
+		},
+		"usa/poverty": {
+			"name": "Pobreza",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que viven en un hogar con ingresos por debajo de la línea de pobreza nacional.",
+			"most": "Más pobreza",
+			"least": "Menos pobreza"
+		},
+		"usa/home-value": {
+			"name": "Valor de una vivienda",
+			"unit": "dólares",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Es la mediana del valor de una vivienda, según la estimación de sus propietarios. La mitad de las viviendas tiene un valor mayor.",
+			"most": "Mayor valor de una vivienda",
+			"least": "Menor valor de una vivienda"
+		},
+		"usa/life-expectancy": {
+			"name": "Esperanza de vida",
+			"unit": "años",
+			"suffix": " años",
+			"about": "Es el número promedio de años que vivirá un bebé que nace allí hoy si las tasas de mortalidad no cambian.",
+			"most": "Mayor esperanza de vida",
+			"least": "Menor esperanza de vida"
+		},
+		"usa/degree": {
+			"name": "Personas con título universitario",
+			"unit": "% de los adultos",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas de 25 años o más que terminaron una carrera universitaria de 4 años.",
+			"most": "Más personas con título",
+			"least": "Menos personas con título"
+		},
+		"usa/home-owners": {
+			"name": "Vivienda propia",
+			"unit": "% de los hogares",
+			"suffix": " %",
+			"about": "Es el porcentaje de hogares que son propietarios de la vivienda donde viven.",
+			"most": "Más vivienda propia",
+			"least": "Menos vivienda propia"
+		}
+	}
+}

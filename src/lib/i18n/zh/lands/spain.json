@@ -1,0 +1,247 @@
+{
+	"land-tables": {
+		"spain": {
+			"example": "阿拉贡",
+			"regionLabel": "区域",
+			"joinedLabel": "获得自治",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "西班牙各自治区的数据",
+			"figuresIntro": "数据来自欧盟的统计局 Eurostat。",
+			"figuresLicence": "只要注明来源是 Eurostat，任何人都可以使用它的数据。",
+			"figuresNote": "其中2项数据由 Learn Maps 根据 Eurostat 的统计数计算：人口密度和10年增长。Eurostat 不对这2项数据负责。旗帜来自 Wikimedia Commons，只包括旗帜在那里属于公有领域的自治区。各自治区的介绍由 Learn Maps 编写。"
+		}
+	},
+	"units": {
+		"es-galicia": {
+			"name": "加利西亚",
+			"capital": "圣地亚哥德孔波斯特拉",
+			"city": "比戈"
+		},
+		"es-asturias": {
+			"name": "阿斯图里亚斯",
+			"capital": "奥维耶多",
+			"city": "希洪"
+		},
+		"es-cantabria": {
+			"name": "坎塔布里亚",
+			"capital": "桑坦德"
+		},
+		"es-basque-country": {
+			"name": "巴斯克",
+			"capital": "维多利亚-加斯泰斯",
+			"city": "毕尔巴鄂"
+		},
+		"es-navarre": {
+			"name": "纳瓦拉",
+			"capital": "潘普洛纳"
+		},
+		"es-la-rioja": {
+			"name": "拉里奥哈",
+			"capital": "洛格罗尼奥"
+		},
+		"es-aragon": {
+			"name": "阿拉贡",
+			"capital": "萨拉戈萨"
+		},
+		"es-catalonia": {
+			"name": "加泰罗尼亚",
+			"capital": "巴塞罗那"
+		},
+		"es-castile-and-leon": {
+			"name": "卡斯蒂利亚-莱昂",
+			"capital": "巴利亚多利德"
+		},
+		"es-madrid": {
+			"name": "马德里自治区",
+			"capital": "马德里"
+		},
+		"es-extremadura": {
+			"name": "埃斯特雷马杜拉",
+			"capital": "梅里达",
+			"city": "巴达霍斯"
+		},
+		"es-castilla-la-mancha": {
+			"name": "卡斯蒂利亚-拉曼恰",
+			"capital": "托莱多",
+			"city": "阿尔瓦塞特"
+		},
+		"es-valencian-community": {
+			"name": "瓦伦西亚自治区",
+			"capital": "瓦伦西亚"
+		},
+		"es-murcia": {
+			"name": "穆尔西亚自治区",
+			"capital": "穆尔西亚"
+		},
+		"es-andalusia": {
+			"name": "安达卢西亚",
+			"capital": "塞维利亚"
+		},
+		"es-balearic-islands": {
+			"name": "巴利阿里群岛",
+			"capital": "帕尔马"
+		},
+		"es-canary-islands": {
+			"name": "加那利群岛",
+			"capital": "拉斯帕尔马斯",
+			"note": "与圣克鲁斯德特内里费共同作为首府"
+		},
+		"es-ceuta": {
+			"name": "休达"
+		},
+		"es-melilla": {
+			"name": "梅利利亚"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous community": {
+			"name": "自治区"
+		},
+		"Autonomous city": {
+			"name": "自治市"
+		}
+	},
+	"unit-languages": {
+		"Galician": {
+			"name": "加利西亚语"
+		},
+		"Basque": {
+			"name": "巴斯克语"
+		},
+		"Basque, in the north": {
+			"name": "巴斯克语（在北部）"
+		},
+		"Catalan, and Aranese in one valley": {
+			"name": "加泰罗尼亚语，一个山谷使用阿兰语"
+		},
+		"Valencian": {
+			"name": "瓦伦西亚语"
+		},
+		"Catalan": {
+			"name": "加泰罗尼亚语"
+		}
+	},
+	"land-figure-groups": {
+		"spain/people": {
+			"name": "人口"
+		},
+		"spain/land": {
+			"name": "土地"
+		},
+		"spain/economy": {
+			"name": "经济"
+		},
+		"spain/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"spain/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是1月1日居住在该地的人数。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"spain/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是该自治区每平方千米的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"spain/growth": {
+			"name": "10年增长",
+			"unit": "%（与10年前相比增加的人口）",
+			"suffix": "%",
+			"about": "这是该地的人口与10年前的1月1日相比增加的百分比。",
+			"most": "增长最多",
+			"least": "增长最少"
+		},
+		"spain/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"spain/over-65": {
+			"name": "65岁及以上人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是65岁及以上的人口占比。",
+			"most": "65岁及以上人口占比最高",
+			"least": "65岁及以上人口占比最低"
+		},
+		"spain/area": {
+			"name": "面积",
+			"unit": "平方千米",
+			"suffix": "平方千米",
+			"about": "这是该自治区的总面积。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"spain/gdp": {
+			"name": "经济规模",
+			"unit": "欧元（每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是该地一年内生产的全部东西和出售的全部服务的价值，按当年的欧元计算。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"spain/gdp-per-person": {
+			"name": "人均 GDP",
+			"unit": "欧元（每人每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是经济规模除以居住在该地的人数。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"spain/income": {
+			"name": "人均收入",
+			"unit": "欧元（每人每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是该地的家庭一年内缴税后可以花费或储蓄的钱，除以人口数。",
+			"most": "人均收入最高",
+			"least": "人均收入最低"
+		},
+		"spain/unemployment": {
+			"name": "失业率",
+			"unit": "%（占工作或找工作的人）",
+			"suffix": "%",
+			"about": "这是在15岁至74岁工作或找工作的人中，没有工作的人的占比。",
+			"most": "失业率最高",
+			"least": "失业率最低"
+		},
+		"spain/life-expectancy": {
+			"name": "预期寿命",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "这是在死亡率不变的情况下，今天在该地出生的婴儿平均能活到的岁数。",
+			"most": "预期寿命最长",
+			"least": "预期寿命最短"
+		},
+		"spain/degree": {
+			"name": "拥有大学学位的人",
+			"unit": "%（占25岁至64岁人口）",
+			"suffix": "%",
+			"about": "这是25岁至64岁的人中，完成大学学业或同等学业的人口占比。",
+			"most": "拥有大学学位的人占比最高",
+			"least": "拥有大学学位的人占比最低"
+		},
+		"spain/internet": {
+			"name": "有互联网的家庭",
+			"unit": "%（占家庭）",
+			"suffix": "%",
+			"about": "这是在家中可以使用互联网的家庭占比。",
+			"most": "有互联网的家庭占比最高",
+			"least": "有互联网的家庭占比最低"
+		}
+	}
+}

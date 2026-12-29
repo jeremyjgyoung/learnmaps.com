@@ -39,8 +39,10 @@ export function num(n: number, options?: Intl.NumberFormatOptions): string {
 	return once('number', options, (tag) => new Intl.NumberFormat(tag, options)).format(n);
 }
 
-// These write the sign of a currency after the number: "17.100 $".
+// These write the sign of a currency after the number: "17.100 $". Spanish does so with
+// the euro only: "40.000 €", but "$17.100", as in the Americas.
 const CURRENCY_LAST: readonly string[] = ['de', 'fr', 'ru'];
+const EURO_LAST: readonly string[] = [...CURRENCY_LAST, 'es'];
 
 // "millones", "millions", "milhões" and their like are nouns, and take "de" before what
 // they count: "1,28 millones de km²", but "390.000 km²".
@@ -65,7 +67,7 @@ function counted(number: string, suffix: string): string {
  */
 export function measured(number: string, prefix = '', suffix = ''): string {
 	const { code } = lang();
-	const last = prefix && CURRENCY_LAST.includes(code);
+	const last = prefix && (prefix.includes('€') ? EURO_LAST : CURRENCY_LAST).includes(code);
 	const after = last ? `\u00a0${prefix.trim()}${suffix}` : counted(number, suffix);
 	const de = TAKES_DE.includes(code) && /\p{L}$/u.test(number) && /^\s*\p{L}/u.test(after);
 	return (last ? '' : prefix) + number + (de ? ` de ${after.trimStart()}` : after);

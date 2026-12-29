@@ -1,0 +1,247 @@
+{
+	"land-tables": {
+		"spain": {
+			"example": "Aragón",
+			"regionLabel": "Región",
+			"joinedLabel": "Autonomía desde",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Los datos de las comunidades de España",
+			"figuresIntro": "Los datos vienen de Eurostat, la oficina de estadística de la Unión Europea.",
+			"figuresLicence": "Eurostat permite a todas las personas usar sus datos si nombran a Eurostat como fuente.",
+			"figuresNote": "Learn Maps calcula 2 de ellos a partir de los recuentos de Eurostat. Son Densidad de población y Crecimiento en 10 años. Eurostat no es responsable de estos 2 datos. Las banderas son de Wikimedia Commons, para las comunidades cuya bandera es allí de dominio público. Learn Maps escribió las descripciones de las comunidades."
+		}
+	},
+	"units": {
+		"es-galicia": {
+			"name": "Galicia",
+			"capital": "Santiago de Compostela",
+			"city": "Vigo"
+		},
+		"es-asturias": {
+			"name": "Asturias",
+			"capital": "Oviedo",
+			"city": "Gijón"
+		},
+		"es-cantabria": {
+			"name": "Cantabria",
+			"capital": "Santander"
+		},
+		"es-basque-country": {
+			"name": "País Vasco",
+			"capital": "Vitoria-Gasteiz",
+			"city": "Bilbao"
+		},
+		"es-navarre": {
+			"name": "Navarra",
+			"capital": "Pamplona"
+		},
+		"es-la-rioja": {
+			"name": "La Rioja",
+			"capital": "Logroño"
+		},
+		"es-aragon": {
+			"name": "Aragón",
+			"capital": "Zaragoza"
+		},
+		"es-catalonia": {
+			"name": "Cataluña",
+			"capital": "Barcelona"
+		},
+		"es-castile-and-leon": {
+			"name": "Castilla y León",
+			"capital": "Valladolid"
+		},
+		"es-madrid": {
+			"name": "Madrid",
+			"capital": "Madrid"
+		},
+		"es-extremadura": {
+			"name": "Extremadura",
+			"capital": "Mérida",
+			"city": "Badajoz"
+		},
+		"es-castilla-la-mancha": {
+			"name": "Castilla-La Mancha",
+			"capital": "Toledo",
+			"city": "Albacete"
+		},
+		"es-valencian-community": {
+			"name": "Comunidad Valenciana",
+			"capital": "Valencia"
+		},
+		"es-murcia": {
+			"name": "Murcia",
+			"capital": "Murcia"
+		},
+		"es-andalusia": {
+			"name": "Andalucía",
+			"capital": "Sevilla"
+		},
+		"es-balearic-islands": {
+			"name": "Islas Baleares",
+			"capital": "Palma"
+		},
+		"es-canary-islands": {
+			"name": "Islas Canarias",
+			"capital": "Las Palmas de Gran Canaria",
+			"note": "Compartida con Santa Cruz de Tenerife"
+		},
+		"es-ceuta": {
+			"name": "Ceuta"
+		},
+		"es-melilla": {
+			"name": "Melilla"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous community": {
+			"name": "Comunidad autónoma"
+		},
+		"Autonomous city": {
+			"name": "Ciudad autónoma"
+		}
+	},
+	"unit-languages": {
+		"Galician": {
+			"name": "Gallego"
+		},
+		"Basque": {
+			"name": "Vasco"
+		},
+		"Basque, in the north": {
+			"name": "Vasco, en el norte"
+		},
+		"Catalan, and Aranese in one valley": {
+			"name": "Catalán, y aranés en un valle"
+		},
+		"Valencian": {
+			"name": "Valenciano"
+		},
+		"Catalan": {
+			"name": "Catalán"
+		}
+	},
+	"land-figure-groups": {
+		"spain/people": {
+			"name": "Personas"
+		},
+		"spain/land": {
+			"name": "Tierra"
+		},
+		"spain/economy": {
+			"name": "Economía"
+		},
+		"spain/living": {
+			"name": "Calidad de vida"
+		}
+	},
+	"land-figures": {
+		"spain/population": {
+			"name": "Población",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "Es el número de personas que vivían allí el 1 de enero.",
+			"most": "Más habitantes",
+			"least": "Menos habitantes"
+		},
+		"spain/density": {
+			"name": "Densidad de población",
+			"unit": "habitantes por km²",
+			"suffix": " hab./km²",
+			"about": "Es el número de personas por cada km² de la comunidad.",
+			"most": "Mayor densidad",
+			"least": "Menor densidad"
+		},
+		"spain/growth": {
+			"name": "Crecimiento en 10 años",
+			"unit": "% más de habitantes que 10 años antes",
+			"suffix": " %",
+			"about": "Muestra cuántas personas más vivían allí que el 1 de enero de 10 años antes, como porcentaje.",
+			"most": "Mayor crecimiento",
+			"least": "Menor crecimiento"
+		},
+		"spain/median-age": {
+			"name": "Edad mediana",
+			"unit": "años",
+			"suffix": " años",
+			"about": "La mitad de las personas es mayor que esta edad y la otra mitad es menor.",
+			"most": "Mayor edad mediana",
+			"least": "Menor edad mediana"
+		},
+		"spain/over-65": {
+			"name": "65 años o más",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que tienen 65 años o más.",
+			"most": "Más personas de 65 años o más",
+			"least": "Menos personas de 65 años o más"
+		},
+		"spain/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Es la superficie total de la comunidad.",
+			"most": "Mayor superficie",
+			"least": "Menor superficie"
+		},
+		"spain/gdp": {
+			"name": "Tamaño de la economía",
+			"unit": "euros al año",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Es el valor de todo lo que se produce y de todos los servicios que se venden allí en un año, en euros de ese año.",
+			"most": "Economía más grande",
+			"least": "Economía más pequeña"
+		},
+		"spain/gdp-per-person": {
+			"name": "Producción por persona",
+			"unit": "euros por persona al año",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Es el tamaño de la economía, dividido entre el número de personas que viven allí.",
+			"most": "Mayor producción por persona",
+			"least": "Menor producción por persona"
+		},
+		"spain/income": {
+			"name": "Ingresos por persona",
+			"unit": "euros por persona al año",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Es el dinero que los hogares de allí pueden gastar o ahorrar en un año después de los impuestos, dividido entre el número de personas.",
+			"most": "Mayores ingresos por persona",
+			"least": "Menores ingresos por persona"
+		},
+		"spain/unemployment": {
+			"name": "Desempleo",
+			"unit": "% de las personas que trabajan o buscan trabajo",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas de 15 a 74 años que no tienen empleo, entre las que trabajan o buscan trabajo.",
+			"most": "Más desempleo",
+			"least": "Menos desempleo"
+		},
+		"spain/life-expectancy": {
+			"name": "Esperanza de vida",
+			"unit": "años",
+			"suffix": " años",
+			"about": "Es el número promedio de años que vivirá un bebé que nace allí hoy si las tasas de mortalidad no cambian.",
+			"most": "Mayor esperanza de vida",
+			"least": "Menor esperanza de vida"
+		},
+		"spain/degree": {
+			"name": "Personas con título universitario",
+			"unit": "% de las personas de 25 a 64 años",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas de 25 a 64 años que terminaron la universidad u otros estudios del mismo nivel.",
+			"most": "Más personas con título universitario",
+			"least": "Menos personas con título universitario"
+		},
+		"spain/internet": {
+			"name": "Hogares con internet",
+			"unit": "% de los hogares",
+			"suffix": " %",
+			"about": "Es el porcentaje de hogares que pueden usar internet en casa.",
+			"most": "Más hogares con internet",
+			"least": "Menos hogares con internet"
+		}
+	}
+}

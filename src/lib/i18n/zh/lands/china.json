@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "四川",
+			"regionLabel": "区域",
+			"figuresTitle": "中国的省级行政区",
+			"figuresNote": "Learn Maps 目前不显示中国各省级行政区的数据。中国的统计局在网上以图片形式公布表格，而 Learn Maps 无法读取图片。香港和澳门的旗帜来自 Wikimedia Commons。最高点来自 Wikipedia 的列表。描述由 Learn Maps 撰写。"
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "华北"
+		},
+		"cn-north-east": {
+			"name": "东北"
+		},
+		"cn-east": {
+			"name": "华东"
+		},
+		"cn-south-central": {
+			"name": "中南"
+		},
+		"cn-south-west": {
+			"name": "西南"
+		},
+		"cn-north-west": {
+			"name": "西北"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "北京",
+			"peak": "灵山"
+		},
+		"cn-tianjin": {
+			"name": "天津",
+			"peak": "九山顶"
+		},
+		"cn-hebei": {
+			"name": "河北",
+			"capital": "石家庄",
+			"peak": "小五台山"
+		},
+		"cn-shanxi": {
+			"name": "山西",
+			"capital": "太原",
+			"peak": "五台山"
+		},
+		"cn-inner-mongolia": {
+			"name": "内蒙古",
+			"capital": "呼和浩特",
+			"peak": "贺兰山"
+		},
+		"cn-liaoning": {
+			"name": "辽宁",
+			"capital": "沈阳",
+			"peak": "花脖子山"
+		},
+		"cn-jilin": {
+			"name": "吉林",
+			"capital": "长春",
+			"peak": "白云峰"
+		},
+		"cn-heilongjiang": {
+			"name": "黑龙江",
+			"capital": "哈尔滨",
+			"peak": "大秃顶子山"
+		},
+		"cn-shanghai": {
+			"name": "上海"
+		},
+		"cn-jiangsu": {
+			"name": "江苏",
+			"capital": "南京",
+			"city": "苏州",
+			"peak": "花果山"
+		},
+		"cn-zhejiang": {
+			"name": "浙江",
+			"capital": "杭州",
+			"peak": "黄茅尖"
+		},
+		"cn-anhui": {
+			"name": "安徽",
+			"capital": "合肥",
+			"peak": "莲花峰"
+		},
+		"cn-fujian": {
+			"name": "福建",
+			"capital": "福州",
+			"peak": "黄岗山"
+		},
+		"cn-jiangxi": {
+			"name": "江西",
+			"capital": "南昌",
+			"peak": "黄岗山"
+		},
+		"cn-shandong": {
+			"name": "山东",
+			"capital": "济南",
+			"city": "青岛",
+			"peak": "泰山"
+		},
+		"cn-henan": {
+			"name": "河南",
+			"capital": "郑州",
+			"peak": "老鸦岔垴"
+		},
+		"cn-hubei": {
+			"name": "湖北",
+			"capital": "武汉",
+			"peak": "神农顶"
+		},
+		"cn-hunan": {
+			"name": "湖南",
+			"capital": "长沙",
+			"peak": "壶瓶山"
+		},
+		"cn-guangdong": {
+			"name": "广东",
+			"capital": "广州",
+			"peak": "石坑崆"
+		},
+		"cn-guangxi": {
+			"name": "广西",
+			"capital": "南宁",
+			"peak": "猫儿山"
+		},
+		"cn-hainan": {
+			"name": "海南",
+			"capital": "海口",
+			"peak": "五指山"
+		},
+		"cn-hong-kong": {
+			"name": "香港",
+			"peak": "大帽山"
+		},
+		"cn-macau": {
+			"name": "澳门",
+			"peak": "叠石塘山"
+		},
+		"cn-chongqing": {
+			"name": "重庆",
+			"peak": "光头山"
+		},
+		"cn-sichuan": {
+			"name": "四川",
+			"capital": "成都",
+			"peak": "贡嘎山"
+		},
+		"cn-guizhou": {
+			"name": "贵州",
+			"capital": "贵阳",
+			"peak": "韭菜坪"
+		},
+		"cn-yunnan": {
+			"name": "云南",
+			"capital": "昆明",
+			"peak": "卡瓦格博峰"
+		},
+		"cn-tibet": {
+			"name": "西藏",
+			"capital": "拉萨",
+			"peak": "珠穆朗玛峰"
+		},
+		"cn-shaanxi": {
+			"name": "陕西",
+			"capital": "西安",
+			"peak": "太白山"
+		},
+		"cn-gansu": {
+			"name": "甘肃",
+			"capital": "兰州",
+			"peak": "阿尔金山"
+		},
+		"cn-qinghai": {
+			"name": "青海",
+			"capital": "西宁",
+			"peak": "布喀达坂峰"
+		},
+		"cn-ningxia": {
+			"name": "宁夏",
+			"capital": "银川",
+			"peak": "贺兰山"
+		},
+		"cn-xinjiang": {
+			"name": "新疆",
+			"capital": "乌鲁木齐",
+			"peak": "乔戈里峰"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "省"
+		},
+		"Autonomous region": {
+			"name": "自治区"
+		},
+		"Municipality": {
+			"name": "直辖市"
+		},
+		"Special administrative region": {
+			"name": "特别行政区"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "粤语和英语"
+		},
+		"Cantonese and Portuguese": {
+			"name": "粤语和葡萄牙语"
+		},
+		"Tibetan": {
+			"name": "藏语"
+		},
+		"Uyghur": {
+			"name": "维吾尔语"
+		}
+	}
+}

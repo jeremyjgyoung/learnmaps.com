@@ -1,0 +1,258 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "Hesse",
+			"regionLabel": "Região",
+			"joinedLabel": "Entrada na República Federal",
+			"figuresFrom": "Eurostat e o serviço meteorológico da Alemanha",
+			"figuresTitle": "Os indicadores dos estados da Alemanha",
+			"figuresIntro": "Os indicadores vêm do Eurostat, o serviço de estatística da União Europeia, ou do Deutscher Wetterdienst, o serviço meteorológico da Alemanha.",
+			"figuresLicence": "O Eurostat permite que todas as pessoas usem seus indicadores, se citarem o Eurostat como fonte. O serviço meteorológico oferece seus dados abertos com a licença Creative Commons Attribution 4.0.",
+			"figuresNote": "O Learn Maps calcula 5 deles. Calcula a Densidade demográfica e o Crescimento em 10 anos com as contagens do Eurostat. Calcula a Temperatura, a Chuva e neve e as Horas de sol como médias dos indicadores anuais do serviço meteorológico de 1991 a 2020. O Eurostat e o serviço meteorológico não são responsáveis por esses 5 indicadores. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipédia. O Learn Maps escreveu as descrições dos estados."
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "Schleswig-Holstein",
+			"capital": "Kiel",
+			"peak": "Bungsberg"
+		},
+		"de-hamburg": {
+			"name": "Hamburgo",
+			"peak": "Hasselbrack"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "Mecklemburgo-Pomerânia Ocidental",
+			"capital": "Schwerin",
+			"city": "Rostock",
+			"peak": "Helpter Berge"
+		},
+		"de-bremen": {
+			"name": "Bremen",
+			"capital": "Bremen",
+			"peak": "Parque de Friedehorst"
+		},
+		"de-lower-saxony": {
+			"name": "Baixa Saxônia",
+			"inSentence": "a Baixa Saxônia",
+			"capital": "Hanôver",
+			"peak": "Wurmberg"
+		},
+		"de-berlin": {
+			"name": "Berlim",
+			"peak": "Arkenberge"
+		},
+		"de-brandenburg": {
+			"name": "Brandemburgo",
+			"capital": "Potsdam",
+			"peak": "Kutschenberg"
+		},
+		"de-saxony-anhalt": {
+			"name": "Saxônia-Anhalt",
+			"inSentence": "a Saxônia-Anhalt",
+			"capital": "Magdeburgo",
+			"peak": "Brocken"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "Renânia do Norte-Vestfália",
+			"inSentence": "a Renânia do Norte-Vestfália",
+			"capital": "Düsseldorf",
+			"city": "Colônia",
+			"peak": "Langenberg"
+		},
+		"de-hesse": {
+			"name": "Hesse",
+			"capital": "Wiesbaden",
+			"city": "Frankfurt",
+			"peak": "Wasserkuppe"
+		},
+		"de-thuringia": {
+			"name": "Turíngia",
+			"inSentence": "a Turíngia",
+			"capital": "Erfurt",
+			"peak": "Großer Beerberg"
+		},
+		"de-saxony": {
+			"name": "Saxônia",
+			"inSentence": "a Saxônia",
+			"capital": "Dresden",
+			"city": "Leipzig",
+			"peak": "Fichtelberg"
+		},
+		"de-rhineland-palatinate": {
+			"name": "Renânia-Palatinado",
+			"inSentence": "a Renânia-Palatinado",
+			"capital": "Mainz",
+			"peak": "Erbeskopf"
+		},
+		"de-saarland": {
+			"name": "Sarre",
+			"inSentence": "o Sarre",
+			"capital": "Saarbrücken",
+			"peak": "Dollberg"
+		},
+		"de-baden-wurttemberg": {
+			"name": "Baden-Württemberg",
+			"capital": "Stuttgart",
+			"peak": "Feldberg"
+		},
+		"de-bavaria": {
+			"name": "Baviera",
+			"inSentence": "a Baviera",
+			"capital": "Munique",
+			"peak": "Zugspitze"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "Cidade-estado"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "Pessoas"
+		},
+		"germany/land": {
+			"name": "Terra"
+		},
+		"germany/economy": {
+			"name": "Economia"
+		},
+		"germany/living": {
+			"name": "Qualidade de vida"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "População",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "É o número de pessoas que viviam no lugar em 1º de janeiro.",
+			"most": "Mais habitantes",
+			"least": "Menos habitantes"
+		},
+		"germany/density": {
+			"name": "Densidade demográfica",
+			"unit": "habitantes por km²",
+			"suffix": " por km²",
+			"about": "É o número de habitantes para cada km² do estado.",
+			"most": "Maior densidade",
+			"least": "Menor densidade"
+		},
+		"germany/growth": {
+			"name": "Crescimento em 10 anos",
+			"unit": "% de habitantes a mais que 10 anos antes",
+			"suffix": "%",
+			"about": "Mostra quantas pessoas a mais viviam no lugar do que em 1º de janeiro de 10 anos antes, em porcentagem.",
+			"most": "Maior crescimento",
+			"least": "Menor crescimento"
+		},
+		"germany/median-age": {
+			"name": "Idade mediana",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "Metade das pessoas tem mais do que esta idade, e metade tem menos.",
+			"most": "Maior idade mediana",
+			"least": "Menor idade mediana"
+		},
+		"germany/over-65": {
+			"name": "65 anos ou mais",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm 65 anos ou mais.",
+			"most": "Mais pessoas com 65 anos ou mais",
+			"least": "Menos pessoas com 65 anos ou mais"
+		},
+		"germany/area": {
+			"name": "Área",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "É a área total do estado.",
+			"most": "Maior área",
+			"least": "Menor área"
+		},
+		"germany/temperature": {
+			"name": "Temperatura",
+			"unit": "°C, média do ano",
+			"suffix": " °C",
+			"about": "É a temperatura média do ar em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"most": "Temperatura mais alta",
+			"least": "Temperatura mais baixa"
+		},
+		"germany/rain": {
+			"name": "Chuva e neve",
+			"unit": "mm por ano",
+			"suffix": " mm",
+			"about": "É a média da chuva e da neve que caem em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"most": "Mais chuva e neve",
+			"least": "Menos chuva e neve"
+		},
+		"germany/sunshine": {
+			"name": "Horas de sol",
+			"unit": "horas por ano",
+			"suffix": " horas",
+			"about": "É o número médio de horas de sol em todo o estado em um ano. É a média dos 30 anos de 1991 a 2020. O serviço meteorológico não dá um indicador só para uma cidade-estado.",
+			"most": "Mais horas de sol",
+			"least": "Menos horas de sol"
+		},
+		"germany/gdp": {
+			"name": "Tamanho da economia",
+			"unit": "euros por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o valor de tudo o que o lugar produz e de todos os serviços que vende em um ano, em euros desse ano.",
+			"most": "Maior economia",
+			"least": "Menor economia"
+		},
+		"germany/gdp-per-person": {
+			"name": "PIB per capita",
+			"unit": "euros por pessoa por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o tamanho da economia, dividido pelo número de pessoas que vivem no lugar.",
+			"most": "Maior PIB per capita",
+			"least": "Menor PIB per capita"
+		},
+		"germany/income": {
+			"name": "Renda por pessoa",
+			"unit": "euros por pessoa por ano",
+			"suffix": "",
+			"prefix": "€ ",
+			"about": "É o dinheiro que as famílias do lugar podem gastar ou guardar em um ano, depois dos impostos, dividido pelo número de pessoas.",
+			"most": "Maior renda por pessoa",
+			"least": "Menor renda por pessoa"
+		},
+		"germany/unemployment": {
+			"name": "Desemprego",
+			"unit": "% das pessoas que trabalham ou procuram trabalho",
+			"suffix": "%",
+			"about": "É a parcela das pessoas de 15 a 74 anos que não têm emprego, entre as que trabalham ou procuram trabalho.",
+			"most": "Mais desemprego",
+			"least": "Menos desemprego"
+		},
+		"germany/life-expectancy": {
+			"name": "Expectativa de vida",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "É o número médio de anos que um bebê nascido hoje no lugar vai viver, se as taxas de mortalidade não mudarem.",
+			"most": "Maior expectativa de vida",
+			"least": "Menor expectativa de vida"
+		},
+		"germany/degree": {
+			"name": "Pessoas com diploma superior",
+			"unit": "% das pessoas de 25 a 64 anos",
+			"suffix": "%",
+			"about": "É a parcela das pessoas de 25 a 64 anos que concluíram a universidade ou outro curso do mesmo nível.",
+			"most": "Mais pessoas com diploma superior",
+			"least": "Menos pessoas com diploma superior"
+		},
+		"germany/internet": {
+			"name": "Domicílios com internet",
+			"unit": "% dos domicílios",
+			"suffix": "%",
+			"about": "É a parcela das famílias que podem usar a internet em casa.",
+			"most": "Mais domicílios com internet",
+			"least": "Menos domicílios com internet"
+		}
+	}
+}

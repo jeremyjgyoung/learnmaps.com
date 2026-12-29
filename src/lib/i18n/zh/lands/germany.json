@@ -1,0 +1,250 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "黑森州",
+			"regionLabel": "区域",
+			"joinedLabel": "加入联邦共和国",
+			"figuresFrom": "Eurostat 和德国气象局",
+			"figuresTitle": "德国各州的数据",
+			"figuresIntro": "数据来自欧盟的统计局 Eurostat，或者来自德国气象局 Deutscher Wetterdienst。",
+			"figuresLicence": "只要注明来源是 Eurostat，任何人都可以使用它的数据。德国气象局按照 Creative Commons Attribution 4.0 许可提供开放数据。",
+			"figuresNote": "其中5项数据由 Learn Maps 计算。人口密度和10年增长根据 Eurostat 的统计数计算。气温、降水和日照是德国气象局1991年至2020年每年数据的平均值。Eurostat 和德国气象局不对这5项数据负责。旗帜来自 Wikimedia Commons。最高点来自 Wikipedia 的列表。各州的介绍由 Learn Maps 编写。"
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "石勒苏益格-荷尔斯泰因州",
+			"capital": "基尔",
+			"peak": "邦斯贝格山"
+		},
+		"de-hamburg": {
+			"name": "汉堡",
+			"peak": "哈瑟尔布拉克山"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "梅克伦堡-前波美拉尼亚州",
+			"capital": "什未林",
+			"city": "罗斯托克",
+			"peak": "黑尔普特山"
+		},
+		"de-bremen": {
+			"name": "不来梅州",
+			"capital": "不来梅",
+			"peak": "弗里德霍斯特公园"
+		},
+		"de-lower-saxony": {
+			"name": "下萨克森州",
+			"capital": "汉诺威",
+			"peak": "武尔姆贝格山"
+		},
+		"de-berlin": {
+			"name": "柏林",
+			"peak": "阿肯贝格山"
+		},
+		"de-brandenburg": {
+			"name": "勃兰登堡州",
+			"capital": "波茨坦",
+			"peak": "库琴贝格山"
+		},
+		"de-saxony-anhalt": {
+			"name": "萨克森-安哈尔特州",
+			"capital": "马格德堡",
+			"peak": "布罗肯山"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "北莱茵-威斯特法伦州",
+			"capital": "杜塞尔多夫",
+			"city": "科隆",
+			"peak": "朗根贝格山"
+		},
+		"de-hesse": {
+			"name": "黑森州",
+			"capital": "威斯巴登",
+			"city": "法兰克福",
+			"peak": "瓦瑟库珀山"
+		},
+		"de-thuringia": {
+			"name": "图林根州",
+			"capital": "埃尔福特",
+			"peak": "大贝尔贝格山"
+		},
+		"de-saxony": {
+			"name": "萨克森州",
+			"capital": "德累斯顿",
+			"city": "莱比锡",
+			"peak": "菲希特尔贝格山"
+		},
+		"de-rhineland-palatinate": {
+			"name": "莱茵兰-普法尔茨州",
+			"capital": "美因茨",
+			"peak": "埃尔贝斯科普夫山"
+		},
+		"de-saarland": {
+			"name": "萨尔州",
+			"capital": "萨尔布吕肯",
+			"peak": "多尔贝格山"
+		},
+		"de-baden-wurttemberg": {
+			"name": "巴登-符腾堡州",
+			"capital": "斯图加特",
+			"peak": "费尔德贝格山"
+		},
+		"de-bavaria": {
+			"name": "巴伐利亚州",
+			"capital": "慕尼黑",
+			"peak": "楚格峰"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "城市州"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "人口"
+		},
+		"germany/land": {
+			"name": "土地"
+		},
+		"germany/economy": {
+			"name": "经济"
+		},
+		"germany/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是1月1日居住在该地的人数。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"germany/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是该州每平方千米的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"germany/growth": {
+			"name": "10年增长",
+			"unit": "%（与10年前相比增加的人口）",
+			"suffix": "%",
+			"about": "这是该地的人口与10年前的1月1日相比增加的百分比。",
+			"most": "增长最多",
+			"least": "增长最少"
+		},
+		"germany/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"germany/over-65": {
+			"name": "65岁及以上人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是65岁及以上的人口占比。",
+			"most": "65岁及以上人口占比最高",
+			"least": "65岁及以上人口占比最低"
+		},
+		"germany/area": {
+			"name": "面积",
+			"unit": "平方千米",
+			"suffix": "平方千米",
+			"about": "这是该州的总面积。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"germany/temperature": {
+			"name": "气温",
+			"unit": "℃（全年平均）",
+			"suffix": "℃",
+			"about": "这是整个州一年的平均气温。这是1991年至2020年这30年的平均值。气象局不单独提供城市州的数据。",
+			"most": "气温最高",
+			"least": "气温最低"
+		},
+		"germany/rain": {
+			"name": "降水",
+			"unit": "毫米（每年）",
+			"suffix": "毫米",
+			"about": "这是整个州一年的平均降雨和降雪量。这是1991年至2020年这30年的平均值。气象局不单独提供城市州的数据。",
+			"most": "降水最多",
+			"least": "降水最少"
+		},
+		"germany/sunshine": {
+			"name": "日照",
+			"unit": "小时（每年）",
+			"suffix": "小时",
+			"about": "这是整个州一年的平均日照小时数。这是1991年至2020年这30年的平均值。气象局不单独提供城市州的数据。",
+			"most": "日照最多",
+			"least": "日照最少"
+		},
+		"germany/gdp": {
+			"name": "经济规模",
+			"unit": "欧元（每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是该地一年内生产的全部东西和出售的全部服务的价值，按当年的欧元计算。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"germany/gdp-per-person": {
+			"name": "人均 GDP",
+			"unit": "欧元（每人每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是经济规模除以居住在该地的人数。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"germany/income": {
+			"name": "人均收入",
+			"unit": "欧元（每人每年）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "这是该地的家庭一年内缴税后可以花费或储蓄的钱，除以人口数。",
+			"most": "人均收入最高",
+			"least": "人均收入最低"
+		},
+		"germany/unemployment": {
+			"name": "失业率",
+			"unit": "%（占工作或找工作的人）",
+			"suffix": "%",
+			"about": "这是在15岁至74岁工作或找工作的人中，没有工作的人的占比。",
+			"most": "失业率最高",
+			"least": "失业率最低"
+		},
+		"germany/life-expectancy": {
+			"name": "预期寿命",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "这是在死亡率不变的情况下，今天在该地出生的婴儿平均能活到的岁数。",
+			"most": "预期寿命最长",
+			"least": "预期寿命最短"
+		},
+		"germany/degree": {
+			"name": "拥有大学学位的人",
+			"unit": "%（占25岁至64岁人口）",
+			"suffix": "%",
+			"about": "这是25岁至64岁的人中，完成大学学业或同等学业的人口占比。",
+			"most": "拥有大学学位的人占比最高",
+			"least": "拥有大学学位的人占比最低"
+		},
+		"germany/internet": {
+			"name": "有互联网的家庭",
+			"unit": "%（占家庭）",
+			"suffix": "%",
+			"about": "这是在家中可以使用互联网的家庭占比。",
+			"most": "有互联网的家庭占比最高",
+			"least": "有互联网的家庭占比最低"
+		}
+	}
+}

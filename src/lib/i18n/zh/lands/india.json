@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "拉贾斯坦邦",
+			"regionLabel": "区域",
+			"figuresTitle": "印度的邦和中央直辖区",
+			"figuresNote": "Learn Maps 目前不显示印度各邦和中央直辖区的数据。Learn Maps 没有找到可以读取并注明来源的官方表格。最高点来自 Wikipedia 的列表。描述由 Learn Maps 撰写。"
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "北部"
+		},
+		"in-central": {
+			"name": "中部"
+		},
+		"in-east": {
+			"name": "东部"
+		},
+		"in-north-east": {
+			"name": "东北部"
+		},
+		"in-west": {
+			"name": "西部"
+		},
+		"in-south": {
+			"name": "南部"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "查谟和克什米尔",
+			"capital": "斯利那加",
+			"peak": "努恩峰",
+			"note": "冬季首府为查谟"
+		},
+		"in-ladakh": {
+			"name": "拉达克",
+			"capital": "列城",
+			"peak": "萨尔托洛岗日峰",
+			"note": "与卡吉尔共为首府"
+		},
+		"in-himachal-pradesh": {
+			"name": "喜马偕尔邦",
+			"capital": "西姆拉",
+			"peak": "里奥普尔吉尔峰",
+			"note": "冬季首府为达兰萨拉"
+		},
+		"in-punjab": {
+			"name": "旁遮普邦",
+			"capital": "昌迪加尔",
+			"city": "卢迪亚纳",
+			"note": "与哈里亚纳邦共用"
+		},
+		"in-chandigarh": {
+			"name": "昌迪加尔",
+			"capital": "昌迪加尔"
+		},
+		"in-haryana": {
+			"name": "哈里亚纳邦",
+			"capital": "昌迪加尔",
+			"city": "法里达巴德",
+			"peak": "卡罗峰",
+			"note": "与旁遮普邦共用"
+		},
+		"in-delhi": {
+			"name": "德里",
+			"capital": "新德里",
+			"peak": "德赫里"
+		},
+		"in-rajasthan": {
+			"name": "拉贾斯坦邦",
+			"capital": "斋浦尔",
+			"peak": "古鲁希哈尔峰"
+		},
+		"in-uttarakhand": {
+			"name": "北阿坎德邦",
+			"capital": "德拉敦",
+			"peak": "楠达德维峰",
+			"note": "夏季首府为盖尔塞恩"
+		},
+		"in-uttar-pradesh": {
+			"name": "北方邦",
+			"capital": "勒克瑙",
+			"peak": "阿姆索特峰"
+		},
+		"in-madhya-pradesh": {
+			"name": "中央邦",
+			"capital": "博帕尔",
+			"city": "印多尔",
+			"peak": "杜普加尔峰"
+		},
+		"in-chhattisgarh": {
+			"name": "恰蒂斯加尔邦",
+			"capital": "赖布尔",
+			"peak": "南迪拉杰山"
+		},
+		"in-bihar": {
+			"name": "比哈尔邦",
+			"capital": "巴特那",
+			"peak": "索梅什瓦尔堡"
+		},
+		"in-jharkhand": {
+			"name": "贾坎德邦",
+			"capital": "兰契",
+			"city": "贾姆谢德布尔",
+			"peak": "帕拉斯纳特山"
+		},
+		"in-west-bengal": {
+			"name": "西孟加拉邦",
+			"capital": "加尔各答",
+			"peak": "桑达克普峰"
+		},
+		"in-odisha": {
+			"name": "奥里萨邦",
+			"capital": "布巴内斯瓦尔",
+			"peak": "德奥马利山"
+		},
+		"in-sikkim": {
+			"name": "锡金邦",
+			"capital": "甘托克",
+			"peak": "干城章嘉峰"
+		},
+		"in-arunachal-pradesh": {
+			"name": "阿鲁纳恰尔邦",
+			"capital": "伊塔那噶",
+			"peak": "康托峰"
+		},
+		"in-assam": {
+			"name": "阿萨姆邦",
+			"capital": "迪斯布尔",
+			"city": "古瓦哈提"
+		},
+		"in-nagaland": {
+			"name": "那加兰邦",
+			"capital": "科希马",
+			"city": "迪马普尔",
+			"peak": "萨拉马蒂山"
+		},
+		"in-manipur": {
+			"name": "曼尼普尔邦",
+			"capital": "英帕尔",
+			"peak": "滕普山"
+		},
+		"in-mizoram": {
+			"name": "米佐拉姆邦",
+			"capital": "艾藻尔",
+			"peak": "蓬普伊山"
+		},
+		"in-tripura": {
+			"name": "特里普拉邦",
+			"capital": "阿加尔塔拉",
+			"peak": "贝特林奇普山"
+		},
+		"in-meghalaya": {
+			"name": "梅加拉亚邦",
+			"capital": "西隆",
+			"peak": "西隆峰"
+		},
+		"in-gujarat": {
+			"name": "古吉拉特邦",
+			"capital": "甘地讷格尔",
+			"city": "艾哈迈达巴德",
+			"peak": "帕尔加蒂亚山"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "达德拉-纳加尔哈维利和达曼-第乌",
+			"capital": "达曼",
+			"city": "锡尔瓦萨"
+		},
+		"in-maharashtra": {
+			"name": "马哈拉施特拉邦",
+			"capital": "孟买",
+			"peak": "卡尔苏拜峰",
+			"note": "冬季首府为那格浦尔"
+		},
+		"in-goa": {
+			"name": "果阿邦",
+			"capital": "帕纳吉",
+			"city": "瓦斯科达伽马",
+			"peak": "松索戈尔山"
+		},
+		"in-telangana": {
+			"name": "特伦甘纳邦",
+			"capital": "海得拉巴",
+			"peak": "多利古塔山"
+		},
+		"in-andhra-pradesh": {
+			"name": "安得拉邦",
+			"capital": "阿马拉瓦蒂",
+			"city": "维沙卡帕特南",
+			"peak": "阿尔马孔达山"
+		},
+		"in-karnataka": {
+			"name": "卡纳塔克邦",
+			"capital": "班加罗尔",
+			"peak": "穆拉亚纳吉里峰"
+		},
+		"in-kerala": {
+			"name": "喀拉拉邦",
+			"capital": "特里凡得琅",
+			"peak": "阿奈穆迪峰"
+		},
+		"in-tamil-nadu": {
+			"name": "泰米尔纳德邦",
+			"capital": "金奈",
+			"peak": "多达贝塔峰"
+		},
+		"in-puducherry": {
+			"name": "本地治里",
+			"capital": "本地治里"
+		},
+		"in-lakshadweep": {
+			"name": "拉克沙群岛",
+			"capital": "卡瓦拉蒂"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "安达曼和尼科巴群岛",
+			"capital": "斯里维贾亚普拉姆",
+			"peak": "萨德尔峰",
+			"note": "2024年以前称为布莱尔港"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "中央直辖区"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "克什米尔语和多格拉语"
+		},
+		"Ladakhi": {
+			"name": "拉达克语"
+		},
+		"Punjabi": {
+			"name": "旁遮普语"
+		},
+		"Bengali": {
+			"name": "孟加拉语"
+		},
+		"Odia": {
+			"name": "奥里亚语"
+		},
+		"Nepali": {
+			"name": "尼泊尔语"
+		},
+		"Assamese": {
+			"name": "阿萨姆语"
+		},
+		"Meitei": {
+			"name": "梅泰语"
+		},
+		"Mizo": {
+			"name": "米佐语"
+		},
+		"Bengali and Kokborok": {
+			"name": "孟加拉语和科克博罗克语"
+		},
+		"Khasi and Garo": {
+			"name": "卡西语和加罗语"
+		},
+		"Gujarati": {
+			"name": "古吉拉特语"
+		},
+		"Marathi": {
+			"name": "马拉地语"
+		},
+		"Konkani": {
+			"name": "孔卡尼语"
+		},
+		"Telugu": {
+			"name": "泰卢固语"
+		},
+		"Kannada": {
+			"name": "卡纳达语"
+		},
+		"Malayalam": {
+			"name": "马拉雅拉姆语"
+		},
+		"Tamil": {
+			"name": "泰米尔语"
+		}
+	}
+}

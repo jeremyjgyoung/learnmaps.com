@@ -20,13 +20,13 @@ export type Locale = {
 /** Every language the site is to have, in the order of how many people speak each. */
 export const PLANNED = [
 	{ code: 'en', name: 'English', tag: 'en-GB', dir: 'ltr' },
-	{ code: 'zh', name: '中文', tag: 'zh-Hans', dir: 'ltr', soon: true },
+	{ code: 'zh', name: '中文', tag: 'zh-Hans', dir: 'ltr' },
 	{ code: 'hi', name: 'हिन्दी', tag: 'hi', dir: 'ltr' },
-	{ code: 'es', name: 'Español', tag: 'es', dir: 'ltr', soon: true },
+	{ code: 'es', name: 'Español', tag: 'es', dir: 'ltr' },
 	{ code: 'ar', name: 'العربية', tag: 'ar-u-nu-latn', dir: 'rtl', soon: true },
 	{ code: 'fr', name: 'Français', tag: 'fr', dir: 'ltr', soon: true },
 	{ code: 'bn', name: 'বাংলা', tag: 'bn', dir: 'ltr', soon: true },
-	{ code: 'pt', name: 'Português', tag: 'pt-BR', dir: 'ltr', soon: true },
+	{ code: 'pt', name: 'Português', tag: 'pt-BR', dir: 'ltr' },
 	{ code: 'ru', name: 'Русский', tag: 'ru', dir: 'ltr', soon: true },
 	{ code: 'id', name: 'Bahasa Indonesia', tag: 'id', dir: 'ltr' },
 	{ code: 'ur', name: 'اردو', tag: 'ur', dir: 'rtl', soon: true },

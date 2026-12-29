@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "Sichuan",
+			"regionLabel": "Región",
+			"figuresTitle": "Las provincias y regiones de China",
+			"figuresNote": "Por ahora, Learn Maps no muestra datos de las provincias y regiones de China. La oficina de estadística de China publica sus tablas en internet como imágenes, y Learn Maps no puede leer imágenes. Las banderas de Hong Kong y Macao son de Wikimedia Commons. Los puntos más altos son de las listas de Wikipedia. Learn Maps escribió las descripciones."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "Norte"
+		},
+		"cn-north-east": {
+			"name": "Noreste"
+		},
+		"cn-east": {
+			"name": "Este"
+		},
+		"cn-south-central": {
+			"name": "Centro-Sur"
+		},
+		"cn-south-west": {
+			"name": "Suroeste"
+		},
+		"cn-north-west": {
+			"name": "Noroeste"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "Pekín",
+			"peak": "Monte Ling"
+		},
+		"cn-tianjin": {
+			"name": "Tianjin",
+			"peak": "Pico Jiushan"
+		},
+		"cn-hebei": {
+			"name": "Hebei",
+			"capital": "Shijiazhuang",
+			"peak": "Monte Xiaowutai"
+		},
+		"cn-shanxi": {
+			"name": "Shanxi",
+			"capital": "Taiyuan",
+			"peak": "Monte Wutai"
+		},
+		"cn-inner-mongolia": {
+			"name": "Mongolia Interior",
+			"capital": "Hohhot",
+			"peak": "Montes Helan"
+		},
+		"cn-liaoning": {
+			"name": "Liaoning",
+			"capital": "Shenyang",
+			"peak": "Monte Huabozi"
+		},
+		"cn-jilin": {
+			"name": "Jilin",
+			"capital": "Changchun",
+			"peak": "Pico Baiyun"
+		},
+		"cn-heilongjiang": {
+			"name": "Heilongjiang",
+			"capital": "Harbin",
+			"peak": "Monte Datudingzi"
+		},
+		"cn-shanghai": {
+			"name": "Shanghái"
+		},
+		"cn-jiangsu": {
+			"name": "Jiangsu",
+			"capital": "Nankín",
+			"city": "Suzhou",
+			"peak": "Monte Huaguo"
+		},
+		"cn-zhejiang": {
+			"name": "Zhejiang",
+			"capital": "Hangzhou",
+			"peak": "Pico Huangmao"
+		},
+		"cn-anhui": {
+			"name": "Anhui",
+			"capital": "Hefei",
+			"peak": "Pico Lianhua"
+		},
+		"cn-fujian": {
+			"name": "Fujian",
+			"capital": "Fuzhou",
+			"peak": "Monte Huanggang"
+		},
+		"cn-jiangxi": {
+			"name": "Jiangxi",
+			"capital": "Nanchang",
+			"peak": "Monte Huanggang"
+		},
+		"cn-shandong": {
+			"name": "Shandong",
+			"capital": "Jinan",
+			"city": "Qingdao",
+			"peak": "Monte Tai"
+		},
+		"cn-henan": {
+			"name": "Henan",
+			"capital": "Zhengzhou",
+			"peak": "Laoyachan’ao"
+		},
+		"cn-hubei": {
+			"name": "Hubei",
+			"capital": "Wuhan",
+			"peak": "Pico Shennong"
+		},
+		"cn-hunan": {
+			"name": "Hunan",
+			"capital": "Changsha",
+			"peak": "Monte Huping"
+		},
+		"cn-guangdong": {
+			"name": "Guangdong",
+			"capital": "Cantón",
+			"peak": "Shikengkong"
+		},
+		"cn-guangxi": {
+			"name": "Guangxi",
+			"capital": "Nanning",
+			"peak": "Monte Mao’er"
+		},
+		"cn-hainan": {
+			"name": "Hainan",
+			"capital": "Haikou",
+			"peak": "Monte Wuzhi"
+		},
+		"cn-hong-kong": {
+			"name": "Hong Kong",
+			"peak": "Tai Mo Shan"
+		},
+		"cn-macau": {
+			"name": "Macao",
+			"peak": "Alto de Coloane"
+		},
+		"cn-chongqing": {
+			"name": "Chongqing",
+			"peak": "Monte Guangtou"
+		},
+		"cn-sichuan": {
+			"name": "Sichuan",
+			"capital": "Chengdu",
+			"peak": "Monte Gongga"
+		},
+		"cn-guizhou": {
+			"name": "Guizhou",
+			"capital": "Guiyang",
+			"peak": "Jiucaiping"
+		},
+		"cn-yunnan": {
+			"name": "Yunnan",
+			"capital": "Kunming",
+			"peak": "Kawagebo"
+		},
+		"cn-tibet": {
+			"name": "Tíbet",
+			"capital": "Lhasa",
+			"peak": "Monte Everest"
+		},
+		"cn-shaanxi": {
+			"name": "Shaanxi",
+			"capital": "Xi’an",
+			"peak": "Monte Taibai"
+		},
+		"cn-gansu": {
+			"name": "Gansu",
+			"capital": "Lanzhou",
+			"peak": "Altyn-Tagh"
+		},
+		"cn-qinghai": {
+			"name": "Qinghai",
+			"capital": "Xining",
+			"peak": "Bukadaban Feng"
+		},
+		"cn-ningxia": {
+			"name": "Ningxia",
+			"capital": "Yinchuan",
+			"peak": "Montes Helan"
+		},
+		"cn-xinjiang": {
+			"name": "Xinjiang",
+			"capital": "Urumchi",
+			"peak": "K2"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "Provincia"
+		},
+		"Autonomous region": {
+			"name": "Región autónoma"
+		},
+		"Municipality": {
+			"name": "Municipio"
+		},
+		"Special administrative region": {
+			"name": "Región administrativa especial"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "Cantonés e inglés"
+		},
+		"Cantonese and Portuguese": {
+			"name": "Cantonés y portugués"
+		},
+		"Tibetan": {
+			"name": "Tibetano"
+		},
+		"Uyghur": {
+			"name": "Uigur"
+		}
+	}
+}

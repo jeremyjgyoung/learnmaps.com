@@ -1,0 +1,264 @@
+{
+	"land-tables": {
+		"brazil": {
+			"example": "巴伊亚州",
+			"regionLabel": "区域",
+			"figuresFrom": "巴西统计局 IBGE",
+			"figuresTitle": "巴西各州的数据",
+			"figuresIntro": "数据来自巴西统计局 IBGE 的表格。",
+			"figuresLicence": "根据2016年的一项法令，只要注明来源，任何人都可以使用巴西联邦政府公布的数据。",
+			"figuresNote": "其中5项数据由 Learn Maps 根据表格中的统计数计算：人口密度、2010年以来的增长、65岁及以上人口、不会读写的人和人均 GDP。计算人均 GDP 时，除以2022年人口普查的人数，这比最新的 GDP 数据早1年。IBGE 没有制作这5项数据，也没有核对它们。旗帜来自 Wikimedia Commons。各州的介绍由 Learn Maps 编写。"
+		}
+	},
+	"land-regions": {
+		"br-north": {
+			"name": "北部"
+		},
+		"br-northeast": {
+			"name": "东北部"
+		},
+		"br-central-west": {
+			"name": "中西部"
+		},
+		"br-southeast": {
+			"name": "东南部"
+		},
+		"br-south": {
+			"name": "南部"
+		}
+	},
+	"units": {
+		"br-acre": {
+			"name": "阿克里州",
+			"capital": "里奥布朗库"
+		},
+		"br-amazonas": {
+			"name": "亚马孙州",
+			"capital": "马瑙斯"
+		},
+		"br-roraima": {
+			"name": "罗赖马州",
+			"capital": "博阿维斯塔"
+		},
+		"br-rondonia": {
+			"name": "朗多尼亚州",
+			"capital": "波多韦柳"
+		},
+		"br-para": {
+			"name": "帕拉州",
+			"capital": "贝伦"
+		},
+		"br-amapa": {
+			"name": "阿马帕州",
+			"capital": "马卡帕"
+		},
+		"br-tocantins": {
+			"name": "托坎廷斯州",
+			"capital": "帕尔马斯"
+		},
+		"br-maranhao": {
+			"name": "马拉尼昂州",
+			"capital": "圣路易斯"
+		},
+		"br-piaui": {
+			"name": "皮奥伊州",
+			"capital": "特雷西纳"
+		},
+		"br-ceara": {
+			"name": "塞阿拉州",
+			"capital": "福塔莱萨"
+		},
+		"br-rio-grande-do-norte": {
+			"name": "北里奥格兰德州",
+			"capital": "纳塔尔"
+		},
+		"br-paraiba": {
+			"name": "帕拉伊巴州",
+			"capital": "若昂佩索阿"
+		},
+		"br-pernambuco": {
+			"name": "伯南布哥州",
+			"capital": "累西腓"
+		},
+		"br-alagoas": {
+			"name": "阿拉戈斯州",
+			"capital": "马塞约"
+		},
+		"br-sergipe": {
+			"name": "塞尔希培州",
+			"capital": "阿拉卡茹"
+		},
+		"br-bahia": {
+			"name": "巴伊亚州",
+			"capital": "萨尔瓦多"
+		},
+		"br-mato-grosso": {
+			"name": "马托格罗索州",
+			"capital": "库亚巴"
+		},
+		"br-mato-grosso-do-sul": {
+			"name": "南马托格罗索州",
+			"capital": "大坎普"
+		},
+		"br-goias": {
+			"name": "戈亚斯州",
+			"capital": "戈亚尼亚"
+		},
+		"br-federal-district": {
+			"name": "联邦区",
+			"capital": "巴西利亚"
+		},
+		"br-minas-gerais": {
+			"name": "米纳斯吉拉斯州",
+			"capital": "贝洛奥里藏特"
+		},
+		"br-espirito-santo": {
+			"name": "圣埃斯皮里图州",
+			"capital": "维多利亚",
+			"city": "塞拉"
+		},
+		"br-rio-de-janeiro": {
+			"name": "里约热内卢州",
+			"capital": "里约热内卢"
+		},
+		"br-sao-paulo": {
+			"name": "圣保罗州",
+			"capital": "圣保罗"
+		},
+		"br-parana": {
+			"name": "巴拉那州",
+			"capital": "库里蒂巴"
+		},
+		"br-santa-catarina": {
+			"name": "圣卡塔琳娜州",
+			"capital": "弗洛里亚诺波利斯",
+			"city": "若因维利"
+		},
+		"br-rio-grande-do-sul": {
+			"name": "南里奥格兰德州",
+			"capital": "阿雷格里港"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "州"
+		},
+		"Federal district": {
+			"name": "联邦区"
+		}
+	},
+	"land-figure-groups": {
+		"brazil/people": {
+			"name": "人口"
+		},
+		"brazil/land": {
+			"name": "土地"
+		},
+		"brazil/economy": {
+			"name": "经济"
+		},
+		"brazil/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"brazil/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是7月1日居住在该地的人数，由 IBGE 估计。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"brazil/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是该州每平方千米的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"brazil/growth": {
+			"name": "2010年以来的增长",
+			"unit": "%（与2010年相比增加的人口）",
+			"suffix": "%",
+			"about": "这是2022年人口普查时该地的人口与2010年人口普查相比增加的百分比。",
+			"most": "增长最多",
+			"least": "增长最少"
+		},
+		"brazil/cities": {
+			"name": "城镇人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是住所在2022年人口普查中算作城镇住所的人口占比。",
+			"most": "城镇人口占比最高",
+			"least": "城镇人口占比最低"
+		},
+		"brazil/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"brazil/over-65": {
+			"name": "65岁及以上人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是2022年人口普查时65岁及以上的人口占比。",
+			"most": "65岁及以上人口占比最高",
+			"least": "65岁及以上人口占比最低"
+		},
+		"brazil/indigenous": {
+			"name": "原住民",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是在2022年人口普查中，回答自己的肤色或种族是原住民的人口占比。",
+			"most": "原住民占比最高",
+			"least": "原住民占比最低"
+		},
+		"brazil/area": {
+			"name": "面积",
+			"unit": "平方千米",
+			"suffix": "平方千米",
+			"about": "这是该州的面积，由 IBGE 测量。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"brazil/gdp": {
+			"name": "经济规模",
+			"unit": "雷亚尔（每年）",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "这是该地一年内生产的全部东西和出售的全部服务的价值，按当年的雷亚尔计算。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"brazil/gdp-per-person": {
+			"name": "人均 GDP",
+			"unit": "雷亚尔（每人每年）",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "这是经济规模除以2022年人口普查时该地的人数。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"brazil/illiteracy": {
+			"name": "不会读写的人",
+			"unit": "%（占15岁及以上人口）",
+			"suffix": "%",
+			"about": "这是2022年人口普查时，15岁及以上的人中不会读写简单便条的人口占比。",
+			"most": "不会读写的人占比最高",
+			"least": "不会读写的人占比最低"
+		},
+		"brazil/sewers": {
+			"name": "接通下水道的家庭",
+			"unit": "%（占家庭）",
+			"suffix": "%",
+			"about": "这是2022年人口普查时，废水排入下水道网或雨水管网的家庭占比。",
+			"most": "接通下水道的家庭占比最高",
+			"least": "接通下水道的家庭占比最低"
+		}
+	}
+}

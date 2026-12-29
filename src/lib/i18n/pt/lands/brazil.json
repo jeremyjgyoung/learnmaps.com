@@ -1,0 +1,280 @@
+{
+	"land-tables": {
+		"brazil": {
+			"example": "Bahia",
+			"regionLabel": "Região",
+			"figuresFrom": "IBGE, o instituto de estatística do Brasil",
+			"figuresTitle": "Os indicadores dos estados do Brasil",
+			"figuresIntro": "Os indicadores vêm das tabelas do IBGE, o instituto de estatística do Brasil.",
+			"figuresLicence": "Um decreto de 2016 permite que todas as pessoas usem os indicadores que o governo federal do Brasil publica, se citarem a fonte.",
+			"figuresNote": "O Learn Maps calcula 5 deles com as contagens das tabelas. São eles: Densidade demográfica, Crescimento desde 2010, 65 anos ou mais, Não sabem ler nem escrever e PIB per capita. Para o PIB per capita, divide pelo número de pessoas do censo de 2022, que é de 1 ano antes do PIB mais recente. O IBGE não fez esses 5 indicadores e não os verificou. As bandeiras são do Wikimedia Commons. O Learn Maps escreveu as descrições dos estados."
+		}
+	},
+	"land-regions": {
+		"br-north": {
+			"name": "Norte"
+		},
+		"br-northeast": {
+			"name": "Nordeste"
+		},
+		"br-central-west": {
+			"name": "Centro-Oeste"
+		},
+		"br-southeast": {
+			"name": "Sudeste"
+		},
+		"br-south": {
+			"name": "Sul"
+		}
+	},
+	"units": {
+		"br-acre": {
+			"name": "Acre",
+			"inSentence": "o Acre",
+			"capital": "Rio Branco"
+		},
+		"br-amazonas": {
+			"name": "Amazonas",
+			"inSentence": "o Amazonas",
+			"capital": "Manaus"
+		},
+		"br-roraima": {
+			"name": "Roraima",
+			"capital": "Boa Vista"
+		},
+		"br-rondonia": {
+			"name": "Rondônia",
+			"capital": "Porto Velho"
+		},
+		"br-para": {
+			"name": "Pará",
+			"inSentence": "o Pará",
+			"capital": "Belém"
+		},
+		"br-amapa": {
+			"name": "Amapá",
+			"inSentence": "o Amapá",
+			"capital": "Macapá"
+		},
+		"br-tocantins": {
+			"name": "Tocantins",
+			"inSentence": "o Tocantins",
+			"capital": "Palmas"
+		},
+		"br-maranhao": {
+			"name": "Maranhão",
+			"inSentence": "o Maranhão",
+			"capital": "São Luís"
+		},
+		"br-piaui": {
+			"name": "Piauí",
+			"inSentence": "o Piauí",
+			"capital": "Teresina"
+		},
+		"br-ceara": {
+			"name": "Ceará",
+			"inSentence": "o Ceará",
+			"capital": "Fortaleza"
+		},
+		"br-rio-grande-do-norte": {
+			"name": "Rio Grande do Norte",
+			"inSentence": "o Rio Grande do Norte",
+			"capital": "Natal"
+		},
+		"br-paraiba": {
+			"name": "Paraíba",
+			"inSentence": "a Paraíba",
+			"capital": "João Pessoa"
+		},
+		"br-pernambuco": {
+			"name": "Pernambuco",
+			"capital": "Recife"
+		},
+		"br-alagoas": {
+			"name": "Alagoas",
+			"capital": "Maceió"
+		},
+		"br-sergipe": {
+			"name": "Sergipe",
+			"capital": "Aracaju"
+		},
+		"br-bahia": {
+			"name": "Bahia",
+			"inSentence": "a Bahia",
+			"capital": "Salvador"
+		},
+		"br-mato-grosso": {
+			"name": "Mato Grosso",
+			"capital": "Cuiabá"
+		},
+		"br-mato-grosso-do-sul": {
+			"name": "Mato Grosso do Sul",
+			"capital": "Campo Grande"
+		},
+		"br-goias": {
+			"name": "Goiás",
+			"capital": "Goiânia"
+		},
+		"br-federal-district": {
+			"name": "Distrito Federal",
+			"inSentence": "o Distrito Federal",
+			"capital": "Brasília"
+		},
+		"br-minas-gerais": {
+			"name": "Minas Gerais",
+			"capital": "Belo Horizonte"
+		},
+		"br-espirito-santo": {
+			"name": "Espírito Santo",
+			"inSentence": "o Espírito Santo",
+			"capital": "Vitória",
+			"city": "Serra"
+		},
+		"br-rio-de-janeiro": {
+			"name": "Rio de Janeiro",
+			"inSentence": "o Rio de Janeiro",
+			"capital": "Rio de Janeiro"
+		},
+		"br-sao-paulo": {
+			"name": "São Paulo",
+			"capital": "São Paulo"
+		},
+		"br-parana": {
+			"name": "Paraná",
+			"inSentence": "o Paraná",
+			"capital": "Curitiba"
+		},
+		"br-santa-catarina": {
+			"name": "Santa Catarina",
+			"capital": "Florianópolis",
+			"city": "Joinville"
+		},
+		"br-rio-grande-do-sul": {
+			"name": "Rio Grande do Sul",
+			"inSentence": "o Rio Grande do Sul",
+			"capital": "Porto Alegre"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "Estado"
+		},
+		"Federal district": {
+			"name": "Distrito federal"
+		}
+	},
+	"land-figure-groups": {
+		"brazil/people": {
+			"name": "Pessoas"
+		},
+		"brazil/land": {
+			"name": "Terra"
+		},
+		"brazil/economy": {
+			"name": "Economia"
+		},
+		"brazil/living": {
+			"name": "Qualidade de vida"
+		}
+	},
+	"land-figures": {
+		"brazil/population": {
+			"name": "População",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "É o número de pessoas que viviam no lugar em 1º de julho, segundo a estimativa do IBGE.",
+			"most": "Mais habitantes",
+			"least": "Menos habitantes"
+		},
+		"brazil/density": {
+			"name": "Densidade demográfica",
+			"unit": "habitantes por km²",
+			"suffix": " por km²",
+			"about": "É o número de habitantes para cada km² do estado.",
+			"most": "Maior densidade",
+			"least": "Menor densidade"
+		},
+		"brazil/growth": {
+			"name": "Crescimento desde 2010",
+			"unit": "% de habitantes a mais que em 2010",
+			"suffix": "%",
+			"about": "Mostra quantas pessoas a mais o censo de 2022 contou no lugar do que o censo de 2010, em porcentagem.",
+			"most": "Maior crescimento",
+			"least": "Menor crescimento"
+		},
+		"brazil/cities": {
+			"name": "População urbana",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm uma moradia que o censo de 2022 contou como urbana.",
+			"most": "Mais população urbana",
+			"least": "Menos população urbana"
+		},
+		"brazil/median-age": {
+			"name": "Idade mediana",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "Metade das pessoas tem mais do que esta idade, e metade tem menos.",
+			"most": "Maior idade mediana",
+			"least": "Menor idade mediana"
+		},
+		"brazil/over-65": {
+			"name": "65 anos ou mais",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que tinham 65 anos ou mais no censo de 2022.",
+			"most": "Mais pessoas com 65 anos ou mais",
+			"least": "Menos pessoas com 65 anos ou mais"
+		},
+		"brazil/indigenous": {
+			"name": "População indígena",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que disseram no censo de 2022 que sua cor ou raça é indígena.",
+			"most": "Mais população indígena",
+			"least": "Menos população indígena"
+		},
+		"brazil/area": {
+			"name": "Área",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "É a área do estado, segundo a medição do IBGE.",
+			"most": "Maior área",
+			"least": "Menor área"
+		},
+		"brazil/gdp": {
+			"name": "Tamanho da economia",
+			"unit": "reais por ano",
+			"suffix": "",
+			"prefix": "R$ ",
+			"about": "É o valor de tudo o que o lugar produz e de todos os serviços que vende em um ano, em reais desse ano.",
+			"most": "Maior economia",
+			"least": "Menor economia"
+		},
+		"brazil/gdp-per-person": {
+			"name": "PIB per capita",
+			"unit": "reais por pessoa por ano",
+			"suffix": "",
+			"prefix": "R$ ",
+			"about": "É o tamanho da economia, dividido pelo número de pessoas que o censo de 2022 contou no lugar.",
+			"most": "Maior PIB per capita",
+			"least": "Menor PIB per capita"
+		},
+		"brazil/illiteracy": {
+			"name": "Não sabem ler nem escrever",
+			"unit": "% das pessoas com 15 anos ou mais",
+			"suffix": "%",
+			"about": "É a parcela das pessoas com 15 anos ou mais que não sabiam ler e escrever um bilhete simples no censo de 2022.",
+			"most": "Mais pessoas que não sabem ler nem escrever",
+			"least": "Menos pessoas que não sabem ler nem escrever"
+		},
+		"brazil/sewers": {
+			"name": "Domicílios com rede de esgoto",
+			"unit": "% dos domicílios",
+			"suffix": "%",
+			"about": "É a parcela dos domicílios com esgoto ligado a uma rede de esgoto ou de águas da chuva no censo de 2022.",
+			"most": "Mais domicílios com rede de esgoto",
+			"least": "Menos domicílios com rede de esgoto"
+		}
+	}
+}

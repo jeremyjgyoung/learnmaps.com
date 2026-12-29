@@ -1,0 +1,2704 @@
+{
+	"continents": {
+		"africa": {
+			"name": "África"
+		},
+		"asia": {
+			"name": "Ásia"
+		},
+		"europe": {
+			"name": "Europa"
+		},
+		"north-america": {
+			"name": "América do Norte"
+		},
+		"south-america": {
+			"name": "América do Sul"
+		},
+		"oceania": {
+			"name": "Oceania"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "Marrocos",
+			"capital": "Rabat",
+			"inSentence": "o Marrocos"
+		},
+		"algeria": {
+			"name": "Argélia",
+			"capital": "Argel",
+			"inSentence": "a Argélia"
+		},
+		"tunisia": {
+			"name": "Tunísia",
+			"capital": "Túnis",
+			"inSentence": "a Tunísia"
+		},
+		"libya": {
+			"name": "Líbia",
+			"capital": "Trípoli",
+			"inSentence": "a Líbia"
+		},
+		"egypt": {
+			"name": "Egito",
+			"capital": "Cairo",
+			"inSentence": "o Egito"
+		},
+		"sudan": {
+			"name": "Sudão",
+			"capital": "Cartum",
+			"inSentence": "o Sudão"
+		},
+		"mauritania": {
+			"name": "Mauritânia",
+			"capital": "Nouakchott",
+			"inSentence": "a Mauritânia"
+		},
+		"mali": {
+			"name": "Mali",
+			"capital": "Bamako",
+			"inSentence": "o Mali"
+		},
+		"niger": {
+			"name": "Níger",
+			"capital": "Niamei",
+			"inSentence": "o Níger"
+		},
+		"nigeria": {
+			"name": "Nigéria",
+			"capital": "Abuja",
+			"inSentence": "a Nigéria"
+		},
+		"senegal": {
+			"name": "Senegal",
+			"capital": "Dacar",
+			"inSentence": "o Senegal"
+		},
+		"cabo-verde": {
+			"name": "Cabo Verde",
+			"capital": "Praia"
+		},
+		"gambia": {
+			"name": "Gâmbia",
+			"capital": "Banjul",
+			"inSentence": "a Gâmbia"
+		},
+		"guinea-bissau": {
+			"name": "Guiné-Bissau",
+			"capital": "Bissau",
+			"inSentence": "a Guiné-Bissau"
+		},
+		"guinea": {
+			"name": "Guiné",
+			"capital": "Conacri",
+			"inSentence": "a Guiné"
+		},
+		"sierra-leone": {
+			"name": "Serra Leoa",
+			"capital": "Freetown"
+		},
+		"liberia": {
+			"name": "Libéria",
+			"capital": "Monróvia",
+			"inSentence": "a Libéria"
+		},
+		"cote-d-ivoire": {
+			"name": "Costa do Marfim",
+			"capital": "Yamoussoukro",
+			"inSentence": "a Costa do Marfim"
+		},
+		"ghana": {
+			"name": "Gana",
+			"capital": "Acra"
+		},
+		"togo": {
+			"name": "Togo",
+			"capital": "Lomé",
+			"inSentence": "o Togo"
+		},
+		"benin": {
+			"name": "Benin",
+			"capital": "Porto-Novo",
+			"inSentence": "o Benin"
+		},
+		"burkina-faso": {
+			"name": "Burkina Faso",
+			"capital": "Uagadugu"
+		},
+		"chad": {
+			"name": "Chade",
+			"capital": "N’Djamena",
+			"inSentence": "o Chade"
+		},
+		"cameroon": {
+			"name": "Camarões",
+			"capital": "Iaundê",
+			"inSentence": "os Camarões"
+		},
+		"central-african-republic": {
+			"name": "República Centro-Africana",
+			"capital": "Bangui",
+			"inSentence": "a República Centro-Africana"
+		},
+		"dr-congo": {
+			"name": "República Democrática do Congo",
+			"capital": "Kinshasa",
+			"inSentence": "a República Democrática do Congo"
+		},
+		"republic-of-the-congo": {
+			"name": "República do Congo",
+			"capital": "Brazzaville",
+			"inSentence": "a República do Congo"
+		},
+		"gabon": {
+			"name": "Gabão",
+			"capital": "Libreville",
+			"inSentence": "o Gabão"
+		},
+		"equatorial-guinea": {
+			"name": "Guiné Equatorial",
+			"capital": "Ciudad de la Paz",
+			"inSentence": "a Guiné Equatorial"
+		},
+		"sao-tome-and-principe": {
+			"name": "São Tomé e Príncipe",
+			"capital": "São Tomé"
+		},
+		"south-sudan": {
+			"name": "Sudão do Sul",
+			"capital": "Juba",
+			"inSentence": "o Sudão do Sul"
+		},
+		"ethiopia": {
+			"name": "Etiópia",
+			"capital": "Adis Abeba",
+			"inSentence": "a Etiópia"
+		},
+		"eritrea": {
+			"name": "Eritreia",
+			"capital": "Asmara",
+			"inSentence": "a Eritreia"
+		},
+		"djibouti": {
+			"name": "Djibuti",
+			"capital": "Cidade do Djibuti",
+			"inSentence": "o Djibuti"
+		},
+		"somalia": {
+			"name": "Somália",
+			"capital": "Mogadíscio",
+			"inSentence": "a Somália"
+		},
+		"kenya": {
+			"name": "Quênia",
+			"capital": "Nairóbi",
+			"inSentence": "o Quênia"
+		},
+		"uganda": {
+			"name": "Uganda",
+			"capital": "Kampala"
+		},
+		"rwanda": {
+			"name": "Ruanda",
+			"capital": "Kigali"
+		},
+		"burundi": {
+			"name": "Burundi",
+			"capital": "Gitega",
+			"inSentence": "o Burundi"
+		},
+		"tanzania": {
+			"name": "Tanzânia",
+			"capital": "Dodoma",
+			"inSentence": "a Tanzânia"
+		},
+		"madagascar": {
+			"name": "Madagascar",
+			"capital": "Antananarivo"
+		},
+		"comoros": {
+			"name": "Comores",
+			"capital": "Moroni",
+			"inSentence": "as Comores"
+		},
+		"seychelles": {
+			"name": "Seicheles",
+			"capital": "Vitória",
+			"inSentence": "as Seicheles"
+		},
+		"mauritius": {
+			"name": "Maurício",
+			"capital": "Port Louis"
+		},
+		"angola": {
+			"name": "Angola",
+			"capital": "Luanda"
+		},
+		"zambia": {
+			"name": "Zâmbia",
+			"capital": "Lusaka",
+			"inSentence": "a Zâmbia"
+		},
+		"malawi": {
+			"name": "Malaui",
+			"capital": "Lilongwe",
+			"inSentence": "o Malaui"
+		},
+		"mozambique": {
+			"name": "Moçambique",
+			"capital": "Maputo"
+		},
+		"zimbabwe": {
+			"name": "Zimbábue",
+			"capital": "Harare",
+			"inSentence": "o Zimbábue"
+		},
+		"botswana": {
+			"name": "Botsuana",
+			"capital": "Gaborone"
+		},
+		"namibia": {
+			"name": "Namíbia",
+			"capital": "Windhoek",
+			"inSentence": "a Namíbia"
+		},
+		"south-africa": {
+			"name": "África do Sul",
+			"capital": "Pretória (uma das 3 capitais, com a Cidade do Cabo e Bloemfontein)",
+			"inSentence": "a África do Sul"
+		},
+		"lesotho": {
+			"name": "Lesoto",
+			"capital": "Maseru",
+			"inSentence": "o Lesoto"
+		},
+		"eswatini": {
+			"name": "Essuatíni",
+			"capital": "Mbabane"
+		},
+		"western-sahara": {
+			"name": "Saara Ocidental",
+			"capital": "El Aaiún (na parte que o Marrocos controla)",
+			"ownName": "República Árabe Saaraui Democrática",
+			"inSentence": "o Saara Ocidental"
+		},
+		"somaliland": {
+			"name": "Somalilândia",
+			"capital": "Hargeisa",
+			"ownName": "República da Somalilândia",
+			"inSentence": "a Somalilândia"
+		},
+		"saint-helena": {
+			"name": "Santa Helena",
+			"capital": "Jamestown"
+		},
+		"mayotte": {
+			"name": "Mayotte",
+			"capital": "Mamoudzou"
+		},
+		"reunion": {
+			"name": "Reunião",
+			"capital": "Saint-Denis",
+			"inSentence": "a Reunião"
+		},
+		"kazakhstan": {
+			"name": "Cazaquistão",
+			"capital": "Astana",
+			"inSentence": "o Cazaquistão"
+		},
+		"uzbekistan": {
+			"name": "Uzbequistão",
+			"capital": "Tashkent",
+			"inSentence": "o Uzbequistão"
+		},
+		"turkmenistan": {
+			"name": "Turcomenistão",
+			"capital": "Ashgabat",
+			"inSentence": "o Turcomenistão"
+		},
+		"kyrgyzstan": {
+			"name": "Quirguistão",
+			"capital": "Bishkek",
+			"inSentence": "o Quirguistão"
+		},
+		"tajikistan": {
+			"name": "Tadjiquistão",
+			"capital": "Dushanbe",
+			"inSentence": "o Tadjiquistão"
+		},
+		"georgia": {
+			"name": "Geórgia",
+			"capital": "Tbilisi",
+			"inSentence": "a Geórgia"
+		},
+		"armenia": {
+			"name": "Armênia",
+			"capital": "Ierevan",
+			"inSentence": "a Armênia"
+		},
+		"azerbaijan": {
+			"name": "Azerbaijão",
+			"capital": "Baku",
+			"inSentence": "o Azerbaijão"
+		},
+		"turkey": {
+			"name": "Turquia",
+			"capital": "Ancara",
+			"inSentence": "a Turquia"
+		},
+		"syria": {
+			"name": "Síria",
+			"capital": "Damasco",
+			"inSentence": "a Síria"
+		},
+		"lebanon": {
+			"name": "Líbano",
+			"capital": "Beirute",
+			"inSentence": "o Líbano"
+		},
+		"israel": {
+			"name": "Israel",
+			"capital": "Jerusalém (situação em disputa)"
+		},
+		"palestine": {
+			"name": "Palestina",
+			"capital": "Ramallah (administrativa)",
+			"ownName": "Estado da Palestina",
+			"inSentence": "a Palestina"
+		},
+		"jordan": {
+			"name": "Jordânia",
+			"capital": "Amã",
+			"inSentence": "a Jordânia"
+		},
+		"iraq": {
+			"name": "Iraque",
+			"capital": "Bagdá",
+			"inSentence": "o Iraque"
+		},
+		"iran": {
+			"name": "Irã",
+			"capital": "Teerã",
+			"inSentence": "o Irã"
+		},
+		"saudi-arabia": {
+			"name": "Arábia Saudita",
+			"capital": "Riad",
+			"inSentence": "a Arábia Saudita"
+		},
+		"yemen": {
+			"name": "Iêmen",
+			"capital": "Sanaa",
+			"inSentence": "o Iêmen"
+		},
+		"oman": {
+			"name": "Omã",
+			"capital": "Mascate"
+		},
+		"united-arab-emirates": {
+			"name": "Emirados Árabes Unidos",
+			"capital": "Abu Dhabi",
+			"inSentence": "os Emirados Árabes Unidos"
+		},
+		"qatar": {
+			"name": "Catar",
+			"capital": "Doha",
+			"inSentence": "o Catar"
+		},
+		"kuwait": {
+			"name": "Kuwait",
+			"capital": "Cidade do Kuwait",
+			"inSentence": "o Kuwait"
+		},
+		"bahrain": {
+			"name": "Bahrein",
+			"capital": "Manama",
+			"inSentence": "o Bahrein"
+		},
+		"cyprus": {
+			"name": "Chipre",
+			"capital": "Nicósia"
+		},
+		"india": {
+			"name": "Índia",
+			"capital": "Nova Délhi",
+			"inSentence": "a Índia"
+		},
+		"pakistan": {
+			"name": "Paquistão",
+			"capital": "Islamabad",
+			"inSentence": "o Paquistão"
+		},
+		"afghanistan": {
+			"name": "Afeganistão",
+			"capital": "Cabul",
+			"inSentence": "o Afeganistão"
+		},
+		"nepal": {
+			"name": "Nepal",
+			"capital": "Katmandu",
+			"inSentence": "o Nepal"
+		},
+		"bhutan": {
+			"name": "Butão",
+			"capital": "Thimphu",
+			"inSentence": "o Butão"
+		},
+		"bangladesh": {
+			"name": "Bangladesh",
+			"capital": "Daca"
+		},
+		"sri-lanka": {
+			"name": "Sri Lanka",
+			"capital": "Sri Jayawardenepura Kotte",
+			"inSentence": "o Sri Lanka"
+		},
+		"maldives": {
+			"name": "Maldivas",
+			"capital": "Malé",
+			"inSentence": "as Maldivas"
+		},
+		"china": {
+			"name": "China",
+			"capital": "Pequim",
+			"inSentence": "a China"
+		},
+		"mongolia": {
+			"name": "Mongólia",
+			"capital": "Ulan Bator",
+			"inSentence": "a Mongólia"
+		},
+		"japan": {
+			"name": "Japão",
+			"capital": "Tóquio",
+			"inSentence": "o Japão"
+		},
+		"south-korea": {
+			"name": "Coreia do Sul",
+			"capital": "Seul",
+			"inSentence": "a Coreia do Sul"
+		},
+		"north-korea": {
+			"name": "Coreia do Norte",
+			"capital": "Pyongyang",
+			"inSentence": "a Coreia do Norte"
+		},
+		"taiwan": {
+			"name": "Taiwan",
+			"capital": "Taipé",
+			"ownName": "República da China (Taiwan)"
+		},
+		"myanmar": {
+			"name": "Mianmar",
+			"capital": "Naypyidaw"
+		},
+		"thailand": {
+			"name": "Tailândia",
+			"capital": "Bangkok",
+			"inSentence": "a Tailândia"
+		},
+		"laos": {
+			"name": "Laos",
+			"capital": "Vientiane",
+			"inSentence": "o Laos"
+		},
+		"vietnam": {
+			"name": "Vietnã",
+			"capital": "Hanói",
+			"inSentence": "o Vietnã"
+		},
+		"cambodia": {
+			"name": "Camboja",
+			"capital": "Phnom Penh",
+			"inSentence": "o Camboja"
+		},
+		"malaysia": {
+			"name": "Malásia",
+			"capital": "Kuala Lumpur",
+			"inSentence": "a Malásia"
+		},
+		"singapore": {
+			"name": "Singapura",
+			"capital": "Singapura"
+		},
+		"indonesia": {
+			"name": "Indonésia",
+			"capital": "Jacarta",
+			"inSentence": "a Indonésia"
+		},
+		"philippines": {
+			"name": "Filipinas",
+			"capital": "Manila",
+			"inSentence": "as Filipinas"
+		},
+		"brunei": {
+			"name": "Brunei",
+			"capital": "Bandar Seri Begawan",
+			"inSentence": "o Brunei"
+		},
+		"timor-leste": {
+			"name": "Timor-Leste",
+			"capital": "Díli",
+			"inSentence": "o Timor-Leste"
+		},
+		"northern-cyprus": {
+			"name": "Chipre do Norte",
+			"capital": "Nicósia do Norte",
+			"ownName": "República Turca de Chipre do Norte",
+			"inSentence": "o Chipre do Norte"
+		},
+		"hong-kong": {
+			"name": "Hong Kong",
+			"capital": "Hong Kong"
+		},
+		"macao": {
+			"name": "Macau",
+			"capital": "Macau"
+		},
+		"iceland": {
+			"name": "Islândia",
+			"capital": "Reykjavik",
+			"inSentence": "a Islândia"
+		},
+		"norway": {
+			"name": "Noruega",
+			"capital": "Oslo",
+			"inSentence": "a Noruega"
+		},
+		"sweden": {
+			"name": "Suécia",
+			"capital": "Estocolmo",
+			"inSentence": "a Suécia"
+		},
+		"finland": {
+			"name": "Finlândia",
+			"capital": "Helsinque",
+			"inSentence": "a Finlândia"
+		},
+		"denmark": {
+			"name": "Dinamarca",
+			"capital": "Copenhague",
+			"inSentence": "a Dinamarca"
+		},
+		"estonia": {
+			"name": "Estônia",
+			"capital": "Tallinn",
+			"inSentence": "a Estônia"
+		},
+		"latvia": {
+			"name": "Letônia",
+			"capital": "Riga",
+			"inSentence": "a Letônia"
+		},
+		"lithuania": {
+			"name": "Lituânia",
+			"capital": "Vilnius",
+			"inSentence": "a Lituânia"
+		},
+		"ireland": {
+			"name": "Irlanda",
+			"capital": "Dublin",
+			"inSentence": "a Irlanda"
+		},
+		"united-kingdom": {
+			"name": "Reino Unido",
+			"capital": "Londres",
+			"inSentence": "o Reino Unido"
+		},
+		"france": {
+			"name": "França",
+			"capital": "Paris",
+			"inSentence": "a França"
+		},
+		"germany": {
+			"name": "Alemanha",
+			"capital": "Berlim",
+			"inSentence": "a Alemanha"
+		},
+		"netherlands": {
+			"name": "Países Baixos",
+			"capital": "Amsterdã",
+			"inSentence": "os Países Baixos"
+		},
+		"belgium": {
+			"name": "Bélgica",
+			"capital": "Bruxelas",
+			"inSentence": "a Bélgica"
+		},
+		"luxembourg": {
+			"name": "Luxemburgo",
+			"capital": "Luxemburgo"
+		},
+		"switzerland": {
+			"name": "Suíça",
+			"capital": "Berna",
+			"inSentence": "a Suíça"
+		},
+		"austria": {
+			"name": "Áustria",
+			"capital": "Viena",
+			"inSentence": "a Áustria"
+		},
+		"portugal": {
+			"name": "Portugal",
+			"capital": "Lisboa"
+		},
+		"spain": {
+			"name": "Espanha",
+			"capital": "Madri",
+			"inSentence": "a Espanha"
+		},
+		"italy": {
+			"name": "Itália",
+			"capital": "Roma",
+			"inSentence": "a Itália"
+		},
+		"andorra": {
+			"name": "Andorra",
+			"capital": "Andorra-a-Velha"
+		},
+		"monaco": {
+			"name": "Mônaco",
+			"capital": "Mônaco"
+		},
+		"liechtenstein": {
+			"name": "Liechtenstein",
+			"capital": "Vaduz"
+		},
+		"san-marino": {
+			"name": "San Marino",
+			"capital": "San Marino"
+		},
+		"vatican-city": {
+			"name": "Vaticano",
+			"capital": "Cidade do Vaticano",
+			"ownName": "Estado da Cidade do Vaticano",
+			"inSentence": "o Vaticano"
+		},
+		"malta": {
+			"name": "Malta",
+			"capital": "Valeta"
+		},
+		"poland": {
+			"name": "Polônia",
+			"capital": "Varsóvia",
+			"inSentence": "a Polônia"
+		},
+		"czechia": {
+			"name": "República Tcheca",
+			"capital": "Praga",
+			"inSentence": "a República Tcheca"
+		},
+		"slovakia": {
+			"name": "Eslováquia",
+			"capital": "Bratislava",
+			"inSentence": "a Eslováquia"
+		},
+		"hungary": {
+			"name": "Hungria",
+			"capital": "Budapeste",
+			"inSentence": "a Hungria"
+		},
+		"romania": {
+			"name": "Romênia",
+			"capital": "Bucareste",
+			"inSentence": "a Romênia"
+		},
+		"bulgaria": {
+			"name": "Bulgária",
+			"capital": "Sófia",
+			"inSentence": "a Bulgária"
+		},
+		"serbia": {
+			"name": "Sérvia",
+			"capital": "Belgrado",
+			"inSentence": "a Sérvia"
+		},
+		"croatia": {
+			"name": "Croácia",
+			"capital": "Zagreb",
+			"inSentence": "a Croácia"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "Bósnia e Herzegovina",
+			"capital": "Sarajevo",
+			"inSentence": "a Bósnia e Herzegovina"
+		},
+		"slovenia": {
+			"name": "Eslovênia",
+			"capital": "Liubliana",
+			"inSentence": "a Eslovênia"
+		},
+		"albania": {
+			"name": "Albânia",
+			"capital": "Tirana",
+			"inSentence": "a Albânia"
+		},
+		"north-macedonia": {
+			"name": "Macedônia do Norte",
+			"capital": "Skopje",
+			"inSentence": "a Macedônia do Norte"
+		},
+		"greece": {
+			"name": "Grécia",
+			"capital": "Atenas",
+			"inSentence": "a Grécia"
+		},
+		"kosovo": {
+			"name": "Kosovo",
+			"capital": "Pristina",
+			"ownName": "República do Kosovo",
+			"inSentence": "o Kosovo"
+		},
+		"montenegro": {
+			"name": "Montenegro",
+			"capital": "Podgorica"
+		},
+		"moldova": {
+			"name": "Moldávia",
+			"capital": "Chisinau",
+			"inSentence": "a Moldávia"
+		},
+		"ukraine": {
+			"name": "Ucrânia",
+			"capital": "Kiev",
+			"inSentence": "a Ucrânia"
+		},
+		"belarus": {
+			"name": "Belarus",
+			"capital": "Minsk"
+		},
+		"russia": {
+			"name": "Rússia",
+			"capital": "Moscou",
+			"inSentence": "a Rússia"
+		},
+		"faroe-islands": {
+			"name": "Ilhas Faroé",
+			"capital": "Tórshavn",
+			"inSentence": "as Ilhas Faroé"
+		},
+		"aland": {
+			"name": "Ilhas Åland",
+			"capital": "Mariehamn",
+			"inSentence": "as Ilhas Åland"
+		},
+		"isle-of-man": {
+			"name": "Ilha de Man",
+			"capital": "Douglas",
+			"inSentence": "a Ilha de Man"
+		},
+		"guernsey": {
+			"name": "Guernsey",
+			"capital": "Saint Peter Port"
+		},
+		"jersey": {
+			"name": "Jersey",
+			"capital": "Saint Helier"
+		},
+		"gibraltar": {
+			"name": "Gibraltar",
+			"capital": "Gibraltar"
+		},
+		"canada": {
+			"name": "Canadá",
+			"capital": "Ottawa",
+			"inSentence": "o Canadá"
+		},
+		"united-states": {
+			"name": "Estados Unidos",
+			"capital": "Washington, D.C.",
+			"inSentence": "os Estados Unidos"
+		},
+		"mexico": {
+			"name": "México",
+			"capital": "Cidade do México",
+			"inSentence": "o México"
+		},
+		"guatemala": {
+			"name": "Guatemala",
+			"capital": "Cidade da Guatemala",
+			"inSentence": "a Guatemala"
+		},
+		"belize": {
+			"name": "Belize",
+			"capital": "Belmopan"
+		},
+		"honduras": {
+			"name": "Honduras",
+			"capital": "Tegucigalpa"
+		},
+		"el-salvador": {
+			"name": "El Salvador",
+			"capital": "San Salvador"
+		},
+		"nicaragua": {
+			"name": "Nicarágua",
+			"capital": "Manágua",
+			"inSentence": "a Nicarágua"
+		},
+		"costa-rica": {
+			"name": "Costa Rica",
+			"capital": "San José",
+			"inSentence": "a Costa Rica"
+		},
+		"panama": {
+			"name": "Panamá",
+			"capital": "Cidade do Panamá",
+			"inSentence": "o Panamá"
+		},
+		"cuba": {
+			"name": "Cuba",
+			"capital": "Havana"
+		},
+		"haiti": {
+			"name": "Haiti",
+			"capital": "Porto Príncipe",
+			"inSentence": "o Haiti"
+		},
+		"dominican-republic": {
+			"name": "República Dominicana",
+			"capital": "Santo Domingo",
+			"inSentence": "a República Dominicana"
+		},
+		"jamaica": {
+			"name": "Jamaica",
+			"capital": "Kingston",
+			"inSentence": "a Jamaica"
+		},
+		"bahamas": {
+			"name": "Bahamas",
+			"capital": "Nassau",
+			"inSentence": "as Bahamas"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "São Cristóvão e Névis",
+			"capital": "Basseterre"
+		},
+		"antigua-and-barbuda": {
+			"name": "Antígua e Barbuda",
+			"capital": "Saint John’s"
+		},
+		"dominica": {
+			"name": "Dominica",
+			"capital": "Roseau"
+		},
+		"saint-lucia": {
+			"name": "Santa Lúcia",
+			"capital": "Castries"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "São Vicente e Granadinas",
+			"capital": "Kingstown"
+		},
+		"barbados": {
+			"name": "Barbados",
+			"capital": "Bridgetown"
+		},
+		"grenada": {
+			"name": "Granada",
+			"capital": "Saint George’s"
+		},
+		"trinidad-and-tobago": {
+			"name": "Trinidad e Tobago",
+			"capital": "Port of Spain"
+		},
+		"greenland": {
+			"name": "Groenlândia",
+			"capital": "Nuuk",
+			"inSentence": "a Groenlândia"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "São Pedro e Miquelão",
+			"capital": "Saint-Pierre"
+		},
+		"bermuda": {
+			"name": "Bermudas",
+			"capital": "Hamilton",
+			"inSentence": "as Bermudas"
+		},
+		"turks-and-caicos-islands": {
+			"name": "Ilhas Turks e Caicos",
+			"capital": "Cockburn Town",
+			"inSentence": "as Ilhas Turks e Caicos"
+		},
+		"cayman-islands": {
+			"name": "Ilhas Cayman",
+			"capital": "George Town",
+			"inSentence": "as Ilhas Cayman"
+		},
+		"puerto-rico": {
+			"name": "Porto Rico",
+			"capital": "San Juan"
+		},
+		"u-s-virgin-islands": {
+			"name": "Ilhas Virgens Americanas",
+			"capital": "Charlotte Amalie",
+			"inSentence": "as Ilhas Virgens Americanas"
+		},
+		"british-virgin-islands": {
+			"name": "Ilhas Virgens Britânicas",
+			"capital": "Road Town",
+			"inSentence": "as Ilhas Virgens Britânicas"
+		},
+		"anguilla": {
+			"name": "Anguilla",
+			"capital": "The Valley"
+		},
+		"saint-martin": {
+			"name": "São Martinho",
+			"capital": "Marigot"
+		},
+		"sint-maarten": {
+			"name": "Sint Maarten",
+			"capital": "Philipsburg"
+		},
+		"saint-barthelemy": {
+			"name": "São Bartolomeu",
+			"capital": "Gustavia"
+		},
+		"montserrat": {
+			"name": "Montserrat",
+			"capital": "Brades (Plymouth foi abandonada)"
+		},
+		"guadeloupe": {
+			"name": "Guadalupe",
+			"capital": "Basse-Terre"
+		},
+		"martinique": {
+			"name": "Martinica",
+			"capital": "Fort-de-France",
+			"inSentence": "a Martinica"
+		},
+		"aruba": {
+			"name": "Aruba",
+			"capital": "Oranjestad"
+		},
+		"curacao": {
+			"name": "Curaçao",
+			"capital": "Willemstad"
+		},
+		"brazil": {
+			"name": "Brasil",
+			"capital": "Brasília",
+			"inSentence": "o Brasil"
+		},
+		"argentina": {
+			"name": "Argentina",
+			"capital": "Buenos Aires",
+			"inSentence": "a Argentina"
+		},
+		"chile": {
+			"name": "Chile",
+			"capital": "Santiago",
+			"inSentence": "o Chile"
+		},
+		"peru": {
+			"name": "Peru",
+			"capital": "Lima",
+			"inSentence": "o Peru"
+		},
+		"colombia": {
+			"name": "Colômbia",
+			"capital": "Bogotá",
+			"inSentence": "a Colômbia"
+		},
+		"venezuela": {
+			"name": "Venezuela",
+			"capital": "Caracas",
+			"inSentence": "a Venezuela"
+		},
+		"ecuador": {
+			"name": "Equador",
+			"capital": "Quito",
+			"inSentence": "o Equador"
+		},
+		"bolivia": {
+			"name": "Bolívia",
+			"capital": "Sucre (o governo fica em La Paz)",
+			"inSentence": "a Bolívia"
+		},
+		"paraguay": {
+			"name": "Paraguai",
+			"capital": "Assunção",
+			"inSentence": "o Paraguai"
+		},
+		"uruguay": {
+			"name": "Uruguai",
+			"capital": "Montevidéu",
+			"inSentence": "o Uruguai"
+		},
+		"guyana": {
+			"name": "Guiana",
+			"capital": "Georgetown",
+			"inSentence": "a Guiana"
+		},
+		"suriname": {
+			"name": "Suriname",
+			"capital": "Paramaribo",
+			"inSentence": "o Suriname"
+		},
+		"french-guiana": {
+			"name": "Guiana Francesa",
+			"capital": "Caiena",
+			"inSentence": "a Guiana Francesa"
+		},
+		"falkland-islands": {
+			"name": "Ilhas Malvinas",
+			"capital": "Stanley",
+			"inSentence": "as Ilhas Malvinas"
+		},
+		"australia": {
+			"name": "Austrália",
+			"capital": "Canberra",
+			"inSentence": "a Austrália"
+		},
+		"new-zealand": {
+			"name": "Nova Zelândia",
+			"capital": "Wellington",
+			"inSentence": "a Nova Zelândia"
+		},
+		"papua-new-guinea": {
+			"name": "Papua-Nova Guiné",
+			"capital": "Port Moresby",
+			"inSentence": "a Papua-Nova Guiné"
+		},
+		"fiji": {
+			"name": "Fiji",
+			"capital": "Suva"
+		},
+		"solomon-islands": {
+			"name": "Ilhas Salomão",
+			"capital": "Honiara",
+			"inSentence": "as Ilhas Salomão"
+		},
+		"vanuatu": {
+			"name": "Vanuatu",
+			"capital": "Port Vila"
+		},
+		"palau": {
+			"name": "Palau",
+			"capital": "Ngerulmud"
+		},
+		"micronesia": {
+			"name": "Micronésia",
+			"capital": "Palikir",
+			"inSentence": "a Micronésia"
+		},
+		"marshall-islands": {
+			"name": "Ilhas Marshall",
+			"capital": "Majuro",
+			"inSentence": "as Ilhas Marshall"
+		},
+		"nauru": {
+			"name": "Nauru",
+			"capital": "Yaren (não há capital oficial)"
+		},
+		"kiribati": {
+			"name": "Kiribati",
+			"capital": "Tarawa do Sul"
+		},
+		"tuvalu": {
+			"name": "Tuvalu",
+			"capital": "Funafuti"
+		},
+		"samoa": {
+			"name": "Samoa",
+			"capital": "Apia"
+		},
+		"tonga": {
+			"name": "Tonga",
+			"capital": "Nuku’alofa"
+		},
+		"new-caledonia": {
+			"name": "Nova Caledônia",
+			"capital": "Nouméa",
+			"inSentence": "a Nova Caledônia"
+		},
+		"norfolk-island": {
+			"name": "Ilha Norfolk",
+			"capital": "Kingston",
+			"inSentence": "a Ilha Norfolk"
+		},
+		"guam": {
+			"name": "Guam",
+			"capital": "Hagåtña"
+		},
+		"northern-mariana-islands": {
+			"name": "Ilhas Marianas do Norte",
+			"capital": "Saipan",
+			"inSentence": "as Ilhas Marianas do Norte"
+		},
+		"wallis-and-futuna": {
+			"name": "Wallis e Futuna",
+			"capital": "Mata-Utu"
+		},
+		"tokelau": {
+			"name": "Tokelau",
+			"capital": "Nenhuma (cada um dos 3 atóis tem governo próprio)"
+		},
+		"american-samoa": {
+			"name": "Samoa Americana",
+			"capital": "Pago Pago",
+			"inSentence": "a Samoa Americana"
+		},
+		"niue": {
+			"name": "Niue",
+			"capital": "Alofi"
+		},
+		"cook-islands": {
+			"name": "Ilhas Cook",
+			"capital": "Avarua",
+			"inSentence": "as Ilhas Cook"
+		},
+		"french-polynesia": {
+			"name": "Polinésia Francesa",
+			"capital": "Papeete",
+			"inSentence": "a Polinésia Francesa"
+		},
+		"pitcairn-islands": {
+			"name": "Ilhas Pitcairn",
+			"capital": "Adamstown",
+			"inSentence": "as Ilhas Pitcairn"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "Estado-membro da ONU"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "Território em disputa: o mapa mostra só a parte que o Marrocos não controla"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "Estado autodeclarado, reivindicado pela Somália"
+		},
+		"British Overseas Territory": {
+			"name": "Território ultramarino britânico"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "Departamento ultramarino da França, reivindicado pelas Comores"
+		},
+		"Overseas department of France": {
+			"name": "Departamento ultramarino da França"
+		},
+		"UN observer state": {
+			"name": "Estado observador da ONU"
+		},
+		"Partially recognised state": {
+			"name": "Estado parcialmente reconhecido"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "Estado autodeclarado, reconhecido só pela Turquia"
+		},
+		"Special administrative region of China": {
+			"name": "Região administrativa especial da China"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "Território autônomo da Dinamarca"
+		},
+		"Autonomous region of Finland": {
+			"name": "Região autônoma da Finlândia"
+		},
+		"British Crown Dependency": {
+			"name": "Dependência da Coroa britânica"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "Território ultramarino britânico, reivindicado pela Espanha"
+		},
+		"Overseas collectivity of France": {
+			"name": "Coletividade ultramarina da França"
+		},
+		"Territory of the United States": {
+			"name": "Território dos Estados Unidos"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "País do Reino dos Países Baixos"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "Território ultramarino britânico, reivindicado pela Argentina"
+		},
+		"Special collectivity of France": {
+			"name": "Coletividade especial da França"
+		},
+		"External territory of Australia": {
+			"name": "Território externo da Austrália"
+		},
+		"Territory of New Zealand": {
+			"name": "Território da Nova Zelândia"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "Governo próprio, em livre associação com a Nova Zelândia"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "Norte da África"
+		},
+		"West Africa": {
+			"name": "África Ocidental"
+		},
+		"Central Africa": {
+			"name": "África Central"
+		},
+		"East Africa": {
+			"name": "África Oriental"
+		},
+		"Southern Africa": {
+			"name": "África Austral"
+		},
+		"Territories & disputed areas": {
+			"name": "Territórios e áreas em disputa"
+		},
+		"Central Asia & Caucasus": {
+			"name": "Ásia Central e Cáucaso"
+		},
+		"Middle East": {
+			"name": "Oriente Médio"
+		},
+		"South Asia": {
+			"name": "Sul da Ásia"
+		},
+		"East Asia": {
+			"name": "Leste da Ásia"
+		},
+		"South-East Asia": {
+			"name": "Sudeste Asiático"
+		},
+		"Northern Europe": {
+			"name": "Norte da Europa"
+		},
+		"Western Europe": {
+			"name": "Europa Ocidental"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "Europa Oriental e Bálcãs"
+		},
+		"Territories": {
+			"name": "Territórios"
+		},
+		"North America": {
+			"name": "América do Norte"
+		},
+		"Central America & Caribbean": {
+			"name": "América Central e Caribe"
+		},
+		"South America": {
+			"name": "América do Sul"
+		},
+		"Oceania": {
+			"name": "Oceania"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "Nilo",
+			"inSentence": "o Nilo"
+		},
+		"congo-river": {
+			"name": "Congo",
+			"inSentence": "o Congo"
+		},
+		"niger-river": {
+			"name": "Níger",
+			"inSentence": "o Níger"
+		},
+		"zambezi": {
+			"name": "Zambeze",
+			"inSentence": "o Zambeze"
+		},
+		"orange-river": {
+			"name": "Orange",
+			"inSentence": "o Orange"
+		},
+		"limpopo": {
+			"name": "Limpopo",
+			"inSentence": "o Limpopo"
+		},
+		"lake-victoria": {
+			"name": "Lago Vitória",
+			"inSentence": "o lago Vitória"
+		},
+		"lake-tanganyika": {
+			"name": "Lago Tanganica",
+			"inSentence": "o lago Tanganica"
+		},
+		"lake-malawi": {
+			"name": "Lago Malaui",
+			"inSentence": "o lago Malaui"
+		},
+		"lake-chad": {
+			"name": "Lago Chade",
+			"inSentence": "o lago Chade"
+		},
+		"lake-volta": {
+			"name": "Lago Volta",
+			"inSentence": "o lago Volta"
+		},
+		"atlas-mountains": {
+			"name": "Montes Atlas",
+			"inSentence": "os montes Atlas"
+		},
+		"ethiopian-highlands": {
+			"name": "Planalto da Etiópia",
+			"inSentence": "o planalto da Etiópia"
+		},
+		"drakensberg": {
+			"name": "Drakensberg",
+			"inSentence": "o Drakensberg"
+		},
+		"sahara": {
+			"name": "Saara",
+			"inSentence": "o Saara"
+		},
+		"kalahari": {
+			"name": "Kalahari",
+			"inSentence": "o Kalahari"
+		},
+		"namib": {
+			"name": "Namibe",
+			"inSentence": "o Namibe"
+		},
+		"gulf-of-guinea": {
+			"name": "Golfo da Guiné",
+			"inSentence": "o golfo da Guiné"
+		},
+		"mozambique-channel": {
+			"name": "Canal de Moçambique",
+			"inSentence": "o canal de Moçambique"
+		},
+		"yangtze": {
+			"name": "Yangtzé",
+			"inSentence": "o Yangtzé"
+		},
+		"yellow-river": {
+			"name": "Rio Amarelo",
+			"inSentence": "o rio Amarelo"
+		},
+		"mekong": {
+			"name": "Mekong",
+			"inSentence": "o Mekong"
+		},
+		"ganges": {
+			"name": "Ganges",
+			"inSentence": "o Ganges"
+		},
+		"indus": {
+			"name": "Indo",
+			"inSentence": "o Indo"
+		},
+		"brahmaputra": {
+			"name": "Brahmaputra",
+			"inSentence": "o Brahmaputra"
+		},
+		"euphrates": {
+			"name": "Eufrates",
+			"inSentence": "o Eufrates"
+		},
+		"tigris": {
+			"name": "Tigre",
+			"inSentence": "o Tigre"
+		},
+		"ob": {
+			"name": "Ob",
+			"inSentence": "o Ob"
+		},
+		"yenisey": {
+			"name": "Ienissei",
+			"inSentence": "o Ienissei"
+		},
+		"lena": {
+			"name": "Lena",
+			"inSentence": "o Lena"
+		},
+		"amur": {
+			"name": "Amur",
+			"inSentence": "o Amur"
+		},
+		"irrawaddy": {
+			"name": "Irrawaddy",
+			"inSentence": "o Irrawaddy"
+		},
+		"lake-baikal": {
+			"name": "Lago Baikal",
+			"inSentence": "o lago Baikal"
+		},
+		"lake-balkhash": {
+			"name": "Lago Balkhash",
+			"inSentence": "o lago Balkhash"
+		},
+		"aral-sea": {
+			"name": "Mar de Aral",
+			"inSentence": "o mar de Aral"
+		},
+		"dead-sea": {
+			"name": "Mar Morto",
+			"inSentence": "o mar Morto"
+		},
+		"himalayas": {
+			"name": "Himalaia",
+			"inSentence": "o Himalaia"
+		},
+		"hindu-kush": {
+			"name": "Hindu Kush",
+			"inSentence": "o Hindu Kush"
+		},
+		"tian-shan": {
+			"name": "Tian Shan",
+			"inSentence": "o Tian Shan"
+		},
+		"kunlun-mountains": {
+			"name": "Montes Kunlun",
+			"inSentence": "os montes Kunlun"
+		},
+		"zagros-mountains": {
+			"name": "Montes Zagros",
+			"inSentence": "os montes Zagros"
+		},
+		"gobi": {
+			"name": "Gobi",
+			"inSentence": "o Gobi"
+		},
+		"arabian-desert": {
+			"name": "Rub’ al-Khali",
+			"inSentence": "o Rub’ al-Khali"
+		},
+		"thar": {
+			"name": "Thar",
+			"inSentence": "o Thar"
+		},
+		"karakum": {
+			"name": "Karakum",
+			"inSentence": "o Karakum"
+		},
+		"syrian-desert": {
+			"name": "Deserto da Síria",
+			"inSentence": "o deserto da Síria"
+		},
+		"caspian-sea": {
+			"name": "Mar Cáspio",
+			"inSentence": "o mar Cáspio"
+		},
+		"red-sea": {
+			"name": "Mar Vermelho",
+			"inSentence": "o mar Vermelho"
+		},
+		"persian-gulf": {
+			"name": "Golfo Pérsico",
+			"inSentence": "o golfo Pérsico"
+		},
+		"arabian-sea": {
+			"name": "Mar da Arábia",
+			"inSentence": "o mar da Arábia"
+		},
+		"bay-of-bengal": {
+			"name": "Golfo de Bengala",
+			"inSentence": "o golfo de Bengala"
+		},
+		"south-china-sea": {
+			"name": "Mar da China Meridional",
+			"inSentence": "o mar da China Meridional"
+		},
+		"east-china-sea": {
+			"name": "Mar da China Oriental",
+			"inSentence": "o mar da China Oriental"
+		},
+		"sea-of-japan": {
+			"name": "Mar do Japão",
+			"inSentence": "o mar do Japão"
+		},
+		"sea-of-okhotsk": {
+			"name": "Mar de Okhotsk",
+			"inSentence": "o mar de Okhotsk"
+		},
+		"philippine-sea": {
+			"name": "Mar das Filipinas",
+			"inSentence": "o mar das Filipinas"
+		},
+		"volga": {
+			"name": "Volga",
+			"inSentence": "o Volga"
+		},
+		"danube": {
+			"name": "Danúbio",
+			"inSentence": "o Danúbio"
+		},
+		"rhine": {
+			"name": "Reno",
+			"inSentence": "o Reno"
+		},
+		"dnieper": {
+			"name": "Dnieper",
+			"inSentence": "o Dnieper"
+		},
+		"don": {
+			"name": "Don",
+			"inSentence": "o Don"
+		},
+		"vistula": {
+			"name": "Vístula",
+			"inSentence": "o Vístula"
+		},
+		"elbe": {
+			"name": "Elba",
+			"inSentence": "o Elba"
+		},
+		"loire": {
+			"name": "Loire",
+			"inSentence": "o Loire"
+		},
+		"thames": {
+			"name": "Tâmisa",
+			"inSentence": "o Tâmisa"
+		},
+		"lake-ladoga": {
+			"name": "Lago Ladoga",
+			"inSentence": "o lago Ladoga"
+		},
+		"alps": {
+			"name": "Alpes",
+			"inSentence": "os Alpes"
+		},
+		"pyrenees": {
+			"name": "Pireneus",
+			"inSentence": "os Pireneus"
+		},
+		"carpathians": {
+			"name": "Cárpatos",
+			"inSentence": "os Cárpatos"
+		},
+		"caucasus": {
+			"name": "Cáucaso",
+			"inSentence": "o Cáucaso"
+		},
+		"ural-mountains": {
+			"name": "Montes Urais",
+			"inSentence": "os montes Urais"
+		},
+		"scandinavian-mountains": {
+			"name": "Montes Escandinavos",
+			"inSentence": "os montes Escandinavos"
+		},
+		"mediterranean-sea": {
+			"name": "Mar Mediterrâneo",
+			"inSentence": "o mar Mediterrâneo"
+		},
+		"black-sea": {
+			"name": "Mar Negro",
+			"inSentence": "o mar Negro"
+		},
+		"baltic-sea": {
+			"name": "Mar Báltico",
+			"inSentence": "o mar Báltico"
+		},
+		"north-sea": {
+			"name": "Mar do Norte",
+			"inSentence": "o mar do Norte"
+		},
+		"adriatic-sea": {
+			"name": "Mar Adriático",
+			"inSentence": "o mar Adriático"
+		},
+		"aegean-sea": {
+			"name": "Mar Egeu",
+			"inSentence": "o mar Egeu"
+		},
+		"barents-sea": {
+			"name": "Mar de Barents",
+			"inSentence": "o mar de Barents"
+		},
+		"bay-of-biscay": {
+			"name": "Golfo de Biscaia",
+			"inSentence": "o golfo de Biscaia"
+		},
+		"english-channel": {
+			"name": "Canal da Mancha",
+			"inSentence": "o canal da Mancha"
+		},
+		"mississippi": {
+			"name": "Mississippi",
+			"inSentence": "o Mississippi"
+		},
+		"missouri": {
+			"name": "Missouri",
+			"inSentence": "o Missouri"
+		},
+		"st-lawrence": {
+			"name": "São Lourenço",
+			"inSentence": "o São Lourenço"
+		},
+		"colorado-river": {
+			"name": "Colorado",
+			"inSentence": "o Colorado"
+		},
+		"rio-grande": {
+			"name": "Rio Grande",
+			"inSentence": "o Rio Grande"
+		},
+		"yukon": {
+			"name": "Yukon",
+			"inSentence": "o Yukon"
+		},
+		"mackenzie": {
+			"name": "Mackenzie",
+			"inSentence": "o Mackenzie"
+		},
+		"lake-superior": {
+			"name": "Lago Superior",
+			"inSentence": "o lago Superior"
+		},
+		"lake-michigan": {
+			"name": "Lago Michigan",
+			"inSentence": "o lago Michigan"
+		},
+		"lake-huron": {
+			"name": "Lago Huron",
+			"inSentence": "o lago Huron"
+		},
+		"lake-erie": {
+			"name": "Lago Erie",
+			"inSentence": "o lago Erie"
+		},
+		"lake-ontario": {
+			"name": "Lago Ontário",
+			"inSentence": "o lago Ontário"
+		},
+		"great-bear-lake": {
+			"name": "Grande Lago do Urso",
+			"inSentence": "o Grande Lago do Urso"
+		},
+		"great-slave-lake": {
+			"name": "Grande Lago do Escravo",
+			"inSentence": "o Grande Lago do Escravo"
+		},
+		"lake-winnipeg": {
+			"name": "Lago Winnipeg",
+			"inSentence": "o lago Winnipeg"
+		},
+		"rocky-mountains": {
+			"name": "Montanhas Rochosas",
+			"inSentence": "as montanhas Rochosas"
+		},
+		"appalachians": {
+			"name": "Montes Apalaches",
+			"inSentence": "os montes Apalaches"
+		},
+		"sierra-madre-occidental": {
+			"name": "Sierra Madre Ocidental",
+			"inSentence": "a Sierra Madre Ocidental"
+		},
+		"gulf-of-mexico": {
+			"name": "Golfo do México",
+			"inSentence": "o golfo do México"
+		},
+		"caribbean-sea": {
+			"name": "Mar do Caribe",
+			"inSentence": "o mar do Caribe"
+		},
+		"hudson-bay": {
+			"name": "Baía de Hudson",
+			"inSentence": "a baía de Hudson"
+		},
+		"gulf-of-alaska": {
+			"name": "Golfo do Alasca",
+			"inSentence": "o golfo do Alasca"
+		},
+		"gulf-of-california": {
+			"name": "Golfo da Califórnia",
+			"inSentence": "o golfo da Califórnia"
+		},
+		"amazon": {
+			"name": "Amazonas",
+			"inSentence": "o Amazonas"
+		},
+		"parana": {
+			"name": "Paraná",
+			"inSentence": "o Paraná"
+		},
+		"orinoco": {
+			"name": "Orinoco",
+			"inSentence": "o Orinoco"
+		},
+		"sao-francisco": {
+			"name": "São Francisco",
+			"inSentence": "o São Francisco"
+		},
+		"lake-titicaca": {
+			"name": "Lago Titicaca",
+			"inSentence": "o lago Titicaca"
+		},
+		"andes": {
+			"name": "Andes",
+			"inSentence": "os Andes"
+		},
+		"atacama": {
+			"name": "Atacama",
+			"inSentence": "o Atacama"
+		},
+		"rio-de-la-plata": {
+			"name": "Rio da Prata",
+			"inSentence": "o rio da Prata"
+		},
+		"murray": {
+			"name": "Murray",
+			"inSentence": "o Murray"
+		},
+		"darling": {
+			"name": "Darling",
+			"inSentence": "o Darling"
+		},
+		"lake-eyre": {
+			"name": "Lago Eyre",
+			"inSentence": "o lago Eyre"
+		},
+		"great-dividing-range": {
+			"name": "Grande Cordilheira Divisória",
+			"inSentence": "a Grande Cordilheira Divisória"
+		},
+		"southern-alps": {
+			"name": "Alpes do Sul",
+			"inSentence": "os Alpes do Sul"
+		},
+		"great-victoria-desert": {
+			"name": "Grande Deserto de Vitória",
+			"inSentence": "o Grande Deserto de Vitória"
+		},
+		"great-sandy-desert": {
+			"name": "Grande Deserto de Areia",
+			"inSentence": "o Grande Deserto de Areia"
+		},
+		"coral-sea": {
+			"name": "Mar de Coral",
+			"inSentence": "o mar de Coral"
+		},
+		"tasman-sea": {
+			"name": "Mar da Tasmânia",
+			"inSentence": "o mar da Tasmânia"
+		},
+		"timor-sea": {
+			"name": "Mar de Timor",
+			"inSentence": "o mar de Timor"
+		},
+		"gulf-of-carpentaria": {
+			"name": "Golfo de Carpentária",
+			"inSentence": "o golfo de Carpentária"
+		},
+		"pacific-ocean": {
+			"name": "Oceano Pacífico",
+			"inSentence": "o oceano Pacífico"
+		},
+		"atlantic-ocean": {
+			"name": "Oceano Atlântico",
+			"inSentence": "o oceano Atlântico"
+		},
+		"indian-ocean": {
+			"name": "Oceano Índico",
+			"inSentence": "o oceano Índico"
+		},
+		"arctic-ocean": {
+			"name": "Oceano Ártico",
+			"inSentence": "o oceano Ártico"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "rio",
+			"many": "Rios"
+		},
+		"lake": {
+			"one": "lago",
+			"many": "Lagos"
+		},
+		"range": {
+			"one": "cordilheira",
+			"many": "Cordilheiras"
+		},
+		"desert": {
+			"one": "deserto",
+			"many": "Desertos"
+		},
+		"sea": {
+			"one": "mar",
+			"many": "Mares, golfos e baías"
+		},
+		"ocean": {
+			"one": "oceano",
+			"many": "Oceanos"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "Pessoas"
+		},
+		"land": {
+			"name": "Terra"
+		},
+		"economy": {
+			"name": "Economia"
+		},
+		"living": {
+			"name": "Qualidade de vida"
+		},
+		"air": {
+			"name": "Ar e mar"
+		},
+		"grows": {
+			"name": "Cultivos e pesca"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "População",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "É o número de pessoas que vivem no lugar.",
+			"most": "Mais habitantes",
+			"least": "Menos habitantes",
+			"question": "Que lugar tem mais habitantes?"
+		},
+		"density": {
+			"name": "Densidade demográfica",
+			"unit": "habitantes por km²",
+			"suffix": " por km²",
+			"about": "É o número de habitantes para cada km² de terra.",
+			"most": "Maior densidade",
+			"least": "Menor densidade",
+			"question": "Que lugar tem a maior densidade demográfica?"
+		},
+		"cities": {
+			"name": "População urbana",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que vivem em cidades, e não no campo.",
+			"most": "Mais população urbana",
+			"least": "Menos população urbana",
+			"question": "Que lugar tem uma parcela maior da população em cidades?"
+		},
+		"median-age": {
+			"name": "Idade mediana",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "Metade das pessoas tem mais do que esta idade, e metade tem menos.",
+			"most": "Maior idade mediana",
+			"least": "Menor idade mediana",
+			"question": "Que lugar tem a maior idade mediana?"
+		},
+		"children": {
+			"name": "Filhos por mulher",
+			"unit": "filhos por mulher",
+			"suffix": " por mulher",
+			"about": "É o número médio de filhos que uma mulher tem durante a vida, com as taxas de natalidade de hoje.",
+			"most": "Mais filhos por mulher",
+			"least": "Menos filhos por mulher",
+			"question": "Que lugar tem mais filhos por mulher?"
+		},
+		"life-expectancy": {
+			"name": "Expectativa de vida",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "É o número médio de anos que um bebê nascido hoje no lugar vai viver, se as taxas de mortalidade não mudarem.",
+			"most": "Maior expectativa de vida",
+			"least": "Menor expectativa de vida",
+			"question": "Que lugar tem a maior expectativa de vida?"
+		},
+		"area": {
+			"name": "Área",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "O Learn Maps mede a área neste mapa e inclui os lagos. Para um lugar pequeno demais para medir, usa a área terrestre que o World Bank publica.",
+			"most": "Maior área",
+			"least": "Menor área",
+			"question": "Que lugar tem a maior área?"
+		},
+		"farmland": {
+			"name": "Terras agrícolas",
+			"unit": "% da terra",
+			"suffix": "%",
+			"about": "É a parcela da terra que as pessoas usam para plantações e para a criação de animais.",
+			"most": "Mais terras agrícolas",
+			"least": "Menos terras agrícolas",
+			"question": "Que lugar tem uma parcela maior de terras agrícolas?"
+		},
+		"forest": {
+			"name": "Florestas",
+			"unit": "% da terra",
+			"suffix": "%",
+			"about": "É a parcela da terra que as florestas cobrem.",
+			"most": "Mais florestas",
+			"least": "Menos florestas",
+			"question": "Que lugar tem uma parcela maior de florestas?"
+		},
+		"protected": {
+			"name": "Terras protegidas",
+			"unit": "% da terra",
+			"suffix": "%",
+			"about": "É a parcela da terra que tem proteção como parque nacional ou reserva.",
+			"most": "Mais terras protegidas",
+			"least": "Menos terras protegidas",
+			"question": "Que lugar tem uma parcela maior de terras protegidas?"
+		},
+		"temperature": {
+			"name": "Temperatura",
+			"unit": "°C, média de um ano",
+			"suffix": " °C",
+			"about": "É a temperatura média do ar em todo o lugar durante um ano. Não é a média de muitos anos.",
+			"most": "Temperatura mais alta",
+			"least": "Temperatura mais baixa",
+			"question": "Que lugar teve a temperatura média mais alta no ano?"
+		},
+		"rain": {
+			"name": "Chuva e neve",
+			"unit": "mm em um ano",
+			"suffix": " mm",
+			"about": "É a média da chuva e da neve que caíram em todo o lugar durante um ano. Não é a média de muitos anos.",
+			"most": "Mais chuva e neve",
+			"least": "Menos chuva e neve",
+			"question": "Que lugar teve mais chuva e neve no ano?"
+		},
+		"income": {
+			"name": "PIB per capita",
+			"unit": "dólares internacionais por pessoa por ano",
+			"suffix": "",
+			"prefix": "US$ ",
+			"about": "É o valor de tudo o que o lugar produz em um ano, dividido pelo número de pessoas. O valor em dólares é ajustado aos preços do lugar.",
+			"most": "Maior PIB per capita",
+			"least": "Menor PIB per capita",
+			"question": "Que lugar tem o maior PIB per capita?"
+		},
+		"farming": {
+			"name": "Agropecuária no PIB",
+			"unit": "% da economia",
+			"suffix": "%",
+			"about": "É a parcela do valor de tudo o que o lugar produz que vem da agropecuária, da exploração florestal e da pesca.",
+			"most": "Mais agropecuária no PIB",
+			"least": "Menos agropecuária no PIB",
+			"question": "Em que lugar a agropecuária é uma parcela maior do PIB?"
+		},
+		"farm-workers": {
+			"name": "Trabalho na agropecuária",
+			"unit": "% dos trabalhadores",
+			"suffix": "%",
+			"about": "É a parcela dos trabalhadores que trabalham na agropecuária, na exploração florestal ou na pesca.",
+			"most": "Mais trabalho na agropecuária",
+			"least": "Menos trabalho na agropecuária",
+			"question": "Que lugar tem uma parcela maior de trabalhadores na agropecuária?"
+		},
+		"manufacturing": {
+			"name": "Indústria no PIB",
+			"unit": "% da economia",
+			"suffix": "%",
+			"about": "É a parcela do valor de tudo o que o lugar produz que vem de bens feitos em fábricas e oficinas.",
+			"most": "Mais indústria no PIB",
+			"least": "Menos indústria no PIB",
+			"question": "Em que lugar a indústria é uma parcela maior do PIB?"
+		},
+		"poverty": {
+			"name": "Pobreza extrema",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que vivem com menos de US$ 3 por dia, valor ajustado aos preços do lugar. Os indicadores vêm de pesquisas, por isso o ano é diferente em cada lugar.",
+			"most": "Mais pobreza extrema",
+			"least": "Menos pobreza extrema",
+			"question": "Que lugar tem uma parcela maior de pessoas em pobreza extrema?"
+		},
+		"inequality": {
+			"name": "Desigualdade de renda",
+			"unit": "índice de Gini, de 0 a 1",
+			"suffix": "",
+			"about": "Mostra como a renda é desigual. Em 0, todas as pessoas têm a mesma renda. Em 1, uma só pessoa tem toda a renda.",
+			"most": "Mais desigualdade de renda",
+			"least": "Menos desigualdade de renda",
+			"question": "Que lugar tem mais desigualdade de renda?"
+		},
+		"development": {
+			"name": "Desenvolvimento humano",
+			"unit": "índice, de 0 a 1",
+			"suffix": "",
+			"about": "É a medida que as Nações Unidas usam para uma vida boa. Ela reúne 3 coisas: quanto tempo as pessoas vivem, quanto tempo estudam e quanto ganham.",
+			"most": "Maior desenvolvimento humano",
+			"least": "Menor desenvolvimento humano",
+			"question": "Que lugar tem o maior índice de desenvolvimento humano?"
+		},
+		"schooling": {
+			"name": "Anos de estudo",
+			"unit": "anos",
+			"suffix": " anos",
+			"about": "É o número médio de anos que os adultos com 25 anos ou mais frequentaram a escola.",
+			"most": "Mais anos de estudo",
+			"least": "Menos anos de estudo",
+			"question": "Que lugar tem mais anos de estudo?"
+		},
+		"hunger": {
+			"name": "Falta de alimento",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que não têm alimento suficiente para uma vida ativa e saudável. A fonte não dá um indicador abaixo de 2,5%, por isso o indicador mais baixo é “menos de 2,5%”.",
+			"most": "Mais falta de alimento",
+			"least": "Menos falta de alimento",
+			"question": "Que lugar tem uma parcela maior de pessoas sem alimento suficiente?"
+		},
+		"electricity": {
+			"name": "Eletricidade em casa",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm eletricidade em casa.",
+			"most": "Mais pessoas com eletricidade em casa",
+			"least": "Menos pessoas com eletricidade em casa",
+			"question": "Que lugar tem uma parcela maior de pessoas com eletricidade em casa?"
+		},
+		"internet": {
+			"name": "Usuários de internet",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que usaram a internet nos últimos 3 meses, de qualquer local e em qualquer dispositivo.",
+			"most": "Mais usuários de internet",
+			"least": "Menos usuários de internet",
+			"question": "Que lugar tem uma parcela maior de usuários de internet?"
+		},
+		"women-in-parliament": {
+			"name": "Mulheres no parlamento",
+			"unit": "% das cadeiras",
+			"suffix": "%",
+			"about": "É a parcela das cadeiras do parlamento nacional que são ocupadas por mulheres. Se o parlamento tem 2 câmaras, é a parcela na câmara baixa.",
+			"most": "Mais mulheres no parlamento",
+			"least": "Menos mulheres no parlamento",
+			"question": "Que lugar tem uma parcela maior de mulheres no parlamento?"
+		},
+		"co2": {
+			"name": "CO₂ por pessoa",
+			"unit": "toneladas por pessoa por ano",
+			"suffix": " t",
+			"about": "É o dióxido de carbono liberado na queima de carvão, petróleo e gás e na produção de cimento, dividido pelo número de pessoas. Não inclui o combustível queimado em outros países para fazer os produtos que o lugar compra.",
+			"most": "Mais CO₂ por pessoa",
+			"least": "Menos CO₂ por pessoa",
+			"question": "Que lugar emite mais CO₂ por pessoa?"
+		},
+		"air-pollution": {
+			"name": "Poluição do ar",
+			"unit": "µg de partículas finas por m³",
+			"suffix": " µg/m³",
+			"about": "É a quantidade de partículas finas no ar livre, em média, onde as pessoas vivem. O valor recomendado pela Organização Mundial da Saúde é 5.",
+			"most": "Mais poluição do ar",
+			"least": "Menos poluição do ar",
+			"question": "Que lugar tem mais poluição do ar?"
+		},
+		"protected-sea": {
+			"name": "Mar protegido",
+			"unit": "% do mar perto do litoral",
+			"suffix": "%",
+			"about": "É a parcela do mar perto do litoral que tem proteção como parque ou reserva marinha. Um lugar sem litoral não tem este indicador.",
+			"most": "Mais mar protegido",
+			"least": "Menos mar protegido",
+			"question": "Que lugar tem uma parcela maior de mar protegido?"
+		},
+		"coffee": {
+			"name": "Café",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso dos grãos de café verde colhidos no ano, antes da torra.",
+			"most": "Mais café",
+			"least": "Menos café",
+			"question": "Que lugar colhe mais café?"
+		},
+		"cocoa": {
+			"name": "Cacau",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso das amêndoas de cacau colhidas no ano. O chocolate é feito de amêndoas de cacau.",
+			"most": "Mais cacau",
+			"least": "Menos cacau",
+			"question": "Que lugar colhe mais cacau?"
+		},
+		"rice": {
+			"name": "Arroz",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso do arroz colhido no ano, antes do beneficiamento.",
+			"most": "Mais arroz",
+			"least": "Menos arroz",
+			"question": "Que lugar colhe mais arroz?"
+		},
+		"wheat": {
+			"name": "Trigo",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso do trigo colhido no ano.",
+			"most": "Mais trigo",
+			"least": "Menos trigo",
+			"question": "Que lugar colhe mais trigo?"
+		},
+		"bananas": {
+			"name": "Banana",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso das bananas colhidas no ano. Não inclui a banana-da-terra nem outras bananas para cozinhar.",
+			"most": "Mais banana",
+			"least": "Menos banana",
+			"question": "Que lugar colhe mais banana?"
+		},
+		"sugar-cane": {
+			"name": "Cana-de-açúcar",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso da cana-de-açúcar colhida no ano. A maior parte do açúcar do mundo é feita de cana-de-açúcar.",
+			"most": "Mais cana-de-açúcar",
+			"least": "Menos cana-de-açúcar",
+			"question": "Que lugar colhe mais cana-de-açúcar?"
+		},
+		"palm-oil": {
+			"name": "Óleo de palma",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso do óleo extraído no ano do fruto da palma-de-óleo.",
+			"most": "Mais óleo de palma",
+			"least": "Menos óleo de palma",
+			"question": "Que lugar produz mais óleo de palma?"
+		},
+		"fish": {
+			"name": "Peixes e frutos do mar",
+			"unit": "toneladas por ano",
+			"suffix": " t",
+			"about": "É o peso dos peixes e frutos do mar pescados no mar, em rios e em lagos, ou criados em fazendas aquáticas, no ano.",
+			"most": "Mais peixes e frutos do mar",
+			"least": "Menos peixes e frutos do mar",
+			"question": "Que lugar pesca e cria mais peixes e frutos do mar?"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "Onde ficam os lugares"
+		},
+		"looks": {
+			"name": "Formas e bandeiras"
+		},
+		"capitals": {
+			"name": "Capitais"
+		},
+		"figures": {
+			"name": "Indicadores"
+		},
+		"lands": {
+			"name": "Um país em detalhe"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "Quiz",
+			"blurb": "Encontre um país ou diga o nome do país em destaque."
+		},
+		"shapes": {
+			"name": "Formas",
+			"blurb": "Diga o nome de um país pelo contorno."
+		},
+		"higher-or-lower": {
+			"name": "Maior ou menor",
+			"blurb": "Compare 2 lugares. Escolha o lugar com o indicador mais alto."
+		},
+		"which-figure": {
+			"name": "O que o mapa mostra?",
+			"blurb": "O mapa mostra um indicador. Escolha o indicador que ele mostra."
+		},
+		"hot-and-cold": {
+			"name": "Perto ou longe",
+			"blurb": "Dê um palpite sobre o lugar. Cada palpite mostra a que distância você está."
+		},
+		"border-route": {
+			"name": "Rota das fronteiras",
+			"blurb": "Diga os nomes dos vizinhos que ligam 2 países."
+		},
+		"size-sort": {
+			"name": "Ordem de tamanho",
+			"blurb": "Coloque 5 contornos em ordem de tamanho."
+		},
+		"resized": {
+			"name": "Tamanho alterado",
+			"blurb": "Um indicador altera o tamanho de cada país. Dê um palpite sobre o indicador."
+		},
+		"jigsaw": {
+			"name": "Quebra-cabeça",
+			"blurb": "Arraste cada país até sua posição em um mapa vazio."
+		},
+		"further-north": {
+			"name": "Mais ao norte?",
+			"blurb": "Escolha a capital que fica mais ao norte."
+		},
+		"capitals": {
+			"name": "Capitais",
+			"blurb": "Ligue capitais e países ou coloque um marcador no mapa."
+		},
+		"flags": {
+			"name": "Bandeiras",
+			"blurb": "Diga de que país é a bandeira ou escolha a bandeira de um país."
+		},
+		"land-and-water": {
+			"name": "Terra e água",
+			"blurb": "Encontre rios, montanhas e mares ou diga seus nomes."
+		},
+		"mystery-place": {
+			"name": "Lugar misterioso",
+			"blurb": "Diga o nome de um lugar com pistas sobre seus indicadores."
+		},
+		"name-them-all": {
+			"name": "Todos os nomes",
+			"blurb": "Digite todos os nomes até completar o mapa."
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "Estados Unidos",
+			"the": "os Estados Unidos",
+			"one": "estado",
+			"many": "estados",
+			"title": "Mapa dos Estados Unidos",
+			"tagline": "Seus 50 estados e as capitais"
+		},
+		"mexico": {
+			"name": "México",
+			"the": "o México",
+			"one": "entidade federativa",
+			"many": "entidades federativas",
+			"title": "Mapa do México",
+			"tagline": "Seus 31 estados e a Cidade do México"
+		},
+		"canada": {
+			"name": "Canadá",
+			"the": "o Canadá",
+			"one": "província ou território",
+			"many": "províncias e territórios",
+			"title": "Mapa do Canadá",
+			"tagline": "Suas 10 províncias e 3 territórios"
+		},
+		"brazil": {
+			"name": "Brasil",
+			"the": "o Brasil",
+			"one": "unidade federativa",
+			"many": "unidades federativas",
+			"title": "Mapa do Brasil",
+			"tagline": "Seus 26 estados e o Distrito Federal"
+		},
+		"germany": {
+			"name": "Alemanha",
+			"the": "a Alemanha",
+			"one": "estado",
+			"many": "estados",
+			"title": "Mapa da Alemanha",
+			"tagline": "Seus 16 estados"
+		},
+		"italy": {
+			"name": "Itália",
+			"the": "a Itália",
+			"one": "região",
+			"many": "regiões",
+			"title": "Mapa da Itália",
+			"tagline": "Suas 20 regiões"
+		},
+		"spain": {
+			"name": "Espanha",
+			"the": "a Espanha",
+			"one": "comunidade ou cidade",
+			"many": "comunidades e cidades",
+			"title": "Mapa da Espanha",
+			"tagline": "Suas 17 comunidades e 2 cidades"
+		},
+		"japan": {
+			"name": "Japão",
+			"the": "o Japão",
+			"one": "província",
+			"many": "províncias",
+			"title": "Mapa do Japão",
+			"tagline": "Suas 47 províncias"
+		},
+		"india": {
+			"name": "Índia",
+			"the": "a Índia",
+			"one": "estado ou território",
+			"many": "estados e territórios",
+			"title": "Mapa da Índia",
+			"tagline": "Seus 28 estados e 8 territórios da União"
+		},
+		"china": {
+			"name": "China",
+			"the": "a China",
+			"one": "província ou região",
+			"many": "províncias e regiões",
+			"title": "Mapa da China",
+			"tagline": "Suas províncias e regiões, com Hong Kong e Macau"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "Estados dos EUA",
+			"blurb": "Encontre um estado ou diga o nome do estado em destaque."
+		},
+		"usa/capitals": {
+			"name": "Capitais dos estados",
+			"blurb": "Ligue estados e capitais ou coloque um marcador no mapa."
+		},
+		"usa/shapes": {
+			"name": "Formas dos estados",
+			"blurb": "Diga o nome de um estado pelo contorno."
+		},
+		"usa/jigsaw": {
+			"name": "Quebra-cabeça dos estados",
+			"blurb": "Arraste cada estado até sua posição em um mapa vazio."
+		},
+		"mexico/states": {
+			"name": "Estados do México",
+			"blurb": "Encontre um estado ou diga o nome do estado em destaque."
+		},
+		"mexico/capitals": {
+			"name": "Capitais do México",
+			"blurb": "Ligue estados e capitais ou coloque um marcador no mapa."
+		},
+		"mexico/shapes": {
+			"name": "Formas do México",
+			"blurb": "Diga o nome de um estado pelo contorno."
+		},
+		"mexico/jigsaw": {
+			"name": "Quebra-cabeça do México",
+			"blurb": "Arraste cada estado até sua posição em um mapa vazio."
+		},
+		"canada/states": {
+			"name": "Províncias do Canadá",
+			"blurb": "Encontre uma província ou diga o nome da província em destaque."
+		},
+		"canada/capitals": {
+			"name": "Capitais do Canadá",
+			"blurb": "Ligue províncias e capitais ou coloque um marcador no mapa."
+		},
+		"canada/shapes": {
+			"name": "Formas do Canadá",
+			"blurb": "Diga o nome de uma província pelo contorno."
+		},
+		"canada/jigsaw": {
+			"name": "Quebra-cabeça do Canadá",
+			"blurb": "Arraste cada província até sua posição em um mapa vazio."
+		},
+		"brazil/states": {
+			"name": "Estados do Brasil",
+			"blurb": "Encontre um estado ou diga o nome do estado em destaque."
+		},
+		"brazil/capitals": {
+			"name": "Capitais do Brasil",
+			"blurb": "Ligue estados e capitais ou coloque um marcador no mapa."
+		},
+		"brazil/shapes": {
+			"name": "Formas do Brasil",
+			"blurb": "Diga o nome de um estado pelo contorno."
+		},
+		"brazil/jigsaw": {
+			"name": "Quebra-cabeça do Brasil",
+			"blurb": "Arraste cada estado até sua posição em um mapa vazio."
+		},
+		"germany/states": {
+			"name": "Estados da Alemanha",
+			"blurb": "Encontre um estado ou diga o nome do estado em destaque."
+		},
+		"germany/capitals": {
+			"name": "Capitais da Alemanha",
+			"blurb": "Ligue estados e capitais ou coloque um marcador no mapa."
+		},
+		"germany/shapes": {
+			"name": "Formas da Alemanha",
+			"blurb": "Diga o nome de um estado pelo contorno."
+		},
+		"germany/jigsaw": {
+			"name": "Quebra-cabeça da Alemanha",
+			"blurb": "Arraste cada estado até sua posição em um mapa vazio."
+		},
+		"italy/states": {
+			"name": "Regiões da Itália",
+			"blurb": "Encontre uma região ou diga o nome da região em destaque."
+		},
+		"italy/capitals": {
+			"name": "Capitais da Itália",
+			"blurb": "Ligue regiões e capitais ou coloque um marcador no mapa."
+		},
+		"italy/shapes": {
+			"name": "Formas da Itália",
+			"blurb": "Diga o nome de uma região pelo contorno."
+		},
+		"italy/jigsaw": {
+			"name": "Quebra-cabeça da Itália",
+			"blurb": "Arraste cada região até sua posição em um mapa vazio."
+		},
+		"spain/states": {
+			"name": "Comunidades da Espanha",
+			"blurb": "Encontre uma comunidade ou diga o nome da comunidade em destaque."
+		},
+		"spain/capitals": {
+			"name": "Capitais da Espanha",
+			"blurb": "Ligue comunidades e capitais."
+		},
+		"spain/shapes": {
+			"name": "Formas da Espanha",
+			"blurb": "Diga o nome de uma comunidade pelo contorno."
+		},
+		"spain/jigsaw": {
+			"name": "Quebra-cabeça da Espanha",
+			"blurb": "Arraste cada comunidade até sua posição em um mapa vazio."
+		},
+		"japan/states": {
+			"name": "Províncias do Japão",
+			"blurb": "Encontre uma província ou diga o nome da província em destaque."
+		},
+		"japan/shapes": {
+			"name": "Formas do Japão",
+			"blurb": "Diga o nome de uma província pelo contorno."
+		},
+		"japan/jigsaw": {
+			"name": "Quebra-cabeça do Japão",
+			"blurb": "Arraste cada província até sua posição em um mapa vazio."
+		},
+		"india/states": {
+			"name": "Estados da Índia",
+			"blurb": "Encontre um estado ou diga o nome do estado em destaque."
+		},
+		"india/capitals": {
+			"name": "Capitais da Índia",
+			"blurb": "Ligue estados e capitais."
+		},
+		"india/shapes": {
+			"name": "Formas da Índia",
+			"blurb": "Diga o nome de um estado pelo contorno."
+		},
+		"india/jigsaw": {
+			"name": "Quebra-cabeça da Índia",
+			"blurb": "Arraste cada estado até sua posição em um mapa vazio."
+		},
+		"china/states": {
+			"name": "Províncias da China",
+			"blurb": "Encontre uma província ou diga o nome da província em destaque."
+		},
+		"china/capitals": {
+			"name": "Capitais da China",
+			"blurb": "Ligue províncias e capitais."
+		},
+		"china/shapes": {
+			"name": "Formas da China",
+			"blurb": "Diga o nome de uma província pelo contorno."
+		},
+		"china/jigsaw": {
+			"name": "Quebra-cabeça da China",
+			"blurb": "Arraste cada província até sua posição em um mapa vazio."
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "Axolote",
+			"homeName": "México",
+			"about": "Na natureza, vive só nos canais de Xochimilco, no extremo sul da Cidade do México."
+		},
+		"beaver": {
+			"name": "Castor",
+			"homeName": "Canadá",
+			"about": "Constrói represas em riachos nas florestas de todo o Canadá. É o animal nacional do Canadá."
+		},
+		"sloth": {
+			"name": "Bicho-preguiça",
+			"homeName": "Costa Rica",
+			"about": "Vive no alto das árvores da floresta tropical da Costa Rica. Desce cerca de uma vez por semana."
+		},
+		"capybara": {
+			"name": "Capivara",
+			"homeName": "Brasil",
+			"about": "Come capim perto de rios e brejos. Muitas capivaras vivem no Pantanal, no Brasil."
+		},
+		"llama": {
+			"name": "Lhama",
+			"homeName": "Peru",
+			"about": "As pessoas começaram a criar lhamas no alto dos Andes do Peru há milhares de anos, e ainda as criam."
+		},
+		"lemur": {
+			"name": "Lêmure-de-cauda-anelada",
+			"homeName": "Madagascar",
+			"about": "Vive só em Madagascar, nas florestas secas e nos matagais do sul da ilha."
+		},
+		"fennec": {
+			"name": "Feneco",
+			"homeName": "Argélia",
+			"about": "Cava sua toca na areia do Saara. É o animal nacional da Argélia."
+		},
+		"lion": {
+			"name": "Leão",
+			"homeName": "Quênia",
+			"about": "Caça nas savanas abertas do Quênia, como a Maasai Mara."
+		},
+		"elephant": {
+			"name": "Elefante",
+			"homeName": "Botsuana",
+			"about": "Botsuana tem mais elefantes do que qualquer outro país. Muitos deles vivem perto do delta do Okavango."
+		},
+		"penguin": {
+			"name": "Pinguim-africano",
+			"homeName": "África do Sul",
+			"about": "Faz seu ninho no litoral e nas ilhas da África do Sul. Uma colônia vive em Boulders Beach, perto da Cidade do Cabo."
+		},
+		"panda": {
+			"name": "Panda-gigante",
+			"homeName": "China",
+			"about": "Vive nas florestas de bambu das montanhas do centro da China. A maioria vive em Sichuan."
+		},
+		"red-panda": {
+			"name": "Panda-vermelho",
+			"homeName": "Nepal",
+			"about": "Sobe em árvores nas florestas frias das montanhas do leste do Himalaia, por exemplo no Nepal."
+		},
+		"snow-monkey": {
+			"name": "Macaco-da-neve",
+			"homeName": "Japão",
+			"about": "O macaco-japonês vive mais ao norte do que qualquer outro macaco. No inverno, fica em fontes de água quente."
+		},
+		"tiger": {
+			"name": "Tigre",
+			"homeName": "Índia",
+			"about": "A maioria dos tigres selvagens do mundo vive na Índia, nas florestas e nos manguezais dos Sundarbans."
+		},
+		"orangutan": {
+			"name": "Orangotango",
+			"homeName": "Indonésia",
+			"about": "Vive só em 2 ilhas, Bornéu e Sumatra, no alto das árvores da floresta tropical."
+		},
+		"camel": {
+			"name": "Camelo-bactriano",
+			"homeName": "Mongólia",
+			"about": "Este camelo tem 2 corcovas e vive no deserto de Gobi. Lá os verões são quentes, e os invernos ficam muito abaixo de 0 °C."
+		},
+		"puffin": {
+			"name": "Papagaio-do-mar",
+			"homeName": "Islândia",
+			"about": "Fica no mar durante o inverno. Mais papagaios-do-mar fazem ninho nos penhascos da Islândia do que em qualquer outro país."
+		},
+		"reindeer": {
+			"name": "Rena",
+			"homeName": "Finlândia",
+			"about": "Vive nas florestas e nas colinas sem árvores da Lapônia, no norte da Finlândia. Pastores cuidam dos rebanhos."
+		},
+		"hedgehog": {
+			"name": "Ouriço",
+			"homeName": "Reino Unido",
+			"about": "Vive em cercas vivas, jardins e bordas de bosques em toda a Grã-Bretanha. Dorme durante o inverno."
+		},
+		"brown-bear": {
+			"name": "Urso-pardo",
+			"homeName": "Romênia",
+			"about": "Vive nas florestas dos Cárpatos. Na Europa, só a Rússia tem mais ursos-pardos do que a Romênia."
+		},
+		"polar-bear": {
+			"name": "Urso-polar",
+			"homeName": "Noruega",
+			"about": "Vive no gelo do mar em volta de Svalbard. Essas ilhas da Noruega ficam bem dentro do Círculo Polar Ártico."
+		},
+		"kiwi": {
+			"name": "Quivi",
+			"homeName": "Nova Zelândia",
+			"about": "Esta ave não voa e vive só na Nova Zelândia. À noite, encontra seu alimento no chão da floresta."
+		},
+		"quokka": {
+			"name": "Quokka",
+			"homeName": "Austrália",
+			"about": "A maioria dos quokkas vive na ilha Rottnest, perto do litoral da Austrália Ocidental."
+		},
+		"tree-kangaroo": {
+			"name": "Canguru-arborícola",
+			"homeName": "Papua-Nova Guiné",
+			"about": "Este canguru sobe em árvores. Vive nas árvores das florestas tropicais de montanha da Nova Guiné."
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "Fornece as fronteiras e as linhas do litoral. O Learn Maps usa a cópia do world-atlas de Mike Bostock (licença ISC)."
+		},
+		"natural-earth-places": {
+			"note": "Fornece a posição de cada capital. Não inclui as capitais de 18 ilhas e territórios pequenos. O Learn Maps colocou essas 18 capitais no mapa manualmente, e também a nova capital da Guiné Equatorial."
+		},
+		"natural-earth-physical": {
+			"note": "Fornece os rios, os lagos, as cordilheiras, os desertos e os mares. O Learn Maps colocou os nomes dos oceanos no mapa manualmente."
+		},
+		"us-census": {
+			"note": "Fornece as fronteiras dos 50 estados. O Learn Maps usa a cópia do us-atlas de Mike Bostock (licença ISC). O Learn Maps colocou as capitais dos estados no mapa manualmente."
+		},
+		"us-popest": {
+			"note": "Fornece o número de pessoas que vivem em cada estado e o número no Censo de 2020."
+		},
+		"us-gazetteer": {
+			"note": "Fornece a área de terra e a área de água de cada estado."
+		},
+		"us-acs": {
+			"note": "É uma pesquisa com uma amostra de domicílios, por isso cada indicador é uma estimativa com margem de erro."
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "Fornece as fronteiras dos estados e das províncias de cada país que tem seu próprio mapa, mas não dos Estados Unidos. O Learn Maps mede cada área com essas fronteiras. O Learn Maps colocou as capitais no mapa manualmente."
+		},
+		"inegi-census": {
+			"note": "Fornece o número de pessoas em cada estado do México, sua idade, onde nasceram, sua escolaridade e suas moradias. O Learn Maps calcula alguns indicadores com essas contagens. O INEGI não fez esses indicadores e não os endossa."
+		},
+		"inegi-gdp": {
+			"note": "Fornece o tamanho da economia de cada estado, aos preços do ano. O indicador do ano mais recente é preliminar."
+		},
+		"statcan-estimates": {
+			"note": "Fornece o número de pessoas em cada província e território do Canadá em 1º de julho de cada ano e sua idade."
+		},
+		"statcan-census": {
+			"note": "Fornece a área terrestre de cada província e território. Fornece também as respostas das pessoas no censo sobre sua primeira língua, onde nasceram, sua identidade indígena e sua escolaridade."
+		},
+		"statcan-accounts": {
+			"note": "Fornece o tamanho da economia de cada província e território, aos preços do ano."
+		},
+		"statcan-life": {
+			"note": "Fornece a expectativa de vida de um bebê nascido em cada província e território. A Statistics Canada não dá um indicador para o Yukon."
+		},
+		"ibge-census": {
+			"note": "Fornece o número de pessoas em cada estado do Brasil em 2022 e em 2010, a área de cada estado e a idade, as moradias e a escolaridade das pessoas."
+		},
+		"ibge-estimates": {
+			"note": "Fornece a estimativa do IBGE do número de pessoas em cada estado em 1º de julho de cada ano."
+		},
+		"ibge-accounts": {
+			"note": "Fornece o tamanho da economia de cada estado, aos preços do ano."
+		},
+		"japan-yearbook": {
+			"note": "Fornece indicadores sobre as pessoas, a terra e a economia das 47 províncias do Japão. O anuário tira esses indicadores do censo, do levantamento de terras, dos registros de nascimento e das contas das províncias."
+		},
+		"eurostat-regions": {
+			"note": "Fornece indicadores sobre as pessoas, a terra, a economia e a qualidade de vida das regiões da União Europeia. O Learn Maps usa esses indicadores para os estados da Alemanha, as regiões da Itália e as comunidades da Espanha."
+		},
+		"dwd-regional": {
+			"note": "Fornece a média do tempo de cada ano em cada estado da Alemanha. O Learn Maps calcula a média dos anos de 1991 a 2020."
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "Fornece a temperatura e a precipitação médias de cada ano em cada estado. O Learn Maps calcula a média dos últimos 30 anos."
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "Fornece o ponto mais alto de cada estado. O Learn Maps usa medições mais recentes para o Denali e um pequeno número de outros picos."
+		},
+		"commons-state-flags": {
+			"note": "Fornece as bandeiras dos 50 estados, cada uma em sua própria forma. O Learn Maps redesenha as bandeiras como imagens pequenas."
+		},
+		"country-flag-icons": {
+			"note": "Fornece as bandeiras, desenhadas na proporção 3:2. Não tem a bandeira da Somalilândia nem a de Chipre do Norte, por isso os jogos de bandeiras não incluem esses 2 lugares."
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "O Learn Maps usa esta fonte só para Taiwan, porque a FAO não publica dados sobre Taiwan."
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "O World Bank calcula a parcela da terra de cada país e a publica sob sua licença."
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

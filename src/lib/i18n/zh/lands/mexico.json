@@ -1,0 +1,303 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "索诺拉州",
+			"regionLabel": "区域",
+			"joinedLabel": "加入联邦",
+			"figuresFrom": "墨西哥统计局 INEGI",
+			"figuresTitle": "墨西哥各州的数据",
+			"figuresIntro": "数据来自墨西哥统计局 INEGI 的文件。其中一些是在地图上测量的。",
+			"figuresLicence": "只要注明来源是 INEGI，任何人都可以使用它的数据。",
+			"figuresNote": "其中6项数据由 Learn Maps 计算：人口密度、2010年以来的增长、城镇人口、年龄中位数、面积和人均 GDP。年龄中位数根据每5岁一组的人数计算，面积在地图上测量。计算人均 GDP 时，除以2020年人口普查的人数，这是最新的统计数。INEGI 没有制作这6项数据，也没有核对它们。各州的介绍由 Learn Maps 编写。"
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "北部"
+		},
+		"mx-centre-north": {
+			"name": "中北部"
+		},
+		"mx-centre": {
+			"name": "中部"
+		},
+		"mx-south": {
+			"name": "南部"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "下加利福尼亚州",
+			"capital": "墨西卡利",
+			"city": "蒂华纳"
+		},
+		"mx-sonora": {
+			"name": "索诺拉州",
+			"capital": "埃莫西约"
+		},
+		"mx-chihuahua": {
+			"name": "奇瓦瓦州",
+			"capital": "奇瓦瓦",
+			"city": "华雷斯城"
+		},
+		"mx-coahuila": {
+			"name": "科阿韦拉州",
+			"capital": "萨尔蒂约"
+		},
+		"mx-nuevo-leon": {
+			"name": "新莱昂州",
+			"capital": "蒙特雷"
+		},
+		"mx-tamaulipas": {
+			"name": "塔毛利帕斯州",
+			"capital": "维多利亚城",
+			"city": "雷诺萨"
+		},
+		"mx-baja-california-sur": {
+			"name": "南下加利福尼亚州",
+			"capital": "拉巴斯"
+		},
+		"mx-sinaloa": {
+			"name": "锡那罗亚州",
+			"capital": "库利亚坎"
+		},
+		"mx-durango": {
+			"name": "杜兰戈州",
+			"capital": "杜兰戈"
+		},
+		"mx-zacatecas": {
+			"name": "萨卡特卡斯州",
+			"capital": "萨卡特卡斯",
+			"city": "瓜达卢佩"
+		},
+		"mx-san-luis-potosi": {
+			"name": "圣路易斯波托西州",
+			"capital": "圣路易斯波托西"
+		},
+		"mx-aguascalientes": {
+			"name": "阿瓜斯卡连特斯州",
+			"capital": "阿瓜斯卡连特斯"
+		},
+		"mx-nayarit": {
+			"name": "纳亚里特州",
+			"capital": "特皮克"
+		},
+		"mx-jalisco": {
+			"name": "哈利斯科州",
+			"capital": "瓜达拉哈拉"
+		},
+		"mx-colima": {
+			"name": "科利马州",
+			"capital": "科利马",
+			"city": "曼萨尼约"
+		},
+		"mx-michoacan": {
+			"name": "米却肯州",
+			"capital": "莫雷利亚"
+		},
+		"mx-guanajuato": {
+			"name": "瓜纳华托州",
+			"capital": "瓜纳华托",
+			"city": "莱昂"
+		},
+		"mx-queretaro": {
+			"name": "克雷塔罗州",
+			"capital": "克雷塔罗"
+		},
+		"mx-hidalgo": {
+			"name": "伊达尔戈州",
+			"capital": "帕丘卡"
+		},
+		"mx-state-of-mexico": {
+			"name": "墨西哥州",
+			"capital": "托卢卡",
+			"city": "埃卡特佩克"
+		},
+		"mx-mexico-city": {
+			"name": "墨西哥城"
+		},
+		"mx-tlaxcala": {
+			"name": "特拉斯卡拉州",
+			"capital": "特拉斯卡拉",
+			"city": "圣巴勃罗德尔蒙特"
+		},
+		"mx-morelos": {
+			"name": "莫雷洛斯州",
+			"capital": "库埃纳瓦卡"
+		},
+		"mx-puebla": {
+			"name": "普埃布拉州",
+			"capital": "普埃布拉"
+		},
+		"mx-guerrero": {
+			"name": "格雷罗州",
+			"capital": "奇尔潘辛戈",
+			"city": "阿卡普尔科"
+		},
+		"mx-oaxaca": {
+			"name": "瓦哈卡州",
+			"capital": "瓦哈卡"
+		},
+		"mx-veracruz": {
+			"name": "韦拉克鲁斯州",
+			"capital": "哈拉帕"
+		},
+		"mx-tabasco": {
+			"name": "塔巴斯科州",
+			"capital": "比亚埃尔莫萨"
+		},
+		"mx-chiapas": {
+			"name": "恰帕斯州",
+			"capital": "图斯特拉古铁雷斯"
+		},
+		"mx-campeche": {
+			"name": "坎佩切州",
+			"capital": "坎佩切"
+		},
+		"mx-yucatan": {
+			"name": "尤卡坦州",
+			"capital": "梅里达"
+		},
+		"mx-quintana-roo": {
+			"name": "金塔纳罗奥州",
+			"capital": "切图马尔",
+			"city": "坎昆"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "州"
+		},
+		"The capital of Mexico": {
+			"name": "墨西哥首都"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "人口"
+		},
+		"mexico/land": {
+			"name": "土地"
+		},
+		"mexico/economy": {
+			"name": "经济"
+		},
+		"mexico/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是2020年人口普查时居住在该地的人数。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"mexico/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是该州每平方千米的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"mexico/growth": {
+			"name": "2010年以来的增长",
+			"unit": "%（与2010年相比增加的人口）",
+			"suffix": "%",
+			"about": "这是2020年人口普查时该地的人口与2010年人口普查相比增加的百分比。",
+			"most": "增长最多",
+			"least": "增长最少"
+		},
+		"mexico/cities": {
+			"name": "城镇人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是居住在2,500人及以上居民点的人口占比。人口普查把这样的居民点算作城镇。",
+			"most": "城镇人口占比最高",
+			"least": "城镇人口占比最低"
+		},
+		"mexico/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"mexico/born-elsewhere": {
+			"name": "在外州出生的人",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是在墨西哥其他州出生、后来搬到该地的人口占比。",
+			"most": "在外州出生的人占比最高",
+			"least": "在外州出生的人占比最低"
+		},
+		"mexico/indigenous": {
+			"name": "讲原住民语言的人",
+			"unit": "%（占3岁及以上人口）",
+			"suffix": "%",
+			"about": "这是3岁及以上的人中，讲原住民语言的人口占比，例如纳瓦特尔语或玛雅语。在西班牙语到来之前，墨西哥人就讲这些语言。",
+			"most": "讲原住民语言的人占比最高",
+			"least": "讲原住民语言的人占比最低"
+		},
+		"mexico/area": {
+			"name": "面积",
+			"unit": "平方千米",
+			"suffix": "平方千米",
+			"about": "这是该州的面积。Learn Maps 按照本地图的边界测量。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"mexico/gdp": {
+			"name": "经济规模",
+			"unit": "比索（每年）",
+			"suffix": "比索",
+			"about": "这是该地一年内生产的全部东西和出售的全部服务的价值，按墨西哥比索计算。这就是国内生产总值。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"mexico/gdp-per-person": {
+			"name": "人均 GDP",
+			"unit": "比索（每人每年）",
+			"suffix": "比索",
+			"about": "这是经济规模除以2020年人口普查时该地的人数。石油计入出产石油的州。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"mexico/schooling": {
+			"name": "上学年数",
+			"unit": "年",
+			"suffix": "年",
+			"about": "这是15岁及以上的人平均完成的上学年数。上完9年，初中毕业。",
+			"most": "上学年数最多",
+			"least": "上学年数最少"
+		},
+		"mexico/illiteracy": {
+			"name": "不会读写的人",
+			"unit": "%（占15岁及以上人口）",
+			"suffix": "%",
+			"about": "这是15岁及以上的人中，不会读写简短留言的人口占比。",
+			"most": "不会读写的人占比最高",
+			"least": "不会读写的人占比最低"
+		},
+		"mexico/internet": {
+			"name": "有互联网的家庭",
+			"unit": "%（占家庭）",
+			"suffix": "%",
+			"about": "这是2020年人口普查时接通互联网的家庭占比。",
+			"most": "有互联网的家庭占比最高",
+			"least": "有互联网的家庭占比最低"
+		},
+		"mexico/no-health-cover": {
+			"name": "没有医疗服务的人",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是2020年人口普查时，没有在公立或私立医疗服务机构登记的人口占比。",
+			"most": "没有医疗服务的人占比最高",
+			"least": "没有医疗服务的人占比最低"
+		}
+	}
+}

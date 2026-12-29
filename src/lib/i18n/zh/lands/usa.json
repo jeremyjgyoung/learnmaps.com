@@ -1,0 +1,502 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "俄亥俄州",
+			"regionLabel": "区域",
+			"joinedLabel": "成为州的时间",
+			"figuresFrom": "美国人口普查局和美国其他机构",
+			"figuresTitle": "美国各州的数据",
+			"figuresIntro": "数据来自公布这些数据的美国机构。",
+			"figuresLicence": "美国联邦政府的作品属于公有领域。",
+			"figuresNote": "其中4项由 Learn Maps 根据其他数据计算：人口密度、2020年以来的增长、水域和人均 GDP。气温和降水是30年的平均值。各州的描述由 Learn Maps 撰写。"
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "东北部"
+		},
+		"us-midwest": {
+			"name": "中西部"
+		},
+		"us-south": {
+			"name": "南部"
+		},
+		"us-west": {
+			"name": "西部"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "缅因州",
+			"capital": "奥古斯塔",
+			"city": "波特兰",
+			"peak": "卡塔丁山"
+		},
+		"us-new-hampshire": {
+			"name": "新罕布什尔州",
+			"capital": "康科德",
+			"city": "曼彻斯特",
+			"peak": "华盛顿山"
+		},
+		"us-vermont": {
+			"name": "佛蒙特州",
+			"capital": "蒙彼利埃",
+			"city": "伯灵顿",
+			"peak": "曼斯菲尔德山"
+		},
+		"us-massachusetts": {
+			"name": "马萨诸塞州",
+			"capital": "波士顿",
+			"city": "波士顿",
+			"peak": "格雷洛克山"
+		},
+		"us-rhode-island": {
+			"name": "罗得岛州",
+			"capital": "普罗维登斯",
+			"city": "普罗维登斯",
+			"peak": "杰里莫斯山"
+		},
+		"us-connecticut": {
+			"name": "康涅狄格州",
+			"capital": "哈特福德",
+			"city": "布里奇波特",
+			"peak": "弗里塞尔山南坡"
+		},
+		"us-new-york": {
+			"name": "纽约州",
+			"capital": "奥尔巴尼",
+			"city": "纽约市",
+			"peak": "马西山"
+		},
+		"us-new-jersey": {
+			"name": "新泽西州",
+			"capital": "特伦顿",
+			"city": "纽瓦克",
+			"peak": "海波因特"
+		},
+		"us-pennsylvania": {
+			"name": "宾夕法尼亚州",
+			"capital": "哈里斯堡",
+			"city": "费城",
+			"peak": "戴维斯山"
+		},
+		"us-ohio": {
+			"name": "俄亥俄州",
+			"capital": "哥伦布",
+			"city": "哥伦布",
+			"peak": "坎贝尔山"
+		},
+		"us-michigan": {
+			"name": "密歇根州",
+			"capital": "兰辛",
+			"city": "底特律",
+			"peak": "阿冯山"
+		},
+		"us-indiana": {
+			"name": "印第安纳州",
+			"capital": "印第安纳波利斯",
+			"city": "印第安纳波利斯",
+			"peak": "胡希尔山"
+		},
+		"us-illinois": {
+			"name": "伊利诺伊州",
+			"capital": "斯普林菲尔德",
+			"city": "芝加哥",
+			"peak": "查尔斯丘"
+		},
+		"us-wisconsin": {
+			"name": "威斯康星州",
+			"capital": "麦迪逊",
+			"city": "密尔沃基",
+			"peak": "蒂姆斯山"
+		},
+		"us-minnesota": {
+			"name": "明尼苏达州",
+			"capital": "圣保罗",
+			"city": "明尼阿波利斯",
+			"peak": "伊格尔山"
+		},
+		"us-iowa": {
+			"name": "艾奥瓦州",
+			"capital": "得梅因",
+			"city": "得梅因",
+			"peak": "霍克艾角"
+		},
+		"us-missouri": {
+			"name": "密苏里州",
+			"capital": "杰斐逊城",
+			"city": "堪萨斯城",
+			"peak": "陶姆索克山"
+		},
+		"us-north-dakota": {
+			"name": "北达科他州",
+			"capital": "俾斯麦",
+			"city": "法戈",
+			"peak": "怀特比尤特山"
+		},
+		"us-south-dakota": {
+			"name": "南达科他州",
+			"capital": "皮尔",
+			"city": "苏福尔斯",
+			"peak": "布莱克埃尔克峰"
+		},
+		"us-nebraska": {
+			"name": "内布拉斯加州",
+			"capital": "林肯",
+			"city": "奥马哈",
+			"peak": "帕诺拉马点"
+		},
+		"us-kansas": {
+			"name": "堪萨斯州",
+			"capital": "托皮卡",
+			"city": "威奇托",
+			"peak": "森弗劳尔山"
+		},
+		"us-delaware": {
+			"name": "特拉华州",
+			"capital": "多佛",
+			"city": "威尔明顿",
+			"peak": "埃布赖特方位点"
+		},
+		"us-maryland": {
+			"name": "马里兰州",
+			"capital": "安纳波利斯",
+			"city": "巴尔的摩",
+			"peak": "巴克博恩山的霍伊峰"
+		},
+		"us-virginia": {
+			"name": "弗吉尼亚州",
+			"capital": "里士满",
+			"city": "弗吉尼亚比奇",
+			"peak": "罗杰斯山"
+		},
+		"us-west-virginia": {
+			"name": "西弗吉尼亚州",
+			"capital": "查尔斯顿",
+			"city": "查尔斯顿",
+			"peak": "斯普鲁斯诺布山"
+		},
+		"us-kentucky": {
+			"name": "肯塔基州",
+			"capital": "法兰克福",
+			"city": "路易斯维尔",
+			"peak": "布莱克山"
+		},
+		"us-north-carolina": {
+			"name": "北卡罗来纳州",
+			"capital": "罗利",
+			"city": "夏洛特",
+			"peak": "米切尔山"
+		},
+		"us-south-carolina": {
+			"name": "南卡罗来纳州",
+			"capital": "哥伦比亚",
+			"city": "查尔斯顿",
+			"peak": "萨萨弗拉斯山"
+		},
+		"us-tennessee": {
+			"name": "田纳西州",
+			"capital": "纳什维尔",
+			"city": "纳什维尔",
+			"peak": "库沃希山（克林曼斯山）"
+		},
+		"us-georgia": {
+			"name": "佐治亚州",
+			"capital": "亚特兰大",
+			"city": "亚特兰大",
+			"peak": "布拉斯敦博尔德山"
+		},
+		"us-florida": {
+			"name": "佛罗里达州",
+			"capital": "塔拉哈西",
+			"city": "杰克逊维尔",
+			"peak": "布里顿山"
+		},
+		"us-alabama": {
+			"name": "亚拉巴马州",
+			"capital": "蒙哥马利",
+			"city": "亨茨维尔",
+			"peak": "奇霍山"
+		},
+		"us-mississippi": {
+			"name": "密西西比州",
+			"capital": "杰克逊",
+			"city": "杰克逊",
+			"peak": "伍德尔山"
+		},
+		"us-arkansas": {
+			"name": "阿肯色州",
+			"capital": "小石城",
+			"city": "小石城",
+			"peak": "马格津山"
+		},
+		"us-louisiana": {
+			"name": "路易斯安那州",
+			"capital": "巴吞鲁日",
+			"city": "新奥尔良",
+			"peak": "德里斯基尔山"
+		},
+		"us-oklahoma": {
+			"name": "俄克拉何马州",
+			"capital": "俄克拉何马城",
+			"city": "俄克拉何马城",
+			"peak": "布莱克梅萨山"
+		},
+		"us-texas": {
+			"name": "得克萨斯州",
+			"capital": "奥斯汀",
+			"city": "休斯敦",
+			"peak": "瓜达卢佩峰"
+		},
+		"us-montana": {
+			"name": "蒙大拿州",
+			"capital": "海伦娜",
+			"city": "比灵斯",
+			"peak": "格拉尼特峰"
+		},
+		"us-idaho": {
+			"name": "爱达荷州",
+			"capital": "博伊西",
+			"city": "博伊西",
+			"peak": "博拉峰"
+		},
+		"us-wyoming": {
+			"name": "怀俄明州",
+			"capital": "夏延",
+			"city": "夏延",
+			"peak": "甘尼特峰"
+		},
+		"us-colorado": {
+			"name": "科罗拉多州",
+			"capital": "丹佛",
+			"city": "丹佛",
+			"peak": "埃尔伯特山"
+		},
+		"us-new-mexico": {
+			"name": "新墨西哥州",
+			"capital": "圣菲",
+			"city": "阿尔伯克基",
+			"peak": "惠勒峰"
+		},
+		"us-arizona": {
+			"name": "亚利桑那州",
+			"capital": "菲尼克斯",
+			"city": "菲尼克斯",
+			"peak": "汉弗莱斯峰"
+		},
+		"us-utah": {
+			"name": "犹他州",
+			"capital": "盐湖城",
+			"city": "盐湖城",
+			"peak": "金斯峰"
+		},
+		"us-nevada": {
+			"name": "内华达州",
+			"capital": "卡森城",
+			"city": "拉斯维加斯",
+			"peak": "邦德里峰"
+		},
+		"us-washington": {
+			"name": "华盛顿州",
+			"capital": "奥林匹亚",
+			"city": "西雅图",
+			"peak": "雷尼尔山"
+		},
+		"us-oregon": {
+			"name": "俄勒冈州",
+			"capital": "塞勒姆",
+			"city": "波特兰",
+			"peak": "胡德山"
+		},
+		"us-california": {
+			"name": "加利福尼亚州",
+			"capital": "萨克拉门托",
+			"city": "洛杉矶",
+			"peak": "惠特尼山"
+		},
+		"us-alaska": {
+			"name": "阿拉斯加州",
+			"capital": "朱诺",
+			"city": "安克雷奇",
+			"peak": "德纳里山（麦金利山）"
+		},
+		"us-hawaii": {
+			"name": "夏威夷州",
+			"capital": "火奴鲁鲁",
+			"city": "火奴鲁鲁",
+			"peak": "冒纳凯阿火山"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "人口"
+		},
+		"usa/land": {
+			"name": "土地"
+		},
+		"usa/economy": {
+			"name": "经济"
+		},
+		"usa/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是居住在该州的人数。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"usa/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米",
+			"suffix": "人/平方千米",
+			"about": "这是每平方千米陆地上的人数。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"usa/growth": {
+			"name": "2020年以来的增长",
+			"unit": "%（与2020年相比增加的人口）",
+			"suffix": "%",
+			"about": "这显示现在的人口比2020年4月人口普查时多百分之几。数据低于0表示该州人口减少。",
+			"most": "人口增长最多",
+			"least": "人口增长最少"
+		},
+		"usa/cities": {
+			"name": "城镇人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是居住在城镇而不是乡村的人口占比。",
+			"most": "城镇人口占比最高",
+			"least": "城镇人口占比最低"
+		},
+		"usa/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"usa/born-abroad": {
+			"name": "在其他国家出生的人",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是在其他国家出生、后来移居美国的人口占比。",
+			"most": "在其他国家出生的人占比最高",
+			"least": "在其他国家出生的人占比最低"
+		},
+		"usa/area": {
+			"name": "陆地面积",
+			"unit": "平方千米陆地",
+			"suffix": "平方千米",
+			"about": "这是该州陆地的面积，不包括湖泊、河流和沿海水域。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"usa/water": {
+			"name": "水域",
+			"unit": "%（占全州）",
+			"suffix": "%",
+			"about": "这是湖泊、河流和沿海水域在全州面积中的占比，不包括陆地。",
+			"most": "水域占比最高",
+			"least": "水域占比最低"
+		},
+		"usa/highest-point": {
+			"name": "最高点",
+			"unit": "米（海拔）",
+			"suffix": "米",
+			"about": "这是该州最高点的海拔高度。",
+			"most": "最高点最高",
+			"least": "最高点最低"
+		},
+		"usa/temperature": {
+			"name": "气温",
+			"unit": "℃（全年平均）",
+			"suffix": "℃",
+			"about": "这是全州一年的平均气温，是30年的平均值。",
+			"most": "气温最高",
+			"least": "气温最低"
+		},
+		"usa/rain": {
+			"name": "降水",
+			"unit": "毫米（每年）",
+			"suffix": "毫米",
+			"about": "这是全州一年的平均降雨和降雪量，是30年的平均值。",
+			"most": "降水最多",
+			"least": "降水最少"
+		},
+		"usa/economy": {
+			"name": "经济规模",
+			"unit": "美元（每年）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是该州一年内生产的全部东西和出售的全部服务的价值。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"usa/output": {
+			"name": "人均 GDP",
+			"unit": "美元（每人每年）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是该州的经济规模，除以居住在该州的人数。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"usa/household-income": {
+			"name": "家庭收入",
+			"unit": "美元（每年）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是一个家庭一年收入的中位数。一半的家庭收入更高，一半的家庭收入更低。",
+			"most": "家庭收入最高",
+			"least": "家庭收入最低"
+		},
+		"usa/poverty": {
+			"name": "贫困",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是家庭收入低于国家贫困线的人口占比。",
+			"most": "贫困人口占比最高",
+			"least": "贫困人口占比最低"
+		},
+		"usa/home-value": {
+			"name": "住房价值",
+			"unit": "美元",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是住房价值的中位数，由房主自己估计。一半的住房价值更高。",
+			"most": "住房价值最高",
+			"least": "住房价值最低"
+		},
+		"usa/life-expectancy": {
+			"name": "预期寿命",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "这是在死亡率不变的情况下，今天在该州出生的婴儿平均能活到的岁数。",
+			"most": "预期寿命最长",
+			"least": "预期寿命最短"
+		},
+		"usa/degree": {
+			"name": "拥有大学学位的人",
+			"unit": "%（占成年人）",
+			"suffix": "%",
+			"about": "这是25岁及以上的人中，完成四年制大学学位的人口占比。",
+			"most": "拥有大学学位的人占比最高",
+			"least": "拥有大学学位的人占比最低"
+		},
+		"usa/home-owners": {
+			"name": "拥有住房的家庭",
+			"unit": "%（占家庭）",
+			"suffix": "%",
+			"about": "这是拥有自己所住住房的家庭占比。",
+			"most": "拥有住房的家庭占比最高",
+			"least": "拥有住房的家庭占比最低"
+		}
+	}
+}

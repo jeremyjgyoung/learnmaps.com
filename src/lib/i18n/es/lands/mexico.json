@@ -1,0 +1,303 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "Sonora",
+			"regionLabel": "Región",
+			"joinedLabel": "Ingreso en la federación",
+			"figuresFrom": "INEGI, la oficina de estadística de México",
+			"figuresTitle": "Los datos de los estados de México",
+			"figuresIntro": "Los datos vienen de los archivos del INEGI, la oficina de estadística de México. Algunos están medidos en el mapa.",
+			"figuresLicence": "El INEGI permite a todas las personas usar sus datos si nombran al INEGI como fuente.",
+			"figuresNote": "Learn Maps calcula 6 de ellos. Son Densidad de población, Crecimiento desde 2010, Población urbana, Edad mediana, Superficie y Producción por persona. Calcula Edad mediana a partir del número de personas de cada grupo de 5 años de edad, y mide Superficie en el mapa. Para Producción por persona, divide entre las personas del censo de 2020, que es el recuento más reciente. El INEGI no elaboró estos 6 datos y no los comprobó. Learn Maps escribió las descripciones de los estados."
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "Norte"
+		},
+		"mx-centre-north": {
+			"name": "Centro-Norte"
+		},
+		"mx-centre": {
+			"name": "Centro"
+		},
+		"mx-south": {
+			"name": "Sur"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "Baja California",
+			"capital": "Mexicali",
+			"city": "Tijuana"
+		},
+		"mx-sonora": {
+			"name": "Sonora",
+			"capital": "Hermosillo"
+		},
+		"mx-chihuahua": {
+			"name": "Chihuahua",
+			"capital": "Chihuahua",
+			"city": "Ciudad Juárez"
+		},
+		"mx-coahuila": {
+			"name": "Coahuila",
+			"capital": "Saltillo"
+		},
+		"mx-nuevo-leon": {
+			"name": "Nuevo León",
+			"capital": "Monterrey"
+		},
+		"mx-tamaulipas": {
+			"name": "Tamaulipas",
+			"capital": "Ciudad Victoria",
+			"city": "Reynosa"
+		},
+		"mx-baja-california-sur": {
+			"name": "Baja California Sur",
+			"capital": "La Paz"
+		},
+		"mx-sinaloa": {
+			"name": "Sinaloa",
+			"capital": "Culiacán"
+		},
+		"mx-durango": {
+			"name": "Durango",
+			"capital": "Durango"
+		},
+		"mx-zacatecas": {
+			"name": "Zacatecas",
+			"capital": "Zacatecas",
+			"city": "Guadalupe"
+		},
+		"mx-san-luis-potosi": {
+			"name": "San Luis Potosí",
+			"capital": "San Luis Potosí"
+		},
+		"mx-aguascalientes": {
+			"name": "Aguascalientes",
+			"capital": "Aguascalientes"
+		},
+		"mx-nayarit": {
+			"name": "Nayarit",
+			"capital": "Tepic"
+		},
+		"mx-jalisco": {
+			"name": "Jalisco",
+			"capital": "Guadalajara"
+		},
+		"mx-colima": {
+			"name": "Colima",
+			"capital": "Colima",
+			"city": "Manzanillo"
+		},
+		"mx-michoacan": {
+			"name": "Michoacán",
+			"capital": "Morelia"
+		},
+		"mx-guanajuato": {
+			"name": "Guanajuato",
+			"capital": "Guanajuato",
+			"city": "León"
+		},
+		"mx-queretaro": {
+			"name": "Querétaro",
+			"capital": "Querétaro"
+		},
+		"mx-hidalgo": {
+			"name": "Hidalgo",
+			"capital": "Pachuca"
+		},
+		"mx-state-of-mexico": {
+			"name": "Estado de México",
+			"capital": "Toluca",
+			"city": "Ecatepec"
+		},
+		"mx-mexico-city": {
+			"name": "Ciudad de México"
+		},
+		"mx-tlaxcala": {
+			"name": "Tlaxcala",
+			"capital": "Tlaxcala",
+			"city": "San Pablo del Monte"
+		},
+		"mx-morelos": {
+			"name": "Morelos",
+			"capital": "Cuernavaca"
+		},
+		"mx-puebla": {
+			"name": "Puebla",
+			"capital": "Puebla"
+		},
+		"mx-guerrero": {
+			"name": "Guerrero",
+			"capital": "Chilpancingo",
+			"city": "Acapulco"
+		},
+		"mx-oaxaca": {
+			"name": "Oaxaca",
+			"capital": "Oaxaca"
+		},
+		"mx-veracruz": {
+			"name": "Veracruz",
+			"capital": "Xalapa"
+		},
+		"mx-tabasco": {
+			"name": "Tabasco",
+			"capital": "Villahermosa"
+		},
+		"mx-chiapas": {
+			"name": "Chiapas",
+			"capital": "Tuxtla Gutiérrez"
+		},
+		"mx-campeche": {
+			"name": "Campeche",
+			"capital": "Campeche"
+		},
+		"mx-yucatan": {
+			"name": "Yucatán",
+			"capital": "Mérida"
+		},
+		"mx-quintana-roo": {
+			"name": "Quintana Roo",
+			"capital": "Chetumal",
+			"city": "Cancún"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "Estado"
+		},
+		"The capital of Mexico": {
+			"name": "La capital de México"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "Personas"
+		},
+		"mexico/land": {
+			"name": "Tierra"
+		},
+		"mexico/economy": {
+			"name": "Economía"
+		},
+		"mexico/living": {
+			"name": "Calidad de vida"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "Población",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "Es el número de personas que vivían allí en el censo de 2020.",
+			"most": "Más habitantes",
+			"least": "Menos habitantes"
+		},
+		"mexico/density": {
+			"name": "Densidad de población",
+			"unit": "habitantes por km²",
+			"suffix": " hab./km²",
+			"about": "Es el número de personas por cada km² del estado.",
+			"most": "Mayor densidad",
+			"least": "Menor densidad"
+		},
+		"mexico/growth": {
+			"name": "Crecimiento desde 2010",
+			"unit": "% más de habitantes que en 2010",
+			"suffix": " %",
+			"about": "Muestra cuántas personas más contó allí el censo de 2020 que el censo de 2010, como porcentaje.",
+			"most": "Mayor crecimiento",
+			"least": "Menor crecimiento"
+		},
+		"mexico/cities": {
+			"name": "Población urbana",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que viven en una localidad de 2500 personas o más. El censo cuenta una localidad así como urbana.",
+			"most": "Más población urbana",
+			"least": "Menos población urbana"
+		},
+		"mexico/median-age": {
+			"name": "Edad mediana",
+			"unit": "años",
+			"suffix": " años",
+			"about": "La mitad de las personas es mayor que esta edad y la otra mitad es menor.",
+			"most": "Mayor edad mediana",
+			"least": "Menor edad mediana"
+		},
+		"mexico/born-elsewhere": {
+			"name": "Nacidos en otro estado",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que nacieron en otro estado de México y se mudaron allí.",
+			"most": "Más nacidos en otro estado",
+			"least": "Menos nacidos en otro estado"
+		},
+		"mexico/indigenous": {
+			"name": "Hablantes de una lengua indígena",
+			"unit": "% de las personas de 3 años o más",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas de 3 años o más que hablan una lengua indígena, como el náhuatl o el maya. En México se hablaban estas lenguas antes que el español.",
+			"most": "Más hablantes",
+			"least": "Menos hablantes"
+		},
+		"mexico/area": {
+			"name": "Superficie",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Es la superficie del estado. Learn Maps la mide con las fronteras de este mapa.",
+			"most": "Mayor superficie",
+			"least": "Menor superficie"
+		},
+		"mexico/gdp": {
+			"name": "Tamaño de la economía",
+			"unit": "pesos al año",
+			"suffix": " pesos",
+			"about": "Es el valor de todo lo que se produce y de todos los servicios que se venden allí en un año, en pesos mexicanos. Es el producto interno bruto.",
+			"most": "Economía más grande",
+			"least": "Economía más pequeña"
+		},
+		"mexico/gdp-per-person": {
+			"name": "Producción por persona",
+			"unit": "pesos por persona al año",
+			"suffix": " pesos",
+			"about": "Es el tamaño de la economía, dividido entre el número de personas que contó allí el censo de 2020. El petróleo se cuenta en el estado de donde viene.",
+			"most": "Mayor producción por persona",
+			"least": "Menor producción por persona"
+		},
+		"mexico/schooling": {
+			"name": "Años de escuela",
+			"unit": "años",
+			"suffix": " años",
+			"about": "Es el número promedio de años de escuela que terminaron las personas de 15 años o más. La secundaria termina después de 9 años de escuela.",
+			"most": "Más años de escuela",
+			"least": "Menos años de escuela"
+		},
+		"mexico/illiteracy": {
+			"name": "No saben leer ni escribir",
+			"unit": "% de las personas de 15 años o más",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas de 15 años o más que no saben leer ni escribir un mensaje corto.",
+			"most": "Más personas que no saben leer ni escribir",
+			"least": "Menos personas que no saben leer ni escribir"
+		},
+		"mexico/internet": {
+			"name": "Hogares con internet",
+			"unit": "% de los hogares",
+			"suffix": " %",
+			"about": "Es el porcentaje de hogares que tenían conexión a internet en el censo de 2020.",
+			"most": "Más hogares con internet",
+			"least": "Menos hogares con internet"
+		},
+		"mexico/no-health-cover": {
+			"name": "Sin servicio de salud",
+			"unit": "% de la población",
+			"suffix": " %",
+			"about": "Es el porcentaje de personas que no estaban inscritas en un servicio de salud público o privado en el censo de 2020.",
+			"most": "Más personas sin servicio de salud",
+			"least": "Menos personas sin servicio de salud"
+		}
+	}
+}

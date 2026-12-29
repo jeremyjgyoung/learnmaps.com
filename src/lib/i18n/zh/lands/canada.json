@@ -1,0 +1,230 @@
+{
+	"land-tables": {
+		"canada": {
+			"example": "曼尼托巴省",
+			"regionLabel": "区域",
+			"joinedLabel": "加入联邦的时间",
+			"figuresFrom": "加拿大统计局",
+			"figuresTitle": "加拿大各省和地区的数据",
+			"figuresIntro": "数据来自加拿大统计局的表格。",
+			"figuresLicence": "加拿大统计局允许所有人按照它的开放许可使用它的数据，条件是显示一条注明来源的声明。",
+			"figuresNote": "其中5项由 Learn Maps 根据表格中的数目计算：人口密度、10年增长、人均 GDP、65岁及以上人口和以法语为第一语言的人。这5项数据不是加拿大统计局制作的，加拿大统计局也不为这里的任何内容背书。旗帜来自 Wikimedia Commons。最高点来自 Wikipedia 的列表。描述由 Learn Maps 撰写。"
+		}
+	},
+	"land-regions": {
+		"ca-west": {
+			"name": "西部"
+		},
+		"ca-central": {
+			"name": "中部"
+		},
+		"ca-atlantic": {
+			"name": "大西洋沿岸"
+		},
+		"ca-north": {
+			"name": "北部"
+		}
+	},
+	"units": {
+		"ca-british-columbia": {
+			"name": "不列颠哥伦比亚省",
+			"capital": "维多利亚",
+			"city": "温哥华",
+			"peak": "费尔韦瑟山"
+		},
+		"ca-alberta": {
+			"name": "艾伯塔省",
+			"capital": "埃德蒙顿",
+			"city": "卡尔加里",
+			"peak": "哥伦比亚山"
+		},
+		"ca-saskatchewan": {
+			"name": "萨斯喀彻温省",
+			"capital": "里贾纳",
+			"city": "萨斯卡通",
+			"peak": "赛普里斯丘陵"
+		},
+		"ca-manitoba": {
+			"name": "曼尼托巴省",
+			"capital": "温尼伯",
+			"peak": "鲍尔迪山"
+		},
+		"ca-ontario": {
+			"name": "安大略省",
+			"capital": "多伦多",
+			"peak": "伊什帕蒂纳岭"
+		},
+		"ca-quebec": {
+			"name": "魁北克省",
+			"capital": "魁北克城",
+			"city": "蒙特利尔",
+			"peak": "迪贝维尔山"
+		},
+		"ca-new-brunswick": {
+			"name": "新不伦瑞克省",
+			"capital": "弗雷德里克顿",
+			"city": "蒙克顿",
+			"peak": "卡尔顿山"
+		},
+		"ca-prince-edward-island": {
+			"name": "爱德华王子岛省",
+			"capital": "夏洛特敦",
+			"peak": "斯普林顿峰"
+		},
+		"ca-nova-scotia": {
+			"name": "新斯科舍省",
+			"capital": "哈利法克斯",
+			"peak": "怀特山"
+		},
+		"ca-newfoundland-and-labrador": {
+			"name": "纽芬兰和拉布拉多省",
+			"capital": "圣约翰斯",
+			"peak": "考布维克山"
+		},
+		"ca-yukon": {
+			"name": "育空地区",
+			"capital": "怀特霍斯",
+			"peak": "洛根山"
+		},
+		"ca-northwest-territories": {
+			"name": "西北地区",
+			"capital": "耶洛奈夫",
+			"peak": "尼瓦纳山"
+		},
+		"ca-nunavut": {
+			"name": "努纳武特地区",
+			"capital": "伊卡卢伊特",
+			"peak": "巴博峰"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "省"
+		},
+		"Territory": {
+			"name": "地区"
+		}
+	},
+	"land-figure-groups": {
+		"canada/people": {
+			"name": "人口"
+		},
+		"canada/land": {
+			"name": "土地"
+		},
+		"canada/economy": {
+			"name": "经济"
+		},
+		"canada/living": {
+			"name": "生活质量"
+		}
+	},
+	"land-figures": {
+		"canada/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "",
+			"about": "这是7月1日居住在该地的人数，由加拿大统计局估计。",
+			"most": "人口最多",
+			"least": "人口最少"
+		},
+		"canada/density": {
+			"name": "人口密度",
+			"unit": "人/平方千米陆地",
+			"suffix": "人/平方千米",
+			"about": "这是每平方千米陆地上的人数。陆地不包括湖泊和河流。",
+			"most": "人口密度最高",
+			"least": "人口密度最低"
+		},
+		"canada/growth": {
+			"name": "10年增长",
+			"unit": "%（与10年前相比增加的人口）",
+			"suffix": "%",
+			"about": "这显示该地的人口比10年前的7月1日多百分之几。",
+			"most": "人口增长最多",
+			"least": "人口增长最少"
+		},
+		"canada/median-age": {
+			"name": "年龄中位数",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "一半的人比这个年龄大，一半的人比这个年龄小。",
+			"most": "年龄中位数最高",
+			"least": "年龄中位数最低"
+		},
+		"canada/over-65": {
+			"name": "65岁及以上人口",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是65岁及以上的人口占比。",
+			"most": "65岁及以上人口占比最高",
+			"least": "65岁及以上人口占比最低"
+		},
+		"canada/immigrants": {
+			"name": "移民",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是2021年人口普查时，来自其他国家并有权在加拿大永久居留的人口占比。",
+			"most": "移民占比最高",
+			"least": "移民占比最低"
+		},
+		"canada/french": {
+			"name": "以法语为第一语言的人",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是2021年人口普查时，童年时唯一的第一语言是法语的人口占比。",
+			"most": "以法语为第一语言的人占比最高",
+			"least": "以法语为第一语言的人占比最低"
+		},
+		"canada/indigenous": {
+			"name": "原住民",
+			"unit": "%（占人口）",
+			"suffix": "%",
+			"about": "这是在2021年人口普查中表示自己是第一民族、梅蒂人或因纽特人的人口占比。",
+			"most": "原住民占比最高",
+			"least": "原住民占比最低"
+		},
+		"canada/area": {
+			"name": "陆地面积",
+			"unit": "平方千米陆地",
+			"suffix": "平方千米",
+			"about": "这是该地陆地的面积，不包括湖泊和河流。",
+			"most": "面积最大",
+			"least": "面积最小"
+		},
+		"canada/gdp": {
+			"name": "经济规模",
+			"unit": "加元（每年）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是该地一年内生产的全部东西和出售的全部服务的价值，以当年的加元计算。",
+			"most": "经济规模最大",
+			"least": "经济规模最小"
+		},
+		"canada/gdp-per-person": {
+			"name": "人均 GDP",
+			"unit": "加元（每人每年）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "这是经济规模，除以当年居住在该地的人数。",
+			"most": "人均 GDP 最高",
+			"least": "人均 GDP 最低"
+		},
+		"canada/life-expectancy": {
+			"name": "预期寿命",
+			"unit": "岁",
+			"suffix": "岁",
+			"about": "这是在死亡率保持最近3年水平的情况下，在该地出生的婴儿平均能活到的岁数。加拿大统计局没有提供育空地区的数据。",
+			"most": "预期寿命最长",
+			"least": "预期寿命最短"
+		},
+		"canada/degree": {
+			"name": "拥有大学学位的人",
+			"unit": "%（占25岁至64岁人口）",
+			"suffix": "%",
+			"about": "这是2021年人口普查时，25岁至64岁的人中拥有学士或更高学位的人口占比。",
+			"most": "拥有大学学位的人占比最高",
+			"least": "拥有大学学位的人占比最低"
+		}
+	}
+}

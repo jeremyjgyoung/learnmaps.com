@@ -1,0 +1,367 @@
+{
+	"land-tables": {
+		"japan": {
+			"example": "Nagano",
+			"regionLabel": "Região",
+			"figuresFrom": "o Statistics Bureau of Japan",
+			"figuresTitle": "Os indicadores das províncias do Japão",
+			"figuresIntro": "Os indicadores vêm do Japan Statistical Yearbook 2027, do Statistics Bureau of Japan. O anuário tira esses indicadores do censo e de outros órgãos do governo.",
+			"figuresLicence": "O Statistics Bureau permite que todas as pessoas usem os dados que ele publica, se elas citarem a fonte e disserem onde mudaram os dados (Public Data License, versão 1.0).",
+			"figuresNote": "Criado pelo Learn Maps por meio da edição do Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). O Learn Maps calcula a Variação em 10 anos e as 3 parcelas por idade com as contagens do anuário e arredonda os outros indicadores. As bandeiras são do Wikimedia Commons. Os pontos mais altos são das listas da Wikipedia. O Learn Maps escreveu as descrições das províncias."
+		}
+	},
+	"land-regions": {
+		"jp-hokkaido": {
+			"name": "Hokkaido"
+		},
+		"jp-tohoku": {
+			"name": "Tohoku"
+		},
+		"jp-kanto": {
+			"name": "Kanto"
+		},
+		"jp-chubu": {
+			"name": "Chubu"
+		},
+		"jp-kansai": {
+			"name": "Kansai"
+		},
+		"jp-chugoku": {
+			"name": "Chugoku"
+		},
+		"jp-shikoku": {
+			"name": "Shikoku"
+		},
+		"jp-kyushu": {
+			"name": "Kyushu e Okinawa"
+		}
+	},
+	"units": {
+		"jp-hokkaido": {
+			"name": "Hokkaido",
+			"capital": "Sapporo",
+			"peak": "Asahi-dake"
+		},
+		"jp-aomori": {
+			"name": "Aomori",
+			"peak": "Monte Iwaki"
+		},
+		"jp-iwate": {
+			"name": "Iwate",
+			"capital": "Morioka",
+			"peak": "Monte Iwate"
+		},
+		"jp-miyagi": {
+			"name": "Miyagi",
+			"capital": "Sendai",
+			"peak": "Monte Byōbu"
+		},
+		"jp-akita": {
+			"name": "Akita",
+			"peak": "Monte Akita-Komagatake"
+		},
+		"jp-yamagata": {
+			"name": "Yamagata",
+			"peak": "Monte Chōkai"
+		},
+		"jp-fukushima": {
+			"name": "Fukushima",
+			"city": "Iwaki",
+			"peak": "Monte Hiuchigatake"
+		},
+		"jp-ibaraki": {
+			"name": "Ibaraki",
+			"capital": "Mito",
+			"peak": "Monte Yamizo"
+		},
+		"jp-tochigi": {
+			"name": "Tochigi",
+			"capital": "Utsunomiya",
+			"peak": "Monte Nikkō-Shirane"
+		},
+		"jp-gunma": {
+			"name": "Gunma",
+			"capital": "Maebashi",
+			"city": "Takasaki",
+			"peak": "Monte Nikkō-Shirane"
+		},
+		"jp-saitama": {
+			"name": "Saitama",
+			"peak": "Monte Sanpō"
+		},
+		"jp-chiba": {
+			"name": "Chiba",
+			"peak": "Monte Atago"
+		},
+		"jp-tokyo": {
+			"name": "Tóquio",
+			"peak": "Monte Kumotori"
+		},
+		"jp-kanagawa": {
+			"name": "Kanagawa",
+			"capital": "Yokohama",
+			"peak": "Monte Hiru"
+		},
+		"jp-niigata": {
+			"name": "Niigata",
+			"peak": "Monte Korenge"
+		},
+		"jp-toyama": {
+			"name": "Toyama",
+			"peak": "Monte Tate"
+		},
+		"jp-ishikawa": {
+			"name": "Ishikawa",
+			"capital": "Kanazawa",
+			"peak": "Monte Haku"
+		},
+		"jp-fukui": {
+			"name": "Fukui",
+			"peak": "Monte Sannomine"
+		},
+		"jp-yamanashi": {
+			"name": "Yamanashi",
+			"capital": "Kofu",
+			"peak": "Monte Fuji"
+		},
+		"jp-nagano": {
+			"name": "Nagano",
+			"peak": "Monte Hotakadake"
+		},
+		"jp-gifu": {
+			"name": "Gifu",
+			"peak": "Monte Hotakadake"
+		},
+		"jp-shizuoka": {
+			"name": "Shizuoka",
+			"city": "Hamamatsu",
+			"peak": "Monte Fuji"
+		},
+		"jp-aichi": {
+			"name": "Aichi",
+			"capital": "Nagoya",
+			"peak": "Monte Chausu"
+		},
+		"jp-mie": {
+			"name": "Mie",
+			"capital": "Tsu",
+			"city": "Yokkaichi",
+			"peak": "Monte Ōdaigahara"
+		},
+		"jp-shiga": {
+			"name": "Shiga",
+			"capital": "Otsu",
+			"peak": "Monte Ibuki"
+		},
+		"jp-kyoto": {
+			"name": "Quioto",
+			"peak": "Monte Minago"
+		},
+		"jp-osaka": {
+			"name": "Osaka",
+			"peak": "Monte Yamato Katsuragi"
+		},
+		"jp-hyogo": {
+			"name": "Hyogo",
+			"capital": "Kobe",
+			"peak": "Monte Hyōno"
+		},
+		"jp-nara": {
+			"name": "Nara",
+			"peak": "Monte Hakkyō"
+		},
+		"jp-wakayama": {
+			"name": "Wakayama",
+			"peak": "Monte Ryūjin"
+		},
+		"jp-tottori": {
+			"name": "Tottori",
+			"peak": "Monte Daisen"
+		},
+		"jp-shimane": {
+			"name": "Shimane",
+			"capital": "Matsue",
+			"peak": "Monte Osorakan"
+		},
+		"jp-okayama": {
+			"name": "Okayama",
+			"peak": "Monte Ushiro"
+		},
+		"jp-hiroshima": {
+			"name": "Hiroshima",
+			"peak": "Monte Osorakan"
+		},
+		"jp-yamaguchi": {
+			"name": "Yamaguchi",
+			"city": "Shimonoseki",
+			"peak": "Monte Jakuchi"
+		},
+		"jp-tokushima": {
+			"name": "Tokushima",
+			"peak": "Monte Tsurugi"
+		},
+		"jp-kagawa": {
+			"name": "Kagawa",
+			"capital": "Takamatsu",
+			"peak": "Monte Ryūō"
+		},
+		"jp-ehime": {
+			"name": "Ehime",
+			"capital": "Matsuyama",
+			"peak": "Monte Ishizuchi"
+		},
+		"jp-kochi": {
+			"name": "Kochi",
+			"peak": "Monte Miune"
+		},
+		"jp-fukuoka": {
+			"name": "Fukuoka",
+			"peak": "Monte Shaka"
+		},
+		"jp-saga": {
+			"name": "Saga",
+			"peak": "Monte Kyō"
+		},
+		"jp-nagasaki": {
+			"name": "Nagasaki",
+			"peak": "Monte Unzen"
+		},
+		"jp-kumamoto": {
+			"name": "Kumamoto",
+			"peak": "Monte Kunimi"
+		},
+		"jp-oita": {
+			"name": "Oita",
+			"peak": "Monte Kujū"
+		},
+		"jp-miyazaki": {
+			"name": "Miyazaki",
+			"peak": "Monte Sobo"
+		},
+		"jp-kagoshima": {
+			"name": "Kagoshima",
+			"peak": "Monte Miyanoura"
+		},
+		"jp-okinawa": {
+			"name": "Okinawa",
+			"capital": "Naha",
+			"peak": "Monte Omoto"
+		}
+	},
+	"unit-kinds": {
+		"Metropolis": {
+			"name": "Metrópole"
+		}
+	},
+	"land-figure-groups": {
+		"japan/people": {
+			"name": "Pessoas"
+		},
+		"japan/land": {
+			"name": "Terra"
+		},
+		"japan/economy": {
+			"name": "Economia"
+		}
+	},
+	"land-figures": {
+		"japan/population": {
+			"name": "População",
+			"unit": "habitantes",
+			"suffix": "",
+			"about": "É o número de pessoas que o censo contou na província em 1º de outubro, arredondado para o milhar mais próximo.",
+			"most": "Mais habitantes",
+			"least": "Menos habitantes"
+		},
+		"japan/density": {
+			"name": "Densidade demográfica",
+			"unit": "habitantes por km²",
+			"suffix": " por km²",
+			"about": "É o número de habitantes para cada km² da província.",
+			"most": "Maior densidade",
+			"least": "Menor densidade"
+		},
+		"japan/growth": {
+			"name": "Variação em 10 anos",
+			"unit": "% de habitantes a mais do que 10 anos antes",
+			"suffix": "%",
+			"about": "Mostra quantas pessoas a mais o censo contou na província do que o censo de 10 anos antes, em porcentagem. Um indicador abaixo de 0 significa menos pessoas. A maioria das províncias do Japão perde habitantes.",
+			"most": "Maior aumento",
+			"least": "Maior redução"
+		},
+		"japan/under-15": {
+			"name": "Menos de 15 anos",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm menos de 15 anos.",
+			"most": "Mais pessoas com menos de 15 anos",
+			"least": "Menos pessoas com menos de 15 anos"
+		},
+		"japan/over-65": {
+			"name": "65 anos ou mais",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm 65 anos ou mais.",
+			"most": "Mais pessoas com 65 anos ou mais",
+			"least": "Menos pessoas com 65 anos ou mais"
+		},
+		"japan/over-75": {
+			"name": "75 anos ou mais",
+			"unit": "% da população",
+			"suffix": "%",
+			"about": "É a parcela das pessoas que têm 75 anos ou mais.",
+			"most": "Mais pessoas com 75 anos ou mais",
+			"least": "Menos pessoas com 75 anos ou mais"
+		},
+		"japan/births": {
+			"name": "Nascimentos",
+			"unit": "nascimentos por 1.000 habitantes por ano",
+			"suffix": " por 1.000",
+			"about": "É o número de bebês que nascem na província em um ano para cada 1.000 pessoas que vivem nela.",
+			"most": "Mais nascimentos",
+			"least": "Menos nascimentos"
+		},
+		"japan/household": {
+			"name": "Pessoas por domicílio",
+			"unit": "pessoas em um domicílio médio",
+			"suffix": " pessoas",
+			"about": "É o número médio de pessoas que vivem juntas em um domicílio.",
+			"most": "Mais pessoas por domicílio",
+			"least": "Menos pessoas por domicílio"
+		},
+		"japan/area": {
+			"name": "Área",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "É a área da província.",
+			"most": "Maior área",
+			"least": "Menor área"
+		},
+		"japan/islands": {
+			"name": "Ilhas",
+			"unit": "ilhas",
+			"suffix": " ilhas",
+			"about": "É o número de ilhas da província nos mapas de janeiro de 2022. Inclui cada ilha com um litoral de 100 m ou mais. As 8 províncias sem litoral não têm ilhas.",
+			"most": "Mais ilhas",
+			"least": "Menos ilhas"
+		},
+		"japan/gdp": {
+			"name": "Tamanho da economia",
+			"unit": "ienes por ano",
+			"suffix": "",
+			"prefix": "¥ ",
+			"about": "É o valor de tudo o que foi produzido e de todos os serviços vendidos na província em um ano, em ienes daquele ano. O ano vai de abril a março.",
+			"most": "Maior economia",
+			"least": "Menor economia"
+		},
+		"japan/income": {
+			"name": "Renda por pessoa",
+			"unit": "ienes por pessoa por ano",
+			"suffix": "",
+			"prefix": "¥ ",
+			"about": "É o dinheiro que as pessoas e as empresas da província ganharam em um ano, dividido pelo número de pessoas. O ano vai de abril a março.",
+			"most": "Maior renda por pessoa",
+			"least": "Menor renda por pessoa"
+		}
+	}
+}
