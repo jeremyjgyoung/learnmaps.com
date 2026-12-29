@@ -1,0 +1,2443 @@
+{
+	"continents": {
+		"africa": {
+			"name": "Африка"
+		},
+		"asia": {
+			"name": "Азия"
+		},
+		"europe": {
+			"name": "Европа"
+		},
+		"north-america": {
+			"name": "Северная Америка"
+		},
+		"south-america": {
+			"name": "Южная Америка"
+		},
+		"oceania": {
+			"name": "Океания"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "Марокко",
+			"capital": "Рабат"
+		},
+		"algeria": {
+			"name": "Алжир",
+			"capital": "Алжир"
+		},
+		"tunisia": {
+			"name": "Тунис",
+			"capital": "Тунис"
+		},
+		"libya": {
+			"name": "Ливия",
+			"capital": "Триполи"
+		},
+		"egypt": {
+			"name": "Египет",
+			"capital": "Каир"
+		},
+		"sudan": {
+			"name": "Судан",
+			"capital": "Хартум"
+		},
+		"mauritania": {
+			"name": "Мавритания",
+			"capital": "Нуакшот"
+		},
+		"mali": {
+			"name": "Мали",
+			"capital": "Бамако"
+		},
+		"niger": {
+			"name": "Нигер",
+			"capital": "Ниамей"
+		},
+		"nigeria": {
+			"name": "Нигерия",
+			"capital": "Абуджа"
+		},
+		"senegal": {
+			"name": "Сенегал",
+			"capital": "Дакар"
+		},
+		"cabo-verde": {
+			"name": "Кабо-Верде",
+			"capital": "Прая"
+		},
+		"gambia": {
+			"name": "Гамбия",
+			"capital": "Банжул"
+		},
+		"guinea-bissau": {
+			"name": "Гвинея-Бисау",
+			"capital": "Бисау"
+		},
+		"guinea": {
+			"name": "Гвинея",
+			"capital": "Конакри"
+		},
+		"sierra-leone": {
+			"name": "Сьерра-Леоне",
+			"capital": "Фритаун"
+		},
+		"liberia": {
+			"name": "Либерия",
+			"capital": "Монровия"
+		},
+		"cote-d-ivoire": {
+			"name": "Кот-д’Ивуар",
+			"capital": "Ямусукро"
+		},
+		"ghana": {
+			"name": "Гана",
+			"capital": "Аккра"
+		},
+		"togo": {
+			"name": "Того",
+			"capital": "Ломе"
+		},
+		"benin": {
+			"name": "Бенин",
+			"capital": "Порто-Ново"
+		},
+		"burkina-faso": {
+			"name": "Буркина-Фасо",
+			"capital": "Уагадугу"
+		},
+		"chad": {
+			"name": "Чад",
+			"capital": "Нджамена"
+		},
+		"cameroon": {
+			"name": "Камерун",
+			"capital": "Яунде"
+		},
+		"central-african-republic": {
+			"name": "Центральноафриканская Республика",
+			"capital": "Банги"
+		},
+		"dr-congo": {
+			"name": "ДР Конго",
+			"capital": "Киншаса"
+		},
+		"republic-of-the-congo": {
+			"name": "Республика Конго",
+			"capital": "Браззавиль"
+		},
+		"gabon": {
+			"name": "Габон",
+			"capital": "Либревиль"
+		},
+		"equatorial-guinea": {
+			"name": "Экваториальная Гвинея",
+			"capital": "Сьюдад-де-ла-Пас"
+		},
+		"sao-tome-and-principe": {
+			"name": "Сан-Томе и Принсипи",
+			"capital": "Сан-Томе"
+		},
+		"south-sudan": {
+			"name": "Южный Судан",
+			"capital": "Джуба"
+		},
+		"ethiopia": {
+			"name": "Эфиопия",
+			"capital": "Аддис-Абеба"
+		},
+		"eritrea": {
+			"name": "Эритрея",
+			"capital": "Асмэра"
+		},
+		"djibouti": {
+			"name": "Джибути",
+			"capital": "Джибути"
+		},
+		"somalia": {
+			"name": "Сомали",
+			"capital": "Могадишо"
+		},
+		"kenya": {
+			"name": "Кения",
+			"capital": "Найроби"
+		},
+		"uganda": {
+			"name": "Уганда",
+			"capital": "Кампала"
+		},
+		"rwanda": {
+			"name": "Руанда",
+			"capital": "Кигали"
+		},
+		"burundi": {
+			"name": "Бурунди",
+			"capital": "Гитега"
+		},
+		"tanzania": {
+			"name": "Танзания",
+			"capital": "Додома"
+		},
+		"madagascar": {
+			"name": "Мадагаскар",
+			"capital": "Антананариву"
+		},
+		"comoros": {
+			"name": "Коморы",
+			"capital": "Морони"
+		},
+		"seychelles": {
+			"name": "Сейшелы",
+			"capital": "Виктория"
+		},
+		"mauritius": {
+			"name": "Маврикий",
+			"capital": "Порт-Луи"
+		},
+		"angola": {
+			"name": "Ангола",
+			"capital": "Луанда"
+		},
+		"zambia": {
+			"name": "Замбия",
+			"capital": "Лусака"
+		},
+		"malawi": {
+			"name": "Малави",
+			"capital": "Лилонгве"
+		},
+		"mozambique": {
+			"name": "Мозамбик",
+			"capital": "Мапуту"
+		},
+		"zimbabwe": {
+			"name": "Зимбабве",
+			"capital": "Хараре"
+		},
+		"botswana": {
+			"name": "Ботсвана",
+			"capital": "Габороне"
+		},
+		"namibia": {
+			"name": "Намибия",
+			"capital": "Виндхук"
+		},
+		"south-africa": {
+			"name": "ЮАР",
+			"capital": "Претория (одна из 3 столиц, вместе с Кейптауном и Блумфонтейном)"
+		},
+		"lesotho": {
+			"name": "Лесото",
+			"capital": "Масеру"
+		},
+		"eswatini": {
+			"name": "Эсватини",
+			"capital": "Мбабане"
+		},
+		"western-sahara": {
+			"name": "Западная Сахара",
+			"capital": "Эль-Аюн (в части, которую контролирует Марокко)",
+			"ownName": "Сахарская Арабская Демократическая Республика"
+		},
+		"somaliland": {
+			"name": "Сомалиленд",
+			"capital": "Харгейса",
+			"ownName": "Республика Сомалиленд"
+		},
+		"saint-helena": {
+			"name": "Остров Святой Елены",
+			"capital": "Джеймстаун",
+			"inSentence": "остров Святой Елены"
+		},
+		"mayotte": {
+			"name": "Майотта",
+			"capital": "Мамудзу"
+		},
+		"reunion": {
+			"name": "Реюньон",
+			"capital": "Сен-Дени"
+		},
+		"kazakhstan": {
+			"name": "Казахстан",
+			"capital": "Астана"
+		},
+		"uzbekistan": {
+			"name": "Узбекистан",
+			"capital": "Ташкент"
+		},
+		"turkmenistan": {
+			"name": "Туркменистан",
+			"capital": "Ашхабад"
+		},
+		"kyrgyzstan": {
+			"name": "Киргизия",
+			"capital": "Бишкек"
+		},
+		"tajikistan": {
+			"name": "Таджикистан",
+			"capital": "Душанбе"
+		},
+		"georgia": {
+			"name": "Грузия",
+			"capital": "Тбилиси"
+		},
+		"armenia": {
+			"name": "Армения",
+			"capital": "Ереван"
+		},
+		"azerbaijan": {
+			"name": "Азербайджан",
+			"capital": "Баку"
+		},
+		"turkey": {
+			"name": "Турция",
+			"capital": "Анкара"
+		},
+		"syria": {
+			"name": "Сирия",
+			"capital": "Дамаск"
+		},
+		"lebanon": {
+			"name": "Ливан",
+			"capital": "Бейрут"
+		},
+		"israel": {
+			"name": "Израиль",
+			"capital": "Иерусалим (статус оспаривается)"
+		},
+		"palestine": {
+			"name": "Палестина",
+			"capital": "Рамалла (административный центр)",
+			"ownName": "Государство Палестина"
+		},
+		"jordan": {
+			"name": "Иордания",
+			"capital": "Амман"
+		},
+		"iraq": {
+			"name": "Ирак",
+			"capital": "Багдад"
+		},
+		"iran": {
+			"name": "Иран",
+			"capital": "Тегеран"
+		},
+		"saudi-arabia": {
+			"name": "Саудовская Аравия",
+			"capital": "Эр-Рияд"
+		},
+		"yemen": {
+			"name": "Йемен",
+			"capital": "Сана"
+		},
+		"oman": {
+			"name": "Оман",
+			"capital": "Маскат"
+		},
+		"united-arab-emirates": {
+			"name": "ОАЭ",
+			"capital": "Абу-Даби"
+		},
+		"qatar": {
+			"name": "Катар",
+			"capital": "Доха"
+		},
+		"kuwait": {
+			"name": "Кувейт",
+			"capital": "Эль-Кувейт"
+		},
+		"bahrain": {
+			"name": "Бахрейн",
+			"capital": "Манама"
+		},
+		"cyprus": {
+			"name": "Кипр",
+			"capital": "Никосия"
+		},
+		"india": {
+			"name": "Индия",
+			"capital": "Нью-Дели"
+		},
+		"pakistan": {
+			"name": "Пакистан",
+			"capital": "Исламабад"
+		},
+		"afghanistan": {
+			"name": "Афганистан",
+			"capital": "Кабул"
+		},
+		"nepal": {
+			"name": "Непал",
+			"capital": "Катманду"
+		},
+		"bhutan": {
+			"name": "Бутан",
+			"capital": "Тхимпху"
+		},
+		"bangladesh": {
+			"name": "Бангладеш",
+			"capital": "Дакка"
+		},
+		"sri-lanka": {
+			"name": "Шри-Ланка",
+			"capital": "Шри-Джаяварденепура-Котте"
+		},
+		"maldives": {
+			"name": "Мальдивы",
+			"capital": "Мале"
+		},
+		"china": {
+			"name": "Китай",
+			"capital": "Пекин"
+		},
+		"mongolia": {
+			"name": "Монголия",
+			"capital": "Улан-Батор"
+		},
+		"japan": {
+			"name": "Япония",
+			"capital": "Токио"
+		},
+		"south-korea": {
+			"name": "Южная Корея",
+			"capital": "Сеул"
+		},
+		"north-korea": {
+			"name": "Северная Корея",
+			"capital": "Пхеньян"
+		},
+		"taiwan": {
+			"name": "Тайвань",
+			"capital": "Тайбэй",
+			"ownName": "Китайская Республика (Тайвань)"
+		},
+		"myanmar": {
+			"name": "Мьянма",
+			"capital": "Нейпьидо"
+		},
+		"thailand": {
+			"name": "Таиланд",
+			"capital": "Бангкок"
+		},
+		"laos": {
+			"name": "Лаос",
+			"capital": "Вьентьян"
+		},
+		"vietnam": {
+			"name": "Вьетнам",
+			"capital": "Ханой"
+		},
+		"cambodia": {
+			"name": "Камбоджа",
+			"capital": "Пномпень"
+		},
+		"malaysia": {
+			"name": "Малайзия",
+			"capital": "Куала-Лумпур"
+		},
+		"singapore": {
+			"name": "Сингапур",
+			"capital": "Сингапур"
+		},
+		"indonesia": {
+			"name": "Индонезия",
+			"capital": "Джакарта"
+		},
+		"philippines": {
+			"name": "Филиппины",
+			"capital": "Манила"
+		},
+		"brunei": {
+			"name": "Бруней",
+			"capital": "Бандар-Сери-Бегаван"
+		},
+		"timor-leste": {
+			"name": "Восточный Тимор",
+			"capital": "Дили"
+		},
+		"northern-cyprus": {
+			"name": "Северный Кипр",
+			"capital": "Северная Никосия",
+			"ownName": "Турецкая Республика Северного Кипра"
+		},
+		"hong-kong": {
+			"name": "Гонконг",
+			"capital": "Гонконг"
+		},
+		"macao": {
+			"name": "Макао",
+			"capital": "Макао"
+		},
+		"iceland": {
+			"name": "Исландия",
+			"capital": "Рейкьявик"
+		},
+		"norway": {
+			"name": "Норвегия",
+			"capital": "Осло"
+		},
+		"sweden": {
+			"name": "Швеция",
+			"capital": "Стокгольм"
+		},
+		"finland": {
+			"name": "Финляндия",
+			"capital": "Хельсинки"
+		},
+		"denmark": {
+			"name": "Дания",
+			"capital": "Копенгаген"
+		},
+		"estonia": {
+			"name": "Эстония",
+			"capital": "Таллин"
+		},
+		"latvia": {
+			"name": "Латвия",
+			"capital": "Рига"
+		},
+		"lithuania": {
+			"name": "Литва",
+			"capital": "Вильнюс"
+		},
+		"ireland": {
+			"name": "Ирландия",
+			"capital": "Дублин"
+		},
+		"united-kingdom": {
+			"name": "Великобритания",
+			"capital": "Лондон"
+		},
+		"france": {
+			"name": "Франция",
+			"capital": "Париж"
+		},
+		"germany": {
+			"name": "Германия",
+			"capital": "Берлин"
+		},
+		"netherlands": {
+			"name": "Нидерланды",
+			"capital": "Амстердам"
+		},
+		"belgium": {
+			"name": "Бельгия",
+			"capital": "Брюссель"
+		},
+		"luxembourg": {
+			"name": "Люксембург",
+			"capital": "Люксембург"
+		},
+		"switzerland": {
+			"name": "Швейцария",
+			"capital": "Берн"
+		},
+		"austria": {
+			"name": "Австрия",
+			"capital": "Вена"
+		},
+		"portugal": {
+			"name": "Португалия",
+			"capital": "Лиссабон"
+		},
+		"spain": {
+			"name": "Испания",
+			"capital": "Мадрид"
+		},
+		"italy": {
+			"name": "Италия",
+			"capital": "Рим"
+		},
+		"andorra": {
+			"name": "Андорра",
+			"capital": "Андорра-ла-Велья"
+		},
+		"monaco": {
+			"name": "Монако",
+			"capital": "Монако"
+		},
+		"liechtenstein": {
+			"name": "Лихтенштейн",
+			"capital": "Вадуц"
+		},
+		"san-marino": {
+			"name": "Сан-Марино",
+			"capital": "Сан-Марино"
+		},
+		"vatican-city": {
+			"name": "Ватикан",
+			"capital": "Ватикан",
+			"ownName": "Государство-город Ватикан"
+		},
+		"malta": {
+			"name": "Мальта",
+			"capital": "Валлетта"
+		},
+		"poland": {
+			"name": "Польша",
+			"capital": "Варшава"
+		},
+		"czechia": {
+			"name": "Чехия",
+			"capital": "Прага"
+		},
+		"slovakia": {
+			"name": "Словакия",
+			"capital": "Братислава"
+		},
+		"hungary": {
+			"name": "Венгрия",
+			"capital": "Будапешт"
+		},
+		"romania": {
+			"name": "Румыния",
+			"capital": "Бухарест"
+		},
+		"bulgaria": {
+			"name": "Болгария",
+			"capital": "София"
+		},
+		"serbia": {
+			"name": "Сербия",
+			"capital": "Белград"
+		},
+		"croatia": {
+			"name": "Хорватия",
+			"capital": "Загреб"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "Босния и Герцеговина",
+			"capital": "Сараево"
+		},
+		"slovenia": {
+			"name": "Словения",
+			"capital": "Любляна"
+		},
+		"albania": {
+			"name": "Албания",
+			"capital": "Тирана"
+		},
+		"north-macedonia": {
+			"name": "Северная Македония",
+			"capital": "Скопье"
+		},
+		"greece": {
+			"name": "Греция",
+			"capital": "Афины"
+		},
+		"kosovo": {
+			"name": "Косово",
+			"capital": "Приштина",
+			"ownName": "Республика Косово"
+		},
+		"montenegro": {
+			"name": "Черногория",
+			"capital": "Подгорица"
+		},
+		"moldova": {
+			"name": "Молдова",
+			"capital": "Кишинёв"
+		},
+		"ukraine": {
+			"name": "Украина",
+			"capital": "Киев"
+		},
+		"belarus": {
+			"name": "Беларусь",
+			"capital": "Минск"
+		},
+		"russia": {
+			"name": "Россия",
+			"capital": "Москва"
+		},
+		"faroe-islands": {
+			"name": "Фарерские острова",
+			"capital": "Торсхавн"
+		},
+		"aland": {
+			"name": "Аландские острова",
+			"capital": "Мариехамн"
+		},
+		"isle-of-man": {
+			"name": "Остров Мэн",
+			"capital": "Дуглас",
+			"inSentence": "остров Мэн"
+		},
+		"guernsey": {
+			"name": "Гернси",
+			"capital": "Сент-Питер-Порт"
+		},
+		"jersey": {
+			"name": "Джерси",
+			"capital": "Сент-Хелиер"
+		},
+		"gibraltar": {
+			"name": "Гибралтар",
+			"capital": "Гибралтар"
+		},
+		"canada": {
+			"name": "Канада",
+			"capital": "Оттава"
+		},
+		"united-states": {
+			"name": "США",
+			"capital": "Вашингтон"
+		},
+		"mexico": {
+			"name": "Мексика",
+			"capital": "Мехико"
+		},
+		"guatemala": {
+			"name": "Гватемала",
+			"capital": "Гватемала"
+		},
+		"belize": {
+			"name": "Белиз",
+			"capital": "Бельмопан"
+		},
+		"honduras": {
+			"name": "Гондурас",
+			"capital": "Тегусигальпа"
+		},
+		"el-salvador": {
+			"name": "Сальвадор",
+			"capital": "Сан-Сальвадор"
+		},
+		"nicaragua": {
+			"name": "Никарагуа",
+			"capital": "Манагуа"
+		},
+		"costa-rica": {
+			"name": "Коста-Рика",
+			"capital": "Сан-Хосе"
+		},
+		"panama": {
+			"name": "Панама",
+			"capital": "Панама"
+		},
+		"cuba": {
+			"name": "Куба",
+			"capital": "Гавана"
+		},
+		"haiti": {
+			"name": "Гаити",
+			"capital": "Порт-о-Пренс"
+		},
+		"dominican-republic": {
+			"name": "Доминиканская Республика",
+			"capital": "Санто-Доминго"
+		},
+		"jamaica": {
+			"name": "Ямайка",
+			"capital": "Кингстон"
+		},
+		"bahamas": {
+			"name": "Багамы",
+			"capital": "Нассау"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "Сент-Китс и Невис",
+			"capital": "Бастер"
+		},
+		"antigua-and-barbuda": {
+			"name": "Антигуа и Барбуда",
+			"capital": "Сент-Джонс"
+		},
+		"dominica": {
+			"name": "Доминика",
+			"capital": "Розо"
+		},
+		"saint-lucia": {
+			"name": "Сент-Люсия",
+			"capital": "Кастри"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "Сент-Винсент и Гренадины",
+			"capital": "Кингстаун"
+		},
+		"barbados": {
+			"name": "Барбадос",
+			"capital": "Бриджтаун"
+		},
+		"grenada": {
+			"name": "Гренада",
+			"capital": "Сент-Джорджес"
+		},
+		"trinidad-and-tobago": {
+			"name": "Тринидад и Тобаго",
+			"capital": "Порт-оф-Спейн"
+		},
+		"greenland": {
+			"name": "Гренландия",
+			"capital": "Нуук"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "Сен-Пьер и Микелон",
+			"capital": "Сен-Пьер"
+		},
+		"bermuda": {
+			"name": "Бермудские острова",
+			"capital": "Гамильтон"
+		},
+		"turks-and-caicos-islands": {
+			"name": "Тёркс и Кайкос",
+			"capital": "Коберн-Таун"
+		},
+		"cayman-islands": {
+			"name": "Каймановы острова",
+			"capital": "Джорджтаун"
+		},
+		"puerto-rico": {
+			"name": "Пуэрто-Рико",
+			"capital": "Сан-Хуан"
+		},
+		"u-s-virgin-islands": {
+			"name": "Американские Виргинские острова",
+			"capital": "Шарлотта-Амалия"
+		},
+		"british-virgin-islands": {
+			"name": "Британские Виргинские острова",
+			"capital": "Род-Таун"
+		},
+		"anguilla": {
+			"name": "Ангилья",
+			"capital": "Валли"
+		},
+		"saint-martin": {
+			"name": "Сен-Мартен",
+			"capital": "Мариго"
+		},
+		"sint-maarten": {
+			"name": "Синт-Мартен",
+			"capital": "Филипсбург"
+		},
+		"saint-barthelemy": {
+			"name": "Сен-Бартелеми",
+			"capital": "Густавия"
+		},
+		"montserrat": {
+			"name": "Монтсеррат",
+			"capital": "Брейдс (Плимут покинут)"
+		},
+		"guadeloupe": {
+			"name": "Гваделупа",
+			"capital": "Бас-Тер"
+		},
+		"martinique": {
+			"name": "Мартиника",
+			"capital": "Фор-де-Франс"
+		},
+		"aruba": {
+			"name": "Аруба",
+			"capital": "Ораньестад"
+		},
+		"curacao": {
+			"name": "Кюрасао",
+			"capital": "Виллемстад"
+		},
+		"brazil": {
+			"name": "Бразилия",
+			"capital": "Бразилиа"
+		},
+		"argentina": {
+			"name": "Аргентина",
+			"capital": "Буэнос-Айрес"
+		},
+		"chile": {
+			"name": "Чили",
+			"capital": "Сантьяго"
+		},
+		"peru": {
+			"name": "Перу",
+			"capital": "Лима"
+		},
+		"colombia": {
+			"name": "Колумбия",
+			"capital": "Богота"
+		},
+		"venezuela": {
+			"name": "Венесуэла",
+			"capital": "Каракас"
+		},
+		"ecuador": {
+			"name": "Эквадор",
+			"capital": "Кито"
+		},
+		"bolivia": {
+			"name": "Боливия",
+			"capital": "Сукре (правительство находится в Ла-Пасе)"
+		},
+		"paraguay": {
+			"name": "Парагвай",
+			"capital": "Асунсьон"
+		},
+		"uruguay": {
+			"name": "Уругвай",
+			"capital": "Монтевидео"
+		},
+		"guyana": {
+			"name": "Гайана",
+			"capital": "Джорджтаун"
+		},
+		"suriname": {
+			"name": "Суринам",
+			"capital": "Парамарибо"
+		},
+		"french-guiana": {
+			"name": "Французская Гвиана",
+			"capital": "Кайенна"
+		},
+		"falkland-islands": {
+			"name": "Фолклендские острова",
+			"capital": "Стэнли"
+		},
+		"australia": {
+			"name": "Австралия",
+			"capital": "Канберра"
+		},
+		"new-zealand": {
+			"name": "Новая Зеландия",
+			"capital": "Веллингтон"
+		},
+		"papua-new-guinea": {
+			"name": "Папуа — Новая Гвинея",
+			"capital": "Порт-Морсби"
+		},
+		"fiji": {
+			"name": "Фиджи",
+			"capital": "Сува"
+		},
+		"solomon-islands": {
+			"name": "Соломоновы Острова",
+			"capital": "Хониара"
+		},
+		"vanuatu": {
+			"name": "Вануату",
+			"capital": "Порт-Вила"
+		},
+		"palau": {
+			"name": "Палау",
+			"capital": "Нгерулмуд"
+		},
+		"micronesia": {
+			"name": "Микронезия",
+			"capital": "Паликир"
+		},
+		"marshall-islands": {
+			"name": "Маршалловы Острова",
+			"capital": "Маджуро"
+		},
+		"nauru": {
+			"name": "Науру",
+			"capital": "Ярен (официальной столицы нет)"
+		},
+		"kiribati": {
+			"name": "Кирибати",
+			"capital": "Южная Тарава"
+		},
+		"tuvalu": {
+			"name": "Тувалу",
+			"capital": "Фунафути"
+		},
+		"samoa": {
+			"name": "Самоа",
+			"capital": "Апиа"
+		},
+		"tonga": {
+			"name": "Тонга",
+			"capital": "Нукуалофа"
+		},
+		"new-caledonia": {
+			"name": "Новая Каледония",
+			"capital": "Нумеа"
+		},
+		"norfolk-island": {
+			"name": "Остров Норфолк",
+			"capital": "Кингстон",
+			"inSentence": "остров Норфолк"
+		},
+		"guam": {
+			"name": "Гуам",
+			"capital": "Хагатна"
+		},
+		"northern-mariana-islands": {
+			"name": "Северные Марианские острова",
+			"capital": "Сайпан"
+		},
+		"wallis-and-futuna": {
+			"name": "Уоллис и Футуна",
+			"capital": "Мата-Уту"
+		},
+		"tokelau": {
+			"name": "Токелау",
+			"capital": "Нет (каждый из 3 атоллов управляет собой сам)"
+		},
+		"american-samoa": {
+			"name": "Американское Самоа",
+			"capital": "Паго-Паго"
+		},
+		"niue": {
+			"name": "Ниуэ",
+			"capital": "Алофи"
+		},
+		"cook-islands": {
+			"name": "Острова Кука",
+			"capital": "Аваруа",
+			"inSentence": "острова Кука"
+		},
+		"french-polynesia": {
+			"name": "Французская Полинезия",
+			"capital": "Папеэте"
+		},
+		"pitcairn-islands": {
+			"name": "Острова Питкэрн",
+			"capital": "Адамстаун",
+			"inSentence": "острова Питкэрн"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "Государство — член ООН"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "Спорная территория: на карте показана только та часть, которую Марокко не контролирует"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "Самопровозглашённое государство, на которое претендует Сомали"
+		},
+		"British Overseas Territory": {
+			"name": "Британская заморская территория"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "Заморский департамент Франции, на который претендуют Коморы"
+		},
+		"Overseas department of France": {
+			"name": "Заморский департамент Франции"
+		},
+		"UN observer state": {
+			"name": "Государство — наблюдатель при ООН"
+		},
+		"Partially recognised state": {
+			"name": "Частично признанное государство"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "Самопровозглашённое государство, признанное только Турцией"
+		},
+		"Special administrative region of China": {
+			"name": "Специальный административный район Китая"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "Автономная территория Дании"
+		},
+		"Autonomous region of Finland": {
+			"name": "Автономный регион Финляндии"
+		},
+		"British Crown Dependency": {
+			"name": "Владение Британской короны"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "Британская заморская территория, на которую претендует Испания"
+		},
+		"Overseas collectivity of France": {
+			"name": "Заморское сообщество Франции"
+		},
+		"Territory of the United States": {
+			"name": "Территория США"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "Страна в составе Королевства Нидерландов"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "Британская заморская территория, на которую претендует Аргентина"
+		},
+		"Special collectivity of France": {
+			"name": "Особое сообщество Франции"
+		},
+		"External territory of Australia": {
+			"name": "Внешняя территория Австралии"
+		},
+		"Territory of New Zealand": {
+			"name": "Территория Новой Зеландии"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "Самоуправление, в свободной ассоциации с Новой Зеландией"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "Северная Африка"
+		},
+		"West Africa": {
+			"name": "Западная Африка"
+		},
+		"Central Africa": {
+			"name": "Центральная Африка"
+		},
+		"East Africa": {
+			"name": "Восточная Африка"
+		},
+		"Southern Africa": {
+			"name": "Южная Африка"
+		},
+		"Territories & disputed areas": {
+			"name": "Территории и спорные районы"
+		},
+		"Central Asia & Caucasus": {
+			"name": "Центральная Азия и Кавказ"
+		},
+		"Middle East": {
+			"name": "Ближний Восток"
+		},
+		"South Asia": {
+			"name": "Южная Азия"
+		},
+		"East Asia": {
+			"name": "Восточная Азия"
+		},
+		"South-East Asia": {
+			"name": "Юго-Восточная Азия"
+		},
+		"Northern Europe": {
+			"name": "Северная Европа"
+		},
+		"Western Europe": {
+			"name": "Западная Европа"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "Восточная Европа и Балканы"
+		},
+		"Territories": {
+			"name": "Территории"
+		},
+		"North America": {
+			"name": "Северная Америка"
+		},
+		"Central America & Caribbean": {
+			"name": "Центральная Америка и Карибы"
+		},
+		"South America": {
+			"name": "Южная Америка"
+		},
+		"Oceania": {
+			"name": "Океания"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "Нил"
+		},
+		"congo-river": {
+			"name": "Конго",
+			"inSentence": "река Конго"
+		},
+		"niger-river": {
+			"name": "Нигер",
+			"inSentence": "река Нигер"
+		},
+		"zambezi": {
+			"name": "Замбези"
+		},
+		"orange-river": {
+			"name": "Оранжевая река"
+		},
+		"limpopo": {
+			"name": "Лимпопо"
+		},
+		"lake-victoria": {
+			"name": "Виктория",
+			"inSentence": "озеро Виктория"
+		},
+		"lake-tanganyika": {
+			"name": "Танганьика",
+			"inSentence": "озеро Танганьика"
+		},
+		"lake-malawi": {
+			"name": "Малави",
+			"inSentence": "озеро Малави"
+		},
+		"lake-chad": {
+			"name": "Чад",
+			"inSentence": "озеро Чад"
+		},
+		"lake-volta": {
+			"name": "Вольта",
+			"inSentence": "озеро Вольта"
+		},
+		"atlas-mountains": {
+			"name": "Атласские горы"
+		},
+		"ethiopian-highlands": {
+			"name": "Эфиопское нагорье"
+		},
+		"drakensberg": {
+			"name": "Драконовы горы"
+		},
+		"sahara": {
+			"name": "Сахара"
+		},
+		"kalahari": {
+			"name": "Калахари"
+		},
+		"namib": {
+			"name": "Намиб",
+			"inSentence": "пустыня Намиб"
+		},
+		"gulf-of-guinea": {
+			"name": "Гвинейский залив"
+		},
+		"mozambique-channel": {
+			"name": "Мозамбикский пролив"
+		},
+		"yangtze": {
+			"name": "Янцзы"
+		},
+		"yellow-river": {
+			"name": "Хуанхэ"
+		},
+		"mekong": {
+			"name": "Меконг"
+		},
+		"ganges": {
+			"name": "Ганг"
+		},
+		"indus": {
+			"name": "Инд"
+		},
+		"brahmaputra": {
+			"name": "Брахмапутра"
+		},
+		"euphrates": {
+			"name": "Евфрат"
+		},
+		"tigris": {
+			"name": "Тигр"
+		},
+		"ob": {
+			"name": "Обь"
+		},
+		"yenisey": {
+			"name": "Енисей"
+		},
+		"lena": {
+			"name": "Лена",
+			"inSentence": "река Лена"
+		},
+		"amur": {
+			"name": "Амур"
+		},
+		"irrawaddy": {
+			"name": "Иравади"
+		},
+		"lake-baikal": {
+			"name": "Байкал",
+			"inSentence": "озеро Байкал"
+		},
+		"lake-balkhash": {
+			"name": "Балхаш",
+			"inSentence": "озеро Балхаш"
+		},
+		"aral-sea": {
+			"name": "Аральское море"
+		},
+		"dead-sea": {
+			"name": "Мёртвое море"
+		},
+		"himalayas": {
+			"name": "Гималаи"
+		},
+		"hindu-kush": {
+			"name": "Гиндукуш"
+		},
+		"tian-shan": {
+			"name": "Тянь-Шань"
+		},
+		"kunlun-mountains": {
+			"name": "Куньлунь"
+		},
+		"zagros-mountains": {
+			"name": "Загрос"
+		},
+		"gobi": {
+			"name": "Гоби",
+			"inSentence": "пустыня Гоби"
+		},
+		"arabian-desert": {
+			"name": "Руб-эль-Хали"
+		},
+		"thar": {
+			"name": "Тар",
+			"inSentence": "пустыня Тар"
+		},
+		"karakum": {
+			"name": "Каракумы"
+		},
+		"syrian-desert": {
+			"name": "Сирийская пустыня"
+		},
+		"caspian-sea": {
+			"name": "Каспийское море"
+		},
+		"red-sea": {
+			"name": "Красное море"
+		},
+		"persian-gulf": {
+			"name": "Персидский залив"
+		},
+		"arabian-sea": {
+			"name": "Аравийское море"
+		},
+		"bay-of-bengal": {
+			"name": "Бенгальский залив"
+		},
+		"south-china-sea": {
+			"name": "Южно-Китайское море"
+		},
+		"east-china-sea": {
+			"name": "Восточно-Китайское море"
+		},
+		"sea-of-japan": {
+			"name": "Японское море"
+		},
+		"sea-of-okhotsk": {
+			"name": "Охотское море"
+		},
+		"philippine-sea": {
+			"name": "Филиппинское море"
+		},
+		"volga": {
+			"name": "Волга"
+		},
+		"danube": {
+			"name": "Дунай"
+		},
+		"rhine": {
+			"name": "Рейн"
+		},
+		"dnieper": {
+			"name": "Днепр"
+		},
+		"don": {
+			"name": "Дон"
+		},
+		"vistula": {
+			"name": "Висла"
+		},
+		"elbe": {
+			"name": "Эльба",
+			"inSentence": "река Эльба"
+		},
+		"loire": {
+			"name": "Луара"
+		},
+		"thames": {
+			"name": "Темза"
+		},
+		"lake-ladoga": {
+			"name": "Ладожское озеро"
+		},
+		"alps": {
+			"name": "Альпы"
+		},
+		"pyrenees": {
+			"name": "Пиренеи"
+		},
+		"carpathians": {
+			"name": "Карпаты"
+		},
+		"caucasus": {
+			"name": "Кавказ"
+		},
+		"ural-mountains": {
+			"name": "Уральские горы"
+		},
+		"scandinavian-mountains": {
+			"name": "Скандинавские горы"
+		},
+		"mediterranean-sea": {
+			"name": "Средиземное море"
+		},
+		"black-sea": {
+			"name": "Чёрное море"
+		},
+		"baltic-sea": {
+			"name": "Балтийское море"
+		},
+		"north-sea": {
+			"name": "Северное море"
+		},
+		"adriatic-sea": {
+			"name": "Адриатическое море"
+		},
+		"aegean-sea": {
+			"name": "Эгейское море"
+		},
+		"barents-sea": {
+			"name": "Баренцево море"
+		},
+		"bay-of-biscay": {
+			"name": "Бискайский залив"
+		},
+		"english-channel": {
+			"name": "Ла-Манш"
+		},
+		"mississippi": {
+			"name": "Миссисипи",
+			"inSentence": "река Миссисипи"
+		},
+		"missouri": {
+			"name": "Миссури",
+			"inSentence": "река Миссури"
+		},
+		"st-lawrence": {
+			"name": "Река Святого Лаврентия",
+			"inSentence": "река Святого Лаврентия"
+		},
+		"colorado-river": {
+			"name": "Колорадо",
+			"inSentence": "река Колорадо"
+		},
+		"rio-grande": {
+			"name": "Рио-Гранде"
+		},
+		"yukon": {
+			"name": "Юкон",
+			"inSentence": "река Юкон"
+		},
+		"mackenzie": {
+			"name": "Маккензи"
+		},
+		"lake-superior": {
+			"name": "Верхнее озеро"
+		},
+		"lake-michigan": {
+			"name": "Мичиган",
+			"inSentence": "озеро Мичиган"
+		},
+		"lake-huron": {
+			"name": "Гурон",
+			"inSentence": "озеро Гурон"
+		},
+		"lake-erie": {
+			"name": "Эри",
+			"inSentence": "озеро Эри"
+		},
+		"lake-ontario": {
+			"name": "Онтарио",
+			"inSentence": "озеро Онтарио"
+		},
+		"great-bear-lake": {
+			"name": "Большое Медвежье озеро"
+		},
+		"great-slave-lake": {
+			"name": "Большое Невольничье озеро"
+		},
+		"lake-winnipeg": {
+			"name": "Виннипег",
+			"inSentence": "озеро Виннипег"
+		},
+		"rocky-mountains": {
+			"name": "Скалистые горы"
+		},
+		"appalachians": {
+			"name": "Аппалачи"
+		},
+		"sierra-madre-occidental": {
+			"name": "Западная Сьерра-Мадре"
+		},
+		"gulf-of-mexico": {
+			"name": "Мексиканский залив"
+		},
+		"caribbean-sea": {
+			"name": "Карибское море"
+		},
+		"hudson-bay": {
+			"name": "Гудзонов залив"
+		},
+		"gulf-of-alaska": {
+			"name": "Залив Аляска",
+			"inSentence": "залив Аляска"
+		},
+		"gulf-of-california": {
+			"name": "Калифорнийский залив"
+		},
+		"amazon": {
+			"name": "Амазонка"
+		},
+		"parana": {
+			"name": "Парана",
+			"inSentence": "река Парана"
+		},
+		"orinoco": {
+			"name": "Ориноко"
+		},
+		"sao-francisco": {
+			"name": "Сан-Франсиску",
+			"inSentence": "река Сан-Франсиску"
+		},
+		"lake-titicaca": {
+			"name": "Титикака",
+			"inSentence": "озеро Титикака"
+		},
+		"andes": {
+			"name": "Анды"
+		},
+		"atacama": {
+			"name": "Атакама",
+			"inSentence": "пустыня Атакама"
+		},
+		"rio-de-la-plata": {
+			"name": "Ла-Плата",
+			"inSentence": "залив Ла-Плата"
+		},
+		"murray": {
+			"name": "Муррей"
+		},
+		"darling": {
+			"name": "Дарлинг"
+		},
+		"lake-eyre": {
+			"name": "Эйр",
+			"inSentence": "озеро Эйр"
+		},
+		"great-dividing-range": {
+			"name": "Большой Водораздельный хребет"
+		},
+		"southern-alps": {
+			"name": "Южные Альпы"
+		},
+		"great-victoria-desert": {
+			"name": "Большая пустыня Виктория"
+		},
+		"great-sandy-desert": {
+			"name": "Большая Песчаная пустыня"
+		},
+		"coral-sea": {
+			"name": "Коралловое море"
+		},
+		"tasman-sea": {
+			"name": "Тасманово море"
+		},
+		"timor-sea": {
+			"name": "Тиморское море"
+		},
+		"gulf-of-carpentaria": {
+			"name": "Залив Карпентария",
+			"inSentence": "залив Карпентария"
+		},
+		"pacific-ocean": {
+			"name": "Тихий океан"
+		},
+		"atlantic-ocean": {
+			"name": "Атлантический океан"
+		},
+		"indian-ocean": {
+			"name": "Индийский океан"
+		},
+		"arctic-ocean": {
+			"name": "Северный Ледовитый океан"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "река",
+			"many": "Реки"
+		},
+		"lake": {
+			"one": "озеро",
+			"many": "Озёра"
+		},
+		"range": {
+			"one": "горы",
+			"many": "Горы"
+		},
+		"desert": {
+			"one": "пустыня",
+			"many": "Пустыни"
+		},
+		"sea": {
+			"one": "море",
+			"many": "Моря и заливы"
+		},
+		"ocean": {
+			"one": "океан",
+			"many": "Океаны"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "Люди"
+		},
+		"land": {
+			"name": "Земля"
+		},
+		"economy": {
+			"name": "Экономика"
+		},
+		"living": {
+			"name": "Качество жизни"
+		},
+		"air": {
+			"name": "Воздух и море"
+		},
+		"grows": {
+			"name": "Урожай и рыба"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "Население",
+			"unit": "человек",
+			"suffix": "",
+			"about": "Это число людей, которые там живут.",
+			"most": "Самые населённые",
+			"least": "Самые малонаселённые",
+			"question": "Где живёт больше людей?"
+		},
+		"density": {
+			"name": "Плотность населения",
+			"unit": "человек на км²",
+			"suffix": " чел./км²",
+			"about": "Это число людей на каждый км² суши.",
+			"most": "Самые густонаселённые",
+			"least": "Самые редконаселённые",
+			"question": "Где выше плотность населения?"
+		},
+		"cities": {
+			"name": "Люди в городах",
+			"unit": "% людей",
+			"suffix": "%",
+			"about": "Это доля людей, которые живут в больших и малых городах, а не в сельской местности.",
+			"most": "Больше всего людей в городах",
+			"least": "Меньше всего людей в городах",
+			"question": "Где больше доля людей, которые живут в городах?"
+		},
+		"median-age": {
+			"name": "Медианный возраст",
+			"unit": "лет",
+			"suffix": " года",
+			"about": "Половина людей старше этого возраста, а половина младше.",
+			"most": "Самый высокий медианный возраст",
+			"least": "Самый низкий медианный возраст",
+			"question": "Где выше медианный возраст?"
+		},
+		"children": {
+			"name": "Детей на женщину",
+			"unit": "детей на женщину",
+			"suffix": " на женщину",
+			"about": "Это среднее число детей, которых женщина рожает за всю жизнь при сегодняшней рождаемости.",
+			"most": "Больше всего детей на женщину",
+			"least": "Меньше всего детей на женщину",
+			"question": "Где больше детей на женщину?"
+		},
+		"life-expectancy": {
+			"name": "Продолжительность жизни",
+			"unit": "лет",
+			"suffix": " года",
+			"about": "Это среднее число лет, которое проживёт ребёнок, родившийся там сегодня, если смертность не изменится.",
+			"most": "Самая долгая жизнь",
+			"least": "Самая короткая жизнь",
+			"question": "Где выше продолжительность жизни?"
+		},
+		"area": {
+			"name": "Площадь",
+			"unit": "км²",
+			"suffix": " км²",
+			"about": "Learn Maps измеряет площадь на этой карте вместе с озёрами. Если место слишком маленькое для измерения, сайт берёт площадь суши, которую публикует World Bank.",
+			"most": "Самые большие",
+			"least": "Самые маленькие",
+			"question": "Где больше площадь?"
+		},
+		"farmland": {
+			"name": "Сельскохозяйственные земли",
+			"unit": "% суши",
+			"suffix": "%",
+			"about": "Это доля суши, которую люди используют для посевов и для домашнего скота.",
+			"most": "Больше всего сельскохозяйственных земель",
+			"least": "Меньше всего сельскохозяйственных земель",
+			"question": "Где больше доля сельскохозяйственных земель?"
+		},
+		"forest": {
+			"name": "Лес",
+			"unit": "% суши",
+			"suffix": "%",
+			"about": "Это доля суши, покрытая лесом.",
+			"most": "Больше всего леса",
+			"least": "Меньше всего леса",
+			"question": "Где больше доля леса?"
+		},
+		"protected": {
+			"name": "Охраняемая суша",
+			"unit": "% суши",
+			"suffix": "%",
+			"about": "Это доля суши, которую охраняют как национальные парки и заповедники.",
+			"most": "Больше всего охраняемой суши",
+			"least": "Меньше всего охраняемой суши",
+			"question": "Где больше доля охраняемой суши?"
+		},
+		"temperature": {
+			"name": "Температура",
+			"unit": "°C, в среднем за один год",
+			"suffix": " °C",
+			"about": "Это средняя температура воздуха на всей территории за один год. Это не среднее за много лет.",
+			"most": "Самые жаркие",
+			"least": "Самые холодные",
+			"question": "Где средняя температура за год была выше?"
+		},
+		"rain": {
+			"name": "Дождь и снег",
+			"unit": "мм за один год",
+			"suffix": " мм",
+			"about": "Это среднее количество дождя и снега, которое выпало на всей территории за один год. Это не среднее за много лет.",
+			"most": "Самые влажные",
+			"least": "Самые сухие",
+			"question": "Где за год выпало больше дождя и снега?"
+		},
+		"income": {
+			"name": "Производство на человека",
+			"unit": "международных долларов на человека в год",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Это стоимость всего, что там произвели за год, делённая на число людей. Доллары пересчитаны с учётом местных цен.",
+			"most": "Самое большое производство на человека",
+			"least": "Самое маленькое производство на человека",
+			"question": "Где больше производство на человека?"
+		},
+		"farming": {
+			"name": "Доля сельского хозяйства",
+			"unit": "% экономики",
+			"suffix": "%",
+			"about": "Это доля сельского, лесного и рыбного хозяйства в стоимости всего, что там производят.",
+			"most": "Самая большая доля сельского хозяйства",
+			"least": "Самая маленькая доля сельского хозяйства",
+			"question": "Где больше доля сельского хозяйства в производстве?"
+		},
+		"farm-workers": {
+			"name": "Работники сельского хозяйства",
+			"unit": "% работников",
+			"suffix": "%",
+			"about": "Это доля работников, которые заняты в сельском, лесном или рыбном хозяйстве.",
+			"most": "Больше всего работников сельского хозяйства",
+			"least": "Меньше всего работников сельского хозяйства",
+			"question": "Где больше доля работников сельского хозяйства?"
+		},
+		"manufacturing": {
+			"name": "Доля промышленных товаров",
+			"unit": "% экономики",
+			"suffix": "%",
+			"about": "Это доля товаров с фабрик, заводов и из мастерских в стоимости всего, что там производят.",
+			"most": "Самая большая доля промышленных товаров",
+			"least": "Самая маленькая доля промышленных товаров",
+			"question": "Где больше доля промышленных товаров в производстве?"
+		},
+		"poverty": {
+			"name": "Крайняя бедность",
+			"unit": "% людей",
+			"suffix": "%",
+			"about": "Это доля людей, которые живут менее чем на 3 доллара в день с учётом местных цен. Показатели взяты из опросов, поэтому год у каждого места свой.",
+			"most": "Больше всего крайней бедности",
+			"least": "Меньше всего крайней бедности",
+			"question": "Где больше доля людей в крайней бедности?"
+		},
+		"inequality": {
+			"name": "Неравенство доходов",
+			"unit": "индекс Джини, от 0 до 1",
+			"suffix": "",
+			"about": "Показывает, насколько неравны доходы. При 0 у всех людей одинаковый доход. При 1 весь доход у одного человека.",
+			"most": "Самое большое неравенство доходов",
+			"least": "Самое маленькое неравенство доходов",
+			"question": "Где больше неравенство доходов?"
+		},
+		"development": {
+			"name": "Человеческое развитие",
+			"unit": "индекс, от 0 до 1",
+			"suffix": "",
+			"about": "Так Организация Объединённых Наций измеряет, насколько хороша жизнь. Индекс объединяет 3 показателя: сколько люди живут, сколько лет они учатся и сколько зарабатывают.",
+			"most": "Самое высокое человеческое развитие",
+			"least": "Самое низкое человеческое развитие",
+			"question": "Где выше индекс человеческого развития?"
+		},
+		"schooling": {
+			"name": "Годы учёбы",
+			"unit": "лет",
+			"suffix": " года",
+			"about": "Это среднее число лет, которые учились взрослые в возрасте 25 лет и старше.",
+			"most": "Больше всего лет учёбы",
+			"least": "Меньше всего лет учёбы",
+			"question": "Где больше лет учёбы?"
+		},
+		"hunger": {
+			"name": "Нехватка еды",
+			"unit": "% людей",
+			"suffix": "%",
+			"about": "Это доля людей, которым не хватает еды для активной и здоровой жизни. Источник не даёт показателей ниже 2,5%, поэтому самый низкий показатель — «менее 2,5%».",
+			"most": "Больше всего людей без достаточной еды",
+			"least": "Меньше всего людей без достаточной еды",
+			"question": "Где больше доля людей, которым не хватает еды?"
+		},
+		"electricity": {
+			"name": "Электричество дома",
+			"unit": "% людей",
+			"suffix": "%",
+			"about": "Это доля людей, у которых дома есть электричество.",
+			"most": "Больше всего людей с электричеством дома",
+			"least": "Меньше всего людей с электричеством дома",
+			"question": "Где больше доля людей с электричеством дома?"
+		},
+		"internet": {
+			"name": "Пользователи интернета",
+			"unit": "% людей",
+			"suffix": "%",
+			"about": "Это доля людей, которые пользовались интернетом за последние 3 месяца, в любом месте и на любом устройстве.",
+			"most": "Больше всего пользователей интернета",
+			"least": "Меньше всего пользователей интернета",
+			"question": "Где больше доля пользователей интернета?"
+		},
+		"women-in-parliament": {
+			"name": "Женщины в парламенте",
+			"unit": "% мест",
+			"suffix": "%",
+			"about": "Это доля мест в национальном парламенте, которые занимают женщины. Если в парламенте 2 палаты, это доля в нижней палате.",
+			"most": "Больше всего женщин в парламенте",
+			"least": "Меньше всего женщин в парламенте",
+			"question": "Где больше доля женщин в парламенте?"
+		},
+		"co2": {
+			"name": "CO₂ на человека",
+			"unit": "тонн на человека в год",
+			"suffix": " т",
+			"about": "Это углекислый газ, который выделяется при сжигании угля, нефти и газа и при производстве цемента, делённый на число людей. Сюда не входит топливо, которое сожгли в других странах, чтобы сделать товары для этого места.",
+			"most": "Больше всего CO₂ на человека",
+			"least": "Меньше всего CO₂ на человека",
+			"question": "Где выбрасывают больше CO₂ на человека?"
+		},
+		"air-pollution": {
+			"name": "Загрязнение воздуха",
+			"unit": "мкг мелких частиц на м³",
+			"suffix": " мкг/м³",
+			"about": "Это количество мелких частиц в воздухе на улице, в среднем там, где живут люди. Рекомендуемый предел Всемирной организации здравоохранения — 5.",
+			"most": "Самый грязный воздух",
+			"least": "Самый чистый воздух",
+			"question": "Где воздух загрязнён больше?"
+		},
+		"protected-sea": {
+			"name": "Охраняемое море",
+			"unit": "% моря у побережья",
+			"suffix": "%",
+			"about": "Это доля моря у побережья, которую охраняют как морские парки и заповедники. Для места без побережья показателя нет.",
+			"most": "Больше всего охраняемого моря",
+			"least": "Меньше всего охраняемого моря",
+			"question": "Где больше доля охраняемого моря?"
+		},
+		"coffee": {
+			"name": "Кофе",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес зелёных кофейных зёрен, собранных за год, до обжарки.",
+			"most": "Больше всего кофе",
+			"least": "Меньше всего кофе",
+			"question": "Где собирают больше кофе?"
+		},
+		"cocoa": {
+			"name": "Какао",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес какао-бобов, собранных за год. Из какао-бобов делают шоколад.",
+			"most": "Больше всего какао",
+			"least": "Меньше всего какао",
+			"question": "Где собирают больше какао?"
+		},
+		"rice": {
+			"name": "Рис",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес риса, собранного за год, до очистки зерна.",
+			"most": "Больше всего риса",
+			"least": "Меньше всего риса",
+			"question": "Где собирают больше риса?"
+		},
+		"wheat": {
+			"name": "Пшеница",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес пшеницы, собранной за год.",
+			"most": "Больше всего пшеницы",
+			"least": "Меньше всего пшеницы",
+			"question": "Где собирают больше пшеницы?"
+		},
+		"bananas": {
+			"name": "Бананы",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес бананов, собранных за год. Сюда не входят плантаны и другие бананы для приготовления пищи.",
+			"most": "Больше всего бананов",
+			"least": "Меньше всего бананов",
+			"question": "Где собирают больше бананов?"
+		},
+		"sugar-cane": {
+			"name": "Сахарный тростник",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес сахарного тростника, собранного за год. Из него делают большую часть сахара в мире.",
+			"most": "Больше всего сахарного тростника",
+			"least": "Меньше всего сахарного тростника",
+			"question": "Где собирают больше сахарного тростника?"
+		},
+		"palm-oil": {
+			"name": "Пальмовое масло",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес масла, которое за год отжали из плодов масличных пальм.",
+			"most": "Больше всего пальмового масла",
+			"least": "Меньше всего пальмового масла",
+			"question": "Где производят больше пальмового масла?"
+		},
+		"fish": {
+			"name": "Рыба и морепродукты",
+			"unit": "тонн в год",
+			"suffix": " т",
+			"about": "Это вес рыбы и морепродуктов, которые за год выловили в море, реках и озёрах или вырастили на рыбных фермах.",
+			"most": "Больше всего рыбы и морепродуктов",
+			"least": "Меньше всего рыбы и морепродуктов",
+			"question": "Где ловят и выращивают больше рыбы и морепродуктов?"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "Где что находится"
+		},
+		"looks": {
+			"name": "Контуры и флаги"
+		},
+		"capitals": {
+			"name": "Столицы"
+		},
+		"figures": {
+			"name": "Показатели"
+		},
+		"lands": {
+			"name": "Одна страна подробно"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "Викторина",
+			"blurb": "Найдите страну или назовите выделенную."
+		},
+		"shapes": {
+			"name": "Контуры",
+			"blurb": "Назовите страну по её контуру."
+		},
+		"higher-or-lower": {
+			"name": "Выше или ниже",
+			"blurb": "Сравните 2 места. Выберите то, у которого показатель выше."
+		},
+		"which-figure": {
+			"name": "Что показывает карта?",
+			"blurb": "Карта показывает один показатель. Выберите, какой."
+		},
+		"hot-and-cold": {
+			"name": "Близко или далеко",
+			"blurb": "Угадайте место. Каждая попытка показывает, как далеко вы от него."
+		},
+		"border-route": {
+			"name": "Маршрут через границы",
+			"blurb": "Назовите соседей, которые соединяют 2 страны."
+		},
+		"size-sort": {
+			"name": "По размеру",
+			"blurb": "Расставьте 5 контуров по размеру."
+		},
+		"resized": {
+			"name": "Новый размер",
+			"blurb": "Размер каждой страны изменён по одному показателю. Угадайте показатель."
+		},
+		"jigsaw": {
+			"name": "Пазл",
+			"blurb": "Перетащите каждую страну на своё место на пустой карте."
+		},
+		"further-north": {
+			"name": "Что севернее?",
+			"blurb": "Выберите столицу, которая находится севернее."
+		},
+		"capitals": {
+			"name": "Столицы",
+			"blurb": "Соедините столицы и страны или поставьте метку на карте."
+		},
+		"flags": {
+			"name": "Флаги",
+			"blurb": "Назовите страну по флагу или выберите флаг страны."
+		},
+		"land-and-water": {
+			"name": "Суша и вода",
+			"blurb": "Найдите или назовите реки, горы и моря."
+		},
+		"mystery-place": {
+			"name": "Загадочное место",
+			"blurb": "Назовите место по подсказкам о его показателях."
+		},
+		"name-them-all": {
+			"name": "Назовите всё",
+			"blurb": "Вводите названия, пока карта не заполнится."
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "США",
+			"the": "США",
+			"one": "штат",
+			"many": "штаты",
+			"title": "Карта США",
+			"tagline": "50 штатов и их столицы"
+		},
+		"mexico": {
+			"name": "Мексика",
+			"the": "Мексика",
+			"one": "субъект федерации",
+			"many": "субъекты федерации",
+			"title": "Карта Мексики",
+			"tagline": "31 штат и город Мехико"
+		},
+		"canada": {
+			"name": "Канада",
+			"the": "Канада",
+			"one": "провинция или территория",
+			"many": "провинции и территории",
+			"title": "Карта Канады",
+			"tagline": "10 провинций и 3 территории"
+		},
+		"brazil": {
+			"name": "Бразилия",
+			"the": "Бразилия",
+			"one": "субъект федерации",
+			"many": "субъекты федерации",
+			"title": "Карта Бразилии",
+			"tagline": "26 штатов и Федеральный округ"
+		},
+		"germany": {
+			"name": "Германия",
+			"the": "Германия",
+			"one": "земля",
+			"many": "земли",
+			"title": "Карта Германии",
+			"tagline": "16 федеральных земель"
+		},
+		"italy": {
+			"name": "Италия",
+			"the": "Италия",
+			"one": "область",
+			"many": "области",
+			"title": "Карта Италии",
+			"tagline": "20 областей"
+		},
+		"spain": {
+			"name": "Испания",
+			"the": "Испания",
+			"one": "сообщество или город",
+			"many": "сообщества и города",
+			"title": "Карта Испании",
+			"tagline": "17 сообществ и 2 города"
+		},
+		"japan": {
+			"name": "Япония",
+			"the": "Япония",
+			"one": "префектура",
+			"many": "префектуры",
+			"title": "Карта Японии",
+			"tagline": "47 префектур"
+		},
+		"india": {
+			"name": "Индия",
+			"the": "Индия",
+			"one": "штат или территория",
+			"many": "штаты и территории",
+			"title": "Карта Индии",
+			"tagline": "28 штатов и 8 союзных территорий"
+		},
+		"china": {
+			"name": "Китай",
+			"the": "Китай",
+			"one": "провинция или район",
+			"many": "провинции и районы",
+			"title": "Карта Китая",
+			"tagline": "Провинции и районы, а также Гонконг и Макао"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "Штаты США",
+			"blurb": "Найдите штат или назовите выделенный."
+		},
+		"usa/capitals": {
+			"name": "Столицы штатов",
+			"blurb": "Соедините штаты и столицы или поставьте метку на карте."
+		},
+		"usa/shapes": {
+			"name": "Контуры штатов",
+			"blurb": "Назовите штат по контуру."
+		},
+		"usa/jigsaw": {
+			"name": "Пазл: штаты США",
+			"blurb": "Перетащите каждый штат на своё место на пустой карте."
+		},
+		"mexico/states": {
+			"name": "Штаты Мексики",
+			"blurb": "Найдите штат или назовите выделенный."
+		},
+		"mexico/capitals": {
+			"name": "Столицы Мексики",
+			"blurb": "Соедините штаты и столицы или поставьте метку на карте."
+		},
+		"mexico/shapes": {
+			"name": "Контуры Мексики",
+			"blurb": "Назовите штат по контуру."
+		},
+		"mexico/jigsaw": {
+			"name": "Пазл: Мексика",
+			"blurb": "Перетащите каждый штат на своё место на пустой карте."
+		},
+		"canada/states": {
+			"name": "Провинции Канады",
+			"blurb": "Найдите провинцию или назовите выделенную."
+		},
+		"canada/capitals": {
+			"name": "Столицы Канады",
+			"blurb": "Соедините провинции и столицы или поставьте метку на карте."
+		},
+		"canada/shapes": {
+			"name": "Контуры Канады",
+			"blurb": "Назовите провинцию по контуру."
+		},
+		"canada/jigsaw": {
+			"name": "Пазл: Канада",
+			"blurb": "Перетащите каждую провинцию на своё место на пустой карте."
+		},
+		"brazil/states": {
+			"name": "Штаты Бразилии",
+			"blurb": "Найдите штат или назовите выделенный."
+		},
+		"brazil/capitals": {
+			"name": "Столицы Бразилии",
+			"blurb": "Соедините штаты и столицы или поставьте метку на карте."
+		},
+		"brazil/shapes": {
+			"name": "Контуры Бразилии",
+			"blurb": "Назовите штат по контуру."
+		},
+		"brazil/jigsaw": {
+			"name": "Пазл: Бразилия",
+			"blurb": "Перетащите каждый штат на своё место на пустой карте."
+		},
+		"germany/states": {
+			"name": "Земли Германии",
+			"blurb": "Найдите землю или назовите выделенную."
+		},
+		"germany/capitals": {
+			"name": "Столицы Германии",
+			"blurb": "Соедините земли и столицы или поставьте метку на карте."
+		},
+		"germany/shapes": {
+			"name": "Контуры Германии",
+			"blurb": "Назовите землю по контуру."
+		},
+		"germany/jigsaw": {
+			"name": "Пазл: Германия",
+			"blurb": "Перетащите каждую землю на своё место на пустой карте."
+		},
+		"italy/states": {
+			"name": "Области Италии",
+			"blurb": "Найдите область или назовите выделенную."
+		},
+		"italy/capitals": {
+			"name": "Столицы Италии",
+			"blurb": "Соедините области и столицы или поставьте метку на карте."
+		},
+		"italy/shapes": {
+			"name": "Контуры Италии",
+			"blurb": "Назовите область по контуру."
+		},
+		"italy/jigsaw": {
+			"name": "Пазл: Италия",
+			"blurb": "Перетащите каждую область на своё место на пустой карте."
+		},
+		"spain/states": {
+			"name": "Сообщества Испании",
+			"blurb": "Найдите сообщество или назовите выделенное."
+		},
+		"spain/capitals": {
+			"name": "Столицы Испании",
+			"blurb": "Соедините сообщества и столицы."
+		},
+		"spain/shapes": {
+			"name": "Контуры Испании",
+			"blurb": "Назовите сообщество по контуру."
+		},
+		"spain/jigsaw": {
+			"name": "Пазл: Испания",
+			"blurb": "Перетащите каждое сообщество на своё место на пустой карте."
+		},
+		"japan/states": {
+			"name": "Префектуры Японии",
+			"blurb": "Найдите префектуру или назовите выделенную."
+		},
+		"japan/shapes": {
+			"name": "Контуры Японии",
+			"blurb": "Назовите префектуру по контуру."
+		},
+		"japan/jigsaw": {
+			"name": "Пазл: Япония",
+			"blurb": "Перетащите каждую префектуру на своё место на пустой карте."
+		},
+		"india/states": {
+			"name": "Штаты Индии",
+			"blurb": "Найдите штат или назовите выделенный."
+		},
+		"india/capitals": {
+			"name": "Столицы Индии",
+			"blurb": "Соедините штаты и столицы."
+		},
+		"india/shapes": {
+			"name": "Контуры Индии",
+			"blurb": "Назовите штат по контуру."
+		},
+		"india/jigsaw": {
+			"name": "Пазл: Индия",
+			"blurb": "Перетащите каждый штат на своё место на пустой карте."
+		},
+		"china/states": {
+			"name": "Провинции Китая",
+			"blurb": "Найдите провинцию или назовите выделенную."
+		},
+		"china/capitals": {
+			"name": "Столицы Китая",
+			"blurb": "Соедините провинции и столицы."
+		},
+		"china/shapes": {
+			"name": "Контуры Китая",
+			"blurb": "Назовите провинцию по контуру."
+		},
+		"china/jigsaw": {
+			"name": "Пазл: Китай",
+			"blurb": "Перетащите каждую провинцию на своё место на пустой карте."
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "Аксолотль",
+			"homeName": "Мексика",
+			"about": "В дикой природе он живёт только в каналах Сочимилько, на южной окраине Мехико."
+		},
+		"beaver": {
+			"name": "Бобр",
+			"homeName": "Канада",
+			"about": "Он строит плотины на лесных ручьях по всей Канаде. Это национальное животное Канады."
+		},
+		"sloth": {
+			"name": "Ленивец",
+			"homeName": "Коста-Рика",
+			"about": "Он живёт высоко на деревьях в тропических лесах Коста-Рики. Он спускается на землю примерно раз в неделю."
+		},
+		"capybara": {
+			"name": "Капибара",
+			"homeName": "Бразилия",
+			"about": "Она ест траву у рек и болот. Много капибар живёт в Бразилии, на заболоченных землях Пантанала."
+		},
+		"llama": {
+			"name": "Лама",
+			"homeName": "Перу",
+			"about": "Люди начали держать лам высоко в Андах, на территории Перу, тысячи лет назад и держат их до сих пор."
+		},
+		"lemur": {
+			"name": "Кошачий лемур",
+			"homeName": "Мадагаскар",
+			"about": "Он живёт только на Мадагаскаре, в сухих лесах и кустарниках на юге острова."
+		},
+		"fennec": {
+			"name": "Фенек",
+			"homeName": "Алжир",
+			"about": "Он роет нору в песке Сахары. Это национальное животное Алжира."
+		},
+		"lion": {
+			"name": "Лев",
+			"homeName": "Кения",
+			"about": "Он охотится на открытых травянистых равнинах Кении, например в Масаи-Мара."
+		},
+		"elephant": {
+			"name": "Слон",
+			"homeName": "Ботсвана",
+			"about": "В Ботсване больше слонов, чем в любой другой стране. Многие из них живут у дельты Окаванго."
+		},
+		"penguin": {
+			"name": "Африканский пингвин",
+			"homeName": "ЮАР",
+			"about": "Он строит гнёзда на побережье и островах ЮАР. Одна колония живёт на пляже Боулдерс, недалеко от Кейптауна."
+		},
+		"panda": {
+			"name": "Большая панда",
+			"homeName": "Китай",
+			"about": "Она живёт в бамбуковых лесах в горах центрального Китая. Большинство из них живёт в Сычуани."
+		},
+		"red-panda": {
+			"name": "Красная панда",
+			"homeName": "Непал",
+			"about": "Она лазает по деревьям в прохладных горных лесах восточных Гималаев, например в Непале."
+		},
+		"snow-monkey": {
+			"name": "Снежная обезьяна",
+			"homeName": "Япония",
+			"about": "Японский макак живёт севернее всех других обезьян. Зимой он сидит в горячих источниках."
+		},
+		"tiger": {
+			"name": "Тигр",
+			"homeName": "Индия",
+			"about": "Большинство диких тигров мира живёт в Индии: в её лесах и в мангровых зарослях Сундарбана."
+		},
+		"orangutan": {
+			"name": "Орангутан",
+			"homeName": "Индонезия",
+			"about": "Он живёт только на 2 островах, Калимантане и Суматре, высоко на деревьях тропического леса."
+		},
+		"camel": {
+			"name": "Двугорбый верблюд",
+			"homeName": "Монголия",
+			"about": "У этого верблюда 2 горба, и живёт он в пустыне Гоби. Лето там жаркое, а зимой температура намного ниже 0 °C."
+		},
+		"puffin": {
+			"name": "Тупик",
+			"homeName": "Исландия",
+			"about": "Зимой он остаётся в море. На скалах Исландии гнездится больше тупиков, чем в любой другой стране."
+		},
+		"reindeer": {
+			"name": "Северный олень",
+			"homeName": "Финляндия",
+			"about": "Он живёт в лесах и на голых холмах Лапландии, на севере Финляндии. За стадами смотрят оленеводы."
+		},
+		"hedgehog": {
+			"name": "Ёж",
+			"homeName": "Великобритания",
+			"about": "Он живёт в живых изгородях, садах и на опушках лесов по всей Британии. Всю зиму он спит."
+		},
+		"brown-bear": {
+			"name": "Бурый медведь",
+			"homeName": "Румыния",
+			"about": "Он живёт в лесах Карпат. В Европе бурых медведей больше, чем в Румынии, только в России."
+		},
+		"polar-bear": {
+			"name": "Белый медведь",
+			"homeName": "Норвегия",
+			"about": "Он живёт на морском льду вокруг Шпицбергена. Эти острова Норвегии лежат далеко за Северным полярным кругом."
+		},
+		"kiwi": {
+			"name": "Киви",
+			"homeName": "Новая Зеландия",
+			"about": "Эта птица не умеет летать и живёт только в Новой Зеландии. Ночью она ищет еду на земле в лесу."
+		},
+		"quokka": {
+			"name": "Квокка",
+			"homeName": "Австралия",
+			"about": "Большинство квокк живёт на острове Роттнест, у побережья Западной Австралии."
+		},
+		"tree-kangaroo": {
+			"name": "Древесный кенгуру",
+			"homeName": "Папуа — Новая Гвинея",
+			"about": "Этот кенгуру умеет лазать. Он живёт на деревьях в горных тропических лесах Новой Гвинеи."
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "Отсюда взяты границы и береговые линии. Learn Maps использует копию из world-atlas Майка Бостока (Mike Bostock, лицензия ISC)."
+		},
+		"natural-earth-places": {
+			"note": "Отсюда взято положение каждой столицы. В этих данных нет столиц 18 небольших островов и территорий. Эти 18 столиц Learn Maps нанёс на карту вручную, как и новую столицу Экваториальной Гвинеи."
+		},
+		"natural-earth-physical": {
+			"note": "Отсюда взяты реки, озёра, горы, пустыни и моря. Названия океанов Learn Maps нанёс на карту вручную."
+		},
+		"us-census": {
+			"note": "Отсюда взяты границы 50 штатов. Learn Maps использует копию из us-atlas Майка Бостока (Mike Bostock, лицензия ISC). Столицы штатов Learn Maps нанёс на карту вручную."
+		},
+		"us-popest": {
+			"note": "Отсюда взято число людей, которые живут в каждом штате, и их число по переписи 2020 года."
+		},
+		"us-gazetteer": {
+			"note": "Отсюда взяты площадь суши и площадь воды в каждом штате."
+		},
+		"us-acs": {
+			"note": "Это выборочный опрос домохозяйств, поэтому каждый показатель — это оценка с погрешностью."
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "Отсюда взяты границы штатов и провинций каждой страны, у которой есть своя карта, кроме США. По этим границам Learn Maps измеряет каждую площадь. Столицы Learn Maps нанёс на карту вручную."
+		},
+		"inegi-census": {
+			"note": "Отсюда взяты данные о людях в каждом штате Мексики: их число, возраст, место рождения, образование и жильё. Некоторые показатели Learn Maps рассчитывает по этим данным. INEGI не делал этих расчётов и не подтверждает их."
+		},
+		"inegi-gdp": {
+			"note": "Отсюда взят размер экономики каждого штата в ценах того же года. Показатель за самый новый год предварительный."
+		},
+		"statcan-estimates": {
+			"note": "Отсюда взяты число людей в каждой провинции и территории Канады на 1 июля каждого года и их возраст."
+		},
+		"statcan-census": {
+			"note": "Отсюда взята площадь суши каждой провинции и территории. Отсюда же взяты ответы людей в переписи о первом языке, месте рождения, принадлежности к коренным народам и образовании."
+		},
+		"statcan-accounts": {
+			"note": "Отсюда взят размер экономики каждой провинции и территории в ценах того же года."
+		},
+		"statcan-life": {
+			"note": "Отсюда взята продолжительность жизни ребёнка, который родился в каждой из провинций и территорий. Для Юкона Statistics Canada не даёт показателя."
+		},
+		"ibge-census": {
+			"note": "Отсюда взяты число людей в каждом штате Бразилии в 2022 и 2010 годах, площадь каждого штата, а также возраст, жильё и образование его жителей."
+		},
+		"ibge-estimates": {
+			"note": "Отсюда взята оценка IBGE: число людей в каждом штате на 1 июля каждого года."
+		},
+		"ibge-accounts": {
+			"note": "Отсюда взят размер экономики каждого штата в ценах того же года."
+		},
+		"japan-yearbook": {
+			"note": "Отсюда взяты показатели о людях, земле и экономике 47 префектур Японии. Ежегодник берёт их из переписи, земельного обследования, записей о рождениях и счетов префектур."
+		},
+		"eurostat-regions": {
+			"note": "Отсюда взяты показатели о людях, земле, экономике и качестве жизни в регионах Европейского союза. Learn Maps использует их для земель Германии, областей Италии и сообществ Испании."
+		},
+		"dwd-regional": {
+			"note": "Отсюда взята средняя погода каждого года для каждой земли Германии. Learn Maps рассчитывает среднее за годы с 1991 по 2020."
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "Отсюда взяты средняя температура и количество осадков за каждый год для каждого штата. Learn Maps рассчитывает среднее за последние 30 лет."
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "Отсюда взята самая высокая точка каждого штата. Для Денали и нескольких других вершин Learn Maps использует более поздние измерения."
+		},
+		"commons-state-flags": {
+			"note": "Отсюда взяты флаги 50 штатов, каждый со своими пропорциями. Learn Maps перерисовывает их в виде маленьких картинок."
+		},
+		"country-flag-icons": {
+			"note": "Отсюда взяты флаги с пропорциями 3:2. Здесь нет флагов Сомалиленда и Северного Кипра, поэтому в играх с флагами нет этих 2 мест."
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps использует это только для Тайваня, потому что FAO не публикует данных о Тайване."
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank рассчитывает долю суши для каждой страны и публикует её по своей лицензии."
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

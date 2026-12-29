@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "Раджастхан",
+			"regionLabel": "Регион",
+			"figuresTitle": "Штаты и территории Индии",
+			"figuresNote": "Сейчас Learn Maps не показывает показатели штатов и территорий Индии. Сайт не нашёл официальной таблицы, которую он может прочитать и указать как источник. Самые высокие точки взяты из списков в Wikipedia. Описания написал Learn Maps."
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "Север"
+		},
+		"in-central": {
+			"name": "Центр"
+		},
+		"in-east": {
+			"name": "Восток"
+		},
+		"in-north-east": {
+			"name": "Северо-восток"
+		},
+		"in-west": {
+			"name": "Запад"
+		},
+		"in-south": {
+			"name": "Юг"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "Джамму и Кашмир",
+			"capital": "Сринагар",
+			"peak": "Нун",
+			"note": "Зимой — Джамму"
+		},
+		"in-ladakh": {
+			"name": "Ладакх",
+			"capital": "Лех",
+			"peak": "Сальторо-Кангри",
+			"note": "Вместе с Каргилом"
+		},
+		"in-himachal-pradesh": {
+			"name": "Химачал-Прадеш",
+			"capital": "Шимла",
+			"peak": "Рео-Пургьял",
+			"note": "Зимой — Дхарамсала"
+		},
+		"in-punjab": {
+			"name": "Пенджаб",
+			"capital": "Чандигарх",
+			"city": "Лудхияна",
+			"note": "Общая с Харьяной"
+		},
+		"in-chandigarh": {
+			"name": "Чандигарх",
+			"capital": "Чандигарх"
+		},
+		"in-haryana": {
+			"name": "Харьяна",
+			"capital": "Чандигарх",
+			"city": "Фаридабад",
+			"peak": "Карох",
+			"note": "Общая с Пенджабом"
+		},
+		"in-delhi": {
+			"name": "Дели",
+			"capital": "Нью-Дели",
+			"peak": "Дехери"
+		},
+		"in-rajasthan": {
+			"name": "Раджастхан",
+			"capital": "Джайпур",
+			"peak": "Гуру-Шикхар"
+		},
+		"in-uttarakhand": {
+			"name": "Уттаракханд",
+			"capital": "Дехрадун",
+			"peak": "Нандадеви",
+			"note": "Летом — Гаирсаин"
+		},
+		"in-uttar-pradesh": {
+			"name": "Уттар-Прадеш",
+			"capital": "Лакхнау",
+			"peak": "Амсот"
+		},
+		"in-madhya-pradesh": {
+			"name": "Мадхья-Прадеш",
+			"capital": "Бхопал",
+			"city": "Индаур",
+			"peak": "Дхупгарх"
+		},
+		"in-chhattisgarh": {
+			"name": "Чхаттисгарх",
+			"capital": "Райпур",
+			"peak": "Нандирадж"
+		},
+		"in-bihar": {
+			"name": "Бихар",
+			"capital": "Патна",
+			"peak": "Форт Сомешвар"
+		},
+		"in-jharkhand": {
+			"name": "Джаркханд",
+			"capital": "Ранчи",
+			"city": "Джамшедпур",
+			"peak": "Параснатх"
+		},
+		"in-west-bengal": {
+			"name": "Западная Бенгалия",
+			"capital": "Калькутта",
+			"peak": "Сандакпху"
+		},
+		"in-odisha": {
+			"name": "Одиша",
+			"capital": "Бхубанешвар",
+			"peak": "Деомали"
+		},
+		"in-sikkim": {
+			"name": "Сикким",
+			"capital": "Гангток",
+			"peak": "Канченджанга"
+		},
+		"in-arunachal-pradesh": {
+			"name": "Аруначал-Прадеш",
+			"capital": "Итанагар",
+			"peak": "Кангто"
+		},
+		"in-assam": {
+			"name": "Ассам",
+			"capital": "Диспур",
+			"city": "Гувахати"
+		},
+		"in-nagaland": {
+			"name": "Нагаленд",
+			"capital": "Кохима",
+			"city": "Димапур",
+			"peak": "Сарамати"
+		},
+		"in-manipur": {
+			"name": "Манипур",
+			"capital": "Импхал",
+			"peak": "Темпю"
+		},
+		"in-mizoram": {
+			"name": "Мизорам",
+			"capital": "Айзавл",
+			"peak": "Пхонгпуи"
+		},
+		"in-tripura": {
+			"name": "Трипура",
+			"capital": "Агартала",
+			"peak": "Бетлингчхип"
+		},
+		"in-meghalaya": {
+			"name": "Мегхалая",
+			"capital": "Шиллонг",
+			"peak": "Пик Шиллонг"
+		},
+		"in-gujarat": {
+			"name": "Гуджарат",
+			"capital": "Гандинагар",
+			"city": "Ахмадабад",
+			"peak": "Палгхатия-Донгар"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "Дадра и Нагар-Хавели и Даман и Диу",
+			"capital": "Даман",
+			"city": "Силвасса"
+		},
+		"in-maharashtra": {
+			"name": "Махараштра",
+			"capital": "Мумбаи",
+			"peak": "Калсубаи",
+			"note": "Зимой — Нагпур"
+		},
+		"in-goa": {
+			"name": "Гоа",
+			"capital": "Панаджи",
+			"city": "Васко-да-Гама",
+			"peak": "Сонсогор"
+		},
+		"in-telangana": {
+			"name": "Телангана",
+			"capital": "Хайдарабад",
+			"peak": "Доли-Гутта"
+		},
+		"in-andhra-pradesh": {
+			"name": "Андхра-Прадеш",
+			"capital": "Амаравати",
+			"city": "Вишакхапатнам",
+			"peak": "Арма-Конда"
+		},
+		"in-karnataka": {
+			"name": "Карнатака",
+			"capital": "Бангалор",
+			"peak": "Муллаянагири"
+		},
+		"in-kerala": {
+			"name": "Керала",
+			"capital": "Тируванантапурам",
+			"peak": "Анамуди"
+		},
+		"in-tamil-nadu": {
+			"name": "Тамилнад",
+			"capital": "Ченнаи",
+			"peak": "Додабетта"
+		},
+		"in-puducherry": {
+			"name": "Пудучерри",
+			"capital": "Пудучерри"
+		},
+		"in-lakshadweep": {
+			"name": "Лакшадвип",
+			"capital": "Каваратти"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "Андаманские и Никобарские острова",
+			"capital": "Шри-Виджая-Пурам",
+			"peak": "Сэдл-Пик",
+			"note": "До 2024 года — Порт-Блэр"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "Союзная территория"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "Кашмири и догри"
+		},
+		"Ladakhi": {
+			"name": "Ладакхи"
+		},
+		"Punjabi": {
+			"name": "Панджаби"
+		},
+		"Bengali": {
+			"name": "Бенгальский"
+		},
+		"Odia": {
+			"name": "Ория"
+		},
+		"Nepali": {
+			"name": "Непальский"
+		},
+		"Assamese": {
+			"name": "Ассамский"
+		},
+		"Meitei": {
+			"name": "Мейтей"
+		},
+		"Mizo": {
+			"name": "Мизо"
+		},
+		"Bengali and Kokborok": {
+			"name": "Бенгальский и кокборок"
+		},
+		"Khasi and Garo": {
+			"name": "Кхаси и гаро"
+		},
+		"Gujarati": {
+			"name": "Гуджарати"
+		},
+		"Marathi": {
+			"name": "Маратхи"
+		},
+		"Konkani": {
+			"name": "Конкани"
+		},
+		"Telugu": {
+			"name": "Телугу"
+		},
+		"Kannada": {
+			"name": "Каннада"
+		},
+		"Malayalam": {
+			"name": "Малаялам"
+		},
+		"Tamil": {
+			"name": "Тамильский"
+		}
+	}
+}

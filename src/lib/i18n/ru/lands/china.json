@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "Сычуань",
+			"regionLabel": "Регион",
+			"figuresTitle": "Провинции и районы Китая",
+			"figuresNote": "Сейчас Learn Maps не показывает показатели провинций и районов Китая. Статистическое бюро Китая публикует свои таблицы в интернете как картинки, а Learn Maps не может читать картинки. Флаги Гонконга и Макао взяты из Wikimedia Commons. Самые высокие точки взяты из списков в Wikipedia. Описания написал Learn Maps."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "Север"
+		},
+		"cn-north-east": {
+			"name": "Северо-восток"
+		},
+		"cn-east": {
+			"name": "Восток"
+		},
+		"cn-south-central": {
+			"name": "Центр и юг"
+		},
+		"cn-south-west": {
+			"name": "Юго-запад"
+		},
+		"cn-north-west": {
+			"name": "Северо-запад"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "Пекин",
+			"peak": "Линшань"
+		},
+		"cn-tianjin": {
+			"name": "Тяньцзинь",
+			"peak": "Цзюшаньдин"
+		},
+		"cn-hebei": {
+			"name": "Хэбэй",
+			"capital": "Шицзячжуан",
+			"peak": "Сяоутайшань"
+		},
+		"cn-shanxi": {
+			"name": "Шаньси",
+			"capital": "Тайюань",
+			"peak": "Утайшань"
+		},
+		"cn-inner-mongolia": {
+			"name": "Внутренняя Монголия",
+			"capital": "Хух-Хото",
+			"peak": "Хэланьшань"
+		},
+		"cn-liaoning": {
+			"name": "Ляонин",
+			"capital": "Шэньян",
+			"peak": "Хуабоцзышань"
+		},
+		"cn-jilin": {
+			"name": "Гирин",
+			"capital": "Чанчунь",
+			"peak": "Байюньфэн"
+		},
+		"cn-heilongjiang": {
+			"name": "Хэйлунцзян",
+			"capital": "Харбин",
+			"peak": "Датудинцзышань"
+		},
+		"cn-shanghai": {
+			"name": "Шанхай"
+		},
+		"cn-jiangsu": {
+			"name": "Цзянсу",
+			"capital": "Нанкин",
+			"city": "Сучжоу",
+			"peak": "Хуагошань"
+		},
+		"cn-zhejiang": {
+			"name": "Чжэцзян",
+			"capital": "Ханчжоу",
+			"peak": "Хуанмаоцзянь"
+		},
+		"cn-anhui": {
+			"name": "Аньхой",
+			"capital": "Хэфэй",
+			"peak": "Ляньхуафэн"
+		},
+		"cn-fujian": {
+			"name": "Фуцзянь",
+			"capital": "Фучжоу",
+			"peak": "Хуанганшань"
+		},
+		"cn-jiangxi": {
+			"name": "Цзянси",
+			"capital": "Наньчан",
+			"peak": "Хуанганшань"
+		},
+		"cn-shandong": {
+			"name": "Шаньдун",
+			"capital": "Цзинань",
+			"city": "Циндао",
+			"peak": "Тайшань"
+		},
+		"cn-henan": {
+			"name": "Хэнань",
+			"capital": "Чжэнчжоу",
+			"peak": "Лаоячанао"
+		},
+		"cn-hubei": {
+			"name": "Хубэй",
+			"capital": "Ухань",
+			"peak": "Шэньнунфэн"
+		},
+		"cn-hunan": {
+			"name": "Хунань",
+			"capital": "Чанша",
+			"peak": "Хупиншань"
+		},
+		"cn-guangdong": {
+			"name": "Гуандун",
+			"capital": "Гуанчжоу",
+			"peak": "Шикэнкун"
+		},
+		"cn-guangxi": {
+			"name": "Гуанси",
+			"capital": "Наньнин",
+			"peak": "Маоэршань"
+		},
+		"cn-hainan": {
+			"name": "Хайнань",
+			"capital": "Хайкоу",
+			"peak": "Учжишань"
+		},
+		"cn-hong-kong": {
+			"name": "Гонконг",
+			"peak": "Таймошань"
+		},
+		"cn-macau": {
+			"name": "Макао",
+			"peak": "Алту-ди-Колоан"
+		},
+		"cn-chongqing": {
+			"name": "Чунцин",
+			"peak": "Гуантоушань"
+		},
+		"cn-sichuan": {
+			"name": "Сычуань",
+			"capital": "Чэнду",
+			"peak": "Гунгашань"
+		},
+		"cn-guizhou": {
+			"name": "Гуйчжоу",
+			"capital": "Гуйян",
+			"peak": "Цзюцайпин"
+		},
+		"cn-yunnan": {
+			"name": "Юньнань",
+			"capital": "Куньмин",
+			"peak": "Кавагебо"
+		},
+		"cn-tibet": {
+			"name": "Тибет",
+			"capital": "Лхаса",
+			"peak": "Эверест"
+		},
+		"cn-shaanxi": {
+			"name": "Шэньси",
+			"capital": "Сиань",
+			"peak": "Тайбайшань"
+		},
+		"cn-gansu": {
+			"name": "Ганьсу",
+			"capital": "Ланьчжоу",
+			"peak": "Алтынтаг"
+		},
+		"cn-qinghai": {
+			"name": "Цинхай",
+			"capital": "Синин",
+			"peak": "Букадабан-Фэн"
+		},
+		"cn-ningxia": {
+			"name": "Нинся",
+			"capital": "Иньчуань",
+			"peak": "Хэланьшань"
+		},
+		"cn-xinjiang": {
+			"name": "Синьцзян",
+			"capital": "Урумчи",
+			"peak": "К2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "Город центрального подчинения"
+		},
+		"Province": {
+			"name": "Провинция"
+		},
+		"Autonomous region": {
+			"name": "Автономный район"
+		},
+		"Special administrative region": {
+			"name": "Специальный административный район"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "Кантонский и английский"
+		},
+		"Cantonese and Portuguese": {
+			"name": "Кантонский и португальский"
+		},
+		"Tibetan": {
+			"name": "Тибетский"
+		},
+		"Uyghur": {
+			"name": "Уйгурский"
+		}
+	}
+}
