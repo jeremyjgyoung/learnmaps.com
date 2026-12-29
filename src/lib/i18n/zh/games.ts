@@ -40,7 +40,7 @@ const common: Games['common'] = {
 	whichFigures: '哪些数据',
 	allFigures: (count) => `全部${num(count)}项`,
 	allFiguresDetail: '全部分组的数据',
-	groupExamples: (names) => `例如：${list(names)}`,
+	groupExamples: (names) => `例如${list(names)}`,
 
 	title: (where, level) => `${where}，${levelInLine[level]}`,
 	done: (game, title) => `${game} · ${title} · 完成`,

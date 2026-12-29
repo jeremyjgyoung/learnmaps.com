@@ -103,6 +103,11 @@ export function atStart(text: string): string {
 	return text.charAt(0).toLocaleUpperCase(lang().tag) + text.slice(1);
 }
 
+/** Sentences one after the other. Chinese and Japanese put no space between them. */
+export function sentences(...all: string[]): string {
+	return all.join(['zh', 'ja'].includes(lang().code) ? '' : ' ');
+}
+
 /** Names in a row, joined as the language joins them: "A, B and C", "A、B、C". */
 export function list(
 	items: readonly string[],

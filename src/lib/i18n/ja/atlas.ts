@@ -148,8 +148,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `${name}を共有`,
 		capital: '首都',
 		continent: '大陸',
-		coast: '海岸',
-		landlocked: 'なし。内陸にあります。',
 		status: '地位',
 		ownName: '自称',
 		about: (name) => `${name}について`,
@@ -158,7 +156,6 @@ export const atlas: Messages['atlas'] = {
 		line: '数値の下の線は、最小の数値と最大の数値の間のどこに位置するかを示しています。',
 		neighbours: (count) => `隣り合う場所：${num(count)}か所`,
 		// The card of a state uses this too, so it does not say 国境.
-		noNeighbours: '陸の境界はありません',
 		learn: (continent) => `${continent}を学ぶ`,
 		quiz: (continent) => `${continent}のクイズをスタート`,
 		notInLesson: 'この国・地域はレッスンにありません。隣の国・地域を選ぶか、世界に戻ってください。',

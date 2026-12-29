@@ -147,8 +147,6 @@ export const atlas: Messages['atlas'] = {
 		// The card is for a country or a territory, so the label has both words.
 		capital: '首都/首府',
 		continent: '大洲',
-		coast: '海岸',
-		landlocked: '没有。它位于内陆。',
 		status: '政治地位',
 		ownName: '自用名称',
 		about: (name) => `关于${before(name)}`,
@@ -156,7 +154,6 @@ export const atlas: Messages['atlas'] = {
 		rankOne: '第1名为最高。',
 		line: '每项数据下方的线显示它在最低和最高之间的位置。',
 		neighbours: (count) => `与${num(count)}个地方接壤`,
-		noNeighbours: '没有陆地边界',
 		learn: (continent) => `学习${continent}`,
 		quiz: (continent) => `开始${continent}测验`,
 		notInLesson: '这个地方不在课程中。选择它的一个邻居，或者返回世界地图。',

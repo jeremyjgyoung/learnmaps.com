@@ -5,6 +5,7 @@
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { onDestroy, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { sentences } from '#lib/i18n/format.ts';
 	import { m } from '#lib/i18n/index.ts';
 	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
@@ -99,8 +100,10 @@
 			{/each}
 		</div>
 		<p class="muted">
-			{topicAbout(topic)}
-			{isFigureTopic(topic) ? m.learn.index.inOrder : m.learn.index.oneAtATime}
+			{sentences(
+				topicAbout(topic),
+				isFigureTopic(topic) ? m.learn.index.inOrder : m.learn.index.oneAtATime
+			)}
 		</p>
 	</div>
 

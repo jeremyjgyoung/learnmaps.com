@@ -145,8 +145,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `Bagikan ${name}`,
 		capital: 'Ibu kota',
 		continent: 'Benua',
-		coast: 'Pantai',
-		landlocked: 'Tidak ada. Tempat ini terkurung daratan.',
 		status: 'Status',
 		ownName: 'Nama sendiri',
 		about: (name) => `Tentang ${name}`,
@@ -154,7 +152,6 @@ export const atlas: Messages['atlas'] = {
 		rankOne: 'Peringkat 1 adalah yang tertinggi.',
 		line: 'Garis di bawah setiap angka menunjukkan posisinya di antara angka terendah dan angka tertinggi.',
 		neighbours: (count) => `Berbatasan dengan ${num(count)} tetangga`,
-		noNeighbours: 'Tidak ada perbatasan darat',
 		learn: (continent) => `Pelajari ${continent}`,
 		quiz: (continent) => `Mulai kuis tentang ${continent}`,
 		notInLesson:

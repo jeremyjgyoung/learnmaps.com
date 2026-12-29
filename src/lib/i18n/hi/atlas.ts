@@ -183,8 +183,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `${name} शेयर करें`,
 		capital: 'राजधानी',
 		continent: 'महाद्वीप',
-		coast: 'तट',
-		landlocked: 'कोई नहीं। इसके चारों ओर ज़मीन है।',
 		status: 'स्थिति',
 		ownName: 'इसका अपना नाम',
 		about: (name) => `${name} के बारे में`,
@@ -196,7 +194,6 @@ export const atlas: Messages['atlas'] = {
 				one: `${num(count)} पड़ोसी से सीमा लगती है`,
 				other: `${num(count)} पड़ोसियों से सीमा लगती है`
 			}),
-		noNeighbours: 'कोई ज़मीनी सीमा नहीं',
 		learn: (continent) => `${continent} सीखें`,
 		quiz: (continent) => `${continent} पर क्विज़ शुरू करें`,
 		notInLesson: 'यह स्थान किसी पाठ में नहीं है। इसका कोई पड़ोसी चुनें, या दुनिया के नक्शे पर वापस जाएँ।',

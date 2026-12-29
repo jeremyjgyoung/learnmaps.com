@@ -185,8 +185,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `${name} شیئر کریں`,
 		capital: 'دارالحکومت',
 		continent: 'براعظم',
-		coast: 'ساحل',
-		landlocked: 'کوئی نہیں۔ اس کے چاروں طرف خشکی ہے۔',
 		status: 'حیثیت',
 		ownName: 'اس کا اپنا نام',
 		about: (name) => `${name} کے بارے میں`,
@@ -198,7 +196,6 @@ export const atlas: Messages['atlas'] = {
 				one: `${num(count)} پڑوسی سے سرحد ملتی ہے`,
 				other: `${num(count)} پڑوسیوں سے سرحد ملتی ہے`
 			}),
-		noNeighbours: 'کوئی زمینی سرحد نہیں',
 		learn: (continent) => `${continent} کو جانیں`,
 		quiz: (continent) => `${continent} کے بارے میں کوئز شروع کریں`,
 		notInLesson:

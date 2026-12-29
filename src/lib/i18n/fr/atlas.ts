@@ -196,8 +196,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `Partager\u00a0: ${name}`,
 		capital: 'Capitale',
 		continent: 'Continent',
-		coast: 'Côte',
-		landlocked: 'Aucune. Ce lieu est sans accès à la mer.',
 		status: 'Statut',
 		ownName: 'Son propre nom',
 		about: (name) => `À propos ${de(name)}`,
@@ -209,7 +207,6 @@ export const atlas: Messages['atlas'] = {
 				one: `Frontière avec ${num(n)} voisin`,
 				other: `Frontières avec ${num(n)} voisins`
 			}),
-		noNeighbours: 'Aucune frontière terrestre',
 		learn: (continent) => `Apprendre l’${continent}`,
 		quiz: (continent) => `Commencer un quiz sur l’${continent}`,
 		notInLesson:

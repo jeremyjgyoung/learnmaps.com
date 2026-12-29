@@ -186,8 +186,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `${name} শেয়ার করুন`,
 		capital: 'রাজধানী',
 		continent: 'মহাদেশ',
-		coast: 'উপকূল',
-		landlocked: 'নেই। এটি স্থলবেষ্টিত।',
 		status: 'মর্যাদা',
 		ownName: 'নিজস্ব নাম',
 		about: (name) => `${name} সম্পর্কে`,
@@ -195,7 +193,6 @@ export const atlas: Messages['atlas'] = {
 		rankOne: '১ম মানে সর্বোচ্চ।',
 		line: 'প্রতিটি পরিসংখ্যানের নিচের রেখা সর্বনিম্ন ও সর্বোচ্চ পরিসংখ্যানের মধ্যে তার অবস্থান দেখায়।',
 		neighbours: (count) => `${num(count)}টি প্রতিবেশীর সঙ্গে সীমান্ত`,
-		noNeighbours: 'কোনো স্থলসীমান্ত নেই',
 		learn: (continent) => `${continent} চিনুন`,
 		quiz: (continent) => `${continent} নিয়ে কুইজ শুরু করুন`,
 		notInLesson:

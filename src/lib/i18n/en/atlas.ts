@@ -268,9 +268,6 @@ export const atlas = {
 		share: (name: string) => `Share ${name}`,
 		capital: 'Capital',
 		continent: 'Continent',
-		/** The label of the next message. */
-		coast: 'Coast',
-		landlocked: 'None. It is landlocked.',
 		/** The label of the political status of a place, such as "Territory of France". */
 		status: 'Status',
 		/** The label of the name that a place uses for itself, such as "Republic of Kosovo". */
@@ -283,7 +280,6 @@ export const atlas = {
 		line: 'The line below each figure shows its position between the lowest figure and the highest figure.',
 		/** The heading above the neighbours of a place. `count` is the number of neighbours. */
 		neighbours: (count: number) => `Shares a border with ${num(count)}`,
-		noNeighbours: 'No land borders',
 		/** Links to the lesson and the quiz of a continent. `continent` is its name. */
 		learn: (continent: string) => `Learn ${continent}`,
 		quiz: (continent: string) => `Start a quiz about ${continent}`,

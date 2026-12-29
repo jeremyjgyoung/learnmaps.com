@@ -189,8 +189,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `${name} teilen`,
 		capital: 'Hauptstadt',
 		continent: 'Kontinent',
-		coast: 'Küste',
-		landlocked: 'Keine. Es gibt keinen Zugang zum Meer.',
 		status: 'Status',
 		ownName: 'Eigener Name',
 		about: (name) => `${name} im Überblick`,
@@ -198,7 +196,6 @@ export const atlas: Messages['atlas'] = {
 		rankOne: 'Platz 1 hat den höchsten Wert.',
 		line: 'Die Linie unter jedem Wert zeigt seine Position zwischen dem niedrigsten Wert und dem höchsten Wert.',
 		neighbours: (count) => `Landgrenze mit ${num(count)} Nachbarn`,
-		noNeighbours: 'Keine Landgrenzen',
 		learn: (continent) => `${continent} lernen`,
 		quiz: (continent) => `Quiz zu ${continent} starten`,
 		notInLesson:

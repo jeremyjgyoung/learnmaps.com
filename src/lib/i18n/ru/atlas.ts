@@ -236,8 +236,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `Поделиться: ${name}`,
 		capital: 'Столица',
 		continent: 'Континент',
-		coast: 'Побережье',
-		landlocked: 'Нет. Выхода к морю нет.',
 		status: 'Статус',
 		ownName: 'Самоназвание',
 		about: (name) => `${atStart(name)}: описание`,
@@ -245,7 +243,6 @@ export const atlas: Messages['atlas'] = {
 		rankOne: '1-е место — самый высокий показатель.',
 		line: 'Линия под каждым показателем показывает его положение между самым низким и самым высоким показателем.',
 		neighbours: (count) => `Соседи: ${num(count)}`,
-		noNeighbours: 'Нет сухопутных границ',
 		learn: (continent) => `Изучить ${CONTINENT[continent]?.acc ?? continent}`,
 		quiz: (continent) => `Начать викторину: ${continent}`,
 		notInLesson:

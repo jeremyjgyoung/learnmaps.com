@@ -209,8 +209,6 @@ export const atlas: Messages['atlas'] = {
 		share: (name) => `مشاركة ${name}`,
 		capital: 'العاصمة',
 		continent: 'القارة',
-		coast: 'الساحل',
-		landlocked: 'لا يوجد. تحيط اليابسة بالمكان من كل الجهات.',
 		status: 'الوضع',
 		ownName: 'كما يسمّي نفسه',
 		about: (name) => `نبذة عن ${name}`,
@@ -226,7 +224,6 @@ export const atlas: Messages['atlas'] = {
 				many: `له حدود مع ${num(count)} جارًا`,
 				other: `له حدود مع ${num(count)} جار`
 			}),
-		noNeighbours: 'لا حدود برية',
 		learn: (continent) => `تعرّف على ${continent}`,
 		quiz: (continent) => `ابدأ اختبارًا عن ${continent}`,
 		notInLesson: 'هذا المكان ليس في أي درس. اختر أحد جيرانه، أو عُد إلى العالم.',
