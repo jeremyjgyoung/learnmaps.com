@@ -2039,7 +2039,7 @@
 			"name": "Développement humain",
 			"unit": "indice, de 0 à 1",
 			"suffix": "",
-			"about": "C’est la mesure que les Nations unies utilisent pour une bonne vie. Elle réunit 3 choses : la durée de vie des habitants, la durée de leur scolarité et leurs revenus.",
+			"about": "C’est la mesure d’une bonne vie que l’ONU utilise. Elle réunit 3 choses : la durée de vie des habitants, la durée de leur scolarité et leurs revenus.",
 			"most": "Le développement humain le plus élevé",
 			"least": "Le développement humain le plus bas",
 			"question": "Quel lieu a l’indice de développement humain le plus élevé ?"
@@ -2105,7 +2105,7 @@
 			"about": "C’est la quantité de particules fines dans l’air extérieur, en moyenne là où vivent les habitants. L’Organisation mondiale de la santé recommande 5.",
 			"most": "La plus forte pollution de l’air",
 			"least": "La plus faible pollution de l’air",
-			"question": "Quel lieu a le plus de pollution de l’air ?"
+			"question": "Quel lieu a la plus forte pollution de l’air ?"
 		},
 		"protected-sea": {
 			"name": "Mer protégée",
@@ -2257,7 +2257,7 @@
 		},
 		"land-and-water": {
 			"name": "Terres et eaux",
-			"blurb": "Trouvez ou nommez des fleuves, des montagnes et des mers."
+			"blurb": "Trouvez ou nommez des cours d’eau, des montagnes et des mers."
 		},
 		"mystery-place": {
 			"name": "Lieu mystère",
@@ -2557,7 +2557,7 @@
 		"penguin": {
 			"name": "Manchot du Cap",
 			"homeName": "Afrique du Sud",
-			"about": "Il fait son nid sur la côte et les îles d’Afrique du Sud. Une colonie vit sur la plage de Boulders, près du Cap."
+			"about": "Il fait son nid sur la côte et dans les îles d’Afrique du Sud. Une colonie vit sur la plage de Boulders, près du Cap."
 		},
 		"panda": {
 			"name": "Panda géant",
@@ -2612,7 +2612,7 @@
 		"polar-bear": {
 			"name": "Ours polaire",
 			"homeName": "Norvège",
-			"about": "Il vit sur la banquise autour du Svalbard. Ces îles de Norvège sont loin à l’intérieur du cercle polaire arctique."
+			"about": "Il vit sur la banquise autour du Svalbard. Ces îles de Norvège sont bien au nord du cercle polaire arctique."
 		},
 		"kiwi": {
 			"name": "Kiwi",
@@ -2627,7 +2627,7 @@
 		"tree-kangaroo": {
 			"name": "Kangourou arboricole",
 			"homeName": "Papouasie-Nouvelle-Guinée",
-			"about": "Ce kangourou grimpe. Il vit dans les arbres des forêts humides des montagnes de Nouvelle-Guinée."
+			"about": "Ce kangourou grimpe. Il vit dans les arbres des forêts tropicales humides des montagnes de Nouvelle-Guinée."
 		}
 	},
 	"sources": {

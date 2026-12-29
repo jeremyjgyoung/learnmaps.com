@@ -11,6 +11,8 @@ const de = (name: string) => {
 	const elided = /^(?:[aeiouàâäåéèêëîïôöùûüœæ]|ha[ïi]|hel|hiro|hono|hab)/i;
 	return elided.test(name) && !/^oua/i.test(name) ? `d’${name}` : `de ${name}`;
 };
+/** "That is": C’est le Pérou. Ce sont les Pays-Bas. */
+const cest = (name: string) => (/^les /.test(name) ? `Ce sont ${name}.` : `C’est ${name}.`);
 /** A figure and what it counts: "17,2 millions d’habitants", "581 000 habitants". */
 const count = (figure: string, noun: string) =>
 	/(?:million|milliard|billion)s?$/.test(figure) ? `${figure} ${de(noun)}` : `${figure} ${noun}`;
@@ -30,7 +32,7 @@ const common: Messages['games']['common'] = {
 	changeGame: 'Modifier le jeu',
 	preparing: 'Attendez un moment. Le site prépare le jeu du jour.',
 	showAnswer: 'Afficher la réponse',
-	answerIs: (name) => `La réponse est ${name}.`,
+	answerIs: (name) => `La réponse\u00a0: ${name}.`,
 
 	howHard: 'Niveau',
 	levels: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile', all: 'Tous' },
@@ -95,8 +97,8 @@ const common: Messages['games']['common'] = {
 
 	guessesLeft: (n) =>
 		plural(n, {
-			one: `Vous avez encore ${num(n)} proposition.`,
-			other: `Vous avez encore ${num(n)} propositions.`
+			one: `Il vous reste ${num(n)} proposition.`,
+			other: `Il vous reste ${num(n)} propositions.`
 		}),
 	lastGuess: 'C’est votre dernière proposition.'
 };
@@ -140,13 +142,13 @@ const answerIsTo: Messages['games']['hot']['answerIsTo'] = {
 
 const hot: Messages['games']['hot'] = {
 	about: (guesses) =>
-		`Le jeu cache 1 lieu. Devinez ce lieu. Après une mauvaise proposition, le jeu vous donne la distance et la direction de la réponse. La couleur de la proposition sur la carte montre la distance. Vous avez ${num(guesses)} propositions.`,
+		`Le jeu cache 1 lieu. Devinez ce lieu. Après une mauvaise proposition, le jeu vous donne la distance et la direction de la réponse. La couleur de la proposition sur la carte montre la distance. Vous avez droit à ${num(guesses)} propositions.`,
 	ask: 'Trouvez le lieu caché.',
-	foundFirst: (name) => `Bonne réponse. La réponse est ${name}. Vous avez trouvé au premier essai.`,
+	foundFirst: (name) => `Bonne réponse. ${cest(name)} Vous avez trouvé au premier essai.`,
 	found: (name, guesses) =>
 		plural(guesses, {
-			one: `Bonne réponse. La réponse est ${name}. Vous avez trouvé en ${num(guesses)} proposition.`,
-			other: `Bonne réponse. La réponse est ${name}. Vous avez trouvé en ${num(guesses)} propositions.`
+			one: `Bonne réponse. ${cest(name)} Vous avez trouvé en ${num(guesses)} proposition.`,
+			other: `Bonne réponse. ${cest(name)} Vous avez trouvé en ${num(guesses)} propositions.`
 		}),
 	answerIsTo,
 	clueAway: (name, km, direction) =>
@@ -186,7 +188,7 @@ const route: Messages['games']['route'] = {
 	given: 'Les pays de votre réponse',
 	showRoute: 'Afficher un itinéraire',
 	joinedShortest: (names) =>
-		`Bonne réponse. L’itinéraire est\u00a0: ${list(names)}. Aucun itinéraire n’est plus court.`,
+		`Bonne réponse. Voici l’itinéraire\u00a0: ${list(names)}. Aucun itinéraire n’est plus court.`,
 	joinedLonger: (names, least) =>
 		plural(least, {
 			one: `L’itinéraire est terminé\u00a0: ${list(names)}. Seulement ${num(least)} pays est nécessaire.`,
@@ -333,8 +335,8 @@ const mystery: Messages['games']['mystery'] = {
 	nextClue: 'Afficher l’indice suivant',
 	found: (name, clues) =>
 		plural(clues, {
-			one: `Bonne réponse. La réponse est ${name}. Vous avez utilisé ${num(clues)} indice.`,
-			other: `Bonne réponse. La réponse est ${name}. Vous avez utilisé ${num(clues)} indices.`
+			one: `Bonne réponse. ${cest(name)} Vous avez utilisé ${num(clues)} indice.`,
+			other: `Bonne réponse. ${cest(name)} Vous avez utilisé ${num(clues)} indices.`
 		}),
 	notCorrect: (name) =>
 		`Mauvaise réponse. ${/^les /.test(name) ? 'Ce ne sont' : 'Ce n’est'} pas ${name}. Voici l’indice suivant.`,

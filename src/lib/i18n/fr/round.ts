@@ -87,8 +87,8 @@ export const round: Messages['round'] = {
 		notFirstTry: 'Mauvaise réponse au premier essai.',
 		replayMissed: (n) =>
 			plural(n, {
-				one: `Rejouer avec seulement ${num(n)} mauvaise réponse`,
-				other: `Rejouer avec seulement les ${num(n)} mauvaises réponses`
+				one: 'Rejouer seulement la question à revoir',
+				other: `Rejouer seulement les ${num(n)} questions à revoir`
 			}),
 		again: 'Rejouer'
 	},
@@ -198,7 +198,7 @@ export const round: Messages['round'] = {
 				review: {
 					kicker: 'Jouer',
 					title: 'Révision',
-					line: 'Révision pose de nouveau ce que vous ne savez pas encore.'
+					line: 'Révision pose de nouveau les questions que vous ne savez pas encore.'
 				},
 				leaderboard: {
 					kicker: 'Jouer',

@@ -104,7 +104,7 @@ export const naming: Messages['naming'] = {
 		typings: {
 			list: {
 				name: 'Avec une liste',
-				detail: 'Choisissez dans une liste des noms qui correspondent aux lettres que vous tapez.'
+				detail: 'Choisissez dans la liste des noms qui correspondent aux lettres que vous tapez.'
 			},
 			free: {
 				name: 'Sans liste',
@@ -241,8 +241,8 @@ export const naming: Messages['naming'] = {
 		capitalAndPlace: (capital, place) => `${capital}, ${place}`,
 		playMissed: (n) =>
 			plural(n, {
-				one: `Jouer ${num(n)} nom manqué`,
-				other: `Jouer les ${num(n)} noms manqués`
+				one: `Rejouer ${num(n)} nom manqué`,
+				other: `Rejouer les ${num(n)} noms manqués`
 			}),
 		playAgain: 'Rejouer'
 	},

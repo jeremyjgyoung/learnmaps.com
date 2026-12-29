@@ -7,7 +7,7 @@
 			"figuresTitle": "Les chiffres des préfectures du Japon",
 			"figuresIntro": "Les chiffres viennent du Japan Statistical Yearbook 2027 de Statistics Bureau of Japan. Cet annuaire les tire du recensement et d’autres services du gouvernement.",
 			"figuresLicence": "Statistics Bureau of Japan permet à tous d’utiliser les données qu’il publie, à condition de nommer la source et de dire où les données ont été modifiées (Public Data License, version 1.0).",
-			"figuresNote": "Créé par Learn Maps par modification du Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps calcule Évolution en 10 ans et les 3 parts par âge à partir des nombres de l’annuaire, et arrondit les autres chiffres. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipedia. Learn Maps a écrit les descriptions des préfectures."
+			"figuresNote": "Créé par Learn Maps par modification du Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps calcule « Évolution en 10 ans » et les 3 parts par âge à partir des nombres de l’annuaire, et arrondit les autres chiffres. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions des préfectures."
 		}
 	},
 	"land-regions": {
@@ -350,7 +350,7 @@
 			"unit": "yens par an",
 			"suffix": "",
 			"prefix": "¥",
-			"about": "C’est la valeur de tout ce qui est fabriqué et de tous les services vendus dans la préfecture en un an, en yens de cette année-là. L’année va d’avril à mars.",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans la préfecture en un an, en yens de cette année-là. L’année va d’avril à mars.",
 			"most": "La plus grande économie",
 			"least": "La plus petite économie"
 		},

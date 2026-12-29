@@ -61,7 +61,7 @@ export const learn: Messages['learn'] = {
 		size: {
 			name: 'Taille',
 			about:
-				'Apprenez la taille de chaque pays, et quelle part de ses terres est de la forêt ou des terres agricoles.'
+				'Apprenez la taille de chaque pays, et quelle part de ses terres est couverte de forêt ou utilisée pour l’agriculture.'
 		},
 		income: {
 			name: 'Production par habitant',
@@ -71,7 +71,7 @@ export const learn: Messages['learn'] = {
 		climate: {
 			name: 'Climat',
 			about:
-				'Apprenez quelle a été la température de chaque pays pendant un an, et combien de pluie et de neige y est tombé.'
+				'Apprenez quelle a été la température de chaque pays pendant un an, et quelle quantité de pluie et de neige y est tombée.'
 		}
 	},
 

@@ -393,13 +393,13 @@ export const atlas: Messages['atlas'] = {
 				? 'Les lieux qui ont plus de l’un ont presque toujours plus de l’autre.'
 				: often === 2
 					? 'Les lieux qui ont plus de l’un ont en général plus de l’autre.'
-					: 'Les lieux qui ont plus de l’un ont plus d’une fois sur deux plus de l’autre.',
+					: 'Plus d’une fois sur deux, les lieux qui ont plus de l’un ont aussi plus de l’autre.',
 		less: (often) =>
 			often === 3
 				? 'Les lieux qui ont plus de l’un ont presque toujours moins de l’autre.'
 				: often === 2
 					? 'Les lieux qui ont plus de l’un ont en général moins de l’autre.'
-					: 'Les lieux qui ont plus de l’un ont plus d’une fois sur deux moins de l’autre.',
+					: 'Plus d’une fois sur deux, les lieux qui ont plus de l’un ont moins de l’autre.',
 
 		linesBoth: (times) =>
 			`Dans les deux directions, chaque ligne vaut ${times === 100 ? 'cent' : 'dix'} fois la précédente.`,

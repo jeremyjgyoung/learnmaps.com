@@ -7,8 +7,8 @@
 			"figuresFrom": "Eurostat et le service météorologique de l’Allemagne",
 			"figuresTitle": "Les chiffres des Länder d’Allemagne",
 			"figuresIntro": "Les chiffres viennent d’Eurostat, l’office statistique de l’Union européenne, ou de Deutscher Wetterdienst, le service météorologique de l’Allemagne.",
-			"figuresLicence": "Eurostat permet à toutes les personnes d’utiliser ses chiffres, si elles citent Eurostat comme source. Le service météorologique donne ses données ouvertes sous la licence Creative Commons Attribution 4.0.",
-			"figuresNote": "Learn Maps en calcule 5. Le site calcule Densité de population et Croissance en 10 ans avec les données d’Eurostat. Il calcule Température, Pluie et neige et Ensoleillement comme moyennes des chiffres annuels du service météorologique de 1991 à 2020. Eurostat et le service météorologique ne sont pas responsables de ces 5 chiffres. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions des Länder."
+			"figuresLicence": "Eurostat permet à tous d’utiliser ses chiffres, à condition de citer Eurostat comme source. Le service météorologique donne ses données ouvertes sous la licence Creative Commons Attribution 4.0.",
+			"figuresNote": "Learn Maps en calcule 5. Le site calcule « Densité de population » et « Croissance en 10 ans » avec les données d’Eurostat. Il calcule « Température », « Pluie et neige » et « Ensoleillement » comme moyennes des chiffres annuels du service météorologique de 1991 à 2020. Eurostat et le service météorologique ne sont pas responsables de ces 5 chiffres. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions des Länder."
 		}
 	},
 	"units": {
@@ -205,7 +205,7 @@
 			"unit": "euros par an",
 			"suffix": "",
 			"prefix": "€",
-			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en euros de cette année.",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en euros de cette année-là.",
 			"most": "La plus grande économie",
 			"least": "La plus petite économie"
 		},
@@ -248,8 +248,8 @@
 			"unit": "% des personnes de 25 à 64 ans",
 			"suffix": " %",
 			"about": "C’est la part des personnes de 25 à 64 ans qui ont terminé des études à l’université ou d’autres études du même niveau.",
-			"most": "Le plus de diplômés du supérieur",
-			"least": "Le moins de diplômés du supérieur"
+			"most": "Le plus de diplômés",
+			"least": "Le moins de diplômés"
 		},
 		"germany/internet": {
 			"name": "Logements avec internet",

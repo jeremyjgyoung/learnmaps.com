@@ -8,7 +8,7 @@
 			"figuresTitle": "Les chiffres des provinces et des territoires du Canada",
 			"figuresIntro": "Les chiffres viennent des tableaux de Statistics Canada.",
 			"figuresLicence": "Statistics Canada permet à tous d’utiliser ses chiffres selon sa licence ouverte, à condition d’afficher une mention qui nomme la source.",
-			"figuresNote": "Learn Maps en calcule 5 à partir des nombres des tableaux : Densité de population, Croissance en 10 ans, Production par habitant, 65 ans et plus et Français comme première langue. Statistics Canada n’a pas produit ces 5 chiffres et n’approuve rien de tout cela. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions."
+			"figuresNote": "Learn Maps en calcule 5 à partir des nombres des tableaux : « Densité de population », « Croissance en 10 ans », « Production par habitant », « 65 ans et plus » et « Français comme première langue ». Statistics Canada n’a pas produit ces 5 chiffres et n’approuve rien de tout cela. Les drapeaux viennent de Wikimedia Commons. Les points les plus hauts viennent des listes de Wikipédia. Learn Maps a écrit les descriptions."
 		}
 	},
 	"land-regions": {
@@ -136,7 +136,7 @@
 			"name": "Population",
 			"unit": "habitants",
 			"suffix": "",
-			"about": "C’est le nombre de personnes qui y vivaient le 1er juillet, selon l’estimation de Statistics Canada.",
+			"about": "C’est le nombre de personnes qui vivaient dans ce lieu le 1er juillet, selon l’estimation de Statistics Canada.",
 			"most": "Le plus d’habitants",
 			"least": "Le moins d’habitants"
 		},
@@ -152,7 +152,7 @@
 			"name": "Croissance en 10 ans",
 			"unit": "% d’habitants de plus que 10 ans avant",
 			"suffix": " %",
-			"about": "Ce chiffre montre combien d’habitants il y avait de plus que le 1er juillet 10 ans avant, en pourcentage.",
+			"about": "Ce chiffre montre combien d’habitants de plus ce lieu avait, par rapport au 1er juillet 10 ans avant. C’est un pourcentage.",
 			"most": "La plus forte croissance",
 			"least": "La plus faible croissance"
 		},
@@ -209,7 +209,7 @@
 			"unit": "dollars canadiens par an",
 			"suffix": "",
 			"prefix": "$",
-			"about": "C’est la valeur de tout ce qui est fabriqué et de tous les services vendus dans ce lieu en un an, en dollars canadiens de cette année-là.",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en dollars canadiens de cette année-là.",
 			"most": "La plus grande économie",
 			"least": "La plus petite économie"
 		},
@@ -231,7 +231,7 @@
 			"least": "L’espérance de vie la plus courte"
 		},
 		"canada/degree": {
-			"name": "Diplômés de l’université",
+			"name": "Diplômés du supérieur",
 			"unit": "% des personnes de 25 à 64 ans",
 			"suffix": " %",
 			"about": "C’est la part des personnes de 25 à 64 ans qui avaient une licence (« bachelor ») ou un diplôme plus élevé au recensement de 2021.",

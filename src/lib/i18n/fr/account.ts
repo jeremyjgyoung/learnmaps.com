@@ -54,7 +54,7 @@ export const account: Messages['account'] = {
 		inReview: 'Dans Révision',
 		streak: 'Série',
 		holds:
-			'C’est la progression qui est maintenant dans ce navigateur. Quand vous vous connectez, elle va dans votre compte.',
+			'Voici la progression qui est maintenant dans ce navigateur. Quand vous vous connectez, elle va dans votre compte.',
 		signInFailed: 'La connexion ne s’est pas terminée. Réessayez.',
 		withGoogle: 'Continuer avec Google',
 		keeps:
@@ -238,7 +238,7 @@ export const account: Messages['account'] = {
 			progress:
 				'Si vous avez un compte, nous enregistrons aussi votre progression et vos scores au jeu du jour et dans les parties classées. Nous les enregistrons pour que vous puissiez les utiliser sur plusieurs appareils.',
 			board:
-				'Si vous rejoignez le classement, nous enregistrons le nom et l’image que vous choisissez pour lui.',
+				'Si vous rejoignez le classement, nous enregistrons le nom et l’image que vous choisissez pour le classement.',
 			technical:
 				'Nous enregistrons des données techniques de base et des données d’utilisation, par exemple l’adresse IP, le navigateur et les pages que vous consultez.'
 		},

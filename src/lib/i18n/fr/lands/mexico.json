@@ -7,8 +7,8 @@
 			"figuresFrom": "INEGI, l’institut de statistique du Mexique",
 			"figuresTitle": "Les chiffres des États du Mexique",
 			"figuresIntro": "Les chiffres viennent des fichiers d’INEGI, l’institut de statistique du Mexique. Certains sont mesurés sur la carte.",
-			"figuresLicence": "INEGI permet à toutes les personnes d’utiliser ses chiffres, si elles citent INEGI comme source.",
-			"figuresNote": "Learn Maps en calcule 6. Ce sont Densité de population, Croissance depuis 2010, Habitants des villes, Âge médian, Superficie et Production par habitant. Le site calcule Âge médian avec le nombre de personnes de chaque tranche d’âge de 5 ans, et il mesure Superficie sur la carte. Pour Production par habitant, il divise par le nombre d’habitants du recensement de 2020, qui est le plus récent. INEGI n’a pas produit ces 6 chiffres et ne les a pas vérifiés. Learn Maps a écrit les descriptions des États."
+			"figuresLicence": "INEGI permet à tous d’utiliser ses chiffres, à condition de citer INEGI comme source.",
+			"figuresNote": "Learn Maps en calcule 6. Ce sont « Densité de population », « Croissance depuis 2010 », « Habitants des villes », « Âge médian », « Superficie » et « Production par habitant ». Le site calcule « Âge médian » avec le nombre de personnes de chaque tranche d’âge de 5 ans, et il mesure « Superficie » sur la carte. Pour « Production par habitant », il divise par le nombre d’habitants du recensement de 2020, qui est le plus récent. INEGI n’a pas produit ces 6 chiffres et ne les a pas vérifiés. Learn Maps a écrit les descriptions des États."
 		}
 	},
 	"land-regions": {

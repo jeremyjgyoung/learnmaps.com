@@ -8,7 +8,7 @@
 			"figuresTitle": "Les chiffres des États des États-Unis",
 			"figuresIntro": "Les chiffres viennent des agences des États-Unis qui les publient.",
 			"figuresLicence": "Les travaux du gouvernement national sont dans le domaine public.",
-			"figuresNote": "Learn Maps en calcule 4 à partir des autres : Densité de population, Croissance depuis 2020, Eau et Production par habitant. Température et Pluie et neige sont des moyennes de 30 ans. Learn Maps a écrit les descriptions des États."
+			"figuresNote": "Learn Maps en calcule 4 à partir des autres : « Densité de population », « Croissance depuis 2020 », « Eau » et « Production par habitant ». « Température » et « Pluie et neige » sont des moyennes de 30 ans. Learn Maps a écrit les descriptions des États."
 		}
 	},
 	"land-regions": {
@@ -395,7 +395,7 @@
 			"name": "Population",
 			"unit": "habitants",
 			"suffix": "",
-			"about": "C’est le nombre de personnes qui y vivent.",
+			"about": "C’est le nombre de personnes qui vivent dans ce lieu.",
 			"most": "Le plus d’habitants",
 			"least": "Le moins d’habitants"
 		},
@@ -411,7 +411,7 @@
 			"name": "Croissance depuis 2020",
 			"unit": "% d’habitants de plus qu’en 2020",
 			"suffix": " %",
-			"about": "Ce chiffre montre combien d’habitants il y a de plus qu’au recensement d’avril 2020, en pourcentage. Un chiffre au-dessous de 0 veut dire que l’État a perdu des habitants.",
+			"about": "Ce chiffre montre combien d’habitants de plus l’État a, par rapport au recensement d’avril 2020. C’est un pourcentage. Un chiffre au-dessous de 0 veut dire que l’État a perdu des habitants.",
 			"most": "La plus forte croissance",
 			"least": "La plus faible croissance"
 		},
@@ -484,7 +484,7 @@
 			"unit": "dollars par an",
 			"suffix": "",
 			"prefix": "$",
-			"about": "C’est la valeur de tout ce qui est fabriqué et de tous les services vendus dans l’État en un an.",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans l’État en un an.",
 			"most": "La plus grande économie",
 			"least": "La plus petite économie"
 		},
@@ -532,7 +532,7 @@
 			"least": "L’espérance de vie la plus courte"
 		},
 		"usa/degree": {
-			"name": "Diplômés de l’université",
+			"name": "Diplômés du supérieur",
 			"unit": "% des adultes",
 			"suffix": " %",
 			"about": "C’est la part des personnes de 25 ans et plus qui ont terminé un diplôme universitaire de 4 ans.",

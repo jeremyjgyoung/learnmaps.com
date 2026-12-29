@@ -148,9 +148,9 @@ export const quiz: Messages['quiz'] = {
 
 	shapes: {
 		about:
-			'Le jeu montre un contour, sans carte autour. Rien ne montre sa taille. Donnez son nom. La carte montre ensuite où il se trouve.',
+			'Le jeu montre un contour, sans carte autour. Rien ne montre sa taille. Donnez son nom. La carte montre ensuite sa position.',
 		aboutLand: (one) =>
-			`Le jeu montre le contour ${dun(one)}, sans carte autour. Rien ne montre sa taille. Donnez son nom. La carte montre ensuite où il se trouve.`,
+			`Le jeu montre le contour ${dun(one)}, sans carte autour. Rien ne montre sa taille. Donnez son nom. La carte montre ensuite sa position.`,
 		modes: {
 			type: 'Taper le nom',
 			pick: 'Choisir parmi 4'
@@ -182,8 +182,8 @@ export const quiz: Messages['quiz'] = {
 		hints: 'Indices',
 		correct: (name, capital) => `Bonne réponse. ${cest(name)} Capitale\u00a0: ${capital}.`,
 		correctNoCapital: (name) => `Bonne réponse. ${cest(name)}`,
-		answer: (name, capital) => `La réponse est ${name}. Capitale\u00a0: ${capital}.`,
-		answerNoCapital: (name) => `La réponse est ${name}.`,
+		answer: (name, capital) => `La réponse\u00a0: ${name}. Capitale\u00a0: ${capital}.`,
+		answerNoCapital: (name) => `La réponse\u00a0: ${name}.`,
 		notCorrect: (name) => `${name}\u00a0: mauvaise réponse.`,
 		close: (name) => `Presque. ${name}\u00a0: mauvaise réponse. C’est un voisin de la réponse.`,
 		hintContinent: 'Continent',

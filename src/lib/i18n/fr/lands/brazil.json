@@ -6,8 +6,8 @@
 			"figuresFrom": "IBGE, l’institut de statistique du Brésil",
 			"figuresTitle": "Les chiffres des États du Brésil",
 			"figuresIntro": "Les chiffres viennent des tableaux d’IBGE, l’institut de statistique du Brésil.",
-			"figuresLicence": "Un décret de 2016 permet à toutes les personnes d’utiliser les chiffres que le gouvernement fédéral du Brésil publie, si elles citent la source.",
-			"figuresNote": "Learn Maps en calcule 5 avec les données des tableaux. Ce sont Densité de population, Croissance depuis 2010, 65 ans et plus, Analphabétisme et Production par habitant. Pour Production par habitant, le site divise par le nombre d’habitants du recensement de 2022, 1 an avant la production la plus récente. IBGE n’a pas produit ces 5 chiffres et ne les a pas vérifiés. Les drapeaux viennent de Wikimedia Commons. Learn Maps a écrit les descriptions des États."
+			"figuresLicence": "Un décret de 2016 permet à tous d’utiliser les chiffres que le gouvernement fédéral du Brésil publie, à condition de citer la source.",
+			"figuresNote": "Learn Maps en calcule 5 avec les données des tableaux. Ce sont « Densité de population », « Croissance depuis 2010 », « 65 ans et plus », « Analphabétisme » et « Production par habitant ». Pour « Production par habitant », le site divise par le nombre d’habitants du recensement de 2022, 1 an avant la production la plus récente. IBGE n’a pas produit ces 5 chiffres et ne les a pas vérifiés. Les drapeaux viennent de Wikimedia Commons. Learn Maps a écrit les descriptions des États."
 		}
 	},
 	"land-regions": {
@@ -242,8 +242,8 @@
 			"unit": "% des habitants",
 			"suffix": " %",
 			"about": "C’est la part des habitants qui ont dit, au recensement de 2022, que leur couleur ou leur race est autochtone.",
-			"most": "Le plus d’autochtones",
-			"least": "Le moins d’autochtones"
+			"most": "Le plus d’Autochtones",
+			"least": "Le moins d’Autochtones"
 		},
 		"brazil/area": {
 			"name": "Superficie",
@@ -258,7 +258,7 @@
 			"unit": "reais par an",
 			"suffix": "",
 			"prefix": "R$",
-			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en reais de cette année.",
+			"about": "C’est la valeur de tout ce qui est produit et de tous les services vendus dans ce lieu en un an, en reais de cette année-là.",
 			"most": "La plus grande économie",
 			"least": "La plus petite économie"
 		},
@@ -275,7 +275,7 @@
 			"name": "Analphabétisme",
 			"unit": "% des personnes de 15 ans et plus",
 			"suffix": " %",
-			"about": "C’est la part des personnes de 15 ans et plus qui ne savaient pas lire et écrire un mot simple au recensement de 2022.",
+			"about": "C’est la part des personnes de 15 ans et plus qui ne savaient pas lire et écrire un message simple au recensement de 2022.",
 			"most": "Le plus d’analphabétisme",
 			"least": "Le moins d’analphabétisme"
 		},

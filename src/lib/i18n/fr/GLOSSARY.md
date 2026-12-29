@@ -173,7 +173,8 @@ To be sure, search for the message in src/routes and src/lib: `nameInSentence` o
 | Find X.                                          | 1      | Trouvez le Pérou                                                        |
 | Correct. That is X. Capital: C.                  | 1      | Bonne réponse. C’est le Pérou. Capitale : Lima.                         |
 | Not correct. That is X.                          | 1      | Mauvaise réponse. C’est le Pérou.                                       |
-| The answer is X.                                 | 1      | La réponse est le Pérou.                                                |
+| The answer is X.                                 | 1      | La réponse : le Pérou.                                                  |
+| Correct. The answer is X. (X may be plural)      | 1      | Bonne réponse. C’est le Pérou. / Ce sont les Pays-Bas. (`cest()`)       |
 | The answer is not X.                             | 1      | Ce n’est pas le Pérou.                                                  |
 | What is the capital of X?                        | 1      | Quelle est la capitale du Pérou ?                                       |
 | Correct. C is the capital of X.                  | 1      | Bonne réponse. Lima est la capitale du Pérou.                           |
