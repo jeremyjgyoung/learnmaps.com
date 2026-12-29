@@ -151,8 +151,8 @@
 		{#if round.state.answered}
 			<ol class="stack-s" aria-label={m.games.sort.correctOrder}>
 				{#each sorting.order as id, i (id)}
-					{@const was = given.indexOf(id)}
-					<li class="tile place" class:off={was !== i}>
+					{const was = $derived(given.indexOf(id))}
+					<li class={['tile place', { off: was !== i }]}>
 						<!-- The name is beside it: the outline would only say the name twice. -->
 						<span class="frame small" aria-hidden="true">
 							<Outline {id} label={m.games.sort.outlineOf(nameInSentence(id))} />
@@ -169,7 +169,7 @@
 		{:else}
 			<ul class="grid-3">
 				{#each sorting.ids as id (id)}
-					{@const at = given.indexOf(id)}
+					{const at = $derived(given.indexOf(id))}
 					<li>
 						<!-- A screen reader hears the name and where it stands in the order, once. -->
 						<button

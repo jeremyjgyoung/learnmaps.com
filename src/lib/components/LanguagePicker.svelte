@@ -45,7 +45,7 @@
 	</summary>
 	<nav class="sheet" aria-label={m.shell.language}>
 		{#each LOCALES.filter((l) => hasLanguage(l.code)) as l (l.code)}
-			{@const href = inLocale(here, l.code)}
+			{const href = $derived(inLocale(here, l.code))}
 			<!-- The address is made by inLocale, which is what the site's own resolve calls. -->
 			<!-- eslint-disable svelte/no-navigation-without-resolve -->
 			<a

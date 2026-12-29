@@ -183,14 +183,14 @@
 				aria-label={m.atlas.compare.chart(y.name, x.name, link)}
 			>
 				{#each sides.y.ticks as tick (tick)}
-					{@const at = toY(sides.y.at(tick) ?? 0)}
+					{const at = $derived(toY(sides.y.at(tick) ?? 0))}
 					<line class="grid" x1={EDGE.left} x2={W - EDGE.right} y1={at} y2={at} />
 					<text class="tick" x={EDGE.left - 6} y={at} text-anchor="end" dominant-baseline="middle">
 						{say(tick, y.digits)}
 					</text>
 				{/each}
 				{#each sides.x.ticks as tick (tick)}
-					{@const at = toX(sides.x.at(tick) ?? 0)}
+					{const at = $derived(toX(sides.x.at(tick) ?? 0))}
 					<line class="grid" x1={at} x2={at} y1={EDGE.top} y2={H - EDGE.bottom} />
 					<text class="tick" x={at} y={H - EDGE.bottom + 14} text-anchor="middle">
 						{say(tick, x.digits)}
@@ -200,10 +200,10 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 				{#each drawn as dot (dot.id)}
 					<circle
-						class="dot"
-						class:far={!dot.near}
-						class:picked={dot.id === selected}
-						class:pointed={dot.id === pointed}
+						class={[
+							'dot',
+							{ far: !dot.near, picked: dot.id === selected, pointed: dot.id === pointed }
+						]}
 						cx={dot.x}
 						cy={dot.y}
 						r={dot.id === selected ? 6 : 4}
@@ -241,7 +241,7 @@
 				<h2>{nameOf(selected)}</h2>
 				<dl>
 					{#each [y, x] as l (l.id)}
-						{@const value = figures.of(l.id)?.values[selected]}
+						{const value = $derived(figures.of(l.id)?.values[selected])}
 						<div>
 							<dt class="muted">{l.name}</dt>
 							<dd>{value === undefined ? m.atlas.common.noData : write(l, value)}</dd>

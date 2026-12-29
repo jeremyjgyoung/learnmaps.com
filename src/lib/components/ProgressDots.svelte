@@ -13,9 +13,11 @@
 	{#if total <= 24}
 		{#each { length: total }, i (i)}
 			<span
-				class:done={results[i] === true}
-				class:miss={results[i] === false}
-				class:current={i === results.length}
+				class={{
+					done: results[i] === true,
+					miss: results[i] === false,
+					current: i === results.length
+				}}
 			></span>
 		{/each}
 	{:else}

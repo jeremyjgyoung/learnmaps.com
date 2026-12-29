@@ -21,8 +21,7 @@
 				<li>
 					<!-- A game's address comes from the list of games, which the list of pages cannot name. -->
 					<a
-						class="card"
-						class:strong={i === 0}
+						class={['card', { strong: i === 0 }]}
 						href={resolve(game.path as '/play')}
 						onclick={() => game.setup && recent.keep(game.id, game.setup)}
 					>

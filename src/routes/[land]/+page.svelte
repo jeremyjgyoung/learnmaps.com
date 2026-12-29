@@ -138,7 +138,7 @@
 				<h2 class="kicker">{say.byRegion(land.many, land.regionLabel)}</h2>
 				<ul class="grid-2">
 					{#each regions as r (r.region.id)}
-						{@const done = progress.seenOf(r.units.map((u) => u.id))}
+						{const done = $derived(progress.seenOf(r.units.map((u) => u.id)))}
 						<li>
 							<a
 								class="card"

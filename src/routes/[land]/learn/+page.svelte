@@ -202,8 +202,7 @@
 				{#each group.units as s (s.id)}
 					<li>
 						<button
-							class="btn small"
-							class:seen={progress.get(s.id).seen}
+							class={['btn small', { seen: progress.get(s.id).seen }]}
 							aria-current={!done && s.id === current.id ? 'step' : undefined}
 							onclick={() => go(s.id)}
 						>

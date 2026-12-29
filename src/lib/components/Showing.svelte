@@ -54,7 +54,7 @@
 	>
 		<span class="kicker">{m.atlas.showing.label}</span>
 		<strong>{current}</strong>
-		<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" class:up={open}>
+		<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" class={{ up: open }}>
 			<path d="M2 4l4 4 4-4" />
 		</svg>
 	</button>

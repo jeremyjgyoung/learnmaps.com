@@ -130,7 +130,7 @@
 		</div>
 
 		{#if picked}
-			{@const p = FEATURE[picked]}
+			{const p = $derived(FEATURE[picked])}
 			<div class="tile" role="status">
 				<span class="kicker">
 					{kindName(p.kind)} · {p.region === 'oceans'

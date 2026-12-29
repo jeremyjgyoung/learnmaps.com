@@ -163,9 +163,7 @@
 	{/if}
 
 	<p
-		class="feedback"
-		class:good={naming.note?.tone === 'good'}
-		class:bad={naming.note?.tone === 'bad'}
+		class={['feedback', { good: naming.note?.tone === 'good', bad: naming.note?.tone === 'bad' }]}
 		role="status"
 	>
 		{naming.note?.text ?? ''}
@@ -188,13 +186,13 @@
 			<span class="chip kicker">{m.naming.play.shown(naming.tally.shown)}</span>
 		{/if}
 		{#if naming.left !== null}
-			<span class="chip kicker" class:low={naming.left <= 30} role="timer">
+			<span class={['chip kicker', { low: naming.left <= 30 }]} role="timer">
 				<span aria-hidden="true">{m.naming.play.timeLeft(clock(naming.left))}</span>
 				<span class="visually-hidden">{timeLeft(naming.left)}</span>
 			</span>
 		{/if}
 		{#if naming.lives !== null}
-			<span class="chip kicker" class:low={naming.lives === 1}>
+			<span class={['chip kicker', { low: naming.lives === 1 }]}>
 				{m.naming.play.livesLeft(naming.lives)}
 			</span>
 		{/if}

@@ -100,7 +100,7 @@
 			<h3 class="kicker">{group.name}</h3>
 			<dl class="fine">
 				{#each layersIn(group.id) as l (l.id)}
-					{@const credit = m.account.sources.credit[l.processing](l.cite)}
+					{const credit = $derived(m.account.sources.credit[l.processing](l.cite))}
 					<div>
 						<dt><a href={resolve('/atlas/[figure]', { figure: l.id })}>{l.name}</a></dt>
 						<dd class="muted">
@@ -124,8 +124,8 @@
 	</div>
 
 	{#each lands as l (l.id)}
-		{@const store = landFigures(l.id)}
-		{@const fetchedOn = day(store.fetched)}
+		{const store = $derived(landFigures(l.id))}
+		{const fetchedOn = $derived(day(store.fetched))}
 		<div class="stack-s">
 			<h2>{l.figuresTitle}</h2>
 			{#if l.layers.length}
@@ -140,7 +140,7 @@
 				<h3 class="kicker">{group.name}</h3>
 				<dl class="fine">
 					{#each landLayersIn(l, group.id) as layer (layer.id)}
-						{@const year = store.of(layer.id)?.year}
+						{const year = $derived(store.of(layer.id)?.year)}
 						<div>
 							<dt>
 								<a href={resolve(`/[land]?show=${layer.id}`, { land: l.id })}>{layer.name}</a>

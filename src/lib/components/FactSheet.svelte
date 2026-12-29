@@ -59,7 +59,7 @@
 		<h2 class="kicker">{m.atlas.card.standsOut}</h2>
 		<div class="grid-2">
 			{#each standouts as standout (standout.layer)}
-				{@const l = layers.find((layer) => layer.id === standout.layer)}
+				{const l = $derived(layers.find((layer) => layer.id === standout.layer))}
 				{#if l}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the card -->
 					<a class="tile fact" href={href(l)}>
@@ -80,13 +80,13 @@
 	</div>
 	{#each groups as group (group.id)}
 		<!-- A figure the place doesn't have is left out, and so is a group left with nothing. -->
-		{@const listed = layersIn(group.id).filter((l) => l.id in profile.facts)}
+		{const listed = $derived(layersIn(group.id).filter((l) => l.id in profile.facts))}
 		{#if listed.length}
 			<details class="fold" bind:open={open[group.id]}>
 				<summary><strong>{group.name}</strong></summary>
 				<ul>
 					{#each listed as l (l.id)}
-						{@const fact = profile.facts[l.id]}
+						{const fact = $derived(profile.facts[l.id])}
 						<li>
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the card -->
 							<a class="line" href={href(l)}>

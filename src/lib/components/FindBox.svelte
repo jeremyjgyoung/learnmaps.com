@@ -88,7 +88,7 @@
 	}
 </script>
 
-<div class="find" class:open bind:this={root} {onfocusout}>
+<div class={['find', { open }]} bind:this={root} {onfocusout}>
 	<input
 		bind:this={input}
 		bind:value={text}

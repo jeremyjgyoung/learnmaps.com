@@ -115,7 +115,7 @@
 				{m.naming.results.playMissed(tally.missed.length)}
 			</button>
 		{/if}
-		<button class="btn" class:primary={!tally.missed.length} onclick={onagain}>
+		<button class={['btn', { primary: !tally.missed.length }]} onclick={onagain}>
 			{m.naming.results.playAgain}
 		</button>
 		{@render children?.()}

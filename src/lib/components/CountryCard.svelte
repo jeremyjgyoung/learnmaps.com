@@ -139,7 +139,7 @@
 	<hr class="rule" />
 
 	{#if country}
-		{@const continent = continentName(country.continent)}
+		{const continent = $derived(continentName(country.continent))}
 		<div class="stack-s">
 			<a
 				class="btn primary"

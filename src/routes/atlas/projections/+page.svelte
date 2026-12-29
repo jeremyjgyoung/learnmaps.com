@@ -53,8 +53,7 @@
 	<div class="grid-2" role="group" aria-label={m.atlas.projections.group}>
 		{#each PROJECTIONS as id (id)}
 			<button
-				class="option"
-				class:shown={id === shown}
+				class={['option', { shown: id === shown }]}
 				aria-pressed={id === shown}
 				onclick={() => (shown = id)}
 			>

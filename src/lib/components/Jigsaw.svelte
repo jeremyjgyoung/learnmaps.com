@@ -147,7 +147,7 @@
 		role="group"
 		aria-label={m.quiz.jigsaw.board}
 	>
-		<g class="board" class:lined={level === 'easy'}>
+		<g class={['board', { lined: level === 'easy' }]}>
 			{#each drawn as id (id)}
 				<path d={shapes[id]} />
 			{/each}
@@ -160,9 +160,7 @@
 		{#if piece && shapes[piece]}
 			{#if hint && !home}<path class="hint" d={shapes[piece]} />{/if}
 			<g
-				class="piece"
-				class:dragging
-				class:home
+				class={['piece', { dragging, home }]}
 				style:transform={shift}
 				role="button"
 				tabindex="0"

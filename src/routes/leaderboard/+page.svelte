@@ -89,7 +89,7 @@
 {#snippet line(row: BoardRow)}
 	<!-- A line is figures in columns. A screen reader hears it as one sentence, which says
 	     what each figure is. -->
-	<li class="line" class:me={row.id === mine}>
+	<li class={['line', { me: row.id === mine }]}>
 		<span class="visually-hidden">{rowHeard({ ...row, mine: row.id === mine })}</span>
 		<span class="rank kicker" aria-hidden="true">{m.account.leaderboard.rank(row.rank)}</span>
 		<Face picture={row.picture} character={row.character} image={row.image} size={32} />

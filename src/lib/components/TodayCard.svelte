@@ -17,7 +17,7 @@
 </script>
 
 {#if daily.ready}
-	<a class="card today" class:strong={strong && !done} class:done href="{resolve(game.path)}?daily">
+	<a class={['card today', { strong: strong && !done, done }]} href="{resolve(game.path)}?daily">
 		<span class="kicker">{m.round.daily.kicker(dayNumber(daily.today))}</span>
 		<strong>{game.name}</strong>
 		<span class="muted">

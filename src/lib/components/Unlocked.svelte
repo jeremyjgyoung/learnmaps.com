@@ -114,7 +114,7 @@
 </script>
 
 {#snippet pixel(shape: Shape, px: number)}
-	{@const rows = SHAPES[shape]}
+	{const rows = $derived(SHAPES[shape])}
 	<svg
 		width={rows[0].length * px}
 		height={rows.length * px}

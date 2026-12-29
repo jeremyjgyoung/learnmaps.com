@@ -266,8 +266,7 @@
 				{#each rows as row, i (row.id)}
 					<li>
 						<button
-							class="rank"
-							class:ahead={i >= reached}
+							class={['rank', { ahead: i >= reached }]}
 							aria-current={!done && row.id === current?.id ? 'step' : undefined}
 							onclick={() => jump(i)}
 						>

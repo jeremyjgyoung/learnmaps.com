@@ -76,9 +76,7 @@
 	<p class="visually-hidden" role="status">{asked}</p>
 
 	<p
-		class="feedback"
-		class:good={round.note?.tone === 'good'}
-		class:bad={round.note?.tone === 'bad'}
+		class={['feedback', { good: round.note?.tone === 'good', bad: round.note?.tone === 'bad' }]}
 		role="status"
 	>
 		{round.note?.text ?? ''}

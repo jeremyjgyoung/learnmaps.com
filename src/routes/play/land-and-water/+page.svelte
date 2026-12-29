@@ -276,7 +276,7 @@
 		<button class="btn" onclick={() => naming.clear()}>{m.naming.changeGame}</button>
 	</NamingResults>
 {:else if naming.rules}
-	{@const picked = naming.target === null ? undefined : FEATURE[naming.target]}
+	{const picked = $derived(naming.target === null ? undefined : FEATURE[naming.target])}
 	<NamingPlay
 		{naming}
 		kicker={m.naming.kicker(game.name, [where, what])}

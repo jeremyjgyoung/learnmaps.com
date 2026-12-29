@@ -40,7 +40,7 @@
 
 <ul class="grid-2">
 	{#each cards as c (c.id)}
-		<li class:wide={c.id === WORLD}>
+		<li class={{ wide: c.id === WORLD }}>
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
 			<a
 				class="card"

@@ -124,7 +124,7 @@
 			<h2 class="kicker">{m.learn.index.lands}</h2>
 			<ul class={LANDS.length > 1 ? 'grid-2' : undefined}>
 				{#each LANDS as land (land.id)}
-					{@const seen = progress.seenInLand(land.prefix)}
+					{const seen = $derived(progress.seenInLand(land.prefix))}
 					<li>
 						<a
 							class="card"

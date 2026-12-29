@@ -481,9 +481,7 @@
 
 <div class="map">
 	<div
-		class="sea"
-		class:zoomed={user !== null}
-		class:blank={map.shape !== null && !map.stage}
+		class={['sea', { zoomed: user !== null, blank: map.shape !== null && !map.stage }]}
 		bind:clientWidth={boxWidth}
 		bind:clientHeight={boxHeight}
 	>
@@ -499,8 +497,7 @@
 				bind:this={svg}
 				viewBox={box.current.join(' ')}
 				role="group"
-				class:pinning={map.clickable && map.onpoint !== null}
-				class:near
+				class={{ pinning: map.clickable && map.onpoint !== null, near }}
 				aria-label={task}
 				{onclick}
 				{onkeydown}
@@ -534,9 +531,9 @@
 				<!-- Seas lie under the land, so that the coast is the country's own edge. -->
 				{@render drawn(map.features.filter((f) => f.look === 'sea'))}
 				{#each ids as id (id)}
-					{@const live = isLive(id)}
-					{@const button = live && pickable}
-					{@const shown = button ? null : highlighted(id)}
+					{const live = $derived(isLive(id))}
+					{const button = $derived(live && pickable)}
+					{const shown = $derived(button ? null : highlighted(id))}
 					<!-- A live country gets role="button" together with its tabindex; the
 					     checker cannot see that the two always change together. The country a
 					     question highlights is a picture, described without its name. -->
@@ -544,7 +541,7 @@
 					<path
 						d={shapes[id]}
 						data-id={id}
-						class:live
+						class={{ live }}
 						style:fill={fill(id)}
 						style:transform-origin={pivot(id)}
 						style:--size={resized(id)}
@@ -585,8 +582,7 @@
 							/>
 						{/if}
 						<path
-							class="strong"
-							class:pulse={id === map.pulse}
+							class={['strong', { pulse: id === map.pulse }]}
 							d={shapes[id]}
 							style:transform-origin={pivot(id)}
 							style:--size={resized(id)}
@@ -604,8 +600,7 @@
 					{#each strong as id (id)}
 						{#if isSpeck(id)}
 							<circle
-								class="dot"
-								class:pulse={id === map.pulse}
+								class={['dot', { pulse: id === map.pulse }]}
 								cx={points[id].x}
 								cy={points[id].y}
 								r={5 * unit}
@@ -634,9 +629,9 @@
 							/>
 						{/if}
 						{#if feature.label}
-							{@const at = lifted.get(feature.id)}
+							{const at = $derived(lifted.get(feature.id))}
 							<text
-								class:water={feature.look === 'ocean' || feature.look === 'sea'}
+								class={{ water: feature.look === 'ocean' || feature.look === 'sea' }}
 								x={at?.x ?? feature.x}
 								y={(at?.y ?? feature.y) -
 									(at || (feature.kind === 'point' && feature.look !== 'ocean') ? 8 : 0) * unit}
@@ -684,11 +679,11 @@
      it, and a lit line a casing of ink, so that a short river shows on a whole world.
      One that can be picked is a button for the keyboard too, as a country is. -->
 {#snippet drawn(features: readonly Feature[])}
-	{@const picking = map.onfeature !== null}
-	<g class="physical" class:picking>
+	{const picking = $derived(map.onfeature !== null)}
+	<g class={['physical', { picking }]}>
 		{#each stacked(features) as f (f.id)}
-			{@const said = featureHeard(f, picking)}
-			{@const role = picking ? 'button' : said ? 'img' : undefined}
+			{const said = $derived(featureHeard(f, picking))}
+			{const role = $derived(picking ? 'button' : said ? 'img' : undefined)}
 			{#if f.kind === 'point'}
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<circle
@@ -703,13 +698,12 @@
 				/>
 			{:else}
 				{#if f.tone === 'lit'}
-					<path class="glow" class:beat={f.beat} d={f.d} />
+					<path class={['glow', { beat: f.beat }]} d={f.d} />
 					{#if f.kind === 'line'}<path class="casing" d={f.d} />{/if}
 				{/if}
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<path
-					class={['shape', f.look, f.tone]}
-					class:line={f.kind === 'line'}
+					class={['shape', f.look, f.tone, { line: f.kind === 'line' }]}
 					d={f.d}
 					data-feature={f.id}
 					tabindex={picking ? 0 : undefined}

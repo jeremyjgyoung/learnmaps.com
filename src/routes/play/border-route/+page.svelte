@@ -224,7 +224,7 @@
 		{#if chosen.length}
 			<ul class="row" aria-label={m.games.route.given}>
 				{#each chosen as id (id)}
-					<li class="chip" class:loose={!joining?.joined.has(id) && !joining?.path?.includes(id)}>
+					<li class={['chip', { loose: !joining?.joined.has(id) && !joining?.path?.includes(id) }]}>
 						{nameOf(id)}
 					</li>
 				{/each}

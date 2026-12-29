@@ -74,14 +74,14 @@
 				</div>
 			{:else}
 				{#if place.capital}
-					<div class="tile" class:wide={!place.city}>
+					<div class={['tile', { wide: !place.city }]}>
 						<dt class="kicker">{m.atlas.unit.capital(land.id)}</dt>
 						<dd>{place.capital}</dd>
 						{#if place.note}<dd class="muted fine">{place.note}</dd>{/if}
 					</div>
 				{/if}
 				{#if place.city}
-					<div class="tile" class:wide={!place.capital}>
+					<div class={['tile', { wide: !place.capital }]}>
 						<dt class="kicker">{m.atlas.unit.city}</dt>
 						<dd>{place.city}</dd>
 					</div>

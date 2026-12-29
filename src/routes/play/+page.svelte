@@ -66,7 +66,7 @@
 					{/each}
 				{/if}
 				{#each GAMES.filter((g) => g.group === group.id) as game (game.id)}
-					{@const today = daily.ready && daily.game.id === game.id}
+					{const today = $derived(daily.ready && daily.game.id === game.id)}
 					<li>
 						<!-- Today's game opens straight on the day's round. -->
 						<a href="{resolve(game.path)}{today ? '?daily' : ''}">

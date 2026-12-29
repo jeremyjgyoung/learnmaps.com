@@ -52,11 +52,9 @@
 	<button class="quiet" onclick={share}>{label}</button>
 	<span class="said" role="status">{said}</span>
 {:else}
-	<span class="share" class:icon>
+	<span class={['share', { icon }]}>
 		<button
-			class="btn"
-			class:small={icon}
-			class:primary
+			class={['btn', { small: icon, primary }]}
 			aria-label={icon ? label : undefined}
 			title={icon ? label : undefined}
 			onclick={share}

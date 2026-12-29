@@ -55,7 +55,7 @@
 		aria-describedby="profile-name-note"
 		aria-invalid={problem ? 'true' : undefined}
 	/>
-	<p id="profile-name-note" class="fine" class:bad={problem} class:muted={!problem}>
+	<p id="profile-name-note" class={['fine', { bad: problem, muted: !problem }]}>
 		{problem ?? m.account.profile.nameNote}
 	</p>
 </div>
@@ -63,7 +63,7 @@
 <fieldset class="stack-s">
 	<legend class="kicker">{m.account.profile.picture}</legend>
 	<div class="grid-2">
-		<label class="pick" class:on={picture === 'character'}>
+		<label class={['pick', { on: picture === 'character' }]}>
 			<input type="radio" bind:group={picture} value="character" />
 			<Character id={character} size={48} />
 			<span>
@@ -72,7 +72,7 @@
 			</span>
 		</label>
 		{#if image}
-			<label class="pick" class:on={picture === 'photo'}>
+			<label class={['pick', { on: picture === 'photo' }]}>
 				<input type="radio" bind:group={picture} value="photo" />
 				<Face picture="photo" {character} {image} size={48} />
 				<span>
@@ -90,8 +90,7 @@
 		<div class="faces">
 			{#each mine as c (c.id)}
 				<label
-					class="face"
-					class:on={character === c.id}
+					class={['face', { on: character === c.id }]}
 					title={m.account.animals.titled(c.name, c.homeName)}
 				>
 					<input type="radio" bind:group={character} value={c.id} />

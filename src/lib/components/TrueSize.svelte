@@ -131,7 +131,7 @@
 				x2={box[0] + box[2]}
 				y1={yOf(lat)}
 				y2={yOf(lat)}
-				class:equator={lat === 0}
+				class={{ equator: lat === 0 }}
 			/>
 			<text x={box[0] + 8} y={yOf(lat) - 5}>{lineName(lat)}</text>
 		{/each}
@@ -141,15 +141,13 @@
 			<path
 				d={c.d}
 				data-id={c.live ? c.id : undefined}
-				class:live={c.live}
-				class:home={c.id === chosen}
+				class={{ live: c.live, home: c.id === chosen }}
 			/>
 		{/each}
 	</g>
 	{#if chosen && moved}
 		<path
-			class="piece"
-			class:dragging
+			class={['piece', { dragging }]}
 			d={moved}
 			role="button"
 			tabindex="0"

@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
+import { verifiedSsl } from '../src/lib/server/db/ssl.ts';
 
 const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const forced = process.argv.includes('--force');
@@ -34,7 +35,11 @@ if (!url) {
 	process.exit(0);
 }
 
-const pool = new pg.Pool({ connectionString: url, max: 1, connectionTimeoutMillis: 15_000 });
+const pool = new pg.Pool({
+	connectionString: verifiedSsl(url),
+	max: 1,
+	connectionTimeoutMillis: 15_000
+});
 try {
 	await migrate(drizzle({ client: pool }), { migrationsFolder: path.join(HERE, 'drizzle') });
 	console.log('[migrate] database is up to date');

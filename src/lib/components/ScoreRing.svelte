@@ -30,8 +30,7 @@
 <svg viewBox="0 0 140 140" role="img" aria-label={heard}>
 	<circle class="track" cx="70" cy="70" r={RADIUS} />
 	<circle
-		class="value"
-		class:good={share >= 0.8}
+		class={['value', { good: share >= 0.8 }]}
 		cx="70"
 		cy="70"
 		r={RADIUS}

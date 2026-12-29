@@ -154,7 +154,7 @@
 <svg
 	bind:this={svg}
 	viewBox="0 0 {W} {H}"
-	class:globe
+	class={{ globe }}
 	role={globe ? 'application' : 'img'}
 	tabindex={globe ? 0 : undefined}
 	aria-label={globe ? m.atlas.projections.globe : m.atlas.projections.flat}
@@ -164,7 +164,7 @@
 	onpointercancel={onpointerup}
 	{onkeydown}
 >
-	<g class="layer" class:hidden={globe}>
+	<g class={['layer', { hidden: globe }]}>
 		{@render picture(flatPaths)}
 	</g>
 	{#if roundPaths}

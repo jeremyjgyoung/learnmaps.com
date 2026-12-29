@@ -36,8 +36,7 @@
 
 {#if figure}
 	<a
-		class="card"
-		class:strong
+		class={['card', { strong }]}
 		href={resolve('/learn/[continent]/[topic]', {
 			continent: figure.where,
 			topic: figure.topic.id
@@ -56,8 +55,7 @@
 	</a>
 {:else if lesson?.next}
 	<a
-		class="card"
-		class:strong
+		class={['card', { strong }]}
 		href={resolve(`/learn/[continent]?at=${lesson.next.id}`, { continent: lesson.id })}
 	>
 		<span class="kicker">{strong ? m.learn.common.lastLesson : m.learn.continueCard.kicker}</span>

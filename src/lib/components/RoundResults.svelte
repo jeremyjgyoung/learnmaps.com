@@ -107,7 +107,7 @@
 				{m.round.results.replayMissed(summary.missed.length)}
 			</button>
 		{/if}
-		<button class="btn" class:primary={!summary.missed.length || !onreview} onclick={onagain}>
+		<button class={['btn', { primary: !summary.missed.length || !onreview }]} onclick={onagain}>
 			{m.round.results.again}
 		</button>
 		{@render children?.()}

@@ -22,7 +22,7 @@
 </script>
 
 <svg
-	class:locked
+	class={{ locked }}
 	width={size}
 	height={size}
 	viewBox="0 0 {SIZE} {SIZE}"

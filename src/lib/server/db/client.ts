@@ -10,10 +10,11 @@ import { attachDatabasePool } from '@vercel/functions';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import * as schema from './schema.ts';
+import { verifiedSsl } from './ssl.ts';
 
 function create(connectionString: string) {
 	const pool = new pg.Pool({
-		connectionString,
+		connectionString: verifiedSsl(connectionString),
 		idleTimeoutMillis: 5_000,
 		// A database that does not answer fails the request instead of holding it open.
 		connectionTimeoutMillis: 10_000

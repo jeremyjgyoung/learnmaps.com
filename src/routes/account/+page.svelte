@@ -167,7 +167,7 @@
 			</p>
 		</div>
 
-		<label class="board" class:on={onBoard}>
+		<label class={['board', { on: onBoard }]}>
 			<input type="checkbox" bind:checked={onBoard} />
 			<span>
 				<strong>{m.account.page.onBoard}</strong>
@@ -193,7 +193,7 @@
 			>
 				{m.account.page.save}
 			</button>
-			<p class="fine status" class:bad={said} role="status">
+			<p class={['fine status', { bad: said }]} role="status">
 				{said || (saved && !changed ? m.account.page.saved : '')}
 			</p>
 			<a class="btn" href={resolve('/leaderboard')}>{m.account.page.seeLeaderboard}</a>

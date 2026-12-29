@@ -25,13 +25,10 @@
 
 <div class={show ? 'grid-2' : 'stack-s'}>
 	{#each round.question?.options ?? [] as option (option)}
-		{@const right = round.state.answered && option === round.question?.target}
-		{@const struck = round.state.wrong.includes(option)}
+		{const right = $derived(round.state.answered && option === round.question?.target)}
+		{const struck = $derived(round.state.wrong.includes(option))}
 		<button
-			class="btn"
-			class:right
-			class:struck
-			class:drawn={show}
+			class={['btn', { right, struck, drawn: show }]}
 			aria-label={show ? label(option) : undefined}
 			disabled={struck || (round.state.answered && !right)}
 			onclick={() => onpick(option)}
