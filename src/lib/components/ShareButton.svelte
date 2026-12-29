@@ -1,6 +1,8 @@
 <script lang="ts">
-	// One quiet way to share a page or a score: the phone's own share sheet where there
-	// is one, and the link copied anywhere else. It never appears during a round.
+	// One quiet way to share a page or a score: its address is copied, ready to paste
+	// anywhere. It never appears during a round.
+	import { copyOrShare } from '#lib/copy.ts';
+
 	let {
 		path,
 		title = 'Learn Maps',
@@ -13,7 +15,7 @@
 		/** What to share: a path on this site, with its query. */
 		path: string;
 		title?: string;
-		/** A line to go with the link: "I got 4 of 5 at Flags." */
+		/** A line to go with the link where it cannot be copied: "I got 4 of 5 at Flags." */
 		text?: string;
 		/** What the button says, or is called when it is only an icon. */
 		label?: string;
@@ -35,17 +37,9 @@
 
 	async function share() {
 		const url = new URL(path, location.origin).href;
-		try {
-			if (navigator.share) {
-				await navigator.share({ title, text: text || undefined, url });
-				return;
-			}
-			await navigator.clipboard.writeText(text ? `${text}\n${url}` : url);
-			say('Link copied.');
-		} catch (error) {
-			// Closing the share sheet is not a failure.
-			if ((error as Error).name !== 'AbortError') say('Could not share from this browser.');
-		}
+		const sent = await copyOrShare(url, { title, text: text || undefined, url });
+		if (sent === 'copied') say('Link copied.');
+		else if (sent === 'failed') say('Could not copy the link from this browser.');
 	}
 </script>
 

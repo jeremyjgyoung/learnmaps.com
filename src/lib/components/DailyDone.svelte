@@ -2,6 +2,7 @@
 	// The end of a daily challenge round: the streak, tomorrow's game and a way to share.
 	// It keeps the day's result as it appears; only the first go of a day counts.
 	import { onMount } from 'svelte';
+	import { copyOrShare } from '#lib/copy.ts';
 	import { dayNumber, gameOf, shareText } from '#lib/daily.ts';
 	import { GAMES } from '#lib/games/registry.ts';
 	import { isFirstTry, type Result } from '#lib/quiz.ts';
@@ -20,7 +21,7 @@
 		results: readonly Result[];
 		/** How long the round took. */
 		seconds?: number;
-		/** A challenge link for this round, shared along with the squares. */
+		/** A challenge link for this round: what Share copies. */
 		link?: string;
 	} = $props();
 
@@ -37,17 +38,10 @@
 		if (!kept) return;
 		const text = shareText({ day, game: name, marks: kept.marks, streak });
 		const url = link ? new URL(link, location.origin).href : undefined;
-		try {
-			if (navigator.share) {
-				await navigator.share({ text, url });
-				return;
-			}
-			await navigator.clipboard.writeText(url ? `${text}\n${url}` : text);
-			said = 'Copied. Paste it wherever you like.';
-		} catch (error) {
-			// Closing the share sheet is not a failure.
-			if ((error as Error).name !== 'AbortError') said = 'Could not share from this browser.';
-		}
+		// The address alone: the page it opens shows the score. The squares go when there is none.
+		const sent = await copyOrShare(url ?? text, { text, url });
+		if (sent === 'copied') said = url ? 'Link copied. Paste it wherever you like.' : 'Copied.';
+		else if (sent === 'failed') said = 'Could not copy from this browser.';
 	}
 </script>
 
