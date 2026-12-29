@@ -116,17 +116,26 @@ export type LandTable = {
 	regionLabel: string;
 	/** What the year a unit joined is called: "Became a state". */
 	joinedLabel?: string;
-	/** Who the figures are from, to end "The latest figures, 2020 to 2026, from …". */
-	figuresFrom: string;
+	/**
+	 * Who the figures are from, to end "The latest figures, 2020 to 2026, from …". A land
+	 * with no figures has none of the three that tell of them: this, how they were got and
+	 * the terms they come under.
+	 */
+	figuresFrom?: string;
 	/**
 	 * For the Sources page: the heading over the land's figures, how they were got (to
-	 * follow "All 19 "), the terms they come under, and what Learn Maps did to them.
+	 * follow "All 19 "), the terms they come under, and what Learn Maps did to them. A
+	 * land with no figures says why under the same heading.
 	 */
 	figuresTitle: string;
-	figuresIntro: string;
-	figuresLicence: string;
+	figuresIntro?: string;
+	figuresLicence?: string;
 	figuresNote: string;
-	/** The kinds of figure, in the order a card lists them, and the figures. */
+	/**
+	 * The kinds of figure, in the order a card lists them, and the figures. Both empty for
+	 * a land whose statistics office publishes nothing a build can read: its card and its
+	 * page then say nothing of figures.
+	 */
 	groups: readonly { id: GroupId; name: string }[];
 	layers: readonly LandLayer[];
 };

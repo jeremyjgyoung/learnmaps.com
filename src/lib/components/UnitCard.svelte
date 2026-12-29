@@ -124,7 +124,9 @@
 			{/if}
 		</details>
 
-		{#if profile}
+		{#if !land.layers.length}
+			<!-- A land with no figures: the card ends with its neighbours. -->
+		{:else if profile}
 			<FactSheet
 				{profile}
 				groups={land.groups}

@@ -1,0 +1,361 @@
+{
+	"width": 1000,
+	"height": 1089,
+	"views": {
+		"india": [0, 0, 1000, 1089],
+		"in-north": [61.1, 6, 345.2, 468],
+		"in-central": [205.5, 162, 364.9, 516.3],
+		"in-east": [459.5, 312.8, 288.4, 365.2],
+		"in-north-east": [683.6, 223.5, 310.4, 286.4],
+		"in-west": [6.4, 405, 435.8, 374.1],
+		"in-south": [166.4, 597.3, 770.5, 484.9]
+	},
+	"points": {
+		"in-jammu-and-kashmir": {
+			"x": 261.5,
+			"y": 77.4,
+			"a": 5084.4,
+			"lat": 33.6,
+			"lon": 75.1,
+			"nb": ["in-himachal-pradesh", "in-ladakh", "in-punjab"]
+		},
+		"in-ladakh": {
+			"x": 343.7,
+			"y": 67.9,
+			"a": 7697.8,
+			"lat": 33.9,
+			"lon": 77.6,
+			"nb": ["in-himachal-pradesh", "in-jammu-and-kashmir"]
+		},
+		"in-himachal-pradesh": {
+			"x": 328,
+			"y": 142.2,
+			"a": 6547.4,
+			"lat": 31.9,
+			"lon": 77.2,
+			"nb": ["in-haryana", "in-jammu-and-kashmir", "in-ladakh", "in-punjab", "in-uttarakhand"]
+		},
+		"in-punjab": {
+			"x": 267.2,
+			"y": 181.4,
+			"a": 5903.4,
+			"lat": 30.8,
+			"lon": 75.4,
+			"nb": [
+				"in-chandigarh",
+				"in-haryana",
+				"in-himachal-pradesh",
+				"in-jammu-and-kashmir",
+				"in-rajasthan"
+			]
+		},
+		"in-chandigarh": {
+			"x": 311.7,
+			"y": 187.3,
+			"a": 13.8,
+			"lat": 30.7,
+			"lon": 76.8,
+			"nb": ["in-haryana", "in-punjab"]
+		},
+		"in-haryana": {
+			"x": 295.3,
+			"y": 244.9,
+			"a": 5109.3,
+			"lat": 29.2,
+			"lon": 76.3,
+			"nb": [
+				"in-chandigarh",
+				"in-delhi",
+				"in-himachal-pradesh",
+				"in-punjab",
+				"in-rajasthan",
+				"in-uttar-pradesh"
+			]
+		},
+		"in-delhi": {
+			"x": 320.1,
+			"y": 266.5,
+			"a": 170.3,
+			"lat": 28.7,
+			"lon": 77.1,
+			"nb": ["in-haryana", "in-uttar-pradesh"]
+		},
+		"in-rajasthan": {
+			"x": 207.3,
+			"y": 339.6,
+			"a": 39460.6,
+			"lat": 26.6,
+			"lon": 73.8,
+			"nb": ["in-gujarat", "in-haryana", "in-madhya-pradesh", "in-punjab", "in-uttar-pradesh"]
+		},
+		"in-uttarakhand": {
+			"x": 390.6,
+			"y": 211.4,
+			"a": 6144.4,
+			"lat": 30.2,
+			"lon": 79.2,
+			"nb": ["in-himachal-pradesh", "in-uttar-pradesh"]
+		},
+		"in-uttar-pradesh": {
+			"x": 433.8,
+			"y": 334.2,
+			"a": 27670.6,
+			"lat": 26.9,
+			"lon": 80.6,
+			"nb": [
+				"in-bihar",
+				"in-chhattisgarh",
+				"in-delhi",
+				"in-haryana",
+				"in-jharkhand",
+				"in-madhya-pradesh",
+				"in-rajasthan",
+				"in-uttarakhand"
+			]
+		},
+		"in-madhya-pradesh": {
+			"x": 354.1,
+			"y": 460.3,
+			"a": 35363.3,
+			"lat": 23.5,
+			"lon": 78.3,
+			"nb": ["in-chhattisgarh", "in-gujarat", "in-maharashtra", "in-rajasthan", "in-uttar-pradesh"]
+		},
+		"in-chhattisgarh": {
+			"x": 482.3,
+			"y": 548.5,
+			"a": 15345.5,
+			"lat": 21.2,
+			"lon": 82,
+			"nb": [
+				"in-jharkhand",
+				"in-madhya-pradesh",
+				"in-maharashtra",
+				"in-odisha",
+				"in-telangana",
+				"in-uttar-pradesh"
+			]
+		},
+		"in-bihar": {
+			"x": 604.3,
+			"y": 381.5,
+			"a": 10855.8,
+			"lat": 25.7,
+			"lon": 85.6,
+			"nb": ["in-jharkhand", "in-uttar-pradesh", "in-west-bengal"]
+		},
+		"in-jharkhand": {
+			"x": 603.2,
+			"y": 457.5,
+			"a": 8905.4,
+			"lat": 23.6,
+			"lon": 85.5,
+			"nb": ["in-bihar", "in-chhattisgarh", "in-odisha", "in-uttar-pradesh", "in-west-bengal"]
+		},
+		"in-west-bengal": {
+			"x": 686.6,
+			"y": 449.2,
+			"a": 9870.7,
+			"lat": 23.8,
+			"lon": 88,
+			"nb": ["in-assam", "in-bihar", "in-jharkhand", "in-odisha", "in-sikkim"]
+		},
+		"in-odisha": {
+			"x": 565.9,
+			"y": 575.4,
+			"a": 17699.3,
+			"lat": 20.5,
+			"lon": 84.4,
+			"nb": [
+				"in-andhra-pradesh",
+				"in-chhattisgarh",
+				"in-jharkhand",
+				"in-telangana",
+				"in-west-bengal"
+			]
+		},
+		"in-sikkim": {
+			"x": 698,
+			"y": 307,
+			"a": 799.8,
+			"lat": 27.6,
+			"lon": 88.4,
+			"nb": ["in-west-bengal"]
+		},
+		"in-arunachal-pradesh": {
+			"x": 904,
+			"y": 277.5,
+			"a": 9318.9,
+			"lat": 28,
+			"lon": 94.7,
+			"nb": ["in-assam", "in-nagaland"]
+		},
+		"in-assam": {
+			"x": 847.1,
+			"y": 345.1,
+			"a": 9144.9,
+			"lat": 26.4,
+			"lon": 92.8,
+			"nb": [
+				"in-arunachal-pradesh",
+				"in-manipur",
+				"in-meghalaya",
+				"in-mizoram",
+				"in-nagaland",
+				"in-tripura",
+				"in-west-bengal"
+			]
+		},
+		"in-nagaland": {
+			"x": 902.6,
+			"y": 352.5,
+			"a": 1866,
+			"lat": 26.1,
+			"lon": 94.4,
+			"nb": ["in-arunachal-pradesh", "in-assam", "in-manipur"]
+		},
+		"in-manipur": {
+			"x": 886.4,
+			"y": 403.8,
+			"a": 2478.3,
+			"lat": 24.7,
+			"lon": 93.9,
+			"nb": ["in-assam", "in-mizoram", "in-nagaland"]
+		},
+		"in-mizoram": {
+			"x": 854.4,
+			"y": 460.2,
+			"a": 2427.9,
+			"lat": 23.3,
+			"lon": 92.8,
+			"nb": ["in-assam", "in-manipur", "in-tripura"]
+		},
+		"in-tripura": {
+			"x": 815.9,
+			"y": 445.1,
+			"a": 1227.5,
+			"lat": 23.8,
+			"lon": 91.7,
+			"nb": ["in-assam", "in-mizoram"]
+		},
+		"in-meghalaya": {
+			"x": 797,
+			"y": 379.1,
+			"a": 2643.4,
+			"lat": 25.5,
+			"lon": 91.3,
+			"nb": ["in-assam"]
+		},
+		"in-gujarat": {
+			"x": 120.9,
+			"y": 480.4,
+			"a": 21042.4,
+			"lat": 22.7,
+			"lon": 71.6,
+			"nb": [
+				"in-dadra-and-nagar-haveli-and-daman-and-diu",
+				"in-madhya-pradesh",
+				"in-maharashtra",
+				"in-rajasthan"
+			]
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"x": 166.1,
+			"y": 578.9,
+			"a": 62.5,
+			"lat": 20.2,
+			"lon": 73,
+			"nb": ["in-gujarat", "in-maharashtra"]
+		},
+		"in-maharashtra": {
+			"x": 272.5,
+			"y": 610.8,
+			"a": 35007.7,
+			"lat": 19.5,
+			"lon": 76.1,
+			"nb": [
+				"in-chhattisgarh",
+				"in-dadra-and-nagar-haveli-and-daman-and-diu",
+				"in-goa",
+				"in-gujarat",
+				"in-karnataka",
+				"in-madhya-pradesh",
+				"in-telangana"
+			]
+		},
+		"in-goa": {
+			"x": 192,
+			"y": 761.6,
+			"a": 392.6,
+			"lat": 15.4,
+			"lon": 74,
+			"nb": ["in-karnataka", "in-maharashtra"]
+		},
+		"in-telangana": {
+			"x": 375.6,
+			"y": 676.6,
+			"a": 13137.1,
+			"lat": 17.8,
+			"lon": 79,
+			"nb": ["in-andhra-pradesh", "in-chhattisgarh", "in-karnataka", "in-maharashtra", "in-odisha"]
+		},
+		"in-andhra-pradesh": {
+			"x": 404.4,
+			"y": 755.4,
+			"a": 18503.9,
+			"lat": 15.7,
+			"lon": 79.9,
+			"nb": ["in-karnataka", "in-odisha", "in-puducherry", "in-tamil-nadu", "in-telangana"]
+		},
+		"in-karnataka": {
+			"x": 267.6,
+			"y": 789.8,
+			"a": 22178.2,
+			"lat": 14.7,
+			"lon": 76.2,
+			"nb": [
+				"in-andhra-pradesh",
+				"in-goa",
+				"in-kerala",
+				"in-maharashtra",
+				"in-tamil-nadu",
+				"in-telangana"
+			]
+		},
+		"in-kerala": {
+			"x": 271.5,
+			"y": 952.5,
+			"a": 4459.4,
+			"lat": 10.4,
+			"lon": 76.4,
+			"nb": ["in-karnataka", "in-puducherry", "in-tamil-nadu"]
+		},
+		"in-tamil-nadu": {
+			"x": 345.6,
+			"y": 932.5,
+			"a": 15386.8,
+			"lat": 11,
+			"lon": 78.4,
+			"nb": ["in-andhra-pradesh", "in-karnataka", "in-kerala", "in-puducherry"]
+		},
+		"in-puducherry": {
+			"x": 397.1,
+			"y": 899.1,
+			"a": 60.7,
+			"lat": 11.9,
+			"lon": 79.8,
+			"nb": ["in-andhra-pradesh", "in-kerala", "in-tamil-nadu"]
+		},
+		"in-lakshadweep": { "x": 166.4, "y": 960.1, "a": 0, "lat": 8.3, "lon": 73.1, "nb": [] },
+		"in-andaman-and-nicobar-islands": {
+			"x": 880.9,
+			"y": 862.8,
+			"a": 827.5,
+			"lat": 12.6,
+			"lon": 92.8,
+			"nb": []
+		}
+	},
+	"extras": [],
+	"extraNames": {}
+}

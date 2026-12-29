@@ -132,10 +132,12 @@
 		{@const fetchedOn = day(store.fetched)}
 		<div class="stack-s">
 			<h2>{l.figuresTitle}</h2>
-			<p class="fine">
-				All {l.layers.length}
-				{l.figuresIntro}{fetchedOn ? ` on ${fetchedOn}` : ''}. {l.figuresLicence}
-			</p>
+			{#if l.layers.length}
+				<p class="fine">
+					All {l.layers.length}
+					{l.figuresIntro}{fetchedOn ? ` on ${fetchedOn}` : ''}. {l.figuresLicence}
+				</p>
+			{/if}
 			{#each l.groups as group (group.id)}
 				<h3 class="kicker">{group.name}</h3>
 				<dl class="fine">
@@ -150,7 +152,7 @@
 					{/each}
 				</dl>
 			{/each}
-			<SourceList ids={behindLand(l.id)} />
+			{#if l.layers.length}<SourceList ids={behindLand(l.id)} />{/if}
 			<p class="fine muted">{l.figuresNote}</p>
 		</div>
 	{/each}

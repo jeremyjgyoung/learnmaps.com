@@ -17,7 +17,11 @@ if (!id) throw new Error('Which land? pnpm land:data <id>');
 const { table, build } = await landOf(id);
 const units = table.units;
 const globe = await onGlobe(table, build);
-const { figures } = (await import(`./lands/${id}-data.ts`)) as { figures: Fetch };
+// A land with no figures has nothing that fetches them: its file lists its units alone.
+const none: Fetch = () => Promise.resolve({});
+const figures = table.layers.length
+	? ((await import(`./lands/${id}-data.ts`)) as { figures: Fetch }).figures
+	: none;
 
 // A unit's area is measured on the borders its map is drawn from.
 const found = await figures(units, (unit) => geoArea(globe.get(unit.code)!.shape) * EARTH_KM ** 2);

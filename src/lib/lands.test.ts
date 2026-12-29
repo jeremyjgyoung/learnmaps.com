@@ -96,6 +96,14 @@ describe.each(LANDS.map((l) => [l.id, l] as const))('the land %s', (id, info) =>
 		const figures = await landFile(id, 'figures');
 		expect([...figures.ids].sort()).toEqual(land.units.map((u) => u.id).sort());
 		expect(new Set(land.layers.map((l) => l.id)).size).toBe(land.layers.length);
+		// A land tells where its figures are from, or has none and no kinds of them.
+		if (land.layers.length) {
+			for (const told of [land.figuresFrom, land.figuresIntro, land.figuresLicence])
+				expect(told, id).toBeTruthy();
+		} else {
+			expect(land.groups).toEqual([]);
+			expect(Object.keys(figures.layers)).toEqual([]);
+		}
 		for (const layer of land.layers) {
 			expect(
 				land.groups.map((g) => g.id),
@@ -118,6 +126,11 @@ describe.each(LANDS.map((l) => [l.id, l] as const))('the land %s', (id, info) =>
 
 	it('counts about as many people in its units as the world map does in the country', async () => {
 		const figures = await landFile(id, 'figures');
+		// A land with no figures counts nobody.
+		if (!(await loadLand(id)).layers.length) {
+			expect(figures.layers.population).toBeUndefined();
+			return;
+		}
 		const people = figures.layers.population.values.reduce<number>((sum, n) => sum + (n ?? 0), 0);
 		const whole = world.layers.population.values[world.ids.indexOf(info.country)] ?? 0;
 		// The two are counted some years apart, and a country can grow by a twentieth in

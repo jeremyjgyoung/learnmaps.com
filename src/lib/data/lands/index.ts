@@ -163,6 +163,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'Japan’s shapes', blurb: 'Name a prefecture from its bare outline.' },
 			jigsaw: { name: 'Japan jigsaw', blurb: 'Drag the prefectures into place.' }
 		}
+	},
+	{
+		id: 'india',
+		prefix: 'in',
+		country: 'india',
+		name: 'India',
+		the: 'India',
+		one: 'state or territory',
+		many: 'states and territories',
+		count: 36,
+		title: 'Map of India',
+		tagline: 'Its 28 states and 8 union territories',
+		games: {
+			states: { name: 'India’s states', blurb: 'Find a state, or name the one lit up.' },
+			capitals: { name: 'India’s capitals', blurb: 'Match states and capitals.' },
+			shapes: { name: 'India’s shapes', blurb: 'Name a state from its bare outline.' },
+			jigsaw: { name: 'India jigsaw', blurb: 'Drag the states into place.' }
+		}
 	}
 ];
 

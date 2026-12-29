@@ -156,70 +156,72 @@
 			</section>
 		{/if}
 
-		<section class="stack-s">
-			<div class="top">
-				<h2 class="kicker">The {land.many} in figures</h2>
-				<span class="muted fine">Pick one to colour the map</span>
-			</div>
-			{#if layer}
-				<div class="tile">
-					<div class="top">
-						<span class="kicker">On the map · {layer.unit}</span>
-						<a
-							class="btn small"
-							href={resolve(`/[land]`, { land: land.id })}
-							data-sveltekit-noscroll
-						>
-							Plain map
-						</a>
-					</div>
-					<strong>{layer.name}</strong>
-					<p class="muted fine">{layer.about}</p>
-					{#if shown}
-						<div class="grid-2 ends">
-							{#each [{ title: layer.most, list: rows.slice(0, ENDS) }, { title: layer.least, list: rows
-										.slice(-ENDS)
-										.reverse() }] as end (end.title)}
-								<div>
-									<h3 class="kicker">{end.title}</h3>
-									<ol>
-										{#each end.list as row (row.id)}
-											<li>
-												<button class="plain" onclick={() => (selected = row.id)}>
-													{nameOf(row.id)}
-												</button>
-												<span class="number">{write(layer, row.value)}</span>
-											</li>
-										{/each}
-									</ol>
-								</div>
-							{/each}
+		{#if land.layers.length}
+			<section class="stack-s">
+				<div class="top">
+					<h2 class="kicker">The {land.many} in figures</h2>
+					<span class="muted fine">Pick one to colour the map</span>
+				</div>
+				{#if layer}
+					<div class="tile">
+						<div class="top">
+							<span class="kicker">On the map · {layer.unit}</span>
+							<a
+								class="btn small"
+								href={resolve(`/[land]`, { land: land.id })}
+								data-sveltekit-noscroll
+							>
+								Plain map
+							</a>
 						</div>
-					{:else}
-						<p class="kicker" role="status">{figures.waiting}</p>
-					{/if}
-				</div>
-			{/if}
-			{#each land.groups as group (group.id)}
-				<div class="figures">
-					<span class="kicker">{group.name}</span>
-					<ul class="row">
-						{#each layersIn(land, group.id) as l (l.id)}
-							<li>
-								<a
-									class="btn small"
-									href={resolve(`/[land]?show=${l.id}`, { land: land.id })}
-									aria-current={l.id === layer?.id ? 'true' : undefined}
-									data-sveltekit-noscroll
-								>
-									{l.name}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</section>
+						<strong>{layer.name}</strong>
+						<p class="muted fine">{layer.about}</p>
+						{#if shown}
+							<div class="grid-2 ends">
+								{#each [{ title: layer.most, list: rows.slice(0, ENDS) }, { title: layer.least, list: rows
+											.slice(-ENDS)
+											.reverse() }] as end (end.title)}
+									<div>
+										<h3 class="kicker">{end.title}</h3>
+										<ol>
+											{#each end.list as row (row.id)}
+												<li>
+													<button class="plain" onclick={() => (selected = row.id)}>
+														{nameOf(row.id)}
+													</button>
+													<span class="number">{write(layer, row.value)}</span>
+												</li>
+											{/each}
+										</ol>
+									</div>
+								{/each}
+							</div>
+						{:else}
+							<p class="kicker" role="status">{figures.waiting}</p>
+						{/if}
+					</div>
+				{/if}
+				{#each land.groups as group (group.id)}
+					<div class="figures">
+						<span class="kicker">{group.name}</span>
+						<ul class="row">
+							{#each layersIn(land, group.id) as l (l.id)}
+								<li>
+									<a
+										class="btn small"
+										href={resolve(`/[land]?show=${l.id}`, { land: land.id })}
+										aria-current={l.id === layer?.id ? 'true' : undefined}
+										data-sveltekit-noscroll
+									>
+										{l.name}
+									</a>
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</section>
+		{/if}
 
 		<section class="stack-s">
 			<h2 class="kicker">Test yourself</h2>

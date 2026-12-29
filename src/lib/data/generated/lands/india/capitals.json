@@ -1,0 +1,192 @@
+{
+	"in-jammu-and-kashmir": {
+		"name": "Srinagar",
+		"x": 253.5,
+		"y": 56.9,
+		"lat": 34.08,
+		"lon": 74.8,
+		"k": 2.9
+	},
+	"in-ladakh": { "name": "Leh", "x": 342.2, "y": 57.4, "lat": 34.16, "lon": 77.58, "k": 2.9 },
+	"in-himachal-pradesh": {
+		"name": "Shimla",
+		"x": 325.2,
+		"y": 174.1,
+		"lat": 31.1,
+		"lon": 77.17,
+		"k": 2.9
+	},
+	"in-punjab": { "name": "Chandigarh", "x": 312, "y": 187.7, "lat": 30.73, "lon": 76.78, "k": 2.9 },
+	"in-chandigarh": {
+		"name": "Chandigarh",
+		"x": 312,
+		"y": 187.7,
+		"lat": 30.73,
+		"lon": 76.78,
+		"k": 2.9
+	},
+	"in-haryana": {
+		"name": "Chandigarh",
+		"x": 312,
+		"y": 187.7,
+		"lat": 30.73,
+		"lon": 76.78,
+		"k": 2.9
+	},
+	"in-delhi": { "name": "New Delhi", "x": 323.4, "y": 268.5, "lat": 28.61, "lon": 77.21, "k": 2.9 },
+	"in-rajasthan": {
+		"name": "Jaipur",
+		"x": 273.6,
+		"y": 330.9,
+		"lat": 26.91,
+		"lon": 75.79,
+		"k": 2.9
+	},
+	"in-uttarakhand": {
+		"name": "Dehradun",
+		"x": 352.4,
+		"y": 204.6,
+		"lat": 30.32,
+		"lon": 78.03,
+		"k": 2.9
+	},
+	"in-uttar-pradesh": {
+		"name": "Lucknow",
+		"x": 446.9,
+		"y": 337.6,
+		"lat": 26.85,
+		"lon": 80.95,
+		"k": 3
+	},
+	"in-madhya-pradesh": {
+		"name": "Bhopal",
+		"x": 323.6,
+		"y": 470.1,
+		"lat": 23.26,
+		"lon": 77.41,
+		"k": 3
+	},
+	"in-chhattisgarh": {
+		"name": "Raipur",
+		"x": 468.6,
+		"y": 548.2,
+		"lat": 21.25,
+		"lon": 81.63,
+		"k": 3
+	},
+	"in-bihar": { "name": "Patna", "x": 588.6, "y": 384.6, "lat": 25.59, "lon": 85.14, "k": 3 },
+	"in-jharkhand": { "name": "Ranchi", "x": 595.8, "y": 469, "lat": 23.34, "lon": 85.31, "k": 3 },
+	"in-west-bengal": { "name": "Kolkata", "x": 701.9, "y": 495, "lat": 22.57, "lon": 88.36, "k": 3 },
+	"in-odisha": { "name": "Bhubaneswar", "x": 615.8, "y": 582.6, "lat": 20.3, "lon": 85.82, "k": 3 },
+	"in-sikkim": { "name": "Gangtok", "x": 703.7, "y": 315.9, "lat": 27.33, "lon": 88.61, "k": 2.9 },
+	"in-arunachal-pradesh": {
+		"name": "Itanagar",
+		"x": 871.7,
+		"y": 316.2,
+		"lat": 27.08,
+		"lon": 93.61,
+		"k": 2.9
+	},
+	"in-assam": { "name": "Dispur", "x": 812.8, "y": 355.5, "lat": 26.14, "lon": 91.79, "k": 3 },
+	"in-nagaland": { "name": "Kohima", "x": 892.3, "y": 368, "lat": 25.67, "lon": 94.11, "k": 3 },
+	"in-manipur": { "name": "Imphal", "x": 888.8, "y": 400.3, "lat": 24.82, "lon": 93.94, "k": 3 },
+	"in-mizoram": { "name": "Aizawl", "x": 850, "y": 444, "lat": 23.73, "lon": 92.72, "k": 3 },
+	"in-tripura": { "name": "Agartala", "x": 800.4, "y": 443.2, "lat": 23.83, "lon": 91.28, "k": 3 },
+	"in-meghalaya": {
+		"name": "Shillong",
+		"x": 817.1,
+		"y": 376.7,
+		"lat": 25.57,
+		"lon": 91.88,
+		"k": 3
+	},
+	"in-gujarat": {
+		"name": "Gandhinagar",
+		"x": 159.3,
+		"y": 463.8,
+		"lat": 23.22,
+		"lon": 72.64,
+		"k": 3
+	},
+	"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+		"name": "Daman",
+		"x": 159.4,
+		"y": 569.4,
+		"lat": 20.41,
+		"lon": 72.83,
+		"k": 3
+	},
+	"in-maharashtra": {
+		"name": "Mumbai",
+		"x": 158.2,
+		"y": 619.3,
+		"lat": 19.08,
+		"lon": 72.88,
+		"k": 3
+	},
+	"in-goa": { "name": "Panaji", "x": 184.4, "y": 756, "lat": 15.49, "lon": 73.83, "k": 3 },
+	"in-telangana": {
+		"name": "Hyderabad",
+		"x": 354.6,
+		"y": 691.2,
+		"lat": 17.39,
+		"lon": 78.47,
+		"k": 3
+	},
+	"in-andhra-pradesh": {
+		"name": "Amaravati",
+		"x": 427.6,
+		"y": 725.7,
+		"lat": 16.51,
+		"lon": 80.52,
+		"k": 3
+	},
+	"in-karnataka": {
+		"name": "Bengaluru",
+		"x": 317.9,
+		"y": 856.9,
+		"lat": 12.97,
+		"lon": 77.59,
+		"k": 2.9
+	},
+	"in-kerala": {
+		"name": "Thiruvananthapuram",
+		"x": 288,
+		"y": 1025.6,
+		"lat": 8.52,
+		"lon": 76.94,
+		"k": 2.9
+	},
+	"in-tamil-nadu": {
+		"name": "Chennai",
+		"x": 416.8,
+		"y": 855,
+		"lat": 13.08,
+		"lon": 80.27,
+		"k": 2.9
+	},
+	"in-puducherry": {
+		"name": "Puducherry",
+		"x": 399.8,
+		"y": 898.3,
+		"lat": 11.93,
+		"lon": 79.83,
+		"k": 2.9
+	},
+	"in-lakshadweep": {
+		"name": "Kavaratti",
+		"x": 129.8,
+		"y": 939.4,
+		"lat": 10.57,
+		"lon": 72.64,
+		"k": 2.9
+	},
+	"in-andaman-and-nicobar-islands": {
+		"name": "Sri Vijaya Puram",
+		"x": 879.4,
+		"y": 896.8,
+		"lat": 11.67,
+		"lon": 92.73,
+		"k": 2.9
+	}
+}
