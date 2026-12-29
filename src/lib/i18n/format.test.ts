@@ -26,6 +26,11 @@ describe('a number with its unit', () => {
 			'85 лет'
 		]);
 		expect(measured('31', '', '\u00a0года')).toBe('31\u00a0год');
+		expect(['1', '1\u00a0479', '23'].map((n) => measured(n, '', '\u00a0острова'))).toEqual([
+			'1\u00a0остров',
+			'1\u00a0479\u00a0островов',
+			'23\u00a0острова'
+		]);
 		use('ar', english);
 		expect(['7', '63.6'].map((n) => measured(n, '', ' سنة'))).toEqual(['7 سنوات', '63.6 سنة']);
 		expect(

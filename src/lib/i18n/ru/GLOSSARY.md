@@ -19,13 +19,13 @@ Standard modern Russian. Every translator of Russian follows this file exactly.
 - No comma before "и" in a simple list.
 - Digits through `num()`: 1 234 567,8 (no-break space, decimal comma). A year has no space: 2011.
 - Between a number and its unit there is a no-break space (U+00A0; in TypeScript write `\u00a0`): "40 км", "4 421 м", "0 °C". **The % sign has no space: "30%"**, also in the accuracy: write `${num(Math.round(share * 100))}%`, not the `percent` style, which adds a space.
-- km = **км**, m = **м**, km² = **км²**, mm = **мм**, °C = **°C**, tonnes = **т** in a suffix and "тонн" as a unit, µg/m³ = **мкг/м³**, people per km² = **чел./км²** in a suffix and "человек на км²" as a unit. "$" stays before the number ("$17 100"); in a sentence "3 доллара".
+- km = **км**, m = **м**, km² = **км²**, mm = **мм**, °C = **°C**, tonnes = **т** in a suffix and "тонн" as a unit, µg/m³ = **мкг/м³**, people per km² = **чел./км²** in a suffix and "человек на км²" as a unit. the code writes "$", "R$", "€" and "¥" after the number ("17 100 $"); in a sentence "3 доллара".
 - In a table the `suffix` of a percentage must be exactly `%`: the code compares it.
 - Years as a `suffix` = " года" (right for every fraction: "63,6 года"); where the figures of a land have no decimal digit (Brazil) " лет". As a `unit` always "лет".
 - "per" = на or в: "на человека", "на женщину", "в год".
 - Large numbers: the site writes "1,7 миллиона", "8,09 миллиарда", "25 триллионов" and "390 000". Do the same in the descriptions, in whole words, never млн or млрд. billion = миллиард, trillion = триллион. After a decimal fraction the noun is in the genitive singular: "1,7 миллиона", "57,5 километра".
 - "about 84 million people" = "около 84 миллионов человек" (около + genitive). "more than" = "более", "less than" = "менее", "under 2.5%" = "менее 2,5%", "80 and over" = "80 и более", "62 to 68" = "от 62 до 68". "two thirds" = "две трети", "half" = "половина".
-- Years: "в 2011 году", "с 1949 по 1990 год", "за 2023 год" (figures for a year), "16-й век", centuries in digits.
+- Years: "в 2011 году", "с 1949 по 1990 год", "за 2023 год" (figures for a year), "16-й век", centuries in digits; "in the 1800s" for a century is "в 19-м веке", not "в 1800-х годах".
 - Time: "0:52" on a clock; "1 мин 5 с" when it is read aloud; "за 0:52" = "in 0:52".
 - Latitude and longitude: "60° с. ш.", "30° ю. ш."; compact: "10,7° ю. ш. 53,2° з. д." These end in a full stop, so do not put them at the end of a sentence ("41,9° с. ш. — Рим.", not "Рим — 41,9° с. ш..").
 - Compass: север, северо-восток, восток, юго-восток, юг, юго-запад, запад, северо-запад. "to the north" = "к северу", "further north" = "севернее".
@@ -109,7 +109,7 @@ Standard modern Russian. Every translator of Russian follows this file exactly.
 
 ## d. The 15 games and the groups
 
-quiz = **Викторина** · shapes = **Контуры** · higher-or-lower = **Выше или ниже** · which-figure = **Что показывает карта?** · hot-and-cold = **Близко или далеко** · border-route = **Маршрут через границы** · size-sort = **По размеру** · resized = **Новый размер** · jigsaw = **Пазл** · further-north = **Что севернее?** · capitals = **Столицы** · flags = **Флаги** · land-and-water = **Суша и вода** · mystery-place = **Загадочное место** · name-them-all = **Назовите всё**
+quiz = **Викторина** · shapes = **Контуры** · higher-or-lower = **Выше или ниже** · which-figure = **Что показывает карта?** · hot-and-cold = **Близко или далеко** · border-route = **Маршрут через границы** · size-sort = **По размеру** · resized = **Новый размер** · jigsaw = **Пазл** · further-north = **Что севернее?** · capitals = **Столицы** · flags = **Флаги** · land-and-water = **Суша и вода** · mystery-place = **Загадочное место** · name-them-all = **Назовите всё** (the same mode in «Суша и вода» is **Назвать всё**, an infinitive as the other two modes)
 
 A game's name in a sentence stands in quote marks after the word игра: "в игре «Флаги»". No name changes its form.
 Groups of figures: people = **Люди**, land = **Земля**, economy = **Экономика**, living = **Качество жизни**, air = **Воздух и море**, grows = **Урожай и рыба**.

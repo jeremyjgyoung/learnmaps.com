@@ -216,7 +216,7 @@ const route: Games['route'] = {
 			other: `Маршрут готов: ${list(names)}. Достаточно ${num(least)} страны.`
 		}),
 	connected: (name) => `${name}: есть связь с маршрутом.`,
-	notConnected: (name) => `${name}: сейчас нет связи с маршрутом.`,
+	notConnected: (name) => `${name}: пока нет связи с маршрутом.`,
 	oneRoute: (names) => `Один из возможных маршрутов: ${list(names)}.`,
 	askedForRoute: 'Вы попросили показать маршрут.',
 	notNecessary: (names) => `Лишние страны: ${list(names)}.`,

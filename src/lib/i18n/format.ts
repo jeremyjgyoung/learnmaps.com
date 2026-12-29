@@ -52,7 +52,10 @@ const TAKES_DE: readonly string[] = ['es', 'fr', 'pt'];
 // after 3 and after 7 in Russian. The tables give one form of the word, the `other` form
 // here, and these are the rest.
 const COUNTED: Record<string, readonly Forms[]> = {
-	ru: [{ one: 'год', few: 'года', many: 'лет', other: 'года' }],
+	ru: [
+		{ one: 'год', few: 'года', many: 'лет', other: 'года' },
+		{ one: 'остров', few: 'острова', many: 'островов', other: 'острова' }
+	],
 	ar: [
 		{ few: 'سنوات', other: 'سنة' },
 		{ few: 'أطنان', many: 'طنًا', other: 'طن' },
