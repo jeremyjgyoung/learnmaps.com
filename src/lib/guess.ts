@@ -198,11 +198,11 @@ export function otherNames(id: string): string[] {
 }
 
 /**
- * Ids of the places that match what has been typed so far, best first: a name that
- * starts with it, then a word in a name that starts with it, then a name containing it.
- * The text counts as it was typed and as `plain` reads it. A place's other names count
- * too: its own `also` when it has one (a capital's, say), or else the country's: `otherNames`
- * and its English name, which many people know and type in any language.
+ * Ids of the places that match what has been typed so far, best first: a name that is
+ * all of it ("America", before American Samoa), then a name that starts with it, then a
+ * word in a name that starts with it, then a name containing it. The text counts as it
+ * was typed and as `plain` reads it. A place's other names count too: its own `also` when
+ * it has one (a capital's, say), or else the country's, which `otherNames` gives.
  */
 export function suggest(
 	typed: string,
@@ -214,6 +214,7 @@ export function suggest(
 	const near = (folded: string, query: string) => {
 		// "ndj" starts "N'Djamena": a gap the name has and the typing has not is no matter.
 		const run = query.replaceAll(' ', '');
+		if (folded.replaceAll(' ', '') === run) return -1;
 		if (folded.startsWith(query) || folded.replaceAll(' ', '').startsWith(run)) return 0;
 		if (folded.includes(` ${query}`)) return 1;
 		return folded.includes(query) ? 2 : 3;

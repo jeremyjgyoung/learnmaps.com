@@ -216,6 +216,8 @@ describe('names in the language of the page', () => {
 	});
 
 	it.each([
+		['en', 'America', 'united-states'],
+		['de', 'Amerika', 'united-states'],
 		['de', 'Großbritannien', 'united-kingdom'],
 		['es', 'Holanda', 'netherlands'],
 		['ja', '米国', 'united-states'],
