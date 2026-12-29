@@ -22,6 +22,8 @@ const of = (many: string) => OBLIQUE[many] ?? many;
 /** Feminine nouns among the values: "32 संघीय इकाइयाँ देखीं". */
 const fem = (noun: string) => /इकाई|इकाइयाँ/.test(noun);
 const saw = (many: string) => (fem(many) ? 'देखीं' : 'देखे');
+/** After a count that stands alone: "54 में से 1 देखा", "54 में से 12 देखे". */
+const sawOf = (n: number, many = '') => (n === 1 ? (fem(many) ? 'देखी' : 'देखा') : saw(many));
 
 /** "अफ़्रीका", or "दुनिया" for the whole world. */
 const where = (continent: string | null) => continent ?? 'दुनिया';
@@ -40,8 +42,9 @@ export const learn: Messages['learn'] = {
 		backToLearn: '‹ सीखें',
 		lastLesson: 'आपका पिछला पाठ',
 		continueWith: (name) => `जारी रखें: ${name}`,
-		seen: (seen, total) => `${outOf(seen, total)} देखे`,
-		seenChoose: (seen, total) => `${outOf(seen, total)} देखे · किसी एक पर जाने के लिए उसे चुनें`,
+		seen: (seen, total) => `${outOf(seen, total)} ${sawOf(seen)}`,
+		seenChoose: (seen, total) =>
+			`${outOf(seen, total)} ${sawOf(seen)} · किसी एक पर जाने के लिए उसे चुनें`,
 		capital: 'राजधानी',
 		neighbours: 'पड़ोसी',
 		neighbourList: (names) => list(names),
@@ -93,7 +96,7 @@ export const learn: Messages['learn'] = {
 		whichContinent: 'कौन-सा महाद्वीप?',
 		worldOrContinent: 'दुनिया, या कोई महाद्वीप',
 		lands: 'एक देश विस्तार से',
-		landProgress: (tagline, seen, total) => `${tagline} · ${outOf(seen, total)} देखे`
+		landProgress: (tagline, seen, total) => `${tagline} · ${outOf(seen, total)} ${sawOf(seen)}`
 	},
 
 	lesson: {
@@ -154,7 +157,7 @@ export const learn: Messages['learn'] = {
 		title: (the, count, many) => `${the}: ${fem(many) ? 'इसकी' : 'इसके'} ${num(count)} ${many}`,
 		heading: (the) => the,
 		chosen: (name) => `आपने ${name} को चुना।`,
-		seen: (seen, count, many) => `${outOf(seen, count)} ${many} ${saw(many)}`,
+		seen: (seen, count, many) => `${num(count)} ${of(many)} में से ${num(seen)} ${sawOf(seen, many)}`,
 		intro: (tagline, one) => `${tagline}। नक्शे पर कोई भी ${one} चुनें। या पाठ शुरू करें, या कोई खेल खेलें।`,
 		learnUnits: (count, many) => `${num(count)} ${many} सीखें`,
 		lessonWithCapitals: (one) => `पाठ एक बार में एक ${one} दिखाता है, और साथ में जगह, राजधानी और पड़ोसी।`,

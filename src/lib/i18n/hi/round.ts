@@ -28,6 +28,9 @@ type Due = readonly { skill: keyof typeof counted; n: number }[];
 
 const dueList = (due: Due) => list(due.map((d) => counted[d.skill](d.n)));
 
+/** "54 में से 1 देखा", "54 में से 12 देखे" */
+const saw = (n: number) => (n === 1 ? 'देखा' : 'देखे');
+
 const withOutline = (feedback: string, outline: boolean) =>
 	outline ? `${feedback} वह रूपरेखा खोजें जो छोटी-बड़ी हो रही है।` : feedback;
 
@@ -49,7 +52,7 @@ export const round: Messages['round'] = {
 		seeResults: 'नतीजे देखें',
 		next: 'आगे',
 		progress: (answered, total, right) =>
-			`${num(total)} में से ${num(answered)} सवालों के जवाब दिए गए। ${firstTry(right, answered)}।`
+			`${num(total)} सवालों में से ${num(answered)} ${answered === 1 ? 'का जवाब दिया गया' : 'के जवाब दिए गए'}। ${firstTry(right, answered)}।`
 	},
 
 	results: {
@@ -261,10 +264,10 @@ export const round: Messages['round'] = {
 		progress: (n, total) => `दोहराव · ${outOf(n, total)}`,
 		quit: 'छोड़ें',
 		find: (name) => `${name} खोजें`,
-		findHow: (one) => `नक्शे पर ${one} चुनें। कीबोर्ड से आगे बढ़ने के लिए Tab और चुनने के लिए Enter दबाएँ।`,
+		findHow: (one) => `नक्शे पर ${one} चुनें। कीबोर्ड पर आगे बढ़ने के लिए Tab और चुनने के लिए Enter दबाएँ।`,
 		capitalOf: (name) => `${name} की राजधानी क्या है?`,
 		whoseFlag: 'यह किसका झंडा है?',
-		flagAlt: 'वह झंडा जिसका नाम बताना है',
+		flagAlt: 'वह झंडा जिसे पहचानना है',
 		whichHighlighted: (one) => `${which(one)} ${one} चिह्नित है?`,
 
 		feedback: {
@@ -295,8 +298,8 @@ export const round: Messages['round'] = {
 
 	picker: {
 		world: 'दुनिया',
-		seen: (seen, total) => `${outOf(seen, total)} देखे`,
-		topSeen: (top, seen, total) => `सबसे ऊपर के ${num(top)} · ${outOf(seen, total)} देखे`
+		seen: (seen, total) => `${outOf(seen, total)} ${saw(seen)}`,
+		topSeen: (top, seen, total) => `सबसे ऊपर के ${num(top)} · ${outOf(seen, total)} ${saw(seen)}`
 	},
 
 	related: {

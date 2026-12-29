@@ -160,7 +160,8 @@ export const atlas: Messages['atlas'] = {
 
 	home: {
 		title: 'दुनिया को जानें',
-		seen: (seen, count) => `${num(count)} में से ${num(seen)} देश और क्षेत्र देखे`,
+		seen: (seen, count) =>
+			`${num(count)} देशों और क्षेत्रों में से ${num(seen)} ${seen === 1 ? 'देखा' : 'देखे'}`,
 		heading: 'कोई देश चुनें और उसके बारे में जानें',
 		intro: 'यह सीखने के लिए दुनिया का नक्शा है। इसमें हर महाद्वीप का एक पाठ, खेल और आँकड़ों का एटलस है।',
 		find: 'खोजें',

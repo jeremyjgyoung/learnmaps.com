@@ -4,6 +4,10 @@ import type { Messages } from '../index.ts';
 /** Feminine kinds of feature: "कौन-सी नदी", but "कौन-सा सागर". */
 const which = (kind: string) => (/नदी|झील|पर्वतमाला/.test(kind) ? 'कौन-सी' : 'कौन-सा');
 
+/** "10 में से 1 का नाम बताया", "10 में से 8 के नाम बताए" */
+const namedOf = (n: number, total: number) =>
+	`${num(total)} में से ${num(n)} ${n === 1 ? 'का नाम बताया' : 'के नाम बताए'}`;
+
 const startsWith = (first: string, letters: number, words: number) => {
 	const size = plural(letters, {
 		one: `${num(letters)} अक्षर है`,
@@ -151,7 +155,7 @@ export const naming: Messages['naming'] = {
 		firstLetter: 'पहला अक्षर दिखाएँ',
 		showAnswer: 'जवाब दिखाएँ',
 
-		named: (n, total) => `${num(total)} में से ${num(n)} के नाम बताए`,
+		named: namedOf,
 		shown: (n) => plural(n, { one: `${num(n)} दिखाया गया`, other: `${num(n)} दिखाए गए` }),
 		timeLeft: (time) => `${time} बाकी`,
 		livesLeft: (n) => `${num(n)} जीवन बाकी`
@@ -180,11 +184,11 @@ export const naming: Messages['naming'] = {
 			lives: 'कोई जीवन बाकी नहीं'
 		},
 		heard: {
-			perfect: (named, total) => `शानदार राउंड। आपने ${num(total)} में से ${num(named)} के नाम बताए।`,
-			complete: (named, total) => `नक्शा पूरा। आपने ${num(total)} में से ${num(named)} के नाम बताए।`,
-			quit: (named, total) => `राउंड रोका गया। आपने ${num(total)} में से ${num(named)} के नाम बताए।`,
-			time: (named, total) => `समय खत्म। आपने ${num(total)} में से ${num(named)} के नाम बताए।`,
-			lives: (named, total) => `कोई जीवन बाकी नहीं। आपने ${num(total)} में से ${num(named)} के नाम बताए।`
+			perfect: (named, total) => `शानदार राउंड। आपने ${namedOf(named, total)}।`,
+			complete: (named, total) => `नक्शा पूरा। आपने ${namedOf(named, total)}।`,
+			quit: (named, total) => `राउंड रोका गया। आपने ${namedOf(named, total)}।`,
+			time: (named, total) => `समय खत्म। आपने ${namedOf(named, total)}।`,
+			lives: (named, total) => `कोई जीवन बाकी नहीं। आपने ${namedOf(named, total)}।`
 		},
 		ring: 'नाम बताए',
 		firstTry: 'पहली कोशिश में',
