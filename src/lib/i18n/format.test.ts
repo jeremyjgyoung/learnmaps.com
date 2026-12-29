@@ -25,9 +25,12 @@ describe('a number with its unit', () => {
 			'63,6 года',
 			'85 лет'
 		]);
-		expect(measured('31', '', '\u00a0года')).toBe('31 год');
+		expect(measured('31', '', '\u00a0года')).toBe('31\u00a0год');
 		use('ar', english);
 		expect(['7', '63.6'].map((n) => measured(n, '', ' سنة'))).toEqual(['7 سنوات', '63.6 سنة']);
+		expect(
+			['3', '15', '3.5', '3,000', '3,005', '3 ملايين'].map((n) => measured(n, '', ' طن'))
+		).toEqual(['3 أطنان', '15 طنًا', '3.5 طن', '3,000 طن', '3,005 أطنان', '3 ملايين طن']);
 	});
 
 	it('has the currency after the number where the language writes it there', () => {

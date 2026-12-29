@@ -48,18 +48,37 @@ const EURO_LAST: readonly string[] = [...CURRENCY_LAST, 'es'];
 // they count: "1,28 millones de km²", but "390.000 km²".
 const TAKES_DE: readonly string[] = ['es', 'fr', 'pt'];
 
-// A year is counted with a different word for 1, for 3 and for 7 in these languages, so
-// the one word the tables give is only the form for most numbers.
-const YEARS: Record<string, Forms> = {
-	ru: { one: ' год', few: ' года', many: ' лет', other: ' года' },
-	ar: { few: ' سنوات', other: ' سنة' }
+// Some words change with the number in front of them: a year is a different word after 1,
+// after 3 and after 7 in Russian. The tables give one form of the word, the `other` form
+// here, and these are the rest.
+const COUNTED: Record<string, readonly Forms[]> = {
+	ru: [{ one: 'год', few: 'года', many: 'лет', other: 'года' }],
+	ar: [
+		{ few: 'سنوات', other: 'سنة' },
+		{ few: 'أطنان', many: 'طنًا', other: 'طن' },
+		{ few: 'ساعات', other: 'ساعة' },
+		{ few: 'جزر', other: 'جزيرة' },
+		{ few: 'أفراد', many: 'فردًا', other: 'فرد' }
+	]
 };
 
+/** What a written number is worth. "3,000" is 3000 in Arabic, and "63,6" is 63.6 in Russian. */
+function worth(number: string): number {
+	const decimal = num(1.5).replace(/\d/g, '');
+	return Number(
+		number
+			.replace(/[^\d.,]/g, (c) => (/\s/.test(c) ? '' : c))
+			.split(decimal)
+			.map((part) => part.replace(/[.,]/g, ''))
+			.join('.')
+	);
+}
+
 function counted(number: string, suffix: string): string {
-	const years = YEARS[lang().code];
-	// The space before the word may be one that does not break.
-	if (!years || !Object.values(years).includes(suffix.replace('\u00a0', ' '))) return suffix;
-	return plural(Number(number.replace(/[,٫]/, '.')), years);
+	const word = suffix.trimStart();
+	const forms = COUNTED[lang().code]?.find((f) => Object.values(f).includes(word));
+	// The space before the word stays as it is: it may be one that does not break.
+	return forms ? suffix.slice(0, -word.length) + plural(worth(number), forms) : suffix;
 }
 
 /**
