@@ -66,7 +66,8 @@
 		},
 		"cabo-verde": {
 			"name": "카보베르데",
-			"capital": "프라이아"
+			"capital": "프라이아",
+			"also": "케이프베르데"
 		},
 		"gambia": {
 			"name": "감비아",
@@ -90,7 +91,8 @@
 		},
 		"cote-d-ivoire": {
 			"name": "코트디부아르",
-			"capital": "야무수크로"
+			"capital": "야무수크로",
+			"also": "아이보리코스트, 상아 해안"
 		},
 		"ghana": {
 			"name": "가나",
@@ -118,15 +120,18 @@
 		},
 		"central-african-republic": {
 			"name": "중앙아프리카 공화국",
-			"capital": "방기"
+			"capital": "방기",
+			"also": "중앙아프리카, 중아공"
 		},
 		"dr-congo": {
 			"name": "콩고 민주 공화국",
-			"capital": "킨샤사"
+			"capital": "킨샤사",
+			"also": "민주 콩고, 콩고 킨샤사"
 		},
 		"republic-of-the-congo": {
 			"name": "콩고 공화국",
-			"capital": "브라자빌"
+			"capital": "브라자빌",
+			"also": "콩고 브라자빌"
 		},
 		"gabon": {
 			"name": "가봉",
@@ -138,7 +143,8 @@
 		},
 		"sao-tome-and-principe": {
 			"name": "상투메 프린시페",
-			"capital": "상투메"
+			"capital": "상투메",
+			"also": "상투메"
 		},
 		"south-sudan": {
 			"name": "남수단",
@@ -226,7 +232,8 @@
 		},
 		"south-africa": {
 			"name": "남아프리카 공화국",
-			"capital": "프리토리아(수도 3곳 중 하나, 다른 두 곳은 케이프타운과 블룸폰테인)"
+			"capital": "프리토리아(수도 3곳 중 하나, 다른 두 곳은 케이프타운과 블룸폰테인)",
+			"also": "남아공"
 		},
 		"lesotho": {
 			"name": "레소토",
@@ -234,7 +241,8 @@
 		},
 		"eswatini": {
 			"name": "에스와티니",
-			"capital": "음바바네"
+			"capital": "음바바네",
+			"also": "스와질란드"
 		},
 		"western-sahara": {
 			"name": "서사하라",
@@ -272,7 +280,8 @@
 		},
 		"kyrgyzstan": {
 			"name": "키르기스스탄",
-			"capital": "비슈케크"
+			"capital": "비슈케크",
+			"also": "키르기스"
 		},
 		"tajikistan": {
 			"name": "타지키스탄",
@@ -280,7 +289,8 @@
 		},
 		"georgia": {
 			"name": "조지아",
-			"capital": "트빌리시"
+			"capital": "트빌리시",
+			"also": "그루지야"
 		},
 		"armenia": {
 			"name": "아르메니아",
@@ -292,7 +302,8 @@
 		},
 		"turkey": {
 			"name": "튀르키예",
-			"capital": "앙카라"
+			"capital": "앙카라",
+			"also": "터키"
 		},
 		"syria": {
 			"name": "시리아",
@@ -325,7 +336,8 @@
 		},
 		"saudi-arabia": {
 			"name": "사우디아라비아",
-			"capital": "리야드"
+			"capital": "리야드",
+			"also": "사우디"
 		},
 		"yemen": {
 			"name": "예멘",
@@ -337,7 +349,8 @@
 		},
 		"united-arab-emirates": {
 			"name": "아랍 에미리트",
-			"capital": "아부다비"
+			"capital": "아부다비",
+			"also": "에미리트"
 		},
 		"qatar": {
 			"name": "카타르",
@@ -353,11 +366,13 @@
 		},
 		"cyprus": {
 			"name": "키프로스",
-			"capital": "니코시아"
+			"capital": "니코시아",
+			"also": "사이프러스"
 		},
 		"india": {
 			"name": "인도",
-			"capital": "뉴델리"
+			"capital": "뉴델리",
+			"also": "인디아"
 		},
 		"pakistan": {
 			"name": "파키스탄",
@@ -389,11 +404,13 @@
 		},
 		"china": {
 			"name": "중국",
-			"capital": "베이징"
+			"capital": "베이징",
+			"also": "중화인민공화국"
 		},
 		"mongolia": {
 			"name": "몽골",
-			"capital": "울란바토르"
+			"capital": "울란바토르",
+			"also": "몽고"
 		},
 		"japan": {
 			"name": "일본",
@@ -401,24 +418,29 @@
 		},
 		"south-korea": {
 			"name": "대한민국",
-			"capital": "서울"
+			"capital": "서울",
+			"also": "한국, 남한"
 		},
 		"north-korea": {
 			"name": "북한",
-			"capital": "평양"
+			"capital": "평양",
+			"also": "조선민주주의인민공화국"
 		},
 		"taiwan": {
 			"name": "대만",
 			"capital": "타이베이",
-			"ownName": "중화민국(대만)"
+			"ownName": "중화민국(대만)",
+			"also": "타이완"
 		},
 		"myanmar": {
 			"name": "미얀마",
-			"capital": "네피도"
+			"capital": "네피도",
+			"also": "버마"
 		},
 		"thailand": {
 			"name": "태국",
-			"capital": "방콕"
+			"capital": "방콕",
+			"also": "타이"
 		},
 		"laos": {
 			"name": "라오스",
@@ -426,7 +448,8 @@
 		},
 		"vietnam": {
 			"name": "베트남",
-			"capital": "하노이"
+			"capital": "하노이",
+			"also": "월남"
 		},
 		"cambodia": {
 			"name": "캄보디아",
@@ -454,7 +477,8 @@
 		},
 		"timor-leste": {
 			"name": "동티모르",
-			"capital": "딜리"
+			"capital": "딜리",
+			"also": "티모르레스테"
 		},
 		"northern-cyprus": {
 			"name": "북키프로스",
@@ -519,7 +543,8 @@
 		},
 		"netherlands": {
 			"name": "네덜란드",
-			"capital": "암스테르담"
+			"capital": "암스테르담",
+			"also": "홀란드"
 		},
 		"belgium": {
 			"name": "벨기에",
@@ -543,7 +568,8 @@
 		},
 		"spain": {
 			"name": "스페인",
-			"capital": "마드리드"
+			"capital": "마드리드",
+			"also": "에스파냐"
 		},
 		"italy": {
 			"name": "이탈리아",
@@ -568,7 +594,8 @@
 		"vatican-city": {
 			"name": "바티칸 시국",
 			"capital": "바티칸 시국",
-			"ownName": "바티칸 시국"
+			"ownName": "바티칸 시국",
+			"also": "바티칸"
 		},
 		"malta": {
 			"name": "몰타",
@@ -580,7 +607,8 @@
 		},
 		"czechia": {
 			"name": "체코",
-			"capital": "프라하"
+			"capital": "프라하",
+			"also": "체코 공화국"
 		},
 		"slovakia": {
 			"name": "슬로바키아",
@@ -608,7 +636,8 @@
 		},
 		"bosnia-and-herzegovina": {
 			"name": "보스니아 헤르체고비나",
-			"capital": "사라예보"
+			"capital": "사라예보",
+			"also": "보스니아"
 		},
 		"slovenia": {
 			"name": "슬로베니아",
@@ -620,7 +649,8 @@
 		},
 		"north-macedonia": {
 			"name": "북마케도니아",
-			"capital": "스코페"
+			"capital": "스코페",
+			"also": "마케도니아"
 		},
 		"greece": {
 			"name": "그리스",
@@ -645,11 +675,13 @@
 		},
 		"belarus": {
 			"name": "벨라루스",
-			"capital": "민스크"
+			"capital": "민스크",
+			"also": "벨로루시"
 		},
 		"russia": {
 			"name": "러시아",
-			"capital": "모스크바"
+			"capital": "모스크바",
+			"also": "러시아 연방"
 		},
 		"faroe-islands": {
 			"name": "페로 제도",
@@ -681,7 +713,8 @@
 		},
 		"united-states": {
 			"name": "미국",
-			"capital": "워싱턴 D.C."
+			"capital": "워싱턴 D.C.",
+			"also": "미합중국, 아메리카 합중국"
 		},
 		"mexico": {
 			"name": "멕시코",
@@ -741,7 +774,8 @@
 		},
 		"antigua-and-barbuda": {
 			"name": "앤티가 바부다",
-			"capital": "세인트존스"
+			"capital": "세인트존스",
+			"also": "앤티가"
 		},
 		"dominica": {
 			"name": "도미니카",
@@ -765,7 +799,8 @@
 		},
 		"trinidad-and-tobago": {
 			"name": "트리니다드 토바고",
-			"capital": "포트오브스페인"
+			"capital": "포트오브스페인",
+			"also": "트리니다드"
 		},
 		"greenland": {
 			"name": "그린란드",
@@ -889,11 +924,13 @@
 		},
 		"falkland-islands": {
 			"name": "포클랜드 제도",
-			"capital": "스탠리"
+			"capital": "스탠리",
+			"also": "말비나스 제도"
 		},
 		"australia": {
 			"name": "오스트레일리아",
-			"capital": "캔버라"
+			"capital": "캔버라",
+			"also": "호주"
 		},
 		"new-zealand": {
 			"name": "뉴질랜드",
@@ -921,7 +958,8 @@
 		},
 		"micronesia": {
 			"name": "미크로네시아",
-			"capital": "팔리키르"
+			"capital": "팔리키르",
+			"also": "미크로네시아 연방"
 		},
 		"marshall-islands": {
 			"name": "마셜 제도",

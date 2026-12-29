@@ -15,6 +15,7 @@ import {
 import english from './i18n/en/index.ts';
 import { loadLanguage, use } from './i18n/index.ts';
 import { LOCALES } from './i18n/locales.ts';
+import { own } from './i18n/overlay.ts';
 // The tables read in the language of the page once this is loaded, as on the site.
 import './i18n/tables.ts';
 
@@ -211,6 +212,30 @@ describe('names in the language of the page', () => {
 		expect(['ㄱ', '가', '간', '가나'].map(first)).toEqual(Array(4).fill('ghana'));
 		expect(['ㅎ', '하', '한', '한구'].map(first)).toEqual(Array(4).fill('south-korea'));
 		expect(first('항')).toBeUndefined();
+	});
+
+	it('may be what people call the country every day, where the language says so', async () => {
+		use('ko', await loadLanguage('ko'));
+		const first = ['한국', '남아공', '호주', '미국', 'south korea'].map(
+			(t) => suggest(t, countries)[0]
+		);
+		expect(first).toEqual([
+			'south-korea',
+			'south-africa',
+			'australia',
+			'united-states',
+			'south-korea'
+		]);
+	});
+
+	it.each(LOCALES.map((l) => l.code))('are the names of one country only: %s', async (code) => {
+		use(code, await loadLanguage(code));
+		const pool = quizPool('world', true);
+		const names = pool.flatMap(({ id, name }) =>
+			[name, ...(own('countries', id, 'also')?.split(', ') ?? [])].map((n) => [plain(fold(n)), id])
+		);
+		const shared = names.filter(([name, id]) => names.some((n) => n[0] === name && n[1] !== id));
+		expect(shared).toEqual([]);
 	});
 
 	it.each(LOCALES.map((l) => l.code))('are all different without it: %s', async (code) => {

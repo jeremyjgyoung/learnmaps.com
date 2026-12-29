@@ -8,6 +8,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { OWN_FIELDS } from '../src/lib/i18n/overlay.ts';
 
 const [code, ...only] = process.argv.slice(2);
 if (!code) throw new Error('Which language? node scripts/i18n-check.ts es');
@@ -71,11 +72,11 @@ for (const file of files(source)) {
 		// name can be the same in two languages, so short text is not counted.
 		else if (mine === text && text.split(/\s+/).length > 5) lines.push(`still English: ${key}`);
 	}
-	// A language may add `inSentence` to a row that English has: a name as a sentence takes it.
+	// A language may add fields of its own to a row that English has: see OWN_FIELDS.
 	const rows = new Set([...english.keys()].map((key) => key.slice(0, key.lastIndexOf(' / '))));
 	for (const key of got.keys()) {
 		const cut = key.lastIndexOf(' / ');
-		const added = key.slice(cut + 3) === 'inSentence' && rows.has(key.slice(0, cut));
+		const added = OWN_FIELDS.includes(key.slice(cut + 3)) && rows.has(key.slice(0, cut));
 		if (!english.has(key) && !added) lines.push(`not in English: ${key}`);
 	}
 	say(file, lines);

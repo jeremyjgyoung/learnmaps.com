@@ -136,9 +136,11 @@ export function merged(...parts: object[]): object {
 /**
  * The fields a language may add to a row, that English does not have. `inSentence` is a
  * name as a sentence takes it, where that is not the plain name: French "la France",
- * Portuguese "o Brasil". A language gives it for the rows that need it and no others.
+ * Portuguese "o Brasil". `also` is what else people call a country, with a comma between
+ * two names: Korean "한국, 남한" for 대한민국. A typed answer may be any of them. A language
+ * gives a field for the rows that need it and no others.
  */
-export const OWN_FIELDS: readonly string[] = ['inSentence'];
+export const OWN_FIELDS: readonly string[] = ['inSentence', 'also'];
 
 /** A field that a language added to a row, or undefined: `own('countries', id, 'inSentence')`. */
 export function own(table: string, id: string, field: string): string | undefined {

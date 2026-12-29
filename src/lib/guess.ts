@@ -3,7 +3,7 @@
 import { continentName, COUNTRY, quizPool, type Country } from './data/countries.ts';
 import { byName } from './i18n/format.ts';
 import { lang, m } from './i18n/index.ts';
-import { english } from './i18n/overlay.ts';
+import { english, own } from './i18n/overlay.ts';
 
 export type Level = 'easy' | 'medium' | 'hard';
 
@@ -193,14 +193,15 @@ export function opening(name: string): string {
 /** A country's other names: the ones in `ALSO`, and its name in English. */
 export function otherNames(id: string): string[] {
 	const country = COUNTRY[id];
-	return [...(ALSO[id] ?? []), ...(country ? [english(country, 'name')] : [])];
+	const here = own('countries', id, 'also')?.split(', ') ?? [];
+	return [...here, ...(ALSO[id] ?? []), ...(country ? [english(country, 'name')] : [])];
 }
 
 /**
  * Ids of the places that match what has been typed so far, best first: a name that
  * starts with it, then a word in a name that starts with it, then a name containing it.
  * The text counts as it was typed and as `plain` reads it. A place's other names count
- * too: its own `also` when it has one (a capital's, say), or else the country's in `ALSO`
+ * too: its own `also` when it has one (a capital's, say), or else the country's: `otherNames`
  * and its English name, which many people know and type in any language.
  */
 export function suggest(

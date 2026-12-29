@@ -273,6 +273,7 @@ Kinds, in a land's own file: "State" = 주, "Province" (Canada) = 주, (China) =
 ## f. Names of places
 
 - No `inSentence` field: Korean needs none.
+- `also` in the table of countries: what people call the country every day (한국, 호주, 남아공). It is never shown; a typed answer may be any of them.
 - Foreign names by the 외래어 표기법, from the local language and not from English: 뮌헨, 피렌체, 세비야, 상파울루, 히우그란지두술. Chinese and Japanese names by sound: 베이징, 쓰촨성, 광저우, 도쿄, 규슈, 교토. No long vowel marks and no 된소리 but where the rule asks for it (쓰, 쑤, 짱, and Vietnamese and Thai names).
 - **Joined, after any name** (the rule of the National Institute of Korean Language since 2017): 가, 강, 고원, 곶, 궁, 만, 반도, 산, 산맥, 섬, 성, 어, 인, 족, 주, 평야, 해, 현, 호. So 나일강, 빅토리아호, 로키산맥, 후지산, 페르시아만, 크림반도, 카스피해, 보르네오섬, 데칸고원, 스페인어, 마야인.
 - **With a space**: 사막, 제도, 군도, 열도, 해협, 운하, 분지, 삼각주, 협곡, 폭포, 해변, 국립 공원, 공화국, 자치구. So 사하라 사막, 솔로몬 제도, 영국 해협, 파나마 운하, 콩고 분지, 이구아수 폭포.
