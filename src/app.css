@@ -77,6 +77,15 @@
 	--tracking: 0;
 }
 
+/* In these the space between words comes from the first font of the list, and the space of
+   a monospace font is as wide as a letter. Their labels use the fonts of the text. */
+[lang]:lang(hi),
+[lang]:lang(bn),
+[lang]:lang(ar),
+[lang]:lang(ur) {
+	--mono: var(--font);
+}
+
 [lang]:lang(zh) {
 	--script:
 		'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC',
