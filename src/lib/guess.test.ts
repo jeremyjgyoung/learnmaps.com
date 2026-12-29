@@ -201,6 +201,18 @@ describe('names in the language of the page', () => {
 		expect(['المغرب', 'مصر', 'ألمانيا'].map(opening)).toEqual(['الم', 'م', 'أ']);
 	});
 
+	it('match a Korean name while a syllable of it is still being typed', () => {
+		const places = [
+			{ id: 'ghana', name: '가나' },
+			{ id: 'south-korea', name: '한국' },
+			{ id: 'peru', name: '페루' }
+		];
+		const first = (typed: string) => suggest(typed, places)[0];
+		expect(['ㄱ', '가', '간', '가나'].map(first)).toEqual(Array(4).fill('ghana'));
+		expect(['ㅎ', '하', '한', '한구'].map(first)).toEqual(Array(4).fill('south-korea'));
+		expect(first('항')).toBeUndefined();
+	});
+
 	it.each(LOCALES.map((l) => l.code))('are all different without it: %s', async (code) => {
 		use(code, await loadLanguage(code));
 		const names = quizPool('world', true).map((c) => plain(fold(c.name)));

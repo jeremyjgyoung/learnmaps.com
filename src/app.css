@@ -69,6 +69,7 @@
    harms the others, and their monospace labels use the fonts of the script. */
 [lang]:lang(zh),
 [lang]:lang(ja),
+[lang]:lang(ko),
 [lang]:lang(hi),
 [lang]:lang(bn),
 [lang]:lang(ar),
@@ -79,6 +80,7 @@
 
 /* In these the space between words comes from the first font of the list, and the space of
    a monospace font is as wide as a letter. Their labels use the fonts of the text. */
+[lang]:lang(ko),
 [lang]:lang(hi),
 [lang]:lang(bn),
 [lang]:lang(ar),
@@ -100,6 +102,14 @@
 		'Noto Sans JP', sans-serif;
 	--leading: 1.15;
 	--slant: normal;
+}
+
+/* Korean puts spaces between its words, and a line ends at a space, not inside a word. */
+[lang]:lang(ko) {
+	--script: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif;
+	--leading: 1.15;
+	--slant: normal;
+	word-break: keep-all;
 }
 
 [lang]:lang(hi) {

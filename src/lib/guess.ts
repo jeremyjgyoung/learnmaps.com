@@ -124,6 +124,13 @@ const SAME_LETTERS = new RegExp(`[${Object.keys(SAME).join('')}]`, 'g');
 // eslint-disable-next-line no-misleading-character-class -- the marks are meant one by one
 const LOOSE_MARKS = /[\u0300-\u036f\u064b-\u065f\u0670\u0640\u093c\u09bc]/g;
 
+// The consonants that end a Korean syllable, each as the one or two that start one. While
+// "가나" is typed the box has "간" for a moment: it is to be the start of the name.
+const LEADS =
+	'\u1100 \u1101 \u1100\u1109 \u1102 \u1102\u110c \u1102\u1112 \u1103 \u1105 \u1105\u1100 \u1105\u1106 \u1105\u1107 \u1105\u1109 \u1105\u1110 \u1105\u1111 \u1105\u1112 \u1106 \u1107 \u1107\u1109 \u1109 \u110a \u110b \u110c \u110e \u110f \u1110 \u1111 \u1112'.split(
+		' '
+	);
+
 /**
  * "Côte d'Ivoire" -> "cote d ivoire": what is compared, so accents, case and punctuation
  * never matter. It works in every script: a name in Arabic, Hindi or Japanese is folded
@@ -135,6 +142,7 @@ export function fold(text: string): string {
 		.replace(LOOSE_MARKS, '')
 		.toLowerCase()
 		.replace(SAME_LETTERS, (letter) => SAME[letter])
+		.replace(/[\u11a8-\u11c2]/g, (end) => LEADS[end.charCodeAt(0) - 0x11a8])
 		.replace(/[\u3041-\u3096]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60))
 		.replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
 		.trim();

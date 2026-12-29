@@ -37,13 +37,13 @@ describe('the address of a page in a language', () => {
 
 	it('gives no address to a language that is not complete, or that the site does not have', () => {
 		const waiting = PLANNED.filter((l) => !LOCALES.some((ready) => ready.code === l.code));
-		for (const code of ['ko', ...waiting.map((l) => l.code)]) {
+		for (const code of ['xx', ...waiting.map((l) => l.code)]) {
 			expect(split(`/${code}/play`)).toEqual({ code: 'en', path: `/${code}/play` });
 		}
 	});
 
-	it('is to have thirteen languages, two of them written from right to left', () => {
-		expect(PLANNED).toHaveLength(13);
+	it('is to have fourteen languages, two of them written from right to left', () => {
+		expect(PLANNED).toHaveLength(14);
 		expect(PLANNED.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar', 'ur']);
 		expect(localeOf('xx').code).toBe('en');
 	});
