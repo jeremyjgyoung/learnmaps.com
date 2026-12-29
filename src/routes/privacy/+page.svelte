@@ -1,8 +1,29 @@
+<!--
+	What the site collects, what it is used for, and how to delete it. Linked from the
+	sign-in page and the footer, and the page Google's sign-in screen points at.
+
+	Short on purpose, and written as Chromatic School's privacy page is. Three rules:
+	  - It says what is true now and promises nothing about later. No "we never", no
+	    count of cookies, no list of the only things the data is used for.
+	  - It names no company the site runs on, and no kind of company either: they are
+	    "service providers". Google is named because the visitor signs in with it.
+	  - It gives an address to write to and does not list what to ask for.
+
+	Every statement still describes code. When one of these changes, change the sentence
+	and UPDATED in the same commit:
+	  what Google hands over      lib/server/auth-core.ts (email, profile, openid)
+	  what syncs                  the collections in lib/sync.ts
+	  scores and the leaderboard  lib/server/scores.ts, lib/server/profile.ts
+	  technical and usage data    lib/server/db/auth-schema.ts (session), lib/analytics.ts
+	  share links                 lib/sharecode.ts
+	  deletion                    routes/api/account, routes/account
+-->
 <script lang="ts">
-	// What the site keeps about a visitor, in plain words. Linked from the sign-in page
-	// and the footer, and the page Google's consent screen points at.
 	import { resolve } from '$app/paths';
+	import { CONTACT_EMAIL } from '#lib/site.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
+
+	const UPDATED = '28 December 2026';
 
 	$effect(() => {
 		setMap({ view: 'world', colour: 'plain' });
@@ -14,71 +35,63 @@
 <div class="stack">
 	<div class="stack-s">
 		<p class="kicker">Privacy</p>
-		<h1>What Learn Maps keeps</h1>
-		<p class="muted">Short, because there is not much. Last changed 28 December 2026.</p>
+		<h1>Privacy</h1>
+		<p class="muted">
+			What Learn Maps collects, what it is used for, and how to delete it. Last updated {UPDATED}.
+		</p>
 	</div>
 
 	<section class="stack-s">
-		<h2>Without an account</h2>
-		<p>
-			Nothing about you is sent anywhere. What you have learned, your daily streak and each game's
-			settings are saved in this browser only, and go when you clear its site data.
-		</p>
-		<p>
-			The site counts page views without cookies and without telling one visitor from another
-			(Vercel Web Analytics).
-		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>With an account</h2>
-		<p>Signing in is optional, and is done with Google. When you sign in, the site keeps:</p>
+		<h2>What we collect</h2>
 		<ul class="list">
-			<li>your name, email address and picture, as Google gives them;</li>
 			<li>
-				your progress: which places you have seen and answered, what is due for review, and how each
-				daily challenge went;
+				Without an account, your progress and settings are saved in your browser, on your device.
 			</li>
-			<li>your scores in daily and ranked rounds;</li>
-			<li>the name and picture you choose for the leaderboard, and whether you are on it.</li>
+			<li>
+				When you sign in with Google, we receive your name, your email address and your profile
+				picture.
+			</li>
+			<li>
+				With an account, we also store your learning progress and your scores in daily and ranked
+				rounds, so they follow you from one device to the next.
+			</li>
+			<li>If you join the leaderboard, we store the name and picture you choose for it.</li>
+			<li>
+				We record basic technical and usage data, such as IP address, browser and the pages viewed.
+			</li>
 		</ul>
+	</section>
+
+	<section class="stack-s">
+		<h2>How we use it</h2>
 		<p>
-			Your email address is never shown to anyone. Your Google password never reaches this site. One
-			cookie keeps you signed in, for up to 90 days since your last visit.
+			We use it to run your account, to keep your progress in step across your devices, to draw the
+			leaderboard, and to improve the site. We do not sell your personal information. Service
+			providers that help us run the site handle it on our behalf.
+		</p>
+		<p>
+			You are on the leaderboard only if you choose to be. Other people then see the name and
+			picture you chose, and your scores.
+		</p>
+		<p>
+			A challenge link you share carries the score in the link itself, with the name and character
+			you were using. Anyone with the link can read them.
+		</p>
+		<p>
+			The site uses cookies and your browser's storage, for example to keep you signed in and to
+			save your progress.
 		</p>
 	</section>
 
 	<section class="stack-s">
-		<h2>The leaderboard</h2>
+		<h2>Your choices</h2>
 		<p>
-			You are not on it unless you say yes. If you are, other people see the name and picture you
-			chose and your scores, and nothing else. You can leave it at any time under
-			<a href={resolve('/account')}>Your profile</a>.
+			<a href={resolve('/account')}>Your profile</a> has a Delete account button. It removes your account,
+			your scores and your synced progress from our database. You can also leave the leaderboard there.
+			To remove what is saved in a browser, clear this site's data there.
 		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>Links you share</h2>
-		<p>
-			A challenge link carries the score in the link itself, with the name and character you were
-			using. Anyone with the link can read those. Nothing is stored for it.
-		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>Deleting it</h2>
-		<p>
-			<a href={resolve('/account')}>Your profile</a> has a Delete account button. It removes your sign-in,
-			your profile, every score and the saved copy of your progress, at once and for good.
-		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>Where it is kept</h2>
-		<p>
-			In a Postgres database run by Neon in the United States, reached only by this site's own
-			server on Vercel. Nothing is sold or shared, and there are no adverts.
-		</p>
+		<p>Contact: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+		<p>We may update this page. The date at the top is the date of the latest version.</p>
 	</section>
 </div>
 
