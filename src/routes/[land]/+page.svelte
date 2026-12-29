@@ -3,13 +3,14 @@
 	// capital and figures, colour the map by a figure, or go on to the lesson and the
 	// games about them.
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import UnitCard from '#lib/components/UnitCard.svelte';
 	import { gamesOf } from '#lib/data/lands/index.ts';
 	import { ranked, shadeBy, write } from '#lib/figures.ts';
-	import { nameOf } from '#lib/geo.ts';
-	import { byRegion, capitalised, layersIn } from '#lib/lands.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
+	import { byRegion, layersIn } from '#lib/lands.ts';
 	import { landCapitals } from '#lib/state/capitals.svelte.ts';
 	import { landFigures } from '#lib/state/figures.svelte.ts';
 	import { here } from '#lib/state/land.svelte.ts';
@@ -22,6 +23,7 @@
 	const games = gamesOf(land);
 	const capitals = landCapitals(land.id);
 	const figures = landFigures(land.id);
+	const say = m.learn.land;
 
 	let selected = $state<string | null>(null);
 	// The region pointed at in the list: its units are outlined.
@@ -95,23 +97,21 @@
 </script>
 
 <svelte:head>
-	<title>{capitalised(land.the)}: its {land.count} {land.many} — Learn Maps</title>
+	<title>{m.shell.title(say.title(land.the, land.count, land.many))}</title>
 </svelte:head>
 
 {#if place}
 	<UnitCard id={place.id} onpick={pick} onclose={() => (selected = null)} shown={layer?.id} />
-	<p class="visually-hidden" role="status">{place.name} selected</p>
+	<p class="visually-hidden" role="status">{say.chosen(nameInSentence(place.id))}</p>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
 			<div class="top">
-				<a class="btn small" href={resolve('/learn')}>‹ Learn</a>
-				<span class="kicker">{seen} of {land.count} {land.many} seen</span>
+				<a class="btn small" href={resolve('/learn')}>{m.learn.common.backToLearn}</a>
+				<span class="kicker">{say.seen(seen, land.count, land.many)}</span>
 			</div>
-			<h1>{capitalised(land.the)}</h1>
-			<p class="muted">
-				{land.tagline}. Click any {land.one} on the map, take the lesson, or test yourself.
-			</p>
+			<h1>{say.heading(land.the)}</h1>
+			<p class="muted">{say.intro(land.tagline, land.one)}</p>
 		</div>
 
 		<a
@@ -120,18 +120,22 @@
 				? resolve(`/[land]/learn?at=${next.id}`, { land: land.id })
 				: resolve(`/[land]/learn`, { land: land.id })}
 		>
-			<span class="kicker">{seen && next ? 'Where you left off' : 'Learn · no scores here'}</span>
+			<span class="kicker">
+				{seen && next ? m.learn.common.lastLesson : m.learn.common.noScores}
+			</span>
 			<strong>
-				{seen && next ? `Carry on with ${next.name}` : `Learn the ${land.count} ${land.many}`}
+				{seen && next
+					? m.learn.common.continueWith(next.name)
+					: say.learnUnits(land.count, land.many)}
 			</strong>
 			<span class="muted">
-				One at a time: where each is{land.games.capitals ? ', its capital' : ''} and who it borders.
+				{land.games.capitals ? say.lessonWithCapitals(land.one) : say.lessonNoCapitals(land.one)}
 			</span>
 		</a>
 
 		{#if land.regions.length}
 			<section class="stack-s">
-				<h2 class="kicker">{land.regionLabel} by {land.regionLabel.toLowerCase()}</h2>
+				<h2 class="kicker">{say.byRegion(land.many, land.regionLabel)}</h2>
 				<ul class="grid-2">
 					{#each regions as r (r.region.id)}
 						{@const done = progress.seenOf(r.units.map((u) => u.id))}
@@ -145,7 +149,7 @@
 								onblur={() => (hovered = null)}
 							>
 								<strong>{r.region.name}</strong>
-								<span class="muted">{done} of {r.units.length} seen</span>
+								<span class="muted">{m.learn.common.seen(done, r.units.length)}</span>
 								<span class="bar">
 									<span style:width="{(done / r.units.length) * 100}%"></span>
 								</span>
@@ -159,19 +163,19 @@
 		{#if land.layers.length}
 			<section class="stack-s">
 				<div class="top">
-					<h2 class="kicker">The {land.many} in figures</h2>
-					<span class="muted fine">Pick one to colour the map</span>
+					<h2 class="kicker">{say.figures(land.many)}</h2>
+					<span class="muted fine">{say.chooseFigure}</span>
 				</div>
 				{#if layer}
 					<div class="tile">
 						<div class="top">
-							<span class="kicker">On the map · {layer.unit}</span>
+							<span class="kicker">{say.onTheMap(layer.unit)}</span>
 							<a
 								class="btn small"
 								href={resolve(`/[land]`, { land: land.id })}
 								data-sveltekit-noscroll
 							>
-								Plain map
+								{say.plainMap}
 							</a>
 						</div>
 						<strong>{layer.name}</strong>
@@ -224,7 +228,7 @@
 		{/if}
 
 		<section class="stack-s">
-			<h2 class="kicker">Test yourself</h2>
+			<h2 class="kicker">{say.games}</h2>
 			<ul class="games">
 				{#each games as game (game.id)}
 					<li>
@@ -285,7 +289,7 @@
 		color: inherit;
 		font: inherit;
 		font-weight: 700;
-		text-align: left;
+		text-align: start;
 		text-decoration: underline;
 		text-decoration-color: var(--line);
 		text-underline-offset: 3px;
@@ -346,7 +350,7 @@
 	.words strong {
 		font-weight: 900;
 		font-size: 16px;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	.words .muted {

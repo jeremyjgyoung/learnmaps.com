@@ -3,9 +3,10 @@
 	// in the middle of the screen, back and front, and stops face up among pixel stars.
 	// With motion off the card is face up from the start and nothing moves.
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Character from '#lib/components/Character.svelte';
 	import { CHARACTER } from '#lib/data/characters.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 	import { unlocks } from '#lib/state/unlocks.svelte.ts';
 	import { whyOf } from '#lib/unlocks.ts';
@@ -173,7 +174,7 @@
 
 		<div class="panel stack-s">
 			<p class="kicker">
-				Animal unlocked{more > 0 ? ` · ${more} more to see` : ''}
+				{more > 0 ? m.account.animals.unlockedMore(more) : m.account.animals.unlocked}
 			</p>
 			<h1 id="unlocked-title">{character.name}</h1>
 			<p><strong>{whyOf(character)}</strong></p>
@@ -182,23 +183,29 @@
 			<div class="stack-s buttons">
 				{#if profile && account.signedIn && !wearing}
 					<button class="btn primary" disabled={busy} onclick={wear}>
-						Wear the {character.name}
+						{m.account.animals.use(character.name)}
 					</button>
 					<button class="btn" disabled={busy} onclick={() => dialog?.close()}>
-						{more > 0 ? 'Next animal' : 'Carry on'}
+						{more > 0 ? m.account.animals.next : m.account.animals.continue}
 					</button>
 				{:else}
 					<button class="btn primary" onclick={() => dialog?.close()}>
-						{more > 0 ? 'Next animal' : 'Carry on'}
+						{more > 0 ? m.account.animals.next : m.account.animals.continue}
 					</button>
 				{/if}
 				<p class="fine bad" role="alert">{said}</p>
 				<p class="muted fine">
 					{#if account.exist && !account.signedIn}
-						<a href={resolve('/account')} onclick={() => dialog?.close()}>Sign in</a> to wear it on the
-						leaderboard.
+						{m.account.animals.signInToUse.before}<a
+							href={resolve('/account')}
+							onclick={() => dialog?.close()}
+						>
+							{m.account.animals.signInToUse.link}
+						</a>{m.account.animals.signInToUse.after}
 					{:else}
-						<a href={resolve('/account')} onclick={() => dialog?.close()}>See all your animals</a>
+						<a href={resolve('/account')} onclick={() => dialog?.close()}>
+							{m.account.animals.seeAll}
+						</a>
 					{/if}
 				</p>
 			</div>
@@ -374,7 +381,7 @@
 		margin-top: 10px;
 		font-weight: 900;
 		font-size: 17px;
-		line-height: 1.1;
+		line-height: calc(1.1 * var(--leading));
 		text-align: center;
 	}
 

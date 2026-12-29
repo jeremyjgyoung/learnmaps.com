@@ -8,8 +8,20 @@
 	import MapLegend from '#lib/components/MapLegend.svelte';
 	import MotionChoice from '#lib/components/MotionChoice.svelte';
 	import Outline from '#lib/components/Outline.svelte';
+	import { CONTINENTS } from '#lib/data/countries.ts';
+	import { FEATURE, kindName } from '#lib/data/physical.ts';
 	import { nameOf, type Box } from '#lib/geo.ts';
 	import { glide, type View } from '#lib/glide.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import {
+		highlightedFeature,
+		highlightedPlace,
+		mapTask,
+		namedFeature,
+		unnamed,
+		unnamedPulsing,
+		whereOf
+	} from '#lib/spoken.ts';
 	import { map, type Feature } from '#lib/state/map.svelte.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -246,11 +258,88 @@
 		return shade === null ? null : `var(--shade-${shade + 1})`;
 	}
 
-	// The name on the map and for screen readers; with a data layer on, the figure too.
-	function label(id: string): string {
+	// The name on the map; with a data layer on, the figure too. A screen reader gets a
+	// comma between the two, where the map has a dot.
+	function label(id: string, heard = false): string {
 		if (!map.shade) return nameOf(id);
-		const text = map.shade.textOf(id) ?? (map.shade.bare ? null : 'no figure');
-		return text ? `${nameOf(id)} · ${text}` : nameOf(id);
+		const text = map.shade.textOf(id) ?? (map.shade.bare ? null : m.quiz.map.noData);
+		if (!text) return nameOf(id);
+		return heard
+			? m.quiz.map.nameAndFigureHeard(nameOf(id), text)
+			: m.quiz.map.nameAndFigure(nameOf(id), text);
+	}
+
+	// Whether the keyboard and a screen reader can pick a place. Not while a click is taken
+	// as a spot on the map: there a place is no button, since it would do nothing.
+	const pickable = $derived(map.clickable && map.onpick !== null && map.onpoint === null);
+	// What a screen reader calls the map: what it shows, and what there is to do on it.
+	const task = $derived.by(() => {
+		if (map.onfeature) return mapTask(sheet.title, 'feature', sheet.one);
+		if (map.clickable && map.onpoint) return mapTask(sheet.title, 'point', sheet.one);
+		return pickable ? mapTask(sheet.title, 'place', sheet.one) : sheet.title;
+	});
+
+	// Where the map may not say a name, a screen reader still has to tell one place from
+	// the next: each is called by its region and its turn in it from west to east, which
+	// says where it is and not what it is called. The same goes for rivers and seas.
+	type Rank = { n: number; total: number };
+	function westToEast(things: readonly { id: string; group: string; x: number }[]) {
+		const groups: Record<string, { id: string; x: number }[]> = {};
+		for (const thing of things) (groups[thing.group] ??= []).push(thing);
+		const ranks: Record<string, Rank> = {};
+		for (const group of Object.values(groups)) {
+			group.sort((a, b) => a.x - b.x);
+			group.forEach(({ id }, i) => (ranks[id] = { n: i + 1, total: group.length }));
+		}
+		return ranks;
+	}
+	const placeRanks = $derived(
+		westToEast(
+			ids.filter(isLive).flatMap((id) => {
+				const where = whereOf(id);
+				return where ? [{ id, group: where.group, x: points[id].x }] : [];
+			})
+		)
+	);
+	const featureRanks = $derived(
+		westToEast(
+			map.features.flatMap((f) => {
+				const known = FEATURE[f.id];
+				return known ? [{ id: f.id, group: `${known.region}/${known.kind}`, x: f.x }] : [];
+			})
+		)
+	);
+
+	// What a screen reader calls a place that can be picked: its name where the map may
+	// say it, and otherwise where it is. The one a game points out is said to be so.
+	function heard(id: string): string {
+		if (mayName(id)) return label(id, true);
+		const where = whereOf(id);
+		const rank = placeRanks[id];
+		if (!where || !rank) return m.quiz.map.aUnit(sheet.one);
+		return id === map.pulse
+			? unnamedPulsing(where.one, where.region, rank.n, rank.total)
+			: unnamed(where.one, where.region, rank.n, rank.total);
+	}
+
+	// The place a question highlights and may not name, described for a screen reader.
+	function highlighted(id: string): string | null {
+		if (id !== map.selected || map.names || named.has(id)) return null;
+		return highlightedPlace(id);
+	}
+
+	// The same for a river or a sea. Its name is no secret once it is written on the map.
+	// One that can be picked is told from the others; one that cannot is only spoken of
+	// when it is the highlighted one a question asks the name of.
+	function featureHeard(f: Feature, picking: boolean): string | undefined {
+		const known = FEATURE[f.id];
+		if (!known) return picking ? (f.label ?? m.quiz.map.aFeature) : undefined;
+		const kind = kindName(known.kind);
+		if (f.label) return picking ? namedFeature(f.label, kind) : undefined;
+		const region = CONTINENTS.find((c) => c.id === known.region)?.name ?? null;
+		const rank = featureRanks[f.id] ?? { n: 1, total: 1 };
+		if (picking) return unnamed(kind, region, rank.n, rank.total);
+		return f.tone === 'lit' ? highlightedFeature(kind, region, rank.n, rank.total) : undefined;
 	}
 
 	function fill(id: string): string {
@@ -261,8 +350,8 @@
 		if ((inPlay && !inPlay.has(id)) || !taught.has(id)) return 'var(--off)';
 		if (map.shade) return tint(id) ?? (map.shade.bare ? 'var(--land)' : 'url(#no-figure)');
 		if (map.colour === 'progress') {
-			const m = progress.mastery(id);
-			if (m > 0) return m === 1 ? 'var(--primary)' : 'var(--mid)';
+			const mastery = progress.mastery(id);
+			if (mastery > 0) return mastery === 1 ? 'var(--primary)' : 'var(--mid)';
 		}
 		return 'var(--land)';
 	}
@@ -305,9 +394,14 @@
 		return nearest(x, y, OCEAN_RADIUS * unit, () => true);
 	}
 
+	// The river or sea an event landed on, if it landed on one.
+	function featureAt(e: Event): string | null {
+		return (e.target as Element).closest('[data-feature]')?.getAttribute('data-feature') ?? null;
+	}
+
 	function onclick(e: MouseEvent) {
 		if (justDragged) return void (justDragged = false);
-		const feature = (e.target as Element).closest('[data-feature]')?.getAttribute('data-feature');
+		const feature = featureAt(e);
 		if (feature && map.onfeature) return map.onfeature(feature);
 		if (!map.clickable) return;
 		if (map.onpoint) return map.onpoint(...toMap(e));
@@ -318,8 +412,13 @@
 
 	function onkeydown(e: KeyboardEvent) {
 		if (e.key !== 'Enter' && e.key !== ' ') return;
+		const feature = featureAt(e);
+		if (feature && map.onfeature) {
+			e.preventDefault();
+			return map.onfeature(feature);
+		}
 		const id = idAt(e);
-		if (!id || !isLive(id) || !map.onpick) return;
+		if (!id || !isLive(id) || !pickable || !map.onpick) return;
 		e.preventDefault();
 		map.onpick(id);
 	}
@@ -391,7 +490,7 @@
 		{#if map.stage}
 			{@render map.stage()}
 		{:else if map.shape}
-			<Outline id={map.shape} sheet={map.sheet} label="Outline of the {sheet.one} to name" />
+			<Outline id={map.shape} sheet={map.sheet} label={m.quiz.map.outlineToName(sheet.one)} />
 		{:else if shapes}
 			<!-- One listener for all countries instead of one per path. Each live path is
 			     itself a focusable button, so the map still works from the keyboard. -->
@@ -402,7 +501,7 @@
 				role="group"
 				class:pinning={map.clickable && map.onpoint !== null}
 				class:near
-				aria-label={map.clickable ? `${sheet.title}. Choose a ${sheet.one}.` : sheet.title}
+				aria-label={task}
 				{onclick}
 				{onkeydown}
 				{onwheel}
@@ -436,8 +535,11 @@
 				{@render drawn(map.features.filter((f) => f.look === 'sea'))}
 				{#each ids as id (id)}
 					{@const live = isLive(id)}
+					{@const button = live && pickable}
+					{@const shown = button ? null : highlighted(id)}
 					<!-- A live country gets role="button" together with its tabindex; the
-					     checker cannot see that the two always change together. -->
+					     checker cannot see that the two always change together. The country a
+					     question highlights is a picture, described without its name. -->
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<path
 						d={shapes[id]}
@@ -446,9 +548,9 @@
 						style:fill={fill(id)}
 						style:transform-origin={pivot(id)}
 						style:transform={resized(id)}
-						tabindex={live ? 0 : undefined}
-						role={live ? 'button' : undefined}
-						aria-label={live ? (mayName(id) ? label(id) : `A ${sheet.one}`) : undefined}
+						tabindex={button ? 0 : undefined}
+						role={button ? 'button' : shown ? 'img' : undefined}
+						aria-label={button ? heard(id) : (shown ?? undefined)}
 					/>
 				{/each}
 				{@render drawn(
@@ -549,19 +651,23 @@
 			</svg>
 		{:else}
 			<p class="note kicker" role="status">
-				{failed === map.sheet
-					? 'Could not load the map. Reload to try again.'
-					: 'Plotting coordinates…'}
+				{failed === map.sheet ? m.quiz.map.failed : m.quiz.map.loading}
 			</p>
 		{/if}
 		{#if !map.shape && !map.stage}
 			<div class="tools">
-				<button class="btn small" aria-label="Zoom in" onclick={() => zoomBy(ZOOM_STEP)}>+</button>
-				<button class="btn small" aria-label="Zoom out" onclick={() => zoomBy(1 / ZOOM_STEP)}>
+				<button class="btn small" aria-label={m.quiz.map.zoomIn} onclick={() => zoomBy(ZOOM_STEP)}>
+					+
+				</button>
+				<button
+					class="btn small"
+					aria-label={m.quiz.map.zoomOut}
+					onclick={() => zoomBy(1 / ZOOM_STEP)}
+				>
 					−
 				</button>
 				{#if user}
-					<button class="btn small" onclick={() => (user = null)}>Reset</button>
+					<button class="btn small" onclick={() => (user = null)}>{m.quiz.map.reset}</button>
 				{/if}
 			</div>
 		{/if}
@@ -575,22 +681,40 @@
 <!-- Lines and areas among the features. Each can be picked when the page asks: a river
      is hard to hit, so a wide clear stroke is laid along it to catch the pointer. An
      ocean is a name only, with a clear disc to pick it by. A lit one has a glow under
-     it, and a lit line a casing of ink, so that a short river shows on a whole world. -->
+     it, and a lit line a casing of ink, so that a short river shows on a whole world.
+     One that can be picked is a button for the keyboard too, as a country is. -->
 {#snippet drawn(features: readonly Feature[])}
-	<g class="physical" class:picking={map.onfeature !== null}>
+	{@const picking = map.onfeature !== null}
+	<g class="physical" class:picking>
 		{#each stacked(features) as f (f.id)}
+			{@const said = featureHeard(f, picking)}
+			{@const role = picking ? 'button' : said ? 'img' : undefined}
 			{#if f.kind === 'point'}
-				<circle class="catch" data-feature={f.id} cx={f.x} cy={f.y} r={22 * unit} />
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<circle
+					class="catch"
+					data-feature={f.id}
+					cx={f.x}
+					cy={f.y}
+					r={22 * unit}
+					tabindex={picking ? 0 : undefined}
+					{role}
+					aria-label={said}
+				/>
 			{:else}
 				{#if f.tone === 'lit'}
 					<path class="glow" class:beat={f.beat} d={f.d} />
 					{#if f.kind === 'line'}<path class="casing" d={f.d} />{/if}
 				{/if}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 				<path
 					class={['shape', f.look, f.tone]}
 					class:line={f.kind === 'line'}
 					d={f.d}
 					data-feature={f.id}
+					tabindex={picking ? 0 : undefined}
+					{role}
+					aria-label={said}
 				/>
 				{#if f.kind === 'line'}
 					<path class="catch line" d={f.d} data-feature={f.id} stroke-width={12 * unit} />
@@ -788,7 +912,7 @@
 
 	.tools {
 		position: absolute;
-		right: 12px;
+		inset-inline-end: 12px;
 		bottom: 12px;
 		display: flex;
 		gap: 6px;
@@ -951,7 +1075,18 @@
 	}
 
 	text.water {
-		font-style: italic;
+		font-style: var(--slant);
 		fill: color-mix(in oklab, var(--primary) 70%, var(--ink));
+	}
+
+	/* A river or a sea with the keyboard on it: as for a country, its own line thickens
+	   in place of the browser's box. Last, so that no other look of a feature hides it. */
+	.physical .shape:focus-visible,
+	.physical .catch:focus-visible {
+		outline: none;
+		stroke: var(--primary);
+		stroke-width: 4px;
+		stroke-dasharray: none;
+		vector-effect: non-scaling-stroke;
 	}
 </style>

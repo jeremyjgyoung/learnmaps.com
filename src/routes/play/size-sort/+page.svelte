@@ -12,29 +12,28 @@
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { LAYER } from '#lib/data/layers.ts';
-	import { ordinal, write } from '#lib/figures.ts';
+	import { write } from '#lib/figures.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { buildSorts, GROUP, misplaced, type Sorting } from '#lib/games/sort.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import type { Result } from '#lib/quiz.ts';
+	import { sortPiece } from '#lib/spoken.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const BY = [
-		{ id: 'area', name: 'Area', ask: 'Smallest to largest', detail: 'The land each covers' },
-		{
-			id: 'population',
-			name: 'Population',
-			ask: 'Fewest people to most',
-			detail: 'The people who live there'
-		}
-	] as const;
+	const game = ALL_GAMES.find((g) => g.id === 'size-sort')!;
+	type By = 'area' | 'population';
+	const BY: { id: By; name: string; detail: string }[] = (['area', 'population'] as const).map(
+		(id) => ({ id, name: m.games.sort.by[id].name, detail: m.games.sort.by[id].detail })
+	);
 
 	let scope = $state('world');
 	let territories = $state(false);
 	let length = $state('5');
-	let by = $state<(typeof BY)[number]['id']>('area');
+	let by = $state<By>('area');
 	// The outlines tapped so far, smallest first.
 	let given = $state<string[]>([]);
 
@@ -53,8 +52,7 @@
 
 	onMount(() => figures.load());
 
-	const sortBy = $derived(BY.find((b) => b.id === by)!);
-	const title = $derived(`${scopeName(scope)}, by ${sortBy.name.toLowerCase()}`);
+	const title = $derived(m.games.sort.title(scopeName(scope), by));
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 
 	const question = $derived(round.question);
@@ -62,9 +60,9 @@
 	const layer = $derived(sorting ? LAYER[sorting.layer] : undefined);
 	const values = $derived(sorting ? figures.of(sorting.layer)?.values : undefined);
 
-	const names = (ids: readonly string[]) => ids.map(nameOf).join(', ');
-	const label = (target: string) => names(target.split('>'));
-	const said = (miss: Result) => `out of place: ${names(miss.wrong)}`;
+	const names = (ids: readonly string[]) => ids.map(nameOf);
+	const label = (target: string) => m.games.sort.places(names(target.split('>')));
+	const said = (miss: Result) => m.games.sort.missed(names(miss.wrong));
 
 	function begin() {
 		const all = figures.of(by);
@@ -91,8 +89,8 @@
 		const wrong = misplaced(sorting.order, given);
 		round.settle(!wrong.length, wrong);
 		round.note = wrong.length
-			? { tone: 'bad', text: `Not quite — ${wrong.length} out of place.` }
-			: { tone: 'good', text: 'Correct — every one in its place.' };
+			? { tone: 'bad', text: m.games.sort.wrongPositions(wrong.length) }
+			: { tone: 'good', text: m.games.sort.allCorrect(GROUP) };
 	}
 
 	$effect(() => {
@@ -110,7 +108,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, by });
-	const summary = $derived(`${placesName(scope, territories)} · by ${sortBy.name.toLowerCase()}`);
+	const summary = $derived(m.games.sort.summary(placesName(scope, territories), by));
 	recall(
 		'size-sort',
 		() => settings,
@@ -120,11 +118,11 @@
 	);
 </script>
 
-<svelte:head><title>Size sort — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Size sort · {title} · done"
+		kicker={m.games.common.done(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
@@ -132,32 +130,37 @@
 		{said}
 	>
 		<AfterRound game="size-sort" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && sorting && layer && values}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Set {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
-			</div>
-			<h1>{sortBy.ask}</h1>
-			{#if !round.state.answered}
-				<p class="muted">
-					Tap the five in order. Every outline fills its frame, so its size here tells you nothing.
+				<p class="kicker">
+					{m.games.common.progress.set(round.state.index + 1, round.questions.length, title)}
 				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
+			</div>
+			<h1>{m.games.sort.by[by].ask}</h1>
+			{#if !round.state.answered}
+				<p class="muted">{m.games.sort.instruction(GROUP)}</p>
 			{/if}
 		</div>
 
 		{#if round.state.answered}
-			<ol class="stack-s" aria-label="The right order">
+			<ol class="stack-s" aria-label={m.games.sort.correctOrder}>
 				{#each sorting.order as id, i (id)}
 					{@const was = given.indexOf(id)}
 					<li class="tile place" class:off={was !== i}>
-						<span class="frame small"><Outline {id} label="Outline of {nameOf(id)}" /></span>
-						<strong>{i + 1}. {nameOf(id)}</strong>
+						<!-- The name is beside it: the outline would only say the name twice. -->
+						<span class="frame small" aria-hidden="true">
+							<Outline {id} label={m.games.sort.outlineOf(nameInSentence(id))} />
+						</span>
+						<strong>{m.games.sort.rank(i + 1, nameOf(id))}</strong>
 						<span class="muted">
-							{write(layer, values[id])}{was === i ? '' : ` · you put it ${ordinal(was + 1)}`}
+							{was === i
+								? write(layer, values[id])
+								: m.games.sort.figurePutAt(write(layer, values[id]), was + 1)}
 						</span>
 					</li>
 				{/each}
@@ -167,10 +170,20 @@
 				{#each sorting.ids as id (id)}
 					{@const at = given.indexOf(id)}
 					<li>
-						<button class="piece" aria-pressed={at >= 0} onclick={() => tap(id)}>
-							<span class="frame"><Outline {id} label="Outline of {nameOf(id)}" /></span>
+						<!-- A screen reader hears the name and where it stands in the order, once. -->
+						<button
+							class="piece"
+							aria-pressed={at >= 0}
+							aria-label={sortPiece(nameOf(id), at)}
+							onclick={() => tap(id)}
+						>
+							<span class="frame" aria-hidden="true">
+								<Outline {id} label={m.games.sort.outlineOf(nameInSentence(id))} />
+							</span>
 							<strong>{nameOf(id)}</strong>
-							<span class="kicker">{at >= 0 ? ordinal(at + 1) : 'Tap to place'}</span>
+							<span class="kicker">
+								{at >= 0 ? m.games.sort.position(at + 1) : m.games.sort.choose}
+							</span>
 						</button>
 					</li>
 				{/each}
@@ -179,17 +192,17 @@
 
 		{#snippet pending()}
 			<button class="btn primary" disabled={given.length < GROUP} onclick={check}>
-				{given.length < GROUP ? `${GROUP - given.length} still to place` : 'Check the order'}
+				{given.length < GROUP ? m.games.sort.toChoose(GROUP - given.length) : m.games.sort.check}
 			</button>
 		{/snippet}
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="size-sort"
-		about="You see five outlines, each drawn to fill its frame. Tap them from the smallest to the largest, then check."
-		label="Start — {length} sets"
+		about={m.games.sort.about(GROUP)}
+		label={m.games.common.start.sets(Number(length))}
 		onstart={begin}
 		waiting={figures.all ? null : figures.waiting}
 		{summary}
@@ -199,10 +212,10 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many sets of five"
+			many={m.games.sort.howManySets(GROUP)}
 			lengths={['3', '5', '10']}
 		>
-			<Choice legend="Sort by" bind:value={by} options={BY} />
+			<Choice legend={m.games.sort.sortBy} bind:value={by} options={BY} />
 		</RoundSetup>
 	</GameSetup>
 {/if}
@@ -240,7 +253,7 @@
 	.piece strong {
 		font-size: 14px;
 		font-weight: 900;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	.piece .kicker {

@@ -1,13 +1,15 @@
 <script lang="ts">
 	// The leaderboards: today's daily challenge, the longest live streaks, and each game's
 	// best ranked rounds this week or of all time. Only people who said yes are listed.
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Face from '#lib/components/Face.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import type { BoardAnswer, BoardKind, BoardRow, BoardSpan } from '#lib/account.ts';
 	import { dayNumber } from '#lib/daily.ts';
 	import { clock, RANKED_GAMES } from '#lib/games/ranked.ts';
 	import { GAMES } from '#lib/games/registry.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { boardHeard, rowHeard, type BoardShown } from '#lib/spoken.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
@@ -16,11 +18,8 @@
 		setMap({ view: 'world', colour: 'progress' });
 	});
 
-	const TABS: { id: BoardKind; name: string }[] = [
-		{ id: 'today', name: 'Today' },
-		{ id: 'streaks', name: 'Streaks' },
-		{ id: 'game', name: 'Games' }
-	];
+	// The three boards. Their names are in the dictionary: m.account.leaderboard.tabs.
+	const TABS: readonly BoardKind[] = ['today', 'streaks', 'game'];
 	// The games with a ranked round, in the order the Play page lists them.
 	const RANKED = GAMES.filter((g) => RANKED_GAMES.some((r) => r.id === g.id));
 
@@ -70,42 +69,62 @@
 
 	const score = (row: BoardRow) =>
 		row.streak !== undefined
-			? `${row.streak} ${row.streak === 1 ? 'day' : 'days'}`
-			: `${row.right}/${row.total}`;
+			? m.account.leaderboard.days(row.streak)
+			: m.account.leaderboard.score(row.right ?? 0, row.total ?? 0);
+
+	// What a screen reader is told when a board has come: which board, and how many are on
+	// it. The lines themselves are there to read, and are not read out at each change.
+	const status = $derived.by(() => {
+		if (failed) return m.account.leaderboard.failed;
+		if (!board) return '';
+		if (!board.rows.length) return m.account.leaderboard.empty;
+		const shown: BoardShown =
+			tab === 'game' ? { kind: 'game', game: playing.name, span } : { kind: tab };
+		return boardHeard(shown, board.players);
+	});
 </script>
 
-<svelte:head><title>Leaderboard — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.account.leaderboard.title)}</title></svelte:head>
 
 {#snippet line(row: BoardRow)}
+	<!-- A line is figures in columns. A screen reader hears it as one sentence, which says
+	     what each figure is. -->
 	<li class="line" class:me={row.id === mine}>
-		<span class="rank kicker">{row.rank}</span>
+		<span class="visually-hidden">{rowHeard({ ...row, mine: row.id === mine })}</span>
+		<span class="rank kicker" aria-hidden="true">{m.account.leaderboard.rank(row.rank)}</span>
 		<Face picture={row.picture} character={row.character} image={row.image} size={32} />
-		<span class="who">{row.name}{row.id === mine ? ' (you)' : ''}</span>
-		<strong>{score(row)}</strong>
-		{#if row.seconds !== undefined}<span class="time">{clock(row.seconds)}</span>{/if}
+		<span class="who" aria-hidden="true">
+			{row.id === mine ? m.account.leaderboard.you(row.name) : row.name}
+		</span>
+		<strong aria-hidden="true">{score(row)}</strong>
+		{#if row.seconds !== undefined}
+			<span class="time" aria-hidden="true">{clock(row.seconds)}</span>
+		{/if}
 	</li>
 {/snippet}
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<p class="kicker">Play · leaderboard</p>
-			<ShareButton path="/leaderboard" title="Learn Maps leaderboard" label="Share" icon />
+			<p class="kicker">{m.account.leaderboard.kicker}</p>
+			<ShareButton
+				path="/leaderboard"
+				title={m.account.leaderboard.shareTitle}
+				label={m.account.leaderboard.share}
+				icon
+			/>
 		</div>
-		<h1>Leaderboard</h1>
+		<h1>{m.account.leaderboard.title}</h1>
 	</div>
 
 	{#if !account.exist}
-		<p class="muted">
-			Leaderboards are not switched on for this site yet. Your own scores and streak are kept in
-			this browser.
-		</p>
-		<a class="btn" href={resolve('/play')}>Pick a game</a>
+		<p class="muted">{m.account.leaderboard.off}</p>
+		<a class="btn" href={resolve('/play')}>{m.account.leaderboard.chooseGame}</a>
 	{:else}
-		<div class="tabs" role="group" aria-label="Which board">
-			{#each TABS as t (t.id)}
-				<button class="btn small" aria-pressed={tab === t.id} onclick={() => (tab = t.id)}>
-					{t.name}
+		<div class="tabs" role="group" aria-label={m.account.leaderboard.whichBoard}>
+			{#each TABS as id (id)}
+				<button class="btn small" aria-pressed={tab === id} onclick={() => (tab = id)}>
+					{m.account.leaderboard.tabs[id]}
 				</button>
 			{/each}
 		</div>
@@ -113,42 +132,45 @@
 		{#if tab === 'today' && todaysGame && today}
 			<div class="stack-s">
 				<p>
-					<strong>Day {dayNumber(today)} · {todaysGame.name}.</strong>
-					<span class="muted">The same round for everyone. Your first go counts.</span>
+					<strong>{m.account.leaderboard.dayGame(dayNumber(today), todaysGame.name)}</strong>
+					<span class="muted">{m.account.leaderboard.sameRound}</span>
 				</p>
 				{#if !daily.done}
-					<a class="btn primary" href="{resolve(todaysGame.path)}?daily">Play today’s game</a>
+					<a class="btn primary" href="{resolve(todaysGame.path)}?daily">
+						{m.account.leaderboard.playToday}
+					</a>
 				{/if}
 			</div>
 		{:else if tab === 'streaks'}
-			<p class="muted">Days in a row of the daily challenge, for streaks still going.</p>
+			<p class="muted">{m.account.leaderboard.streaksNote}</p>
 		{:else if tab === 'game'}
 			<div class="stack-s">
 				<div class="pickgame">
-					<label class="kicker" for="board-game">Game</label>
+					<label class="kicker" for="board-game">{m.account.leaderboard.game}</label>
 					<select id="board-game" class="select" bind:value={game}>
 						{#each RANKED as g (g.id)}<option value={g.id}>{g.name}</option>{/each}
 					</select>
 				</div>
-				<div class="tabs" role="group" aria-label="Which scores">
+				<div class="tabs" role="group" aria-label={m.account.leaderboard.whichScores}>
 					<button class="btn small" aria-pressed={span === 'week'} onclick={() => (span = 'week')}>
-						This week
+						{m.account.leaderboard.thisWeek}
 					</button>
 					<button class="btn small" aria-pressed={span === 'all'} onclick={() => (span = 'all')}>
-						All time
+						{m.account.leaderboard.allTime}
 					</button>
 				</div>
-				<a class="btn" href="{resolve(playing.path)}?ranked">Play a ranked round</a>
+				<a class="btn" href="{resolve(playing.path)}?ranked">{m.account.leaderboard.playRound}</a>
 			</div>
 		{/if}
 
-		<div class="stack-s" aria-live="polite">
+		<p class="visually-hidden" role="status">{status}</p>
+		<div class="stack-s">
 			{#if failed}
-				<p class="muted">The board could not be loaded. Check your connection and try again.</p>
+				<p class="muted">{m.account.leaderboard.failed}</p>
 			{:else if !board}
-				<p class="kicker">Loading…</p>
+				<p class="kicker">{m.account.leaderboard.loading}</p>
 			{:else if !board.rows.length}
-				<p class="muted">Nobody is on this board yet. Be the first.</p>
+				<p class="muted">{m.account.leaderboard.empty}</p>
 			{:else}
 				<ol class="lines">
 					{#each board.rows as row (row.id)}{@render line(row)}{/each}
@@ -156,27 +178,24 @@
 				{#if below}
 					<ol class="lines">{@render line(below)}</ol>
 				{/if}
-				<p class="muted fine">
-					{board.players === 1 ? '1 player' : `${board.players} players`} on this board.
-				</p>
+				<p class="muted fine">{m.account.leaderboard.players(board.players)}</p>
 			{/if}
 		</div>
 
 		{#if account.status === 'signed-out'}
 			<p class="note">
-				<a href={resolve('/account')}>Sign in</a> to save your progress and put your scores here.
+				{m.account.leaderboard.signInNote.before}<a href={resolve('/account')}>
+					{m.account.leaderboard.signInNote.link}
+				</a>{m.account.leaderboard.signInNote.after}
 			</p>
 		{:else if signedIn && account.profile && !account.profile.onBoard}
 			<p class="note">
-				You are not on the leaderboard, so nobody sees your scores.
-				<a href={resolve('/account')}>Join it</a>.
+				{m.account.leaderboard.notOn}
+				<a href={resolve('/account')}>{m.account.leaderboard.joinIt}</a>
 			</p>
 		{/if}
 
-		<p class="muted fine">
-			Ranked by answers right first time, then by time. Scores are sent by each player’s own
-			browser.
-		</p>
+		<p class="muted fine">{m.account.leaderboard.rules}</p>
 	{/if}
 </div>
 
@@ -218,7 +237,8 @@
 		grid-template-columns: 28px 32px minmax(0, 1fr) auto;
 		align-items: center;
 		gap: 10px;
-		padding: 6px 12px 6px 8px;
+		padding-block: 6px;
+		padding-inline: 8px 12px;
 		border: var(--bw) solid var(--line);
 		border-radius: var(--r1);
 		background: var(--paper);
@@ -234,7 +254,7 @@
 	}
 
 	.rank {
-		text-align: right;
+		text-align: end;
 	}
 
 	.who {
@@ -248,7 +268,7 @@
 		font-family: var(--mono);
 		font-size: 13px;
 		color: var(--ink-2);
-		text-align: right;
+		text-align: end;
 	}
 
 	.note {

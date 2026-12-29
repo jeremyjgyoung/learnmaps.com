@@ -3,16 +3,19 @@
 	import headingFont from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 	import { onMount, untrack } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import { countView } from '#lib/analytics.ts';
 	import favicon from '#lib/assets/favicon.svg';
 	import AccountButton from '#lib/components/AccountButton.svelte';
+	import LanguagePicker from '#lib/components/LanguagePicker.svelte';
 	import MapView from '#lib/components/MapView.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import Showing from '#lib/components/Showing.svelte';
 	import { GAME_PAGE } from '#lib/data/lands/types.ts';
 	import { GAMES } from '#lib/games/registry.ts';
+	import { hasLanguage, m, use } from '#lib/i18n/index.ts';
+	import { hreflang, inLocale, LOCALES, SOURCE, split } from '#lib/i18n/locales.ts';
 	import { shareCardFor, shareImageFor } from '#lib/share.ts';
 	import { canonical, SITE } from '#lib/site.ts';
 	import { account } from '#lib/state/account.svelte.ts';
@@ -24,7 +27,11 @@
 	import { earnedByStanding } from '#lib/unlocks.ts';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
+
+	// The language of the page, in use before anything below is drawn. A page is in one
+	// language from start to end: a change of language loads the page again.
+	untrack(() => use(data.code, data.language));
 
 	// The last part of the address of each game about a land's units.
 	const LAND_PAGES: readonly string[] = Object.values(GAME_PAGE);
@@ -53,9 +60,11 @@
 	// A page is counted once per address: setting up a quiz only changes the query, and
 	// that is neither counted again nor sent.
 	const route = $derived(page.route.id);
-	const path = $derived(page.url.pathname);
+	const address = $derived(page.url.pathname);
+	// The page as it is in every language: "/es/play" is "/play".
+	const path = $derived(split(address).path);
 	$effect(() => {
-		if (route) countView(route, path);
+		if (route) countView(route, address);
 	});
 
 	// Written on the root for the stylesheet: no motion at all, or all of it slowed.
@@ -110,17 +119,21 @@
 	<link rel="icon" href={favicon} />
 	<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
 	<!-- One address per page for search engines: a quiz's settings in the query are left off. -->
-	<link rel="canonical" href={canonical(path)} />
-	<meta
-		name="description"
-		content="Learn the countries of the world on a map, one continent at a time, then quiz yourself, name them from their shapes or compare them in the atlas."
-	/>
+	<link rel="canonical" href={canonical(address)} />
+	<!-- The same page in every language, and English for a reader of none of them. -->
+	{#if !shared}
+		{#each LOCALES.filter((l) => hasLanguage(l.code)) as l (l.code)}
+			<link rel="alternate" hreflang={hreflang(l)} href={canonical(inLocale(path, l.code))} />
+		{/each}
+		<link rel="alternate" hreflang="x-default" href={canonical(inLocale(path, SOURCE))} />
+	{/if}
+	<meta name="description" content={card.line} />
 	{#if !shared}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Learn Maps" />
 		<meta property="og:title" content={card.title} />
 		<meta property="og:description" content={card.line} />
-		<meta property="og:url" content={canonical(path)} />
+		<meta property="og:url" content={canonical(address)} />
 		<meta property="og:image" content={SITE + shareImageFor(path)} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
@@ -135,12 +148,13 @@
 	<header>
 		<a class="wordmark" href={resolve('/')}>LEARN <span>MAPS</span></a>
 		<div class="tools">
-			<nav aria-label="Main">
-				<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>Atlas</a>
-				<a href={resolve('/learn')} aria-current={learning ? 'page' : undefined}>Learn</a>
-				<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>Play</a>
+			<nav aria-label={m.shell.mainMenu}>
+				<a href={resolve('/')} aria-current={atlas ? 'page' : undefined}>{m.shell.atlas}</a>
+				<a href={resolve('/learn')} aria-current={learning ? 'page' : undefined}>{m.shell.learn}</a>
+				<a href={resolve('/play')} aria-current={playing ? 'page' : undefined}>{m.shell.play}</a>
 			</nav>
 			<AccountButton />
+			<LanguagePicker />
 		</div>
 	</header>
 
@@ -156,33 +170,29 @@
 	</div>
 
 	<footer class="muted fine">
-		Made with Natural Earth. Figures from the UN, the FAO, the World Bank, Copernicus and others, by
-		way of Our World in Data.
+		{m.shell.credit}
 		<a href={resolve('/sources')} aria-current={section === 'sources' ? 'page' : undefined}>
-			Sources and licences
+			{m.shell.sources}
 		</a>
-		·
+		<span aria-hidden="true">·</span>
 		{#if account.exist}
 			<a
 				href={resolve('/leaderboard')}
 				aria-current={section === 'leaderboard' ? 'page' : undefined}
 			>
-				Leaderboard
+				{m.shell.leaderboard}
 			</a>
-			·
+			<span aria-hidden="true">·</span>
 		{/if}
 		<a href={resolve('/privacy')} aria-current={section === 'privacy' ? 'page' : undefined}>
-			Privacy
+			{m.shell.privacy}
 		</a>
-		·
-		<a href={resolve('/terms')} aria-current={section === 'terms' ? 'page' : undefined}> Terms </a>
-		·
-		<ShareButton
-			path="/"
-			text="A map of the world to learn from, with lessons and games."
-			label="Share Learn Maps"
-			quiet
-		/>
+		<span aria-hidden="true">·</span>
+		<a href={resolve('/terms')} aria-current={section === 'terms' ? 'page' : undefined}>
+			{m.shell.terms}
+		</a>
+		<span aria-hidden="true">·</span>
+		<ShareButton path="/" text={m.shell.shareText} label={m.shell.share} quiet />
 	</footer>
 </div>
 
@@ -227,15 +237,20 @@
 		color: var(--primary);
 	}
 
+	/* As wide as what is left of its line, with the language at the far end, also when long
+	   words send the menu to a line of its own. */
 	.tools {
 		display: flex;
+		flex: 1;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: flex-end;
 		gap: 8px 16px;
 	}
 
 	nav {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 4px;
 	}
 
@@ -282,6 +297,36 @@
 		position: sticky;
 		top: 20px;
 		min-width: 0;
+	}
+
+	/* On a phone the language is at the end of the first line, across from the name of the
+	   site, and the menu has a line of its own under them. The account ends its line too, so
+	   that its sheet, which opens from that end, stays on the screen. */
+	@media (max-width: 660px) {
+		header {
+			justify-content: flex-start;
+			column-gap: 16px;
+		}
+
+		.tools {
+			display: contents;
+		}
+
+		.tools > :global(:not(nav)) {
+			margin-inline-start: auto;
+		}
+
+		/* Ends the first line. It takes back the space that a line leaves under itself. */
+		header::after {
+			content: '';
+			order: 1;
+			flex-basis: 100%;
+			margin-top: -8px;
+		}
+
+		.tools > :global(:not(:last-child)) {
+			order: 2;
+		}
 	}
 
 	@media (max-width: 900px) {

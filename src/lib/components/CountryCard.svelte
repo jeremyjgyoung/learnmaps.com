@@ -1,12 +1,16 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import FactSheet from '#lib/components/FactSheet.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { COUNTRY, continentName, MEMBER } from '#lib/data/countries.ts';
 	import { landOfCountry } from '#lib/data/lands/index.ts';
 	import { GROUPS, layersIn, type GroupId, type Measure } from '#lib/data/layers.ts';
+	import { OWID } from '#lib/data/sources.ts';
+	import { around, sayCardYears, spanOf } from '#lib/figures.ts';
 	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { english } from '#lib/i18n/overlay.ts';
 	import { blurbs } from '#lib/state/blurbs.svelte.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 
@@ -19,9 +23,8 @@
 	const neighbours = $derived(neighboursOf(id));
 	// Everything known about the place: its figures, where each puts it, what it is like.
 	const profile = $derived(figures.profile(id));
-	const years = $derived(
-		Object.values(figures.all ?? {}).flatMap(({ year }) => (year === null ? [] : [year]))
-	);
+	// The years most of the figures are for. A figure for another year shows its year.
+	const span = $derived(figures.all ? spanOf(figures.all) : null);
 	// What the place is like, in a few sentences. Each continent's are fetched when first shown.
 	const blurb = $derived(blurbs.all[id]);
 	$effect(() => {
@@ -30,18 +33,27 @@
 	// The groups left open stay open from one place to the next.
 	let open = $state<Record<string, boolean>>({ about: true, people: true });
 
+	// "Our World in Data supplies the figures." is one message; the name in it is a link.
+	const supplied = around(m.atlas.card.suppliedBy(OWID.name), OWID.name);
+
 	const atlas = (l: Measure) => resolve(`/atlas/[figure]?at=${id}`, { figure: l.id });
 </script>
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<button class="btn small" onclick={onclose}>‹ World</button>
+			<button class="btn small" onclick={onclose}>‹ {m.atlas.common.world}</button>
 			<span class="kicker where">
-				{country?.kind === 'country' ? 'Country' : 'Territory'} · {coordsOf(id)}
+				{country?.kind === 'country' ? m.atlas.common.country : m.atlas.common.territory} ·
+				<bdi>{coordsOf(id)}</bdi>
 			</span>
 			{#if country}
-				<ShareButton path="/s/place/{id}" title={nameOf(id)} label="Share {nameOf(id)}" icon />
+				<ShareButton
+					path="/s/place/{id}"
+					title={nameOf(id)}
+					label={m.atlas.card.share(nameOf(id))}
+					icon
+				/>
 			{/if}
 		</div>
 		<div class="named">
@@ -53,28 +65,22 @@
 	{#if country}
 		<dl class="grid-2">
 			<div class="tile">
-				<dt class="kicker">Capital</dt>
+				<dt class="kicker">{m.atlas.card.capital}</dt>
 				<dd>{country.capital}</dd>
 			</div>
 			<div class="tile">
-				<dt class="kicker">Continent</dt>
+				<dt class="kicker">{m.atlas.card.continent}</dt>
 				<dd>{continentName(country.continent)}</dd>
 			</div>
-			{#if country.landlocked}
+			{#if english(country, 'status') !== MEMBER}
 				<div class="tile wide">
-					<dt class="kicker">Coast</dt>
-					<dd class="detail">None: it is landlocked</dd>
-				</div>
-			{/if}
-			{#if country.status !== MEMBER}
-				<div class="tile wide">
-					<dt class="kicker">Status</dt>
+					<dt class="kicker">{m.atlas.card.status}</dt>
 					<dd class="detail">{country.status}</dd>
 				</div>
 			{/if}
 			{#if country.ownName}
 				<div class="tile wide">
-					<dt class="kicker">Calls itself</dt>
+					<dt class="kicker">{m.atlas.card.ownName}</dt>
 					<dd class="detail">{country.ownName}</dd>
 				</div>
 			{/if}
@@ -86,7 +92,7 @@
 		{/if}
 
 		<details class="fold" bind:open={open.about}>
-			<summary><strong>About {nameInSentence(id)}</strong></summary>
+			<summary><strong>{m.atlas.card.about(nameInSentence(id))}</strong></summary>
 			{#if blurb}
 				<p class="about">{blurb}</p>
 			{:else}
@@ -103,30 +109,32 @@
 			href={atlas}
 			{onpick}
 			bind:open
-			others={country.kind === 'country' ? '' : ' places'}
-			nearby="in {profile.continentName}"
+			others={country.kind === 'country' ? '' : 'places'}
+			nearby={{ kind: 'continent', name: profile.continentName }}
+			{span}
 		/>
 
 		<p class="muted fine">
-			The latest figures, {Math.min(...years)} to {Math.max(...years)}, by way of
-			<a href="https://ourworldindata.org" rel="external">Our World in Data</a>. Ranks count from
-			the highest, and the line under each figure runs from the lowest place to the highest.
-			<a href={resolve('/sources')}>Sources and licences</a>
+			{#if span}{sayCardYears(span)}{/if}
+			{supplied[0]}<a href={OWID.url} rel="external">{OWID.name}</a>{supplied[1]}
+			{m.atlas.card.rankOne}
+			{m.atlas.card.line}
+			<a href={resolve('/sources')}>{m.atlas.common.sources}</a>
 		</p>
 	{:else if country}
 		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}
 
-	<div class="stack-s">
-		<h2 class="kicker">
-			{neighbours.length ? `Shares a border with ${neighbours.length}` : 'No land borders'}
-		</h2>
-		<div class="row">
-			{#each neighbours as nb (nb)}
-				<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
-			{/each}
+	{#if neighbours.length}
+		<div class="stack-s">
+			<h2 class="kicker">{m.atlas.card.neighbours(neighbours.length)}</h2>
+			<div class="row">
+				{#each neighbours as nb (nb)}
+					<button class="btn small" onclick={() => onpick(nb)}>{nameOf(nb)}</button>
+				{/each}
+			</div>
 		</div>
-	</div>
+	{/if}
 
 	<hr class="rule" />
 
@@ -137,15 +145,15 @@
 				class="btn primary"
 				href={resolve(`/learn/[continent]?at=${id}`, { continent: country.continent })}
 			>
-				Learn {continent}
+				{m.atlas.card.learn(continent)}
 			</a>
 			<a class="btn" href={resolve('/quiz/[scope]', { scope: country.continent })}>
-				Quiz me on {continent}
+				{m.atlas.card.quiz(continent)}
 			</a>
 		</div>
 	{:else}
 		<p class="muted">
-			This place isn't part of a lesson yet. Pick one of its neighbours, or go back to the world.
+			{m.atlas.card.notInLesson}
 		</p>
 	{/if}
 </div>
@@ -162,9 +170,9 @@
 		grid-column: 1 / -1;
 	}
 
-	/* Between the way back and the share button: it takes the room left, at the right. */
+	/* Between the way back and the share button: it takes the room left, at the end. */
 	.where {
 		flex: 1;
-		text-align: right;
+		text-align: end;
 	}
 </style>

@@ -288,19 +288,39 @@ export function tidyName(name: string): string {
 	return name.normalize('NFC').replace(/\s+/g, ' ').trim();
 }
 
+/** What can be wrong with a name. The pages have a sentence for each (i18n: account.profile.name). */
+export type NameFault = 'short' | 'long' | 'letters' | 'empty' | 'rude';
+
 /**
- * Why a name cannot be used, or null when it can. Letters of any alphabet, digits,
- * spaces and a few marks; 2 to 20 characters.
+ * What is wrong with a name, or null when it can be used. Letters of any alphabet,
+ * digits, spaces and a few marks; 2 to 20 characters.
  */
-export function nameProblem(name: string): string | null {
+export function nameFault(name: string): NameFault | null {
 	const tidy = tidyName(name);
 	const length = [...tidy].length;
-	if (length < NAME_MIN) return `Use at least ${NAME_MIN} characters.`;
-	if (length > NAME_MAX) return `Use ${NAME_MAX} characters or fewer.`;
-	if (!/^[\p{L}\p{N} .'_-]+$/u.test(tidy)) return 'Use letters, numbers and spaces only.';
-	if (!/\p{L}|\p{N}/u.test(tidy)) return 'Use at least one letter or number.';
-	if (isRude(tidy)) return 'Pick a different name.';
+	if (length < NAME_MIN) return 'short';
+	if (length > NAME_MAX) return 'long';
+	// Hindi, Bengali and Arabic write vowels as marks on a letter. No letter has more than 3.
+	if (!/^(?:\p{L}\p{M}{0,3}|[\p{N} .'_-])+$/u.test(tidy)) return 'letters';
+	if (!/\p{L}|\p{N}/u.test(tidy)) return 'empty';
+	if (isRude(tidy)) return 'rude';
 	return null;
+}
+
+// In English whatever the language of the page: the server answers with these, and it
+// reads no dictionary. The pages say what is wrong from `nameFault`.
+const PROBLEM: Record<NameFault, string> = {
+	short: `Use at least ${NAME_MIN} characters.`,
+	long: `Use ${NAME_MAX} characters or fewer.`,
+	letters: 'Use letters, numbers and spaces only.',
+	empty: 'Use at least one letter or number.',
+	rude: 'Pick a different name.'
+};
+
+/** Why a name cannot be used, as the server says it, or null when it can. */
+export function nameProblem(name: string): string | null {
+	const fault = nameFault(name);
+	return fault && PROBLEM[fault];
 }
 
 /** The name to start someone with: their first name from Google, if it will do. */

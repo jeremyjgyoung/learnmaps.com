@@ -133,10 +133,10 @@ export const TABLE: LandTable = {
 	joinedLabel: 'Gained self-government',
 	figuresFrom: 'Eurostat',
 	figuresTitle: 'The figures of the communities of Spain',
-	figuresIntro: 'come from Eurostat, the statistics office of the European Union. They were read',
-	figuresLicence: 'Eurostat lets anyone use its figures who names it as the source.',
+	figuresIntro: 'The figures come from Eurostat, the statistics office of the European Union.',
+	figuresLicence: 'Eurostat lets all people use its figures if they name Eurostat as the source.',
 	figuresNote:
-		'Learn Maps works two of them out itself, from Eurostat’s counts: how crowded a community is and its growth in ten years. Eurostat is not responsible for these. The flags are from Wikimedia Commons, for the communities whose flag is in the public domain there. The descriptions of the communities are Learn Maps’ own.',
+		'Learn Maps calculates 2 of them from the counts of Eurostat. These are How crowded and Growth in 10 years. Eurostat is not responsible for these 2 figures. The flags are from Wikimedia Commons, for the communities whose flag is in the public domain there. Learn Maps wrote the descriptions of the communities.',
 	groups: EUROPE_GROUPS,
 	layers: europeLayers('community', {
 		population: [5.9e5, 1.24e6, 2.1e6, 2.7e6],

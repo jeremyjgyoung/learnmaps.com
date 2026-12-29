@@ -2,6 +2,7 @@
 // Explore or the Atlas asks, so the other pages never pay for them. The states of the
 // lands have figures of their own, each land's in a chunk of its own.
 import { unpack, type Figures, type Packed } from '#lib/figures.ts';
+import { m } from '#lib/i18n/index.ts';
 import { land, landFile, regionName } from '#lib/lands.ts';
 import { buildWorld, type Place, type Profile, type World } from '#lib/profile.ts';
 
@@ -34,9 +35,7 @@ class FiguresStore {
 
 	/** What to say in place of the figures while there are none to show. */
 	get waiting(): string {
-		return this.failed
-			? 'Could not load the figures. Reload to try again.'
-			: 'Fetching the figures…';
+		return this.failed ? m.atlas.loading.figuresFailed : m.atlas.loading.figures;
 	}
 
 	of(layer: string): Figures | null {

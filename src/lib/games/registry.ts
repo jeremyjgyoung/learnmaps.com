@@ -12,8 +12,8 @@ export const GAME_GROUPS = [
 	{ id: 'places', name: 'Where places are' },
 	{ id: 'looks', name: 'Shapes and flags' },
 	{ id: 'capitals', name: 'Capitals' },
-	{ id: 'figures', name: 'Facts and figures' },
-	{ id: 'lands', name: 'One country, closer in' }
+	{ id: 'figures', name: 'Figures' },
+	{ id: 'lands', name: 'One country in detail' }
 ] as const;
 
 export type GameGroupId = (typeof GAME_GROUPS)[number]['id'];
@@ -38,7 +38,7 @@ export const GAMES = [
 		id: 'quiz',
 		name: 'Quiz',
 		group: 'places',
-		blurb: 'Find a country, or name the one lit up.',
+		blurb: 'Find a country, or name the highlighted one.',
 		path: '/quiz',
 		daily: false
 	},
@@ -46,7 +46,7 @@ export const GAMES = [
 		id: 'shapes',
 		name: 'Shapes',
 		group: 'looks',
-		blurb: 'Name a country from its bare outline.',
+		blurb: 'Name a country from its outline.',
 		path: '/shapes',
 		daily: false
 	},
@@ -54,23 +54,23 @@ export const GAMES = [
 		id: 'higher-or-lower',
 		name: 'Higher or lower',
 		group: 'figures',
-		blurb: 'Two places, one figure. Which has more?',
+		blurb: 'Compare 2 places. Choose the place with the higher figure.',
 		path: '/play/higher-or-lower',
 		daily: true
 	},
 	{
 		id: 'which-figure',
-		name: 'Which figure?',
+		name: 'What does the map show?',
 		group: 'figures',
-		blurb: 'The map is shaded by a figure. Which one?',
+		blurb: 'The map shows one figure. Choose the figure it shows.',
 		path: '/play/which-figure',
 		daily: true
 	},
 	{
 		id: 'hot-and-cold',
-		name: 'Hot and cold',
+		name: 'Near or far',
 		group: 'places',
-		blurb: 'Guess the place from how far off you are.',
+		blurb: 'Guess the place. Each guess shows how far away you are.',
 		path: '/play/hot-and-cold',
 		daily: true
 	},
@@ -78,7 +78,7 @@ export const GAMES = [
 		id: 'border-route',
 		name: 'Border route',
 		group: 'places',
-		blurb: 'Join two countries by their neighbours.',
+		blurb: 'Name the neighbours that join 2 countries.',
 		path: '/play/border-route',
 		daily: true
 	},
@@ -86,7 +86,7 @@ export const GAMES = [
 		id: 'size-sort',
 		name: 'Size sort',
 		group: 'looks',
-		blurb: 'Put five outlines in order of size.',
+		blurb: 'Put 5 outlines in order of size.',
 		path: '/play/size-sort',
 		daily: true
 	},
@@ -94,7 +94,7 @@ export const GAMES = [
 		id: 'resized',
 		name: 'Resized',
 		group: 'figures',
-		blurb: 'Countries redrawn by a total. Which one?',
+		blurb: 'Each country is resized by one figure. Guess the figure.',
 		path: '/play/resized',
 		daily: true
 	},
@@ -102,7 +102,7 @@ export const GAMES = [
 		id: 'jigsaw',
 		name: 'Jigsaw',
 		group: 'places',
-		blurb: 'Drag countries into place on a blank map.',
+		blurb: 'Drag each country to its position on a blank map.',
 		path: '/play/jigsaw',
 		daily: false
 	},
@@ -110,7 +110,7 @@ export const GAMES = [
 		id: 'further-north',
 		name: 'Further north?',
 		group: 'capitals',
-		blurb: 'Which of two capitals is further north?',
+		blurb: 'Choose the capital that is further north.',
 		path: '/play/further-north',
 		daily: true
 	},
@@ -118,7 +118,7 @@ export const GAMES = [
 		id: 'capitals',
 		name: 'Capitals',
 		group: 'capitals',
-		blurb: 'Match capitals, or pin one on the map.',
+		blurb: 'Match capitals and countries, or put a pin on the map.',
 		path: '/play/capitals',
 		daily: true
 	},
@@ -126,7 +126,7 @@ export const GAMES = [
 		id: 'flags',
 		name: 'Flags',
 		group: 'looks',
-		blurb: 'Name a flag’s country, or pick its flag.',
+		blurb: 'Name the country of a flag, or choose the flag of a country.',
 		path: '/play/flags',
 		daily: true
 	},
@@ -160,12 +160,20 @@ export const GAMES = [
 export const LAND_GAMES: readonly Game[] = LANDS.flatMap((land) =>
 	gamesOf(land).map((g) => ({
 		id: g.id,
-		name: g.name,
 		group: 'lands' as const,
-		blurb: g.blurb,
 		path: g.path,
 		daily: false,
-		land: land.name
+		// Read from the land each time: its words are in the language of the page
+		// (i18n/tables.ts), and this list is made once for the pages of every language.
+		get name() {
+			return land.games[g.kind]!.name;
+		},
+		get blurb() {
+			return land.games[g.kind]!.blurb;
+		},
+		get land() {
+			return land.name;
+		}
 	}))
 );
 

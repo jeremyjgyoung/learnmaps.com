@@ -1,0 +1,303 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "Sonora",
+			"regionLabel": "Kawasan",
+			"joinedLabel": "Bergabung dengan federasi",
+			"figuresFrom": "INEGI, kantor statistik Meksiko",
+			"figuresTitle": "Angka negara bagian Meksiko",
+			"figuresIntro": "Angka-angka ini berasal dari berkas INEGI, kantor statistik Meksiko. Beberapa di antaranya diukur pada peta.",
+			"figuresLicence": "INEGI mengizinkan semua orang memakai angkanya jika mereka menyebut INEGI sebagai sumbernya.",
+			"figuresNote": "Learn Maps menghitung 6 di antaranya. Keenam angka itu adalah Kepadatan penduduk, Pertumbuhan sejak 2010, Penduduk kota, Usia median, Luas, dan Produksi per orang. Learn Maps menghitung Usia median dari jumlah orang dalam setiap kelompok usia 5 tahun, dan mengukur Luas pada peta. Untuk Produksi per orang, pembaginya adalah jumlah penduduk dari sensus 2020, yaitu penghitungan terbaru. INEGI tidak membuat 6 angka ini dan tidak memeriksanya. Learn Maps menulis deskripsi negara bagian."
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "Utara"
+		},
+		"mx-centre-north": {
+			"name": "Tengah-Utara"
+		},
+		"mx-centre": {
+			"name": "Tengah"
+		},
+		"mx-south": {
+			"name": "Selatan"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "Baja California",
+			"capital": "Mexicali",
+			"city": "Tijuana"
+		},
+		"mx-sonora": {
+			"name": "Sonora",
+			"capital": "Hermosillo"
+		},
+		"mx-chihuahua": {
+			"name": "Chihuahua",
+			"capital": "Chihuahua",
+			"city": "Ciudad Juárez"
+		},
+		"mx-coahuila": {
+			"name": "Coahuila",
+			"capital": "Saltillo"
+		},
+		"mx-nuevo-leon": {
+			"name": "Nuevo León",
+			"capital": "Monterrey"
+		},
+		"mx-tamaulipas": {
+			"name": "Tamaulipas",
+			"capital": "Ciudad Victoria",
+			"city": "Reynosa"
+		},
+		"mx-baja-california-sur": {
+			"name": "Baja California Sur",
+			"capital": "La Paz"
+		},
+		"mx-sinaloa": {
+			"name": "Sinaloa",
+			"capital": "Culiacán"
+		},
+		"mx-durango": {
+			"name": "Durango",
+			"capital": "Durango"
+		},
+		"mx-zacatecas": {
+			"name": "Zacatecas",
+			"capital": "Zacatecas",
+			"city": "Guadalupe"
+		},
+		"mx-san-luis-potosi": {
+			"name": "San Luis Potosí",
+			"capital": "San Luis Potosí"
+		},
+		"mx-aguascalientes": {
+			"name": "Aguascalientes",
+			"capital": "Aguascalientes"
+		},
+		"mx-nayarit": {
+			"name": "Nayarit",
+			"capital": "Tepic"
+		},
+		"mx-jalisco": {
+			"name": "Jalisco",
+			"capital": "Guadalajara"
+		},
+		"mx-colima": {
+			"name": "Colima",
+			"capital": "Colima",
+			"city": "Manzanillo"
+		},
+		"mx-michoacan": {
+			"name": "Michoacán",
+			"capital": "Morelia"
+		},
+		"mx-guanajuato": {
+			"name": "Guanajuato",
+			"capital": "Guanajuato",
+			"city": "León"
+		},
+		"mx-queretaro": {
+			"name": "Querétaro",
+			"capital": "Querétaro"
+		},
+		"mx-hidalgo": {
+			"name": "Hidalgo",
+			"capital": "Pachuca"
+		},
+		"mx-state-of-mexico": {
+			"name": "Negara Bagian Meksiko",
+			"capital": "Toluca",
+			"city": "Ecatepec"
+		},
+		"mx-mexico-city": {
+			"name": "Kota Meksiko"
+		},
+		"mx-tlaxcala": {
+			"name": "Tlaxcala",
+			"capital": "Tlaxcala",
+			"city": "San Pablo del Monte"
+		},
+		"mx-morelos": {
+			"name": "Morelos",
+			"capital": "Cuernavaca"
+		},
+		"mx-puebla": {
+			"name": "Puebla",
+			"capital": "Puebla"
+		},
+		"mx-guerrero": {
+			"name": "Guerrero",
+			"capital": "Chilpancingo",
+			"city": "Acapulco"
+		},
+		"mx-oaxaca": {
+			"name": "Oaxaca",
+			"capital": "Oaxaca"
+		},
+		"mx-veracruz": {
+			"name": "Veracruz",
+			"capital": "Xalapa"
+		},
+		"mx-tabasco": {
+			"name": "Tabasco",
+			"capital": "Villahermosa"
+		},
+		"mx-chiapas": {
+			"name": "Chiapas",
+			"capital": "Tuxtla Gutiérrez"
+		},
+		"mx-campeche": {
+			"name": "Campeche",
+			"capital": "Campeche"
+		},
+		"mx-yucatan": {
+			"name": "Yucatán",
+			"capital": "Mérida"
+		},
+		"mx-quintana-roo": {
+			"name": "Quintana Roo",
+			"capital": "Chetumal",
+			"city": "Cancún"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "Negara bagian"
+		},
+		"The capital of Mexico": {
+			"name": "Ibu kota Meksiko"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "Penduduk"
+		},
+		"mexico/land": {
+			"name": "Daratan"
+		},
+		"mexico/economy": {
+			"name": "Ekonomi"
+		},
+		"mexico/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada sensus 2020.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"mexico/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² negara bagian itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"mexico/growth": {
+			"name": "Pertumbuhan sejak 2010",
+			"unit": "% lebih banyak penduduk daripada tahun 2010",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah dari sensus 2010 ke sensus 2020.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"mexico/cities": {
+			"name": "Penduduk kota",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tinggal di permukiman dengan 2.500 jiwa atau lebih. Sensus menghitung permukiman seperti itu sebagai perkotaan.",
+			"most": "Penduduk kota terbanyak",
+			"least": "Penduduk kota paling sedikit"
+		},
+		"mexico/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"mexico/born-elsewhere": {
+			"name": "Lahir di negara bagian lain",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang lahir di negara bagian lain di Meksiko dan pindah ke sana.",
+			"most": "Terbanyak lahir di negara bagian lain",
+			"least": "Paling sedikit lahir di negara bagian lain"
+		},
+		"mexico/indigenous": {
+			"name": "Penutur bahasa Pribumi",
+			"unit": "% penduduk berusia 3 tahun ke atas",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 3 tahun ke atas yang berbicara dalam bahasa Pribumi, misalnya bahasa Nahuatl atau Maya. Bahasa-bahasa ini dipakai di Meksiko sebelum bahasa Spanyol.",
+			"most": "Penutur terbanyak",
+			"least": "Penutur paling sedikit"
+		},
+		"mexico/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas negara bagian itu. Learn Maps mengukurnya pada perbatasan di peta ini.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"mexico/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "peso per tahun",
+			"suffix": " peso",
+			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam peso Meksiko. Ini adalah produk domestik bruto.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"mexico/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "peso per orang per tahun",
+			"suffix": " peso",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah penduduk yang dihitung sensus 2020 di sana. Minyak dihitung di negara bagian asalnya.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"mexico/schooling": {
+			"name": "Lama sekolah",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata berapa tahun sekolah yang diselesaikan penduduk berusia 15 tahun ke atas. Sekolah menengah pertama selesai setelah 9 tahun.",
+			"most": "Lama sekolah terpanjang",
+			"least": "Lama sekolah terpendek"
+		},
+		"mexico/illiteracy": {
+			"name": "Buta aksara",
+			"unit": "% penduduk berusia 15 tahun ke atas",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 15 tahun ke atas yang tidak dapat membaca atau menulis pesan pendek.",
+			"most": "Buta aksara terbanyak",
+			"least": "Buta aksara paling sedikit"
+		},
+		"mexico/internet": {
+			"name": "Rumah dengan internet",
+			"unit": "% rumah",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah yang memiliki sambungan internet pada sensus 2020.",
+			"most": "Rumah dengan internet terbanyak",
+			"least": "Rumah dengan internet paling sedikit"
+		},
+		"mexico/no-health-cover": {
+			"name": "Tanpa layanan kesehatan",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tidak terdaftar pada layanan kesehatan publik atau swasta pada sensus 2020.",
+			"most": "Tanpa layanan kesehatan terbanyak",
+			"least": "Tanpa layanan kesehatan paling sedikit"
+		}
+	}
+}

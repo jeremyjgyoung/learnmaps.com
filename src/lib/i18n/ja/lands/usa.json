@@ -1,0 +1,502 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "オハイオ州",
+			"regionLabel": "地方",
+			"joinedLabel": "州になった年",
+			"figuresFrom": "Census Bureauなど、アメリカ合衆国の政府機関",
+			"figuresTitle": "アメリカ合衆国の州の統計",
+			"figuresIntro": "数値は、それを公表しているアメリカ合衆国の政府機関によるものです。",
+			"figuresLicence": "国の政府の著作物は、パブリックドメインです。",
+			"figuresNote": "Learn Mapsは、このうち4種類を、ほかの数値から計算しています。人口密度、2020年からの増加率、水面の割合、1人あたりの生産額です。気温と降水量は、30年間の平均です。州の説明は、Learn Mapsが書きました。"
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "北東部"
+		},
+		"us-midwest": {
+			"name": "中西部"
+		},
+		"us-south": {
+			"name": "南部"
+		},
+		"us-west": {
+			"name": "西部"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "メイン州",
+			"capital": "オーガスタ",
+			"city": "ポートランド",
+			"peak": "カタディン山"
+		},
+		"us-new-hampshire": {
+			"name": "ニューハンプシャー州",
+			"capital": "コンコード",
+			"city": "マンチェスター",
+			"peak": "ワシントン山"
+		},
+		"us-vermont": {
+			"name": "バーモント州",
+			"capital": "モントピリア",
+			"city": "バーリントン",
+			"peak": "マンスフィールド山"
+		},
+		"us-massachusetts": {
+			"name": "マサチューセッツ州",
+			"capital": "ボストン",
+			"city": "ボストン",
+			"peak": "グレイロック山"
+		},
+		"us-rhode-island": {
+			"name": "ロードアイランド州",
+			"capital": "プロビデンス",
+			"city": "プロビデンス",
+			"peak": "ジェリモスヒル"
+		},
+		"us-connecticut": {
+			"name": "コネチカット州",
+			"capital": "ハートフォード",
+			"city": "ブリッジポート",
+			"peak": "フリッセル山の南斜面"
+		},
+		"us-new-york": {
+			"name": "ニューヨーク州",
+			"capital": "オールバニ",
+			"city": "ニューヨーク",
+			"peak": "マーシー山"
+		},
+		"us-new-jersey": {
+			"name": "ニュージャージー州",
+			"capital": "トレントン",
+			"city": "ニューアーク",
+			"peak": "ハイポイント"
+		},
+		"us-pennsylvania": {
+			"name": "ペンシルベニア州",
+			"capital": "ハリスバーグ",
+			"city": "フィラデルフィア",
+			"peak": "デービス山"
+		},
+		"us-ohio": {
+			"name": "オハイオ州",
+			"capital": "コロンバス",
+			"city": "コロンバス",
+			"peak": "キャンベルヒル"
+		},
+		"us-michigan": {
+			"name": "ミシガン州",
+			"capital": "ランシング",
+			"city": "デトロイト",
+			"peak": "アーボン山"
+		},
+		"us-indiana": {
+			"name": "インディアナ州",
+			"capital": "インディアナポリス",
+			"city": "インディアナポリス",
+			"peak": "フージャーヒル"
+		},
+		"us-illinois": {
+			"name": "イリノイ州",
+			"capital": "スプリングフィールド",
+			"city": "シカゴ",
+			"peak": "チャールズマウンド"
+		},
+		"us-wisconsin": {
+			"name": "ウィスコンシン州",
+			"capital": "マディソン",
+			"city": "ミルウォーキー",
+			"peak": "ティムズヒル"
+		},
+		"us-minnesota": {
+			"name": "ミネソタ州",
+			"capital": "セントポール",
+			"city": "ミネアポリス",
+			"peak": "イーグル山"
+		},
+		"us-iowa": {
+			"name": "アイオワ州",
+			"capital": "デモイン",
+			"city": "デモイン",
+			"peak": "ホークアイポイント"
+		},
+		"us-missouri": {
+			"name": "ミズーリ州",
+			"capital": "ジェファーソンシティ",
+			"city": "カンザスシティ",
+			"peak": "トームソーク山"
+		},
+		"us-north-dakota": {
+			"name": "ノースダコタ州",
+			"capital": "ビスマーク",
+			"city": "ファーゴ",
+			"peak": "ホワイトビュート"
+		},
+		"us-south-dakota": {
+			"name": "サウスダコタ州",
+			"capital": "ピア",
+			"city": "スーフォールズ",
+			"peak": "ブラックエルクピーク"
+		},
+		"us-nebraska": {
+			"name": "ネブラスカ州",
+			"capital": "リンカーン",
+			"city": "オマハ",
+			"peak": "パノラマポイント"
+		},
+		"us-kansas": {
+			"name": "カンザス州",
+			"capital": "トピカ",
+			"city": "ウィチタ",
+			"peak": "サンフラワー山"
+		},
+		"us-delaware": {
+			"name": "デラウェア州",
+			"capital": "ドーバー",
+			"city": "ウィルミントン",
+			"peak": "エブライトアジマス"
+		},
+		"us-maryland": {
+			"name": "メリーランド州",
+			"capital": "アナポリス",
+			"city": "ボルティモア",
+			"peak": "バックボーン山のホイクレスト"
+		},
+		"us-virginia": {
+			"name": "バージニア州",
+			"capital": "リッチモンド",
+			"city": "バージニアビーチ",
+			"peak": "ロジャーズ山"
+		},
+		"us-west-virginia": {
+			"name": "ウェストバージニア州",
+			"capital": "チャールストン",
+			"city": "チャールストン",
+			"peak": "スプルースノブ"
+		},
+		"us-kentucky": {
+			"name": "ケンタッキー州",
+			"capital": "フランクフォート",
+			"city": "ルイビル",
+			"peak": "ブラック山"
+		},
+		"us-north-carolina": {
+			"name": "ノースカロライナ州",
+			"capital": "ローリー",
+			"city": "シャーロット",
+			"peak": "ミッチェル山"
+		},
+		"us-south-carolina": {
+			"name": "サウスカロライナ州",
+			"capital": "コロンビア",
+			"city": "チャールストン",
+			"peak": "サッサフラス山"
+		},
+		"us-tennessee": {
+			"name": "テネシー州",
+			"capital": "ナッシュビル",
+			"city": "ナッシュビル",
+			"peak": "クウォヒ（クリングマンズドーム）"
+		},
+		"us-georgia": {
+			"name": "ジョージア州",
+			"capital": "アトランタ",
+			"city": "アトランタ",
+			"peak": "ブラスタウンボールド"
+		},
+		"us-florida": {
+			"name": "フロリダ州",
+			"capital": "タラハシー",
+			"city": "ジャクソンビル",
+			"peak": "ブリットンヒル"
+		},
+		"us-alabama": {
+			"name": "アラバマ州",
+			"capital": "モンゴメリー",
+			"city": "ハンツビル",
+			"peak": "チーハ山"
+		},
+		"us-mississippi": {
+			"name": "ミシシッピ州",
+			"capital": "ジャクソン",
+			"city": "ジャクソン",
+			"peak": "ウッドール山"
+		},
+		"us-arkansas": {
+			"name": "アーカンソー州",
+			"capital": "リトルロック",
+			"city": "リトルロック",
+			"peak": "マガジン山"
+		},
+		"us-louisiana": {
+			"name": "ルイジアナ州",
+			"capital": "バトンルージュ",
+			"city": "ニューオーリンズ",
+			"peak": "ドリスキル山"
+		},
+		"us-oklahoma": {
+			"name": "オクラホマ州",
+			"capital": "オクラホマシティ",
+			"city": "オクラホマシティ",
+			"peak": "ブラックメサ"
+		},
+		"us-texas": {
+			"name": "テキサス州",
+			"capital": "オースティン",
+			"city": "ヒューストン",
+			"peak": "グアダルーペピーク"
+		},
+		"us-montana": {
+			"name": "モンタナ州",
+			"capital": "ヘレナ",
+			"city": "ビリングス",
+			"peak": "グラナイトピーク"
+		},
+		"us-idaho": {
+			"name": "アイダホ州",
+			"capital": "ボイシ",
+			"city": "ボイシ",
+			"peak": "ボラーピーク"
+		},
+		"us-wyoming": {
+			"name": "ワイオミング州",
+			"capital": "シャイアン",
+			"city": "シャイアン",
+			"peak": "ガネットピーク"
+		},
+		"us-colorado": {
+			"name": "コロラド州",
+			"capital": "デンバー",
+			"city": "デンバー",
+			"peak": "エルバート山"
+		},
+		"us-new-mexico": {
+			"name": "ニューメキシコ州",
+			"capital": "サンタフェ",
+			"city": "アルバカーキ",
+			"peak": "ホイーラーピーク"
+		},
+		"us-arizona": {
+			"name": "アリゾナ州",
+			"capital": "フェニックス",
+			"city": "フェニックス",
+			"peak": "ハンフリーズピーク"
+		},
+		"us-utah": {
+			"name": "ユタ州",
+			"capital": "ソルトレークシティ",
+			"city": "ソルトレークシティ",
+			"peak": "キングスピーク"
+		},
+		"us-nevada": {
+			"name": "ネバダ州",
+			"capital": "カーソンシティ",
+			"city": "ラスベガス",
+			"peak": "バウンダリーピーク"
+		},
+		"us-washington": {
+			"name": "ワシントン州",
+			"capital": "オリンピア",
+			"city": "シアトル",
+			"peak": "レーニア山"
+		},
+		"us-oregon": {
+			"name": "オレゴン州",
+			"capital": "セイラム",
+			"city": "ポートランド",
+			"peak": "フッド山"
+		},
+		"us-california": {
+			"name": "カリフォルニア州",
+			"capital": "サクラメント",
+			"city": "ロサンゼルス",
+			"peak": "ホイットニー山"
+		},
+		"us-alaska": {
+			"name": "アラスカ州",
+			"capital": "ジュノー",
+			"city": "アンカレジ",
+			"peak": "デナリ（マッキンリー山）"
+		},
+		"us-hawaii": {
+			"name": "ハワイ州",
+			"capital": "ホノルル",
+			"city": "ホノルル",
+			"peak": "マウナケア山"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "人口"
+		},
+		"usa/land": {
+			"name": "土地"
+		},
+		"usa/economy": {
+			"name": "経済"
+		},
+		"usa/living": {
+			"name": "暮らし"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "人",
+			"about": "そこに住んでいる人の数です。",
+			"most": "人口が多い",
+			"least": "人口が少ない"
+		},
+		"usa/density": {
+			"name": "人口密度",
+			"unit": "人/km²",
+			"suffix": "人/km²",
+			"about": "土地1km²あたりの人の数です。",
+			"most": "人口密度が高い",
+			"least": "人口密度が低い"
+		},
+		"usa/growth": {
+			"name": "2020年からの増加率",
+			"unit": "%（2020年と比べた人口の増加）",
+			"suffix": "%",
+			"about": "2020年4月の国勢調査と比べて、そこの人口がどれだけ増えたかを割合で示します。0より小さい数値は、州の人口が減ったことを示します。",
+			"most": "2020年からの増加率が高い",
+			"least": "2020年からの増加率が低い"
+		},
+		"usa/cities": {
+			"name": "都市に住む人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "農村ではなく、町や都市に住んでいる人の割合です。",
+			"most": "都市に住む人の割合が高い",
+			"least": "都市に住む人の割合が低い"
+		},
+		"usa/median-age": {
+			"name": "年齢の中央値",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "この年齢より年上の人が半分、年下の人が半分います。",
+			"most": "年齢の中央値が高い",
+			"least": "年齢の中央値が低い"
+		},
+		"usa/born-abroad": {
+			"name": "外国で生まれた人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "ほかの国で生まれて、アメリカ合衆国に移り住んだ人の割合です。",
+			"most": "外国で生まれた人の割合が高い",
+			"least": "外国で生まれた人の割合が低い"
+		},
+		"usa/area": {
+			"name": "陸地の面積",
+			"unit": "km²",
+			"suffix": "km²",
+			"about": "州の陸地の面積です。湖、川、沿岸の海は含みません。",
+			"most": "面積が広い",
+			"least": "面積が狭い"
+		},
+		"usa/water": {
+			"name": "水面の割合",
+			"unit": "%（州に占める割合）",
+			"suffix": "%",
+			"about": "州のうち、陸地ではなく、湖、川、沿岸の海が占める割合です。",
+			"most": "水面の割合が高い",
+			"least": "水面の割合が低い"
+		},
+		"usa/highest-point": {
+			"name": "最高地点",
+			"unit": "m（海面からの高さ）",
+			"suffix": "m",
+			"about": "州で最も高い地点の、海面からの高さです。",
+			"most": "最高地点が高い",
+			"least": "最高地点が低い"
+		},
+		"usa/temperature": {
+			"name": "気温",
+			"unit": "℃（1年の平均）",
+			"suffix": "℃",
+			"about": "州全体の1年の平均気温です。30年間の平均です。",
+			"most": "気温が高い",
+			"least": "気温が低い"
+		},
+		"usa/rain": {
+			"name": "降水量",
+			"unit": "mm（1年間）",
+			"suffix": "mm",
+			"about": "1年に州全体に降る雨と雪の量の平均です。30年間の平均です。",
+			"most": "降水量が多い",
+			"least": "降水量が少ない"
+		},
+		"usa/economy": {
+			"name": "経済の規模",
+			"unit": "ドル（年間）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "1年間に州で生産されたものと売られたサービスすべての価値です。",
+			"most": "経済の規模が大きい",
+			"least": "経済の規模が小さい"
+		},
+		"usa/output": {
+			"name": "1人あたりの生産額",
+			"unit": "ドル（1人あたり、年間）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "州の経済の規模を、そこに住んでいる人の数で割った額です。",
+			"most": "1人あたりの生産額が多い",
+			"least": "1人あたりの生産額が少ない"
+		},
+		"usa/household-income": {
+			"name": "世帯の所得",
+			"unit": "ドル（年間）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "1年間の世帯の所得の中央値です。所得がこれより多い世帯が半分、少ない世帯が半分あります。",
+			"most": "世帯の所得が多い",
+			"least": "世帯の所得が少ない"
+		},
+		"usa/poverty": {
+			"name": "貧困",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "所得が国の貧困線より少ない世帯で暮らす人の割合です。",
+			"most": "貧困の割合が高い",
+			"least": "貧困の割合が低い"
+		},
+		"usa/home-value": {
+			"name": "住宅の価格",
+			"unit": "ドル",
+			"suffix": "",
+			"prefix": "$",
+			"about": "持ち主が見積もった住宅の価格の中央値です。住宅の半分は、価格がこれより高くなっています。",
+			"most": "住宅の価格が高い",
+			"least": "住宅の価格が低い"
+		},
+		"usa/life-expectancy": {
+			"name": "平均寿命",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "死亡率が変わらない場合に、今そこで生まれた赤ちゃんが生きる年数の平均です。",
+			"most": "平均寿命が長い",
+			"least": "平均寿命が短い"
+		},
+		"usa/degree": {
+			"name": "大学を卒業した人",
+			"unit": "%（25歳以上の人に占める割合）",
+			"suffix": "%",
+			"about": "25歳以上の人のうち、4年制の大学を卒業した人の割合です。",
+			"most": "大学を卒業した人の割合が高い",
+			"least": "大学を卒業した人の割合が低い"
+		},
+		"usa/home-owners": {
+			"name": "持ち家の世帯",
+			"unit": "%（世帯に占める割合）",
+			"suffix": "%",
+			"about": "自分が住んでいる家を所有している世帯の割合です。",
+			"most": "持ち家の世帯の割合が高い",
+			"least": "持ち家の世帯の割合が低い"
+		}
+	}
+}

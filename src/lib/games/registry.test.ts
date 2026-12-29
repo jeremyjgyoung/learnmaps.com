@@ -11,7 +11,7 @@ describe('the list of games', () => {
 
 	it('describes each game in one line of the Play page', () => {
 		for (const game of GAMES) {
-			expect(game.blurb.length, game.id).toBeLessThanOrEqual(45);
+			expect(game.blurb.length, game.id).toBeLessThanOrEqual(60);
 			expect(game.blurb, game.id).toMatch(/[.?]$/);
 		}
 	});

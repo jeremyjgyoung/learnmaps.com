@@ -60,7 +60,7 @@ const OWN = { kind: 'Autonomous region' } as const;
 
 // In teaching order: each area from the north-west round.
 const UNITS: readonly Unit[] = [
-	region('north-west', 'Aosta Valley', '23', 'Aosta', 'Mont Blanc', 4810, {
+	region('north-west', 'Aosta Valley', '23', 'Aosta', 'Mont Blanc', 4806, {
 		...OWN,
 		the: true,
 		also: ['Valle d’Aosta', 'Val d’Aosta']
@@ -107,13 +107,13 @@ export const TABLE: LandTable = {
 	units: UNITS,
 	example: 'Umbria',
 	pinWithin: 50,
-	regionLabel: 'Area',
+	regionLabel: 'Part of Italy',
 	figuresFrom: 'Eurostat',
 	figuresTitle: 'The figures of the regions of Italy',
-	figuresIntro: 'come from Eurostat, the statistics office of the European Union. They were read',
-	figuresLicence: 'Eurostat lets anyone use its figures who names it as the source.',
+	figuresIntro: 'The figures come from Eurostat, the statistics office of the European Union.',
+	figuresLicence: 'Eurostat lets all people use its figures if they name Eurostat as the source.',
 	figuresNote:
-		'Learn Maps works some of them out itself: how crowded a region is and its growth in ten years, from Eurostat’s counts. Eurostat counts Trentino-Alto Adige as two provinces, Bolzano and Trento. Learn Maps puts the two together where a figure follows exactly from theirs, and shows no figure where it does not: life expectancy, people with a degree and homes with internet. Eurostat is not responsible for these. The flags are from Wikimedia Commons, for the regions whose flag is in the public domain there. The highest points are as Wikipedia lists them. The descriptions of the regions are Learn Maps’ own.',
+		'Learn Maps calculates 2 of them from the counts of Eurostat. These are How crowded and Growth in 10 years. Eurostat counts Trentino-Alto Adige as 2 provinces, Bolzano and Trento. Learn Maps adds the 2 provinces together where the figure of the region follows exactly from their figures. It shows no figure where it does not: Life expectancy, People with a degree and Homes with internet. Eurostat is not responsible for these figures. The flags are from Wikimedia Commons, for the regions whose flag is in the public domain there. The highest points are from the lists in Wikipedia. Learn Maps wrote the descriptions of the regions.',
 	groups: EUROPE_GROUPS,
 	layers: europeLayers(
 		'region',

@@ -6,7 +6,7 @@ import { unpack } from '../figures';
 import { nameOf } from '../geo';
 import { buildWorld } from '../profile';
 import { mulberry32 } from '../quiz';
-import { buildMystery, cluesFor, describable, tellingFacts } from './mystery';
+import { buildMystery, cluesFor, describable, firstLetter, tellingFacts } from './mystery';
 
 const world = buildWorld(unpack(packed));
 const layer = (id: string) => LAYER[id];
@@ -26,7 +26,7 @@ describe('cluesFor', () => {
 
 	it('starts with how big the place is', () => {
 		expect(clues('chad')[0].text).toMatch(
-			/^It has .+ million people and .+ km² of land and lakes\.$/
+			/^It has .+ million people\. It has .+ km² of land and lakes\.$/
 		);
 	});
 
@@ -43,22 +43,33 @@ describe('cluesFor', () => {
 	});
 
 	it('says what is special about where it is', () => {
-		expect(clues('chad')[3].text).toBe('It is in Africa and has no coast.');
-		expect(clues('iceland')[3].text).toBe('It is in Europe and is surrounded by sea.');
+		expect(clues('chad')[3].text).toBe('It is in Africa. It has no coast.');
+		expect(clues('iceland')[3].text).toBe('It is in Europe. The sea is on all sides of it.');
 		expect(clues('france')[3].text).toBe('It is in Europe.');
 	});
 
 	it('names a neighbour, but never one that gives the place away', () => {
-		expect(clues('chad')[4].text).toMatch(/^It borders 5 places, .+ among them\.$/);
+		expect(clues('chad')[4].text).toMatch(/^It has 5 neighbours\. One of them is .+\.$/);
 		expect(clues('niger')[4].text).not.toMatch(/Nigeria/);
-		expect(clues('portugal')[4].text).toBe('It borders one place only: Spain.');
-		expect(clues('iceland')[4].text).toMatch(/^It shares no land border with anywhere/);
+		expect(clues('portugal')[4].text).toBe('It has only 1 neighbour: Spain.');
+		expect(clues('iceland')[4].text).toBe(
+			'It has no land border. Its middle is 65° north of the equator.'
+		);
 	});
 
 	it('ends on the capital, or on a letter when the capital would say the name', () => {
 		expect(clues('chad')[5].text).toBe("Its capital is N'Djamena.");
-		expect(clues('mexico')[5].text).toBe('Its name begins with M and has 6 letters.');
+		expect(clues('mexico')[5].text).toBe('Its name starts with M. Its name has 6 letters.');
 		expect(clues('cote-d-ivoire')[5].text).toBe('Its capital is Yamoussoukro.');
+	});
+
+	it('takes the first letter of a name whole, in any script', () => {
+		expect(firstLetter('Mexico')).toBe('M');
+		expect(firstLetter('Åland')).toBe('Å');
+		expect(firstLetter('A\u030aland')).toBe('A\u030a');
+		expect(firstLetter('मेक्सिको')).toBe('मे');
+		expect(firstLetter('멕시코')).toBe('멕');
+		expect(firstLetter('')).toBe('');
 	});
 
 	it('never says the place’s own name', () => {

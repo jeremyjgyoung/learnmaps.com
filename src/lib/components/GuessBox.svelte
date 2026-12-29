@@ -3,12 +3,15 @@
 	// makes the guess; nothing is guessed until a listed place is chosen.
 	import { onMount } from 'svelte';
 	import { suggest } from '#lib/guess.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { matchesHeard } from '#lib/spoken.ts';
 
 	let {
 		places,
 		tried,
 		onpick,
-		placeholder = 'Type a country',
+		placeholder = m.quiz.guessBox.typeCountry,
+		label = m.quiz.guessBox.yourGuess,
 		min = 1
 	}: {
 		/** What can be guessed. `also` lists a place's other names, when not a country's. */
@@ -17,6 +20,8 @@
 		tried: readonly string[];
 		onpick: (id: string) => void;
 		placeholder?: string;
+		/** What a screen reader calls the box: what is to be typed, or the question itself. */
+		label?: string;
 		/** Letters to type before anything is offered: more makes the list less of a crib. */
 		min?: number;
 	} = $props();
@@ -46,6 +51,11 @@
 	}
 
 	function onkeydown(e: KeyboardEvent) {
+		// A key pressed while a Chinese, Japanese or Korean word is put together belongs to
+		// the keyboard: Enter there takes the word, and is not a guess. Such a key comes with
+		// the key code 229 in every browser. (`isComposing` is not the test: Safari sends that
+		// Enter after the composition has ended, and a phone composes plain Latin words too.)
+		if (e.keyCode === 229) return;
 		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 			e.preventDefault();
 			if (!matches.length) return;
@@ -66,7 +76,7 @@
 		bind:value={text}
 		type="text"
 		role="combobox"
-		aria-label="Your guess"
+		aria-label={label}
 		aria-autocomplete="list"
 		aria-expanded={matches.length > 0}
 		aria-controls="guess-list"
@@ -80,7 +90,7 @@
 		{onkeydown}
 	/>
 	{#if ready}
-		<ul id="guess-list" role="listbox" aria-label="Matching places">
+		<ul id="guess-list" role="listbox" aria-label={m.quiz.guessBox.matches}>
 			{#each matches as id, i (id)}
 				<!-- The keyboard works the list from the text box (arrows and Enter), so an
 				     option needs no key handler of its own. Pointer down is cancelled because
@@ -99,11 +109,13 @@
 				</li>
 			{:else}
 				<li class="none muted" role="option" aria-selected="false" aria-disabled="true">
-					No place matches
+					{m.quiz.guessBox.noMatch}
 				</li>
 			{/each}
 		</ul>
 	{/if}
+	<!-- The list is seen as it changes; a screen reader is told how many names are in it. -->
+	<p class="visually-hidden" role="status">{ready ? matchesHeard(matches.length) : ''}</p>
 </div>
 
 <style>
@@ -125,8 +137,7 @@
 	ul {
 		position: absolute;
 		top: calc(100% + 6px);
-		left: 0;
-		right: 0;
+		inset-inline: 0;
 		z-index: 3;
 		padding: 6px;
 		border: var(--bw) solid var(--line);

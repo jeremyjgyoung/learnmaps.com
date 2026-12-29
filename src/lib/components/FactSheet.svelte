@@ -3,9 +3,10 @@
 	// kind with where each puts it among the others, and the places most like it. The same
 	// for a country among the countries and a state among the states.
 	import type { Measure } from '#lib/data/layers.ts';
-	import { ordinal, sayShare, write } from '#lib/figures.ts';
+	import { oddYear, sayRank, sayShare, writeIn, type Among, type Span } from '#lib/figures.ts';
 	import { nameOf } from '#lib/geo.ts';
-	import { sayStandout, type Fact, type Profile, type Standout } from '#lib/profile.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { sayAmong, type Fact, type Nearby, type Profile } from '#lib/profile.ts';
 
 	let {
 		profile,
@@ -15,7 +16,8 @@
 		onpick,
 		open = $bindable(),
 		others = '',
-		nearby
+		nearby,
+		span = null
 	}: {
 		profile: Profile;
 		/** The kinds of figure, in the order they are listed. */
@@ -26,10 +28,12 @@
 		onpick: (id: string) => void;
 		/** Which kinds are unfolded, by id. They stay so from one place to the next. */
 		open: Record<string, boolean>;
-		/** What it is ranked among, when that needs saying: " places" for a territory. */
-		others?: string;
-		/** Where it stands out when not among them all: "in Africa", "in the Midwest". */
-		nearby: string;
+		/** What it is ranked among, when that needs saying: "places" for a territory. */
+		others?: Among;
+		/** Where it stands out when not among them all: its continent, or a region of its land. */
+		nearby: Nearby;
+		/** The years the card says most figures are for: a figure for another year shows its year. */
+		span?: Span | null;
 	} = $props();
 
 	// How many of the things a place stands out for are shown.
@@ -38,20 +42,21 @@
 	const layers = $derived(groups.flatMap((g) => layersIn(g.id)));
 	const standouts = $derived(profile.standouts.filter((s) => s.notable).slice(0, STANDOUTS));
 
-	// "26th of 197" for a country; a territory is placed among every place on the map.
+	// "26th of 197" for a country, "joint 1st of 194" when others have the same figure. A
+	// territory is placed among every place on the map.
 	function rank(fact: Fact): string {
-		return `${ordinal(fact.rank.place)} of ${fact.rank.of}${others}`;
+		return sayRank(fact.rank, fact.level > 1, others);
 	}
 
-	// "the 2nd highest of 197", "the lowest in Africa".
-	function among(standout: Standout): string {
-		return `${sayStandout(standout, ordinal)} ${standout.within === 'world' ? `of ${standout.of}` : nearby}`;
+	// "46%", or "0% in 2011" when the year is not one the card gives for most figures.
+	function figure(l: Measure, fact: Fact): string {
+		return writeIn(l, fact.value, oddYear(fact.year, span));
 	}
 </script>
 
 {#if standouts.length}
 	<div class="stack-s">
-		<h2 class="kicker">Stands out for</h2>
+		<h2 class="kicker">{m.atlas.card.standsOut}</h2>
 		<div class="grid-2">
 			{#each standouts as standout (standout.layer)}
 				{@const l = layers.find((layer) => layer.id === standout.layer)}
@@ -59,8 +64,8 @@
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the card -->
 					<a class="tile fact" href={href(l)}>
 						<span class="kicker">{l.name}</span>
-						<strong>{write(l, profile.facts[l.id].value)}</strong>
-						<span class="muted fine">{among(standout)}</span>
+						<strong>{figure(l, profile.facts[l.id])}</strong>
+						<span class="muted fine">{sayAmong(standout, nearby)}</span>
 					</a>
 				{/if}
 			{/each}
@@ -70,12 +75,12 @@
 
 <div class="stack-s">
 	<div class="top">
-		<h2 class="kicker">All its figures</h2>
-		<span class="muted fine">Pick one to see it on the map</span>
+		<h2 class="kicker">{m.atlas.card.allFigures}</h2>
+		<span class="muted fine">{m.atlas.card.chooseOne}</span>
 	</div>
 	{#each groups as group (group.id)}
-		<!-- A crop the place doesn't grow is left out, and so is a group left with nothing. -->
-		{@const listed = layersIn(group.id).filter((l) => l.id in profile.facts || !l.sparse)}
+		<!-- A figure the place doesn't have is left out, and so is a group left with nothing. -->
+		{@const listed = layersIn(group.id).filter((l) => l.id in profile.facts)}
 		{#if listed.length}
 			<details class="fold" bind:open={open[group.id]}>
 				<summary><strong>{group.name}</strong></summary>
@@ -86,20 +91,16 @@
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the card -->
 							<a class="line" href={href(l)}>
 								<span class="what">{l.name}</span>
-								{#if fact}
-									<span class="number">{write(l, fact.value)}</span>
-									<!-- Where it stands among the others: the lowest at the left. -->
-									<span class="track" aria-hidden="true">
-										<i style:left="{fact.percentile * 100}%"></i>
-									</span>
-									<span class="muted fine">
-										{rank(fact)}{fact.share !== null
-											? ` · ${sayShare(fact.share)} of the total`
-											: ''}
-									</span>
-								{:else}
-									<span class="number muted">No figure</span>
-								{/if}
+								<span class="number">{figure(l, fact)}</span>
+								<!-- Where it stands among the others: the lowest at the left. -->
+								<span class="track" aria-hidden="true">
+									<i style:left="{fact.percentile * 100}%"></i>
+								</span>
+								<span class="muted fine">
+									{rank(fact)}{fact.share !== null
+										? ` · ${m.atlas.numbers.ofTotal(sayShare(fact.share))}`
+										: ''}
+								</span>
 							</a>
 						</li>
 					{/each}
@@ -112,8 +113,8 @@
 {#if profile.peers.length}
 	<div class="stack-s">
 		<div class="top">
-			<h2 class="kicker">Most like it</h2>
-			<span class="muted fine">Across all the figures</span>
+			<h2 class="kicker">{m.atlas.card.similar}</h2>
+			<span class="muted fine">{m.atlas.card.byRank}</span>
 		</div>
 		<div class="row">
 			{#each profile.peers as peer (peer)}
@@ -160,19 +161,14 @@
 
 	.what {
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	.number {
 		font-family: var(--mono);
 		font-weight: 600;
-		text-align: right;
+		text-align: end;
 		white-space: nowrap;
-	}
-
-	.number.muted {
-		font-weight: 400;
-		font-size: 13px;
 	}
 
 	.track {
@@ -194,7 +190,7 @@
 	}
 
 	.line .fine {
-		text-align: right;
+		text-align: end;
 		white-space: nowrap;
 	}
 </style>

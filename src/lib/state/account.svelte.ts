@@ -8,6 +8,10 @@
 // may be signed in, and without it the answer is taken to be "signed out". On a build
 // with no accounts (`__ACCOUNTS__`, vite.config.ts) nothing here sends anything at all.
 import type { AccountAnswer, AccountUser, Profile, ProfileChange } from '#lib/account.ts';
+import { CHARACTER } from '#lib/data/characters.ts';
+import { m } from '#lib/i18n/index.ts';
+import { nameFault } from '#lib/names.ts';
+import { howTo } from '#lib/unlocks.ts';
 
 export type AccountStatus =
 	/** Not asked yet. */
@@ -23,9 +27,6 @@ export type AccountStatus =
 
 /** Set when a sign-in starts, kept while someone is signed in, gone once they are not. */
 const MARK = 'learn-maps:account';
-
-const FAILED = 'That did not work. Try again.';
-const OFFLINE = 'No connection. Try again when you are back online.';
 
 function marked(): boolean {
 	try {
@@ -45,11 +46,19 @@ function mark(on: boolean) {
 	}
 }
 
+/** `message` is in the language of the page, ready to show. */
 type Outcome = { ok: true } | { ok: false; message: string };
 
-async function messageOf(response: Response): Promise<string> {
-	const body = (await response.json().catch(() => null)) as { message?: string } | null;
-	return body?.message ?? FAILED;
+/**
+ * Why the server would not save a profile. The server says why in English, so that is
+ * not shown: the page works it out again from what it sent. The form sends nothing else
+ * the server refuses, so a name that passes here means an animal that is still locked.
+ */
+function refusal(change: ProfileChange): string {
+	if (nameFault(change.name)) return m.account.errors.name;
+	const animal = CHARACTER[change.character];
+	if (!animal || animal.unlock.by === 'start') return m.account.errors.failed;
+	return m.account.errors.locked(animal.name, howTo(animal));
 }
 
 class Account {
@@ -120,15 +129,15 @@ class Account {
 					disableRedirect: true
 				})
 			});
-			if (!response.ok) return { ok: false, message: await messageOf(response) };
+			if (!response.ok) return { ok: false, message: m.account.errors.failed };
 			const { url } = (await response.json()) as { url?: string };
-			if (!url) return { ok: false, message: FAILED };
+			if (!url) return { ok: false, message: m.account.errors.failed };
 			// Coming back, this browser has to ask who is signed in.
 			mark(true);
 			location.assign(url);
 			return { ok: true };
 		} catch {
-			return { ok: false, message: OFFLINE };
+			return { ok: false, message: m.account.errors.offline };
 		}
 	}
 
@@ -152,13 +161,15 @@ class Account {
 			});
 			if (response.status === 401) {
 				await this.refresh();
-				return { ok: false, message: 'You are signed out. Sign in and try again.' };
+				return { ok: false, message: m.account.errors.signedOut };
 			}
-			if (!response.ok) return { ok: false, message: await messageOf(response) };
+			if (response.status === 429) return { ok: false, message: m.account.errors.tooMany };
+			if (response.status === 400) return { ok: false, message: refusal(change) };
+			if (!response.ok) return { ok: false, message: m.account.errors.failed };
 			this.profile = ((await response.json()) as { profile: Profile }).profile;
 			return { ok: true };
 		} catch {
-			return { ok: false, message: OFFLINE };
+			return { ok: false, message: m.account.errors.offline };
 		}
 	}
 
@@ -169,9 +180,9 @@ class Account {
 	async remove(): Promise<Outcome> {
 		try {
 			const response = await fetch('/api/account', { method: 'DELETE' });
-			if (!response.ok) return { ok: false, message: FAILED };
+			if (!response.ok) return { ok: false, message: m.account.errors.failed };
 		} catch {
-			return { ok: false, message: OFFLINE };
+			return { ok: false, message: m.account.errors.offline };
 		}
 		await this.refresh();
 		return { ok: true };

@@ -26,7 +26,7 @@ describe('the list of lands', () => {
 	it('describes each game in one line of a list', () => {
 		for (const land of LANDS) {
 			for (const game of gamesOf(land)) {
-				expect(game.blurb.length, game.id).toBeLessThanOrEqual(45);
+				expect(game.blurb.length, game.id).toBeLessThanOrEqual(60);
 				expect(game.blurb, game.id).toMatch(/[.?]$/);
 			}
 		}

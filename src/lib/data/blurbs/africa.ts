@@ -3,7 +3,7 @@
 
 export const AFRICA: Record<string, string> = {
 	morocco:
-		'Morocco is in the north-west corner of Africa. It has coasts on the Atlantic Ocean and the Mediterranean Sea. At the Strait of Gibraltar, Spain is only 14 km away. The Atlas Mountains divide the green coast from the Sahara desert. A king is the head of state. The official languages are Arabic and Amazigh. Morocco has the largest known reserves of phosphate rock in the world.',
+		'Morocco is in the north-west corner of Africa. It has coasts on the Atlantic Ocean and the Mediterranean Sea. At the Strait of Gibraltar, Spain is only 14 km away. The Atlas Mountains divide the green coast from the Sahara desert. A king is the head of state. The official languages are Arabic and Amazigh. Morocco has the largest known reserves of phosphate rock in the world. The map shows the part of Western Sahara that Morocco controls inside Morocco.',
 	algeria:
 		'Algeria is the largest country in Africa. The Sahara desert covers more than 80% of the land. Thus most of the people live in the north, near the Mediterranean coast. France ruled Algeria from 1830 and left in 1962, after a war of eight years. Oil and natural gas are more than 80% of the exports. The official languages are Arabic and Tamazight, and many people also use French.',
 	tunisia:
@@ -108,7 +108,7 @@ export const AFRICA: Record<string, string> = {
 	eswatini:
 		'Eswatini is a small country without a coast, between South Africa and Mozambique. Its name was Swaziland until 2018. A king governs with almost full power, which is now rare in the world. Mbabane is the centre of government, and the royal capital is Lobamba. Each year, thousands of young women dance for the royal family at the Reed Dance. Sugar is the main crop. The official languages are siSwati and English.',
 	'western-sahara':
-		'Western Sahara is a desert territory on the Atlantic coast. Spain ruled it until 1976. Morocco then took control of most of it, and a group known as the Polisario Front fought for independence. Morocco now controls about 80% of the land, west of a wall of sand about 2,700 km long. The Polisario Front controls the other part. Many of the Sahrawi people live in refugee camps in Algeria. The status of the territory is not agreed.',
+		'Western Sahara is a desert territory on the Atlantic coast. Spain ruled it until 1976. Morocco then took control of most of it, and a group known as the Polisario Front fought for independence. Morocco now controls about 80% of the land, west of a wall of sand about 2,700 km long. The Polisario Front controls the other part. The map shows only that part as Western Sahara. Many of the Sahrawi people live in refugee camps in Algeria. The status of the territory is not agreed.',
 	somaliland:
 		'Somaliland is the north-west part of Somalia, on the Gulf of Aden. Britain ruled it separately from the rest of Somalia, which was Italian. It was independent for five days in 1960 and then united with Somalia. In 1991 it declared independence again. It has its own government, money and elections. In December 2025, Israel became the first UN member state to recognise it. The port of Berbera serves ships from the Gulf of Aden. Rock paintings at Laas Geel are about 5,000 years old.',
 	'saint-helena':

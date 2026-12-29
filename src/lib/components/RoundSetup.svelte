@@ -7,6 +7,7 @@
 	// its own choice (question type, how to answer) as content, shown before "how many".
 	import type { Snippet } from 'svelte';
 	import Choice from '#lib/components/Choice.svelte';
+	import { m } from '#lib/i18n/index.ts';
 	import { CONTINENTS, quizPool, type Country } from '#lib/data/countries.ts';
 
 	let {
@@ -42,9 +43,9 @@
 	// Named first as examples of a territory, when they are among the ones on offer.
 	const KNOWN = ['greenland', 'hong-kong'];
 
-	const places = (where: string) => `${pool(where, territories).length} places`;
+	const places = (where: string) => m.round.setup.places(pool(where, territories).length);
 	const wheres = $derived([
-		{ id: 'world', name: 'Everywhere', detail: places('world') },
+		{ id: 'world', name: m.round.setup.everywhere, detail: places('world') },
 		...CONTINENTS.map((c) => ({ id: c.id, name: c.name, detail: places(c.id) }))
 	]);
 	const extra = $derived(pool(scope, true).filter((c) => c.kind === 'territory'));
@@ -53,29 +54,32 @@
 			.sort((a, b) => Number(KNOWN.includes(b.id)) - Number(KNOWN.includes(a.id)))
 			.slice(0, 2)
 			.map((c) => c.name)
-			.join(' and ')
 	);
 	const which = $derived([
-		{ id: false, name: 'Countries only', detail: 'UN members and observers, Taiwan, Kosovo' },
+		{
+			id: false,
+			name: m.round.setup.countriesOnly,
+			detail: m.round.setup.countriesOnlyDetail
+		},
 		{
 			id: true,
-			name: 'With territories',
+			name: m.round.setup.withTerritories,
 			detail:
 				extra.length > 2
-					? `${extra.length} more, such as ${examples}`
+					? m.round.setup.addsSuchAs(extra.length, examples)
 					: extra.length
-						? `${extra.length} more: ${examples}`
-						: 'None to add here'
+						? m.round.setup.adds(extra.length, examples)
+						: m.round.setup.noTerritories
 		}
 	]);
 </script>
 
 {#if where}
-	<Choice legend="Where" bind:value={scope} options={wheres} />
+	<Choice legend={m.round.setup.where} bind:value={scope} options={wheres} />
 {/if}
 
 {#if kinds}
-	<Choice legend="Which places" bind:value={territories} options={which} />
+	<Choice legend={m.round.setup.whichPlaces} bind:value={territories} options={which} />
 {/if}
 
 {@render children?.()}
@@ -84,6 +88,9 @@
 	<Choice
 		legend={many}
 		bind:value={length}
-		options={lengths.map((l) => ({ id: l, name: l === 'all' ? 'All' : l }))}
+		options={lengths.map((l) => ({
+			id: l,
+			name: l === 'all' ? m.round.setup.all : m.round.setup.length(Number(l))
+		}))}
 	/>
 {/if}

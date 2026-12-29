@@ -62,7 +62,7 @@ describe('sharing', () => {
 			streak: 1
 		});
 		expect(text).toBe(
-			'Learn Maps · day 6 · Higher or lower\n🟩🟩⬜🟩🟩 4/5 first try\nStreak: 1 day'
+			'Learn Maps · day 6 · Higher or lower\n🟩🟩⬜🟩🟩 4 of 5 correct on the first try\nStreak: 1 day'
 		);
 	});
 });

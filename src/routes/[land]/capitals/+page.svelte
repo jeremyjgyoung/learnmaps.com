@@ -3,7 +3,8 @@
 	// belongs to, or pin the capital on the map. Each answer counts towards the capital's
 	// review card. A capital with its unit's own name is pinned, never asked by name.
 	import { onDestroy, onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Choice from '#lib/components/Choice.svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
@@ -11,6 +12,7 @@
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { buildCapitalRound, pinKm, sayKm } from '#lib/games/capitals.ts';
+	import { GAMES } from '#lib/games/registry.ts';
 	import { groupOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { pool as poolOf, scopeName } from '#lib/lands.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
@@ -24,20 +26,18 @@
 
 	const land = here();
 	const game = `${land.prefix}-capitals` as const;
-	const name = land.games.capitals?.name ?? 'Capitals';
+	const name = land.games.capitals?.name ?? GAMES.find((g) => g.id === 'capitals')!.name;
+	const say = m.quiz.capitals;
 	const capitals = landCapitals(land.id);
 	// A pin this close to the capital counts as right first time. Closer than for the
 	// world's capitals: a state or province is a smaller place to aim in than a country.
 	const NEAR_KM = land.pinWithin;
 	const MODES: { id: Mode; name: string; detail: string }[] = [
-		{
-			id: 'capital',
-			name: 'Name the capital',
-			detail: `A ${land.one} is lit up: pick its capital`
-		},
-		{ id: 'state', name: `Name the ${land.one}`, detail: `Given a capital, pick its ${land.one}` },
-		{ id: 'pin', name: 'Pin the capital', detail: `On the map, within ${NEAR_KM} km` }
+		{ id: 'capital', name: say.modes.capital, detail: say.capitalDetailLand(land.one) },
+		{ id: 'state', name: say.nameUnit(land.one), detail: say.countryDetailLand(land.one) },
+		{ id: 'pin', name: say.modes.pin, detail: say.pinDetail(NEAR_KM) }
 	];
+	const modeName = (id: Mode) => MODES.find((o) => o.id === id)!.name;
 	const ADVANCE_MS = 1600;
 	const everywhere = land.units.map((u) => u.id);
 
@@ -74,7 +74,7 @@
 		if (!scopes.some((s) => s.id === scope)) scope = land.id;
 	});
 	const count = $derived(roundLength(length, pool.length));
-	const title = $derived(`${scopeName(land, scope)}, ${MODES.find((m) => m.id === mode)!.name}`);
+	const title = $derived(m.quiz.play.whereAndChoice(scopeName(land, scope), modeName(mode)));
 
 	const question = $derived(round.question);
 	const target = $derived(question ? land.unit[question.target] : undefined);
@@ -83,7 +83,7 @@
 	const city = (id: string) => land.unit[id].capital ?? '';
 	// Choices name a capital or a unit, as the question asks; the results name both.
 	const choiceLabel = $derived(question?.kind === 'capital' ? city : nameOf);
-	const both = (id: string) => `${city(id)}, ${nameOf(id)}`;
+	const both = (id: string) => say.cityAndPlace(city(id), nameOf(id));
 
 	function begin(ids: readonly string[] = pool, size = count) {
 		const all = capitals.all;
@@ -114,11 +114,11 @@
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
-				text: `Correct — ${target.capital} is the capital of ${nameInSentence(target.id)}.`
+				text: say.correct(target.capital ?? '', nameInSentence(target.id))
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else {
-			round.note = { tone: 'bad', text: `Not ${choiceLabel(id)}. Try again.` };
+			round.note = { tone: 'bad', text: say.notCorrect(choiceLabel(id)) };
 		}
 	}
 
@@ -130,7 +130,7 @@
 		round.settle(right);
 		round.note = {
 			tone: right ? 'good' : 'bad',
-			text: `${right ? 'Correct' : 'Not this time'} — your pin is ${sayKm(km)} from ${capital.name}.`
+			text: (right ? say.pinCorrect : say.pinNotCorrect)(sayKm(km), capital.name)
 		};
 	}
 
@@ -142,10 +142,10 @@
 
 	const said = (miss: Result) =>
 		miss.wrong.length
-			? `you picked ${miss.wrong.map((id) => (miss.kind === 'capital' ? city(id) : nameOf(id))).join(', ')}`
+			? say.youChose(miss.wrong.map(miss.kind === 'capital' ? city : nameInSentence))
 			: miss.shown
-				? 'you asked for the answer'
-				: 'pinned too far away';
+				? say.askedForAnswer
+				: say.pinTooFar;
 
 	$effect(() => {
 		if (!question || !target) {
@@ -204,9 +204,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, length, mode });
-	const summary = $derived(
-		`${scopeName(land, scope)} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
-	);
+	const summary = $derived(m.quiz.setup.summary(scopeName(land, scope), modeName(mode)));
 	recall(
 		game,
 		() => settings,
@@ -216,11 +214,11 @@
 	);
 </script>
 
-<svelte:head><title>{name} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="{name} · {title} · done"
+		kicker={m.quiz.play.complete(name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
@@ -228,28 +226,27 @@
 		label={both}
 		{said}
 	>
-		<a class="btn" href={resolve(`/[land]/learn`, { land: land.id })}>Learn the {land.many}</a>
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<a class="btn" href={resolve(`/[land]/learn`, { land: land.id })}>
+			{m.quiz.play.learnUnits(land.many)}
+		</a>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Question {round.state.index + 1} of {round.questions.length} · {title}
+					{m.quiz.play.question(round.state.index + 1, round.questions.length, title)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			{#if question.kind === 'capital'}
-				<h1>What is the capital of {nameInSentence(target.id)}?</h1>
+				<h1>{say.whatCapital(nameInSentence(target.id))}</h1>
 			{:else if question.kind === 'country'}
-				<h1>{target.capital} is the capital of which {land.one}?</h1>
+				<h1>{say.whichUnit(target.capital ?? '', land.one)}</h1>
 			{:else}
-				<h1>Where is {target.capital}?</h1>
-				<p class="muted">
-					It is the capital of {nameInSentence(target.id)}, outlined on the map. Click where you
-					think it is; within {NEAR_KM} km counts.
-				</p>
+				<h1>{say.whereIs(target.capital ?? '')}</h1>
+				<p class="muted">{say.pinHelp(nameInSentence(target.id), NEAR_KM)}</p>
 			{/if}
 		</div>
 
@@ -263,10 +260,10 @@
 					class="btn"
 					onclick={() => {
 						round.giveUp();
-						round.note = { tone: 'bad', text: `${target.capital} is marked.` };
+						round.note = { tone: 'bad', text: say.shown(target.capital ?? '') };
 					}}
 				>
-					Show me
+					{m.quiz.play.showAnswer}
 				</button>
 			{/if}
 		{/snippet}
@@ -274,8 +271,8 @@
 {:else}
 	<GameSetup
 		{game}
-		about="Name the capital of a {land.one}, name the {land.one} a capital belongs to, or pin the capital on the map. Capitals you miss come back under Review."
-		label="Start — {count} questions"
+		about={say.aboutLand(land.one)}
+		label={m.quiz.setup.startQuestions(count)}
 		onstart={() => begin()}
 		waiting={capitals.all ? null : capitals.waiting}
 		{summary}
@@ -285,14 +282,14 @@
 			bind:scope
 			territories={false}
 			bind:length
-			many="How many questions"
+			many={m.quiz.setup.questionCount}
 			where={false}
 			kinds={false}
 		>
 			{#if scopes.length > 1}
-				<Choice legend="Where" bind:value={scope} options={scopes} />
+				<Choice legend={m.quiz.setup.where} bind:value={scope} options={scopes} />
 			{/if}
-			<Choice legend="How to answer" bind:value={mode} options={MODES} />
+			<Choice legend={m.quiz.setup.howToAnswer} bind:value={mode} options={MODES} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

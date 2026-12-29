@@ -5,7 +5,8 @@
 	// only when the flag is shown.
 	import { asset } from '$app/paths';
 	import { flagPath, hasFlag } from '#lib/data/codes.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { nameInSentence } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { landHolding } from '#lib/lands.ts';
 
 	let {
@@ -30,7 +31,7 @@
 	<img
 		class="flag"
 		src={asset(path as Parameters<typeof asset>[0])}
-		alt={alt ?? `Flag of ${nameOf(id)}`}
+		alt={alt ?? m.quiz.flags.flagOf(nameInSentence(id))}
 		{width}
 		height={Math.round((width * up) / across)}
 		style:aspect-ratio="{across} / {up}"

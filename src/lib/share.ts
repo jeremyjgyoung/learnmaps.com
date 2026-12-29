@@ -1,12 +1,14 @@
 // What a link to each page shows when it is pasted somewhere: a few words and a map. The
 // words go in the page's tags; the map and the words are drawn into its picture
-// (server/card.ts). Pure, so the build, the server and the tests all read the same.
+// (server/card.ts). The words are those of the language in use: a picture is asked for at
+// an address with no language in it, which the server answers in English (hooks.server.ts).
 
 import { COUNTRY, CONTINENTS, countriesIn, isContinent } from './data/countries.ts';
 import { LAND, LANDS } from './data/lands/index.ts';
 import { GROUPS, LAYER } from './data/layers.ts';
 import { clock } from './games/ranked.ts';
 import { ALL_GAMES, GAME_GROUPS } from './games/registry.ts';
+import { m, type Messages } from './i18n/index.ts';
 import type { Shared } from './sharecode.ts';
 
 /** The map on a card. */
@@ -34,77 +36,42 @@ export type ShareCard = {
 
 const WORLD: MapSpec = { sheet: 'world' };
 
-export const SITE_CARD: ShareCard = {
-	kicker: `Atlas · lessons · ${ALL_GAMES.length} games`,
-	title: 'Learn the world on a map',
-	line: 'Every country, its flag, capital and figures. Then quiz yourself.',
-	map: WORLD
-};
+/** The site's own card: the home page, and any address with no card of its own. */
+export function siteCard(): ShareCard {
+	const words = m.round.share.cards.site;
+	return {
+		kicker: words.kicker(ALL_GAMES.length),
+		title: words.title,
+		line: words.line,
+		map: WORLD
+	};
+}
 
-const PAGES: Record<string, Omit<ShareCard, 'map'>> = {
-	'/learn': {
-		kicker: 'Learn',
-		title: 'Learn the countries',
-		line: 'One continent at a time, one country at a time.'
-	},
-	'/play': {
-		kicker: `Play · ${ALL_GAMES.length} games`,
-		title: 'Pick a game',
-		line: 'Flags, capitals, borders, shapes and a new challenge every day.'
-	},
-	'/review': {
-		kicker: 'Play',
-		title: 'Review',
-		line: 'The places you missed come back until you know them.'
-	},
-	'/leaderboard': {
-		kicker: 'Play',
-		title: 'Leaderboard',
-		line: 'Today’s challenge, the longest streaks and the best round of every game.'
-	},
-	'/atlas/compare': {
-		kicker: 'Atlas',
-		title: 'Two figures',
-		line: 'Every country as a dot, placed by one figure and by another.'
-	},
-	'/atlas/true-size': {
-		kicker: 'Atlas',
-		title: 'True size',
-		line: 'Drag a country north or south and see how much the map stretches it.'
-	},
-	'/atlas/projections': {
-		kicker: 'Atlas',
-		title: 'Projections',
-		line: 'The same world four ways, and what each one stretches.'
-	},
-	'/sources': {
-		kicker: 'Learn Maps',
-		title: 'Sources and licences',
-		line: 'Where the maps and the figures come from.'
-	},
-	'/privacy': {
-		kicker: 'Learn Maps',
-		title: 'Privacy',
-		line: 'What the site keeps, and how to delete it.'
-	},
-	'/terms': {
-		kicker: 'Learn Maps',
-		title: 'Terms',
-		line: 'The terms of using the site, in plain words.'
-	}
+/** The pages with a card of fixed words: where each one's words are (`m.round.share.cards.pages`). */
+const PAGES: Record<string, keyof Messages['round']['share']['cards']['pages']> = {
+	'/learn': 'learn',
+	'/review': 'review',
+	'/leaderboard': 'leaderboard',
+	'/atlas/compare': 'compare',
+	'/atlas/true-size': 'trueSize',
+	'/atlas/projections': 'projections',
+	'/sources': 'sources',
+	'/privacy': 'privacy',
+	'/terms': 'terms'
 };
 
 /** What a link to a page of the site shows. Every address gets something. */
 export function shareCardFor(path: string): ShareCard {
 	const parts = path.split('/').filter(Boolean);
 	const [first, second] = parts;
-	if (!first) return SITE_CARD;
+	if (!first) return siteCard();
+	const words = m.round.share.cards;
 
 	if (first === 'atlas' && second && Object.hasOwn(LAYER, second)) {
 		const layer = LAYER[second];
 		const group = GROUPS.find((g) => g.id === layer.group)!.name;
 		return {
-			kicker: `Atlas · ${group}`,
+			kicker: words.atlasKicker(group),
 			title: layer.name,
 			line: layer.about,
 			map: { sheet: 'world', shade: layer.id }
@@ -114,13 +81,11 @@ export function shareCardFor(path: string): ShareCard {
 	if ((first === 'learn' || first === 'quiz') && second && isContinent(second)) {
 		const continent = CONTINENTS.find((c) => c.id === second)!;
 		const count = countriesIn(second).filter((c) => c.kind === 'country').length;
+		const quiz = ALL_GAMES.find((g) => g.id === 'quiz')!.name;
 		return {
-			kicker: first === 'learn' ? `Learn · ${count} countries` : `Quiz · ${count} countries`,
+			kicker: first === 'learn' ? words.learnKicker(count) : words.quizKicker(quiz, count),
 			title: continent.name,
-			line:
-				first === 'learn'
-					? 'Step through its countries one by one, then quiz yourself.'
-					: 'Find each country on the map, or name the one lit up.',
+			line: first === 'learn' ? words.learnLine : words.quizLine,
 			map: { sheet: 'world', continent: second }
 		};
 	}
@@ -132,7 +97,7 @@ export function shareCardFor(path: string): ShareCard {
 	if (game) {
 		const group = game.land ?? GAME_GROUPS.find((g) => g.id === game.group)!.name;
 		return {
-			kicker: `Play · ${group}`,
+			kicker: words.gameKicker(group),
 			title: game.name,
 			line: game.blurb,
 			map: land ? { sheet: land.id } : WORLD
@@ -140,16 +105,23 @@ export function shareCardFor(path: string): ShareCard {
 	}
 
 	if (land) {
+		const learn = second === 'learn';
 		return {
-			kicker: second === 'learn' ? `Learn · ${land.count} ${land.many}` : 'One country, closer in',
-			title: second === 'learn' ? `The ${land.many} of ${land.the}` : land.name,
-			line: second === 'learn' ? `Step through the ${land.many} one by one.` : `${land.tagline}.`,
+			kicker: learn
+				? words.landLearnKicker(land.count, land.many)
+				: GAME_GROUPS.find((g) => g.id === 'lands')!.name,
+			title: learn ? words.landLearnTitle(land.many, land.the) : land.name,
+			line: learn ? words.landLearnLine(land.many) : words.landLine(land.tagline),
 			map: { sheet: land.id }
 		};
 	}
 
-	const page = PAGES[path];
-	return page ? { ...page, map: WORLD } : SITE_CARD;
+	if (path === '/play') {
+		const { kicker, title, line } = words.play;
+		return { kicker: kicker(ALL_GAMES.length), title, line, map: WORLD };
+	}
+	const page = Object.hasOwn(PAGES, path) ? words.pages[PAGES[path]] : undefined;
+	return page ? { ...page, map: WORLD } : siteCard();
 }
 
 /** Where a page's picture is: /og/atlas--median-age.png. */
@@ -171,10 +143,14 @@ export function placeCard(id: string): ShareCard | null {
 	const country = Object.hasOwn(COUNTRY, id) ? COUNTRY[id] : undefined;
 	if (!country) return null;
 	const continent = CONTINENTS.find((c) => c.id === country.continent)!.name;
+	const words = m.round.share.cards;
 	return {
-		kicker: `${continent} · ${country.kind === 'country' ? 'country' : 'territory'}`,
+		kicker:
+			country.kind === 'country'
+				? words.countryKicker(continent)
+				: words.territoryKicker(continent),
 		title: country.name,
-		line: `Capital: ${country.capital}. Its flag, neighbours and figures are on the map.`,
+		line: words.placeLine(country.capital),
 		map: { sheet: 'world', pick: id }
 	};
 }
@@ -185,11 +161,12 @@ const DRAWABLE = /^[\u0020-\u007e\u00a0-\u00ff]+$/;
 /** What a challenge link shows: the score to beat. */
 export function scoreCard(shared: Shared): ShareCard {
 	const game = ALL_GAMES.find((g) => g.id === shared.game);
-	const who = shared.name && DRAWABLE.test(shared.name) ? shared.name : 'A friend';
+	const who = shared.name && DRAWABLE.test(shared.name) ? shared.name : '';
+	const words = m.round.share.cards;
 	return {
-		kicker: `${game?.name ?? 'Learn Maps'} · challenge`,
-		title: `Can you beat ${shared.right} of ${shared.total}?`,
-		line: `${who} got ${shared.right} of ${shared.total} in ${clock(shared.seconds)}. Same questions for you.`,
+		kicker: words.scoreKicker(game?.name ?? ''),
+		title: words.scoreTitle(shared.right, shared.total),
+		line: words.scoreLine(who, shared.right, shared.total, clock(shared.seconds)),
 		map: WORLD,
 		face: shared.character
 	};
@@ -197,11 +174,11 @@ export function scoreCard(shared: Shared): ShareCard {
 
 /** The words for a challenge page's own tags, where any alphabet can be shown. */
 export function scoreWords(shared: Shared): { title: string; line: string } {
-	const game = ALL_GAMES.find((g) => g.id === shared.game)?.name ?? 'Learn Maps';
-	const who = shared.name || 'A friend';
+	const game = ALL_GAMES.find((g) => g.id === shared.game)?.name ?? '';
+	const words = m.round.share.cards;
 	return {
-		title: `Can you beat ${shared.right} of ${shared.total} at ${game}?`,
-		line: `${who} got ${shared.right} of ${shared.total} in ${clock(shared.seconds)}. Play the same round.`
+		title: words.scoreTitleAt(shared.right, shared.total, game),
+		line: words.scoreLinePlay(shared.name, shared.right, shared.total, clock(shared.seconds))
 	};
 }
 

@@ -60,7 +60,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'mexico',
 		homeName: 'Mexico',
 		about:
-			'In the wild it lives in one place only: the canals of Xochimilco, on the southern edge of Mexico City.',
+			'In the wild, it lives only in the canals of Xochimilco, on the southern edge of Mexico City.',
 		unlock: { by: 'learn' },
 		bg: '#dee6e5',
 		pal: { P: '#f3a7bd', G: '#d85f86', D: '#b8456c' },
@@ -73,7 +73,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'canada',
 		homeName: 'Canada',
 		about:
-			'It dams streams and ponds in forests all across Canada, where it is the national animal.',
+			'It builds dams on streams in forests across Canada. It is the national animal of Canada.',
 		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { N: '#8b5e3c', T: '#c9a27a', E: '#6b4429' },
@@ -86,7 +86,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'costa-rica',
 		homeName: 'Costa Rica',
 		about:
-			'It hangs in the treetops of Costa Rica’s rainforests and climbs down about once a week.',
+			'It lives high in the rainforest trees of Costa Rica. It climbs down about once each week.',
 		unlock: { by: 'moment', moment: 'review' },
 		bg: '#d8e3d2',
 		pal: { F: '#9a7b5a', C: '#ead9b8', P: '#6b4a2f', M: '#8a6a4a' },
@@ -98,7 +98,8 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Capybara',
 		home: 'brazil',
 		homeName: 'Brazil',
-		about: 'It grazes beside rivers and marshes; the Pantanal wetlands of Brazil are full of them.',
+		about:
+			'It eats grass near rivers and marshes. Many capybaras live in the Pantanal wetlands of Brazil.',
 		unlock: { by: 'learn' },
 		bg: '#dee6e5',
 		pal: { C: '#b58a5a', D: '#9a7146', N: '#5a3d26', O: '#f0a030', L: '#4f7a3a' },
@@ -111,7 +112,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'peru',
 		homeName: 'Peru',
 		about:
-			'It is kept high in the Andes of Peru, where people have herded llamas for thousands of years.',
+			'People started to keep llamas high in the Andes of Peru thousands of years ago, and still keep them.',
 		unlock: { by: 'start' },
 		bg: '#adbdca',
 		pal: { Y: '#f4ead2', L: '#fffaf0', N: '#c98a7a', E: '#e3c9a0', R: '#c2593a', T: '#27476e' },
@@ -123,7 +124,7 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Ring-tailed lemur',
 		home: 'madagascar',
 		homeName: 'Madagascar',
-		about: 'It is found only on Madagascar, in the dry forests and scrub of the island’s south.',
+		about: 'It lives only on Madagascar, in the dry forests and scrub in the south of the island.',
 		unlock: { by: 'learn' },
 		bg: '#f0d9c8',
 		pal: { G: '#9a9a96', O: '#e8902a' },
@@ -135,7 +136,7 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Fennec fox',
 		home: 'algeria',
 		homeName: 'Algeria',
-		about: 'It digs its burrow in the sand of the Sahara, and is the national animal of Algeria.',
+		about: 'It digs its burrow in the sand of the Sahara. It is the national animal of Algeria.',
 		unlock: { by: 'moment', moment: 'night' },
 		bg: '#dee6e5',
 		pal: { S: '#e8c58a', P: '#f2a9a0' },
@@ -160,7 +161,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'botswana',
 		homeName: 'Botswana',
 		about:
-			'Botswana has more elephants than any other country, many of them around the Okavango Delta.',
+			'Botswana has more elephants than any other country. Many of them live near the Okavango Delta.',
 		unlock: { by: 'play', group: 'places' },
 		bg: '#f0d9c8',
 		pal: { G: '#9aa3ad', E: '#858e99', P: '#e5b3b0' },
@@ -173,7 +174,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'south-africa',
 		homeName: 'South Africa',
 		about:
-			'It nests on the coast and islands of South Africa; one colony lives on Boulders Beach, near Cape Town.',
+			'It makes its nest on the coast and islands of South Africa. One colony lives on Boulders Beach, near Cape Town.',
 		unlock: { by: 'moment', moment: 'daily' },
 		bg: '#dee6e5',
 		pal: { O: '#e8902a', P: '#f2a9a0' },
@@ -186,7 +187,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'china',
 		homeName: 'China',
 		about:
-			'It lives in the bamboo forests of the mountains of central China, most of all in Sichuan.',
+			'It lives in the bamboo forests in the mountains of central China. Most of them live in Sichuan.',
 		unlock: { by: 'learn' },
 		bg: '#d8e3d2',
 		pal: {},
@@ -198,7 +199,8 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Red panda',
 		home: 'nepal',
 		homeName: 'Nepal',
-		about: 'It climbs in the cool mountain forests of the eastern Himalayas, Nepal’s among them.',
+		about:
+			'It climbs trees in the cool mountain forests of the eastern Himalayas, for example in Nepal.',
 		unlock: { by: 'moment', moment: 'perfect' },
 		bg: '#dee6e5',
 		pal: { R: '#c8552b', D: '#8a3519' },
@@ -211,7 +213,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'japan',
 		homeName: 'Japan',
 		about:
-			'The Japanese macaque lives further north than any other monkey, and sits in hot springs through the winter.',
+			'The Japanese macaque lives further north than any other monkey. In winter, it sits in hot springs.',
 		unlock: { by: 'play', group: 'lands' },
 		bg: '#d5dce3',
 		pal: { F: '#cfc6b4', P: '#e8756a', D: '#a8443c' },
@@ -236,8 +238,7 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Orangutan',
 		home: 'indonesia',
 		homeName: 'Indonesia',
-		about:
-			'It lives in the rainforest treetops of two islands, Borneo and Sumatra, and nowhere else.',
+		about: 'It lives only on 2 islands, Borneo and Sumatra, high in the rainforest trees.',
 		unlock: { by: 'play', group: 'figures' },
 		bg: '#d8e3d2',
 		pal: { H: '#c8642a', F: '#d9a878', M: '#f0d0a8', D: '#7a4a2a' },
@@ -250,7 +251,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'mongolia',
 		homeName: 'Mongolia',
 		about:
-			'This two-humped camel is at home in the Gobi Desert, where summers are hot and winters far below freezing.',
+			'This camel has 2 humps and lives in the Gobi Desert. Summers there are hot and winters are far below 0 °C.',
 		unlock: { by: 'start' },
 		bg: '#dee6e5',
 		pal: { C: '#c9a06a', T: '#8a6a3f', L: '#e3c9a0', D: '#7a5a3a' },
@@ -263,7 +264,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'iceland',
 		homeName: 'Iceland',
 		about:
-			'It spends the winter out at sea and comes to Iceland’s cliffs to nest, in greater numbers than anywhere else.',
+			'It stays at sea in winter. More puffins make their nests on the cliffs of Iceland than in any other country.',
 		unlock: { by: 'learn' },
 		bg: '#d5dce3',
 		pal: { O: '#f08a24', R: '#c2392a', Y: '#f2c84b' },
@@ -276,7 +277,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'finland',
 		homeName: 'Finland',
 		about:
-			'It roams the forests and fells of Lapland, in the north of Finland, where herders look after the herds.',
+			'It lives in the forests and on the bare hills of Lapland, in the north of Finland. Herders keep the herds.',
 		unlock: { by: 'moment', moment: 'december' },
 		bg: '#d5dce3',
 		pal: { A: '#d9c7a0', N: '#9a6b45', L: '#d9bb92', R: '#c2392a' },
@@ -289,7 +290,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'united-kingdom',
 		homeName: 'United Kingdom',
 		about:
-			'It lives in hedges, gardens and the edges of woods across Britain, and sleeps through the winter.',
+			'It lives in hedges, gardens and the edges of woods across Britain. It sleeps through the winter.',
 		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { S: '#7a5a3a', T: '#b08a5c', F: '#f0dcb8' },
@@ -315,7 +316,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'norway',
 		homeName: 'Norway',
 		about:
-			'It lives on the sea ice around Svalbard, Norway’s islands far inside the Arctic Circle.',
+			'It lives on the sea ice around Svalbard. These islands of Norway are far inside the Arctic Circle.',
 		unlock: { by: 'moment', moment: 'streak' },
 		bg: '#27476e',
 		pal: { S: '#d5dce3' },
@@ -328,7 +329,7 @@ export const CHARACTERS: readonly Character[] = [
 		home: 'new-zealand',
 		homeName: 'New Zealand',
 		about:
-			'This bird cannot fly and is found only in New Zealand, where it feeds on the forest floor at night.',
+			'This bird cannot fly and lives only in New Zealand. At night, it finds its food on the forest floor.',
 		unlock: { by: 'start' },
 		bg: '#d8e3d2',
 		pal: { N: '#94623f', D: '#74482c', E: '#c98a6a', O: '#e8902a' },
@@ -352,8 +353,7 @@ export const CHARACTERS: readonly Character[] = [
 		name: 'Tree kangaroo',
 		home: 'papua-new-guinea',
 		homeName: 'Papua New Guinea',
-		about:
-			'A kangaroo that climbs: it lives in the trees of the mountain rainforests of New Guinea.',
+		about: 'This kangaroo climbs. It lives in the trees of the mountain rainforests of New Guinea.',
 		unlock: { by: 'moment', moment: 'fifty' },
 		bg: '#dee6e5',
 		pal: { C: '#a5522a', Y: '#efc266', N: '#c98a7a', D: '#7a3a1a' },

@@ -1,0 +1,230 @@
+{
+	"land-tables": {
+		"canada": {
+			"example": "Manitoba",
+			"regionLabel": "Kawasan",
+			"joinedLabel": "Bergabung dengan Konfederasi",
+			"figuresFrom": "Statistics Canada",
+			"figuresTitle": "Angka provinsi dan teritori Kanada",
+			"figuresIntro": "Angka-angkanya berasal dari tabel Statistics Canada.",
+			"figuresLicence": "Statistics Canada mengizinkan semua orang memakai angkanya dengan Open Licence, jika mereka menampilkan pemberitahuan yang menyebutkan sumbernya.",
+			"figuresNote": "Learn Maps menghitung 5 angka dari jumlah di dalam tabel, yaitu Kepadatan penduduk, Pertumbuhan dalam 10 tahun, Produksi per orang, Berusia 65 tahun ke atas, dan Bahasa pertama Prancis. Statistics Canada tidak membuat 5 angka ini, dan Statistics Canada tidak memberi dukungan apa pun untuk semua ini. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsinya."
+		}
+	},
+	"land-regions": {
+		"ca-west": {
+			"name": "Barat"
+		},
+		"ca-central": {
+			"name": "Tengah"
+		},
+		"ca-atlantic": {
+			"name": "Atlantik"
+		},
+		"ca-north": {
+			"name": "Utara"
+		}
+	},
+	"units": {
+		"ca-british-columbia": {
+			"name": "British Columbia",
+			"capital": "Victoria",
+			"city": "Vancouver",
+			"peak": "Gunung Fairweather"
+		},
+		"ca-alberta": {
+			"name": "Alberta",
+			"capital": "Edmonton",
+			"city": "Calgary",
+			"peak": "Gunung Columbia"
+		},
+		"ca-saskatchewan": {
+			"name": "Saskatchewan",
+			"capital": "Regina",
+			"city": "Saskatoon",
+			"peak": "Perbukitan Cypress"
+		},
+		"ca-manitoba": {
+			"name": "Manitoba",
+			"capital": "Winnipeg",
+			"peak": "Gunung Baldy"
+		},
+		"ca-ontario": {
+			"name": "Ontario",
+			"capital": "Toronto",
+			"peak": "Ishpatina Ridge"
+		},
+		"ca-quebec": {
+			"name": "Quebec",
+			"capital": "Kota Quebec",
+			"city": "Montreal",
+			"peak": "Gunung D’Iberville"
+		},
+		"ca-new-brunswick": {
+			"name": "New Brunswick",
+			"capital": "Fredericton",
+			"city": "Moncton",
+			"peak": "Gunung Carleton"
+		},
+		"ca-prince-edward-island": {
+			"name": "Pulau Pangeran Edward",
+			"capital": "Charlottetown",
+			"peak": "Puncak Springton"
+		},
+		"ca-nova-scotia": {
+			"name": "Nova Scotia",
+			"capital": "Halifax",
+			"peak": "Bukit White"
+		},
+		"ca-newfoundland-and-labrador": {
+			"name": "Newfoundland dan Labrador",
+			"capital": "St. John’s",
+			"peak": "Gunung Caubvick"
+		},
+		"ca-yukon": {
+			"name": "Yukon",
+			"capital": "Whitehorse",
+			"peak": "Gunung Logan"
+		},
+		"ca-northwest-territories": {
+			"name": "Teritori Barat Laut",
+			"capital": "Yellowknife",
+			"peak": "Gunung Nirvana"
+		},
+		"ca-nunavut": {
+			"name": "Nunavut",
+			"capital": "Iqaluit",
+			"peak": "Puncak Barbeau"
+		}
+	},
+	"unit-kinds": {
+		"Province": {
+			"name": "Provinsi"
+		},
+		"Territory": {
+			"name": "Teritori"
+		}
+	},
+	"land-figure-groups": {
+		"canada/people": {
+			"name": "Penduduk"
+		},
+		"canada/land": {
+			"name": "Daratan"
+		},
+		"canada/economy": {
+			"name": "Ekonomi"
+		},
+		"canada/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"canada/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada 1 Juli, menurut perkiraan Statistics Canada.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"canada/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km² daratan",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² daratan. Daratan ini tidak menyertakan danau dan sungai.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"canada/growth": {
+			"name": "Pertumbuhan dalam 10 tahun",
+			"unit": "% penduduk lebih banyak daripada 10 tahun sebelumnya",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa banyak tambahan penduduk di sana sejak 1 Juli 10 tahun sebelumnya, dalam persen.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"canada/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"canada/over-65": {
+			"name": "Berusia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
+			"most": "Terbanyak berusia 65 tahun ke atas",
+			"least": "Paling sedikit berusia 65 tahun ke atas"
+		},
+		"canada/immigrants": {
+			"name": "Imigran",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang datang dari negara lain dan memiliki hak untuk menetap di Kanada secara permanen, menurut sensus 2021.",
+			"most": "Imigran terbanyak",
+			"least": "Imigran paling sedikit"
+		},
+		"canada/french": {
+			"name": "Bahasa pertama Prancis",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang satu-satunya bahasa pertamanya sejak kecil adalah bahasa Prancis, menurut sensus 2021.",
+			"most": "Terbanyak berbahasa pertama Prancis",
+			"least": "Paling sedikit berbahasa pertama Prancis"
+		},
+		"canada/indigenous": {
+			"name": "Penduduk Pribumi",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang menyatakan dalam sensus 2021 bahwa mereka adalah First Nations, Métis, atau Inuit.",
+			"most": "Penduduk Pribumi terbanyak",
+			"least": "Penduduk Pribumi paling sedikit"
+		},
+		"canada/area": {
+			"name": "Luas daratan",
+			"unit": "km² daratan",
+			"suffix": " km²",
+			"about": "Ini adalah luas daratan di sana. Angka ini tidak menyertakan danau dan sungai.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"canada/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "dolar Kanada per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah nilai semua barang yang dibuat dan semua jasa yang dijual di sana dalam satu tahun, dalam dolar Kanada pada tahun itu.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"canada/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "dolar Kanada per orang per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah orang yang tinggal di sana pada tahun itu.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"canada/life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana jika angka kematian tetap seperti dalam 3 tahun belakangan. Statistics Canada tidak memberi angka untuk Yukon.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek"
+		},
+		"canada/degree": {
+			"name": "Penduduk bergelar sarjana",
+			"unit": "% penduduk berusia 25 sampai 64 tahun",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang memiliki gelar sarjana atau gelar yang lebih tinggi pada sensus 2021.",
+			"most": "Terbanyak bergelar sarjana",
+			"least": "Paling sedikit bergelar sarjana"
+		}
+	}
+}

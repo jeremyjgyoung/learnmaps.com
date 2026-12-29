@@ -1,0 +1,2406 @@
+{
+	"continents": {
+		"africa": {
+			"name": "अफ़्रीका"
+		},
+		"asia": {
+			"name": "एशिया"
+		},
+		"europe": {
+			"name": "यूरोप"
+		},
+		"north-america": {
+			"name": "उत्तर अमेरिका"
+		},
+		"south-america": {
+			"name": "दक्षिण अमेरिका"
+		},
+		"oceania": {
+			"name": "ओशिनिया"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "मोरक्को",
+			"capital": "रबात"
+		},
+		"algeria": {
+			"name": "अल्जीरिया",
+			"capital": "अल्जीयर्स"
+		},
+		"tunisia": {
+			"name": "ट्यूनीशिया",
+			"capital": "ट्यूनिस"
+		},
+		"libya": {
+			"name": "लीबिया",
+			"capital": "त्रिपोली"
+		},
+		"egypt": {
+			"name": "मिस्र",
+			"capital": "काहिरा"
+		},
+		"sudan": {
+			"name": "सूडान",
+			"capital": "खार्तूम"
+		},
+		"mauritania": {
+			"name": "मॉरिटानिया",
+			"capital": "नुआकशोत"
+		},
+		"mali": {
+			"name": "माली",
+			"capital": "बमाको"
+		},
+		"niger": {
+			"name": "नाइजर",
+			"capital": "नियामे"
+		},
+		"nigeria": {
+			"name": "नाइजीरिया",
+			"capital": "अबुजा"
+		},
+		"senegal": {
+			"name": "सेनेगल",
+			"capital": "डकार"
+		},
+		"cabo-verde": {
+			"name": "केप वर्ड",
+			"capital": "प्राइया"
+		},
+		"gambia": {
+			"name": "गांबिया",
+			"capital": "बांजुल"
+		},
+		"guinea-bissau": {
+			"name": "गिनी-बिसाऊ",
+			"capital": "बिसाऊ"
+		},
+		"guinea": {
+			"name": "गिनी",
+			"capital": "कोनाक्री"
+		},
+		"sierra-leone": {
+			"name": "सिएरा लियोन",
+			"capital": "फ़्रीटाउन"
+		},
+		"liberia": {
+			"name": "लाइबेरिया",
+			"capital": "मोनरोविया"
+		},
+		"cote-d-ivoire": {
+			"name": "आइवरी कोस्ट",
+			"capital": "यामूसूक्रो"
+		},
+		"ghana": {
+			"name": "घाना",
+			"capital": "अक्रा"
+		},
+		"togo": {
+			"name": "टोगो",
+			"capital": "लोमे"
+		},
+		"benin": {
+			"name": "बेनिन",
+			"capital": "पोर्टो-नोवो"
+		},
+		"burkina-faso": {
+			"name": "बुर्किना फ़ासो",
+			"capital": "वागाडूगू"
+		},
+		"chad": {
+			"name": "चाड",
+			"capital": "एनजामेना"
+		},
+		"cameroon": {
+			"name": "कैमरून",
+			"capital": "याउंडे"
+		},
+		"central-african-republic": {
+			"name": "मध्य अफ़्रीकी गणराज्य",
+			"capital": "बांगी"
+		},
+		"dr-congo": {
+			"name": "कांगो लोकतांत्रिक गणराज्य",
+			"capital": "किंशासा"
+		},
+		"republic-of-the-congo": {
+			"name": "कांगो गणराज्य",
+			"capital": "ब्राज़ाविल"
+		},
+		"gabon": {
+			"name": "गैबॉन",
+			"capital": "लिब्रेविल"
+		},
+		"equatorial-guinea": {
+			"name": "इक्वेटोरियल गिनी",
+			"capital": "सिउदाद दे ला पाज़"
+		},
+		"sao-tome-and-principe": {
+			"name": "साओ टोमे और प्रिंसिपे",
+			"capital": "साओ टोमे"
+		},
+		"south-sudan": {
+			"name": "दक्षिण सूडान",
+			"capital": "जुबा"
+		},
+		"ethiopia": {
+			"name": "इथियोपिया",
+			"capital": "अदीस अबाबा"
+		},
+		"eritrea": {
+			"name": "इरिट्रिया",
+			"capital": "अस्मारा"
+		},
+		"djibouti": {
+			"name": "जिबूती",
+			"capital": "जिबूती सिटी"
+		},
+		"somalia": {
+			"name": "सोमालिया",
+			"capital": "मोगादिशु"
+		},
+		"kenya": {
+			"name": "केन्या",
+			"capital": "नैरोबी"
+		},
+		"uganda": {
+			"name": "युगांडा",
+			"capital": "कंपाला"
+		},
+		"rwanda": {
+			"name": "रवांडा",
+			"capital": "किगाली"
+		},
+		"burundi": {
+			"name": "बुरुंडी",
+			"capital": "गितेगा"
+		},
+		"tanzania": {
+			"name": "तंज़ानिया",
+			"capital": "डोडोमा"
+		},
+		"madagascar": {
+			"name": "मेडागास्कर",
+			"capital": "अंतानानारिवो"
+		},
+		"comoros": {
+			"name": "कोमोरोस",
+			"capital": "मोरोनी"
+		},
+		"seychelles": {
+			"name": "सेशेल्स",
+			"capital": "विक्टोरिया"
+		},
+		"mauritius": {
+			"name": "मॉरीशस",
+			"capital": "पोर्ट लुइस"
+		},
+		"angola": {
+			"name": "अंगोला",
+			"capital": "लुआंडा"
+		},
+		"zambia": {
+			"name": "ज़ांबिया",
+			"capital": "लुसाका"
+		},
+		"malawi": {
+			"name": "मलावी",
+			"capital": "लिलोंग्वे"
+		},
+		"mozambique": {
+			"name": "मोज़ांबिक",
+			"capital": "मापुटो"
+		},
+		"zimbabwe": {
+			"name": "ज़िंबाब्वे",
+			"capital": "हरारे"
+		},
+		"botswana": {
+			"name": "बोत्सवाना",
+			"capital": "गैबोरोन"
+		},
+		"namibia": {
+			"name": "नामीबिया",
+			"capital": "विंडहोक"
+		},
+		"south-africa": {
+			"name": "दक्षिण अफ़्रीका",
+			"capital": "प्रिटोरिया (3 राजधानियों में से एक; बाकी दो केप टाउन और ब्लूमफ़ोंटेन हैं)"
+		},
+		"lesotho": {
+			"name": "लेसोथो",
+			"capital": "मासेरू"
+		},
+		"eswatini": {
+			"name": "एस्वातीनी",
+			"capital": "म्बाबाने"
+		},
+		"western-sahara": {
+			"name": "पश्चिमी सहारा",
+			"capital": "लायून (उस हिस्से में जिस पर मोरक्को का नियंत्रण है)",
+			"ownName": "सहरावी अरब लोकतांत्रिक गणराज्य"
+		},
+		"somaliland": {
+			"name": "सोमालीलैंड",
+			"capital": "हरगेइसा",
+			"ownName": "सोमालीलैंड गणराज्य"
+		},
+		"saint-helena": {
+			"name": "सेंट हेलेना",
+			"capital": "जेम्सटाउन"
+		},
+		"mayotte": {
+			"name": "मायोट",
+			"capital": "मामूदज़ू"
+		},
+		"reunion": {
+			"name": "रियूनियन",
+			"capital": "सेंट-डेनिस"
+		},
+		"kazakhstan": {
+			"name": "कज़ाखस्तान",
+			"capital": "अस्ताना"
+		},
+		"uzbekistan": {
+			"name": "उज़्बेकिस्तान",
+			"capital": "ताशकंद"
+		},
+		"turkmenistan": {
+			"name": "तुर्कमेनिस्तान",
+			"capital": "अश्गाबात"
+		},
+		"kyrgyzstan": {
+			"name": "किर्गिज़स्तान",
+			"capital": "बिश्केक"
+		},
+		"tajikistan": {
+			"name": "ताजिकिस्तान",
+			"capital": "दुशांबे"
+		},
+		"georgia": {
+			"name": "जॉर्जिया",
+			"capital": "त्बिलिसी"
+		},
+		"armenia": {
+			"name": "आर्मेनिया",
+			"capital": "येरेवान"
+		},
+		"azerbaijan": {
+			"name": "अज़रबैजान",
+			"capital": "बाकू"
+		},
+		"turkey": {
+			"name": "तुर्की",
+			"capital": "अंकारा"
+		},
+		"syria": {
+			"name": "सीरिया",
+			"capital": "दमिश्क"
+		},
+		"lebanon": {
+			"name": "लेबनान",
+			"capital": "बेरूत"
+		},
+		"israel": {
+			"name": "इज़राइल",
+			"capital": "यरुशलम (स्थिति विवादित)"
+		},
+		"palestine": {
+			"name": "फ़िलिस्तीन",
+			"capital": "रामल्लाह (प्रशासनिक)",
+			"ownName": "फ़िलिस्तीन राज्य"
+		},
+		"jordan": {
+			"name": "जॉर्डन",
+			"capital": "अम्मान"
+		},
+		"iraq": {
+			"name": "इराक",
+			"capital": "बगदाद"
+		},
+		"iran": {
+			"name": "ईरान",
+			"capital": "तेहरान"
+		},
+		"saudi-arabia": {
+			"name": "सऊदी अरब",
+			"capital": "रियाद"
+		},
+		"yemen": {
+			"name": "यमन",
+			"capital": "सना"
+		},
+		"oman": {
+			"name": "ओमान",
+			"capital": "मस्कट"
+		},
+		"united-arab-emirates": {
+			"name": "संयुक्त अरब अमीरात",
+			"capital": "अबू धाबी"
+		},
+		"qatar": {
+			"name": "कतर",
+			"capital": "दोहा"
+		},
+		"kuwait": {
+			"name": "कुवैत",
+			"capital": "कुवैत सिटी"
+		},
+		"bahrain": {
+			"name": "बहरीन",
+			"capital": "मनामा"
+		},
+		"cyprus": {
+			"name": "साइप्रस",
+			"capital": "निकोसिया"
+		},
+		"india": {
+			"name": "भारत",
+			"capital": "नई दिल्ली"
+		},
+		"pakistan": {
+			"name": "पाकिस्तान",
+			"capital": "इस्लामाबाद"
+		},
+		"afghanistan": {
+			"name": "अफ़गानिस्तान",
+			"capital": "काबुल"
+		},
+		"nepal": {
+			"name": "नेपाल",
+			"capital": "काठमांडू"
+		},
+		"bhutan": {
+			"name": "भूटान",
+			"capital": "थिंपू"
+		},
+		"bangladesh": {
+			"name": "बांग्लादेश",
+			"capital": "ढाका"
+		},
+		"sri-lanka": {
+			"name": "श्रीलंका",
+			"capital": "श्री जयवर्धनेपुरा कोट्टे"
+		},
+		"maldives": {
+			"name": "मालदीव",
+			"capital": "माले"
+		},
+		"china": {
+			"name": "चीन",
+			"capital": "बीजिंग"
+		},
+		"mongolia": {
+			"name": "मंगोलिया",
+			"capital": "उलानबटोर"
+		},
+		"japan": {
+			"name": "जापान",
+			"capital": "टोक्यो"
+		},
+		"south-korea": {
+			"name": "दक्षिण कोरिया",
+			"capital": "सियोल"
+		},
+		"north-korea": {
+			"name": "उत्तर कोरिया",
+			"capital": "प्योंगयांग"
+		},
+		"taiwan": {
+			"name": "ताइवान",
+			"capital": "ताइपे",
+			"ownName": "चीन गणराज्य (ताइवान)"
+		},
+		"myanmar": {
+			"name": "म्यांमार",
+			"capital": "नेपीडॉ"
+		},
+		"thailand": {
+			"name": "थाईलैंड",
+			"capital": "बैंकॉक"
+		},
+		"laos": {
+			"name": "लाओस",
+			"capital": "वियनतियान"
+		},
+		"vietnam": {
+			"name": "वियतनाम",
+			"capital": "हनोई"
+		},
+		"cambodia": {
+			"name": "कंबोडिया",
+			"capital": "नोम पेन्ह"
+		},
+		"malaysia": {
+			"name": "मलेशिया",
+			"capital": "कुआलालंपुर"
+		},
+		"singapore": {
+			"name": "सिंगापुर",
+			"capital": "सिंगापुर"
+		},
+		"indonesia": {
+			"name": "इंडोनेशिया",
+			"capital": "जकार्ता"
+		},
+		"philippines": {
+			"name": "फ़िलिपींस",
+			"capital": "मनीला"
+		},
+		"brunei": {
+			"name": "ब्रुनेई",
+			"capital": "बंदर सेरी बेगावान"
+		},
+		"timor-leste": {
+			"name": "तिमोर-लेस्ते",
+			"capital": "दिली"
+		},
+		"northern-cyprus": {
+			"name": "उत्तरी साइप्रस",
+			"capital": "उत्तरी निकोसिया",
+			"ownName": "उत्तरी साइप्रस तुर्की गणराज्य"
+		},
+		"hong-kong": {
+			"name": "हांगकांग",
+			"capital": "हांगकांग"
+		},
+		"macao": {
+			"name": "मकाऊ",
+			"capital": "मकाऊ"
+		},
+		"iceland": {
+			"name": "आइसलैंड",
+			"capital": "रेक्याविक"
+		},
+		"norway": {
+			"name": "नॉर्वे",
+			"capital": "ओस्लो"
+		},
+		"sweden": {
+			"name": "स्वीडन",
+			"capital": "स्टॉकहोम"
+		},
+		"finland": {
+			"name": "फ़िनलैंड",
+			"capital": "हेलसिंकी"
+		},
+		"denmark": {
+			"name": "डेनमार्क",
+			"capital": "कोपेनहेगन"
+		},
+		"estonia": {
+			"name": "एस्टोनिया",
+			"capital": "तालिन"
+		},
+		"latvia": {
+			"name": "लातविया",
+			"capital": "रीगा"
+		},
+		"lithuania": {
+			"name": "लिथुआनिया",
+			"capital": "विल्नियस"
+		},
+		"ireland": {
+			"name": "आयरलैंड",
+			"capital": "डबलिन"
+		},
+		"united-kingdom": {
+			"name": "यूनाइटेड किंगडम",
+			"capital": "लंदन"
+		},
+		"france": {
+			"name": "फ़्रांस",
+			"capital": "पेरिस"
+		},
+		"germany": {
+			"name": "जर्मनी",
+			"capital": "बर्लिन"
+		},
+		"netherlands": {
+			"name": "नीदरलैंड",
+			"capital": "एम्स्टर्डम"
+		},
+		"belgium": {
+			"name": "बेल्जियम",
+			"capital": "ब्रसेल्स"
+		},
+		"luxembourg": {
+			"name": "लक्ज़मबर्ग",
+			"capital": "लक्ज़मबर्ग"
+		},
+		"switzerland": {
+			"name": "स्विट्ज़रलैंड",
+			"capital": "बर्न"
+		},
+		"austria": {
+			"name": "ऑस्ट्रिया",
+			"capital": "वियना"
+		},
+		"portugal": {
+			"name": "पुर्तगाल",
+			"capital": "लिस्बन"
+		},
+		"spain": {
+			"name": "स्पेन",
+			"capital": "मैड्रिड"
+		},
+		"italy": {
+			"name": "इटली",
+			"capital": "रोम"
+		},
+		"andorra": {
+			"name": "एंडोरा",
+			"capital": "एंडोरा ला वेला"
+		},
+		"monaco": {
+			"name": "मोनाको",
+			"capital": "मोनाको"
+		},
+		"liechtenstein": {
+			"name": "लिकटेंस्टीन",
+			"capital": "वादुज़"
+		},
+		"san-marino": {
+			"name": "सान मारिनो",
+			"capital": "सान मारिनो"
+		},
+		"vatican-city": {
+			"name": "वेटिकन सिटी",
+			"capital": "वेटिकन सिटी",
+			"ownName": "वेटिकन सिटी राज्य"
+		},
+		"malta": {
+			"name": "माल्टा",
+			"capital": "वैलेटा"
+		},
+		"poland": {
+			"name": "पोलैंड",
+			"capital": "वारसॉ"
+		},
+		"czechia": {
+			"name": "चेक गणराज्य",
+			"capital": "प्राग"
+		},
+		"slovakia": {
+			"name": "स्लोवाकिया",
+			"capital": "ब्रातिस्लावा"
+		},
+		"hungary": {
+			"name": "हंगरी",
+			"capital": "बुडापेस्ट"
+		},
+		"romania": {
+			"name": "रोमानिया",
+			"capital": "बुखारेस्ट"
+		},
+		"bulgaria": {
+			"name": "बुल्गारिया",
+			"capital": "सोफ़िया"
+		},
+		"serbia": {
+			"name": "सर्बिया",
+			"capital": "बेलग्रेड"
+		},
+		"croatia": {
+			"name": "क्रोएशिया",
+			"capital": "ज़ाग्रेब"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "बोस्निया और हर्ज़ेगोविना",
+			"capital": "साराजेवो"
+		},
+		"slovenia": {
+			"name": "स्लोवेनिया",
+			"capital": "लुब्लियाना"
+		},
+		"albania": {
+			"name": "अल्बानिया",
+			"capital": "तिराना"
+		},
+		"north-macedonia": {
+			"name": "उत्तर मैसेडोनिया",
+			"capital": "स्कोप्जे"
+		},
+		"greece": {
+			"name": "यूनान",
+			"capital": "एथेंस"
+		},
+		"kosovo": {
+			"name": "कोसोवो",
+			"capital": "प्रिस्टिना",
+			"ownName": "कोसोवो गणराज्य"
+		},
+		"montenegro": {
+			"name": "मोंटेनेग्रो",
+			"capital": "पोडगोरिका"
+		},
+		"moldova": {
+			"name": "मोल्दोवा",
+			"capital": "किशिनाउ"
+		},
+		"ukraine": {
+			"name": "यूक्रेन",
+			"capital": "कीव"
+		},
+		"belarus": {
+			"name": "बेलारूस",
+			"capital": "मिंस्क"
+		},
+		"russia": {
+			"name": "रूस",
+			"capital": "मॉस्को"
+		},
+		"faroe-islands": {
+			"name": "फ़ेरो द्वीप समूह",
+			"capital": "तोर्शाव्न"
+		},
+		"aland": {
+			"name": "ऑलैंड",
+			"capital": "मारिएहाम्न"
+		},
+		"isle-of-man": {
+			"name": "आइल ऑफ़ मैन",
+			"capital": "डगलस"
+		},
+		"guernsey": {
+			"name": "गर्नसी",
+			"capital": "सेंट पीटर पोर्ट"
+		},
+		"jersey": {
+			"name": "जर्सी",
+			"capital": "सेंट हेलियर"
+		},
+		"gibraltar": {
+			"name": "जिब्राल्टर",
+			"capital": "जिब्राल्टर"
+		},
+		"canada": {
+			"name": "कनाडा",
+			"capital": "ओटावा"
+		},
+		"united-states": {
+			"name": "संयुक्त राज्य अमेरिका",
+			"capital": "वॉशिंगटन डी.सी."
+		},
+		"mexico": {
+			"name": "मेक्सिको",
+			"capital": "मेक्सिको सिटी"
+		},
+		"guatemala": {
+			"name": "ग्वाटेमाला",
+			"capital": "ग्वाटेमाला सिटी"
+		},
+		"belize": {
+			"name": "बेलीज़",
+			"capital": "बेल्मोपान"
+		},
+		"honduras": {
+			"name": "होंडुरास",
+			"capital": "तेगुसिगल्पा"
+		},
+		"el-salvador": {
+			"name": "अल साल्वाडोर",
+			"capital": "सान साल्वाडोर"
+		},
+		"nicaragua": {
+			"name": "निकारागुआ",
+			"capital": "मानागुआ"
+		},
+		"costa-rica": {
+			"name": "कोस्टा रिका",
+			"capital": "सान होसे"
+		},
+		"panama": {
+			"name": "पनामा",
+			"capital": "पनामा सिटी"
+		},
+		"cuba": {
+			"name": "क्यूबा",
+			"capital": "हवाना"
+		},
+		"haiti": {
+			"name": "हैती",
+			"capital": "पोर्ट-ओ-प्रिंस"
+		},
+		"dominican-republic": {
+			"name": "डोमिनिकन गणराज्य",
+			"capital": "सांतो डोमिंगो"
+		},
+		"jamaica": {
+			"name": "जमैका",
+			"capital": "किंग्स्टन"
+		},
+		"bahamas": {
+			"name": "बहामास",
+			"capital": "नसाऊ"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "सेंट किट्स और नेविस",
+			"capital": "बासटेयर"
+		},
+		"antigua-and-barbuda": {
+			"name": "एंटीगुआ और बारबुडा",
+			"capital": "सेंट जॉन्स"
+		},
+		"dominica": {
+			"name": "डोमिनिका",
+			"capital": "रोज़ो"
+		},
+		"saint-lucia": {
+			"name": "सेंट लूसिया",
+			"capital": "कैस्ट्रीज़"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "सेंट विंसेंट और ग्रेनाडाइंस",
+			"capital": "किंग्सटाउन"
+		},
+		"barbados": {
+			"name": "बारबाडोस",
+			"capital": "ब्रिजटाउन"
+		},
+		"grenada": {
+			"name": "ग्रेनाडा",
+			"capital": "सेंट जॉर्जेस"
+		},
+		"trinidad-and-tobago": {
+			"name": "त्रिनिदाद और टोबैगो",
+			"capital": "पोर्ट ऑफ़ स्पेन"
+		},
+		"greenland": {
+			"name": "ग्रीनलैंड",
+			"capital": "नूक"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "सेंट पिएरे और मिकेलॉन",
+			"capital": "सेंट-पिएरे"
+		},
+		"bermuda": {
+			"name": "बरमूडा",
+			"capital": "हैमिल्टन"
+		},
+		"turks-and-caicos-islands": {
+			"name": "टर्क्स और कैकोस द्वीप समूह",
+			"capital": "कोबर्न टाउन"
+		},
+		"cayman-islands": {
+			"name": "केमैन द्वीप समूह",
+			"capital": "जॉर्ज टाउन"
+		},
+		"puerto-rico": {
+			"name": "प्यूर्टो रिको",
+			"capital": "सान हुआन"
+		},
+		"u-s-virgin-islands": {
+			"name": "अमेरिकी वर्जिन द्वीप समूह",
+			"capital": "शार्लट अमाली"
+		},
+		"british-virgin-islands": {
+			"name": "ब्रिटिश वर्जिन द्वीप समूह",
+			"capital": "रोड टाउन"
+		},
+		"anguilla": {
+			"name": "एंगुइला",
+			"capital": "द वैली"
+		},
+		"saint-martin": {
+			"name": "सेंट मार्टिन",
+			"capital": "मारीगो"
+		},
+		"sint-maarten": {
+			"name": "सिंट मार्टेन",
+			"capital": "फ़िलिप्सबर्ग"
+		},
+		"saint-barthelemy": {
+			"name": "सेंट बार्थेलेमी",
+			"capital": "गुस्ताविया"
+		},
+		"montserrat": {
+			"name": "मोंटसेराट",
+			"capital": "ब्रेड्स (प्लिमथ को लोग छोड़ चुके हैं)"
+		},
+		"guadeloupe": {
+			"name": "ग्वाडेलूप",
+			"capital": "बास-तेर"
+		},
+		"martinique": {
+			"name": "मार्टीनिक",
+			"capital": "फ़ोर्ट-डी-फ़्रांस"
+		},
+		"aruba": {
+			"name": "अरूबा",
+			"capital": "ओरान्येस्टाड"
+		},
+		"curacao": {
+			"name": "कुरासाओ",
+			"capital": "विलेमस्टाड"
+		},
+		"brazil": {
+			"name": "ब्राज़ील",
+			"capital": "ब्रासीलिया"
+		},
+		"argentina": {
+			"name": "अर्जेंटीना",
+			"capital": "ब्यूनस आयर्स"
+		},
+		"chile": {
+			"name": "चिली",
+			"capital": "सैंटियागो"
+		},
+		"peru": {
+			"name": "पेरू",
+			"capital": "लीमा"
+		},
+		"colombia": {
+			"name": "कोलंबिया",
+			"capital": "बोगोटा"
+		},
+		"venezuela": {
+			"name": "वेनेज़ुएला",
+			"capital": "कराकस"
+		},
+		"ecuador": {
+			"name": "इक्वाडोर",
+			"capital": "कीटो"
+		},
+		"bolivia": {
+			"name": "बोलीविया",
+			"capital": "सूक्रे (सरकार ला पाज़ में है)"
+		},
+		"paraguay": {
+			"name": "पराग्वे",
+			"capital": "असुनसियोन"
+		},
+		"uruguay": {
+			"name": "उरुग्वे",
+			"capital": "मोंटेवीडियो"
+		},
+		"guyana": {
+			"name": "गुयाना",
+			"capital": "जॉर्जटाउन"
+		},
+		"suriname": {
+			"name": "सूरीनाम",
+			"capital": "पैरामारिबो"
+		},
+		"french-guiana": {
+			"name": "फ़्रेंच गुयाना",
+			"capital": "कायेन"
+		},
+		"falkland-islands": {
+			"name": "फ़ॉकलैंड द्वीप समूह",
+			"capital": "स्टैनली"
+		},
+		"australia": {
+			"name": "ऑस्ट्रेलिया",
+			"capital": "कैनबरा"
+		},
+		"new-zealand": {
+			"name": "न्यूज़ीलैंड",
+			"capital": "वेलिंगटन"
+		},
+		"papua-new-guinea": {
+			"name": "पापुआ न्यू गिनी",
+			"capital": "पोर्ट मोरेस्बी"
+		},
+		"fiji": {
+			"name": "फ़िजी",
+			"capital": "सूवा"
+		},
+		"solomon-islands": {
+			"name": "सोलोमन द्वीप समूह",
+			"capital": "होनियारा"
+		},
+		"vanuatu": {
+			"name": "वनुआतू",
+			"capital": "पोर्ट विला"
+		},
+		"palau": {
+			"name": "पलाऊ",
+			"capital": "न्गेरुलमुद"
+		},
+		"micronesia": {
+			"name": "माइक्रोनेशिया",
+			"capital": "पालिकिर"
+		},
+		"marshall-islands": {
+			"name": "मार्शल द्वीप समूह",
+			"capital": "माजुरो"
+		},
+		"nauru": {
+			"name": "नाउरू",
+			"capital": "यारेन (कोई आधिकारिक राजधानी नहीं)"
+		},
+		"kiribati": {
+			"name": "किरिबाती",
+			"capital": "दक्षिण तरावा"
+		},
+		"tuvalu": {
+			"name": "तुवालू",
+			"capital": "फ़ूनाफ़ूती"
+		},
+		"samoa": {
+			"name": "समोआ",
+			"capital": "आपिया"
+		},
+		"tonga": {
+			"name": "टोंगा",
+			"capital": "नुकुअलोफ़ा"
+		},
+		"new-caledonia": {
+			"name": "न्यू कैलेडोनिया",
+			"capital": "नूमिया"
+		},
+		"norfolk-island": {
+			"name": "नॉरफ़ॉक द्वीप",
+			"capital": "किंग्स्टन"
+		},
+		"guam": {
+			"name": "गुआम",
+			"capital": "हगात्न्या"
+		},
+		"northern-mariana-islands": {
+			"name": "उत्तरी मारियाना द्वीप समूह",
+			"capital": "साइपान"
+		},
+		"wallis-and-futuna": {
+			"name": "वालिस और फ़्यूचूना",
+			"capital": "माता-उतू"
+		},
+		"tokelau": {
+			"name": "टोकेलाऊ",
+			"capital": "कोई नहीं (3 एटॉल में से हर एक अपना शासन खुद चलाता है)"
+		},
+		"american-samoa": {
+			"name": "अमेरिकी समोआ",
+			"capital": "पागो पागो"
+		},
+		"niue": {
+			"name": "नियूए",
+			"capital": "अलोफ़ी"
+		},
+		"cook-islands": {
+			"name": "कुक द्वीप समूह",
+			"capital": "अवारुआ"
+		},
+		"french-polynesia": {
+			"name": "फ़्रेंच पोलिनेशिया",
+			"capital": "पापीते"
+		},
+		"pitcairn-islands": {
+			"name": "पिटकेर्न द्वीप समूह",
+			"capital": "एडम्सटाउन"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "संयुक्त राष्ट्र का सदस्य राज्य"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "विवादित क्षेत्र: नक्शा केवल वह हिस्सा दिखाता है जिस पर मोरक्को का नियंत्रण नहीं है"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "स्वघोषित राज्य, जिस पर सोमालिया का दावा है"
+		},
+		"British Overseas Territory": {
+			"name": "ब्रिटिश समुद्रपार क्षेत्र"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "फ़्रांस का समुद्रपार विभाग, जिस पर कोमोरोस का दावा है"
+		},
+		"Overseas department of France": {
+			"name": "फ़्रांस का समुद्रपार विभाग"
+		},
+		"UN observer state": {
+			"name": "संयुक्त राष्ट्र का पर्यवेक्षक राज्य"
+		},
+		"Partially recognised state": {
+			"name": "आंशिक मान्यता प्राप्त राज्य"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "स्वघोषित राज्य, जिसे केवल तुर्की मान्यता देता है"
+		},
+		"Special administrative region of China": {
+			"name": "चीन का विशेष प्रशासनिक क्षेत्र"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "डेनमार्क का स्वायत्त क्षेत्र"
+		},
+		"Autonomous region of Finland": {
+			"name": "फ़िनलैंड का स्वायत्त क्षेत्र"
+		},
+		"British Crown Dependency": {
+			"name": "ब्रिटिश क्राउन के अधीन क्षेत्र"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "ब्रिटिश समुद्रपार क्षेत्र, जिस पर स्पेन का दावा है"
+		},
+		"Overseas collectivity of France": {
+			"name": "फ़्रांस की समुद्रपार प्रशासनिक इकाई"
+		},
+		"Territory of the United States": {
+			"name": "संयुक्त राज्य अमेरिका का क्षेत्र"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "नीदरलैंड राजशाही में शामिल देश"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "ब्रिटिश समुद्रपार क्षेत्र, जिस पर अर्जेंटीना का दावा है"
+		},
+		"Special collectivity of France": {
+			"name": "फ़्रांस की विशेष प्रशासनिक इकाई"
+		},
+		"External territory of Australia": {
+			"name": "ऑस्ट्रेलिया का बाहरी क्षेत्र"
+		},
+		"Territory of New Zealand": {
+			"name": "न्यूज़ीलैंड का क्षेत्र"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "स्वशासित, न्यूज़ीलैंड के साथ मुक्त सहयोग में"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "उत्तरी अफ़्रीका"
+		},
+		"West Africa": {
+			"name": "पश्चिमी अफ़्रीका"
+		},
+		"Central Africa": {
+			"name": "मध्य अफ़्रीका"
+		},
+		"East Africa": {
+			"name": "पूर्वी अफ़्रीका"
+		},
+		"Southern Africa": {
+			"name": "दक्षिणी अफ़्रीका"
+		},
+		"Territories & disputed areas": {
+			"name": "क्षेत्र और विवादित इलाके"
+		},
+		"Central Asia & Caucasus": {
+			"name": "मध्य एशिया और कॉकेशस"
+		},
+		"Middle East": {
+			"name": "मध्य पूर्व"
+		},
+		"South Asia": {
+			"name": "दक्षिण एशिया"
+		},
+		"East Asia": {
+			"name": "पूर्वी एशिया"
+		},
+		"South-East Asia": {
+			"name": "दक्षिण-पूर्व एशिया"
+		},
+		"Northern Europe": {
+			"name": "उत्तरी यूरोप"
+		},
+		"Western Europe": {
+			"name": "पश्चिमी यूरोप"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "पूर्वी यूरोप और बाल्कन"
+		},
+		"Territories": {
+			"name": "क्षेत्र"
+		},
+		"North America": {
+			"name": "उत्तर अमेरिका"
+		},
+		"Central America & Caribbean": {
+			"name": "मध्य अमेरिका और कैरिबियन"
+		},
+		"South America": {
+			"name": "दक्षिण अमेरिका"
+		},
+		"Oceania": {
+			"name": "ओशिनिया"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "नील"
+		},
+		"congo-river": {
+			"name": "कांगो"
+		},
+		"niger-river": {
+			"name": "नाइजर"
+		},
+		"zambezi": {
+			"name": "ज़ांबेज़ी"
+		},
+		"orange-river": {
+			"name": "ऑरेंज"
+		},
+		"limpopo": {
+			"name": "लिंपोपो"
+		},
+		"lake-victoria": {
+			"name": "विक्टोरिया झील"
+		},
+		"lake-tanganyika": {
+			"name": "तांगानिका झील"
+		},
+		"lake-malawi": {
+			"name": "मलावी झील"
+		},
+		"lake-chad": {
+			"name": "चाड झील"
+		},
+		"lake-volta": {
+			"name": "वोल्टा झील"
+		},
+		"atlas-mountains": {
+			"name": "एटलस पर्वत"
+		},
+		"ethiopian-highlands": {
+			"name": "इथियोपियाई उच्चभूमि"
+		},
+		"drakensberg": {
+			"name": "ड्रेकेंसबर्ग"
+		},
+		"sahara": {
+			"name": "सहारा"
+		},
+		"kalahari": {
+			"name": "कालाहारी"
+		},
+		"namib": {
+			"name": "नामीब"
+		},
+		"gulf-of-guinea": {
+			"name": "गिनी की खाड़ी"
+		},
+		"mozambique-channel": {
+			"name": "मोज़ांबिक चैनल"
+		},
+		"yangtze": {
+			"name": "यांग्त्ज़ी"
+		},
+		"yellow-river": {
+			"name": "पीली नदी"
+		},
+		"mekong": {
+			"name": "मेकांग"
+		},
+		"ganges": {
+			"name": "गंगा"
+		},
+		"indus": {
+			"name": "सिंधु"
+		},
+		"brahmaputra": {
+			"name": "ब्रह्मपुत्र"
+		},
+		"euphrates": {
+			"name": "फ़रात"
+		},
+		"tigris": {
+			"name": "दजला"
+		},
+		"ob": {
+			"name": "ओब"
+		},
+		"yenisey": {
+			"name": "येनिसेई"
+		},
+		"lena": {
+			"name": "लेना"
+		},
+		"amur": {
+			"name": "आमूर"
+		},
+		"irrawaddy": {
+			"name": "इरावदी"
+		},
+		"lake-baikal": {
+			"name": "बैकाल झील"
+		},
+		"lake-balkhash": {
+			"name": "बल्खश झील"
+		},
+		"aral-sea": {
+			"name": "अरल सागर"
+		},
+		"dead-sea": {
+			"name": "मृत सागर"
+		},
+		"himalayas": {
+			"name": "हिमालय"
+		},
+		"hindu-kush": {
+			"name": "हिंदू कुश"
+		},
+		"tian-shan": {
+			"name": "तियान शान"
+		},
+		"kunlun-mountains": {
+			"name": "कुनलुन पर्वत"
+		},
+		"zagros-mountains": {
+			"name": "ज़ाग्रोस पर्वत"
+		},
+		"gobi": {
+			"name": "गोबी"
+		},
+		"arabian-desert": {
+			"name": "रुब अल-खाली"
+		},
+		"thar": {
+			"name": "थार"
+		},
+		"karakum": {
+			"name": "काराकुम"
+		},
+		"syrian-desert": {
+			"name": "सीरियाई रेगिस्तान"
+		},
+		"caspian-sea": {
+			"name": "कैस्पियन सागर"
+		},
+		"red-sea": {
+			"name": "लाल सागर"
+		},
+		"persian-gulf": {
+			"name": "फ़ारस की खाड़ी"
+		},
+		"arabian-sea": {
+			"name": "अरब सागर"
+		},
+		"bay-of-bengal": {
+			"name": "बंगाल की खाड़ी"
+		},
+		"south-china-sea": {
+			"name": "दक्षिण चीन सागर"
+		},
+		"east-china-sea": {
+			"name": "पूर्वी चीन सागर"
+		},
+		"sea-of-japan": {
+			"name": "जापान सागर"
+		},
+		"sea-of-okhotsk": {
+			"name": "ओखोत्स्क सागर"
+		},
+		"philippine-sea": {
+			"name": "फ़िलिपीन सागर"
+		},
+		"volga": {
+			"name": "वोल्गा"
+		},
+		"danube": {
+			"name": "डेन्यूब"
+		},
+		"rhine": {
+			"name": "राइन"
+		},
+		"dnieper": {
+			"name": "नीपर"
+		},
+		"don": {
+			"name": "डॉन"
+		},
+		"vistula": {
+			"name": "विस्तुला"
+		},
+		"elbe": {
+			"name": "एल्बे"
+		},
+		"loire": {
+			"name": "लुआर"
+		},
+		"thames": {
+			"name": "टेम्स"
+		},
+		"lake-ladoga": {
+			"name": "लाडोगा झील"
+		},
+		"alps": {
+			"name": "आल्प्स"
+		},
+		"pyrenees": {
+			"name": "पिरेनीज़"
+		},
+		"carpathians": {
+			"name": "कार्पेथियन"
+		},
+		"caucasus": {
+			"name": "कॉकेशस"
+		},
+		"ural-mountains": {
+			"name": "यूराल पर्वत"
+		},
+		"scandinavian-mountains": {
+			"name": "स्कैंडिनेवियाई पर्वत"
+		},
+		"mediterranean-sea": {
+			"name": "भूमध्य सागर"
+		},
+		"black-sea": {
+			"name": "काला सागर"
+		},
+		"baltic-sea": {
+			"name": "बाल्टिक सागर"
+		},
+		"north-sea": {
+			"name": "उत्तरी सागर"
+		},
+		"adriatic-sea": {
+			"name": "एड्रियाटिक सागर"
+		},
+		"aegean-sea": {
+			"name": "एजियन सागर"
+		},
+		"barents-sea": {
+			"name": "बैरेंट्स सागर"
+		},
+		"bay-of-biscay": {
+			"name": "बिस्के की खाड़ी"
+		},
+		"english-channel": {
+			"name": "इंग्लिश चैनल"
+		},
+		"mississippi": {
+			"name": "मिसिसिपी"
+		},
+		"missouri": {
+			"name": "मिसौरी"
+		},
+		"st-lawrence": {
+			"name": "सेंट लॉरेंस"
+		},
+		"colorado-river": {
+			"name": "कोलोराडो"
+		},
+		"rio-grande": {
+			"name": "रियो ग्रांडे"
+		},
+		"yukon": {
+			"name": "यूकॉन"
+		},
+		"mackenzie": {
+			"name": "मैकेंज़ी"
+		},
+		"lake-superior": {
+			"name": "सुपीरियर झील"
+		},
+		"lake-michigan": {
+			"name": "मिशिगन झील"
+		},
+		"lake-huron": {
+			"name": "ह्यूरन झील"
+		},
+		"lake-erie": {
+			"name": "ईरी झील"
+		},
+		"lake-ontario": {
+			"name": "ओंटारियो झील"
+		},
+		"great-bear-lake": {
+			"name": "ग्रेट बेयर झील"
+		},
+		"great-slave-lake": {
+			"name": "ग्रेट स्लेव झील"
+		},
+		"lake-winnipeg": {
+			"name": "विनिपेग झील"
+		},
+		"rocky-mountains": {
+			"name": "रॉकी पर्वत"
+		},
+		"appalachians": {
+			"name": "एपलेशियन पर्वत"
+		},
+		"sierra-madre-occidental": {
+			"name": "सिएरा माद्रे ऑक्सिडेंटल"
+		},
+		"gulf-of-mexico": {
+			"name": "मेक्सिको की खाड़ी"
+		},
+		"caribbean-sea": {
+			"name": "कैरिबियन सागर"
+		},
+		"hudson-bay": {
+			"name": "हडसन की खाड़ी"
+		},
+		"gulf-of-alaska": {
+			"name": "अलास्का की खाड़ी"
+		},
+		"gulf-of-california": {
+			"name": "कैलिफ़ोर्निया की खाड़ी"
+		},
+		"amazon": {
+			"name": "अमेज़न"
+		},
+		"parana": {
+			"name": "पराना"
+		},
+		"orinoco": {
+			"name": "ओरिनोको"
+		},
+		"sao-francisco": {
+			"name": "साओ फ़्रांसिस्को"
+		},
+		"lake-titicaca": {
+			"name": "टिटिकाका झील"
+		},
+		"andes": {
+			"name": "एंडीज़"
+		},
+		"atacama": {
+			"name": "अटाकामा"
+		},
+		"rio-de-la-plata": {
+			"name": "रियो दे ला प्लाता"
+		},
+		"murray": {
+			"name": "मरे"
+		},
+		"darling": {
+			"name": "डार्लिंग"
+		},
+		"lake-eyre": {
+			"name": "आयर झील"
+		},
+		"great-dividing-range": {
+			"name": "ग्रेट डिवाइडिंग रेंज"
+		},
+		"southern-alps": {
+			"name": "दक्षिणी आल्प्स"
+		},
+		"great-victoria-desert": {
+			"name": "ग्रेट विक्टोरिया रेगिस्तान"
+		},
+		"great-sandy-desert": {
+			"name": "ग्रेट सैंडी रेगिस्तान"
+		},
+		"coral-sea": {
+			"name": "कोरल सागर"
+		},
+		"tasman-sea": {
+			"name": "तस्मान सागर"
+		},
+		"timor-sea": {
+			"name": "तिमोर सागर"
+		},
+		"gulf-of-carpentaria": {
+			"name": "कार्पेंटारिया की खाड़ी"
+		},
+		"pacific-ocean": {
+			"name": "प्रशांत महासागर"
+		},
+		"atlantic-ocean": {
+			"name": "अटलांटिक महासागर"
+		},
+		"indian-ocean": {
+			"name": "हिंद महासागर"
+		},
+		"arctic-ocean": {
+			"name": "आर्कटिक महासागर"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "नदी",
+			"many": "नदियाँ"
+		},
+		"lake": {
+			"one": "झील",
+			"many": "झीलें"
+		},
+		"range": {
+			"one": "पर्वतमाला",
+			"many": "पर्वतमालाएँ"
+		},
+		"desert": {
+			"one": "रेगिस्तान",
+			"many": "रेगिस्तान"
+		},
+		"sea": {
+			"one": "सागर",
+			"many": "सागर और खाड़ियाँ"
+		},
+		"ocean": {
+			"one": "महासागर",
+			"many": "महासागर"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "लोग"
+		},
+		"land": {
+			"name": "ज़मीन"
+		},
+		"economy": {
+			"name": "अर्थव्यवस्था"
+		},
+		"living": {
+			"name": "जीवन की गुणवत्ता"
+		},
+		"air": {
+			"name": "हवा और समुद्र"
+		},
+		"grows": {
+			"name": "फ़सलें और मछली"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "जनसंख्या",
+			"unit": "लोग",
+			"suffix": "",
+			"about": "यह वहाँ रहने वाले लोगों की संख्या है।",
+			"most": "सबसे ज़्यादा लोग",
+			"least": "सबसे कम लोग",
+			"question": "किस स्थान पर ज़्यादा लोग हैं?"
+		},
+		"density": {
+			"name": "जनसंख्या घनत्व",
+			"unit": "लोग प्रति वर्ग किमी",
+			"suffix": " प्रति वर्ग किमी",
+			"about": "यह ज़मीन के हर वर्ग किमी पर लोगों की संख्या है।",
+			"most": "सबसे ज़्यादा घनत्व",
+			"least": "सबसे कम घनत्व",
+			"question": "किस स्थान का जनसंख्या घनत्व ज़्यादा है?"
+		},
+		"cities": {
+			"name": "शहरों और कस्बों के लोग",
+			"unit": "% लोग",
+			"suffix": "%",
+			"about": "यह उन लोगों का हिस्सा है जो शहरों और कस्बों में रहते हैं, गाँवों में नहीं।",
+			"most": "शहरों और कस्बों में सबसे ज़्यादा",
+			"least": "शहरों और कस्बों में सबसे कम",
+			"question": "किस स्थान पर लोगों का ज़्यादा बड़ा हिस्सा शहरों और कस्बों में रहता है?"
+		},
+		"median-age": {
+			"name": "मध्यिका आयु",
+			"unit": "साल",
+			"suffix": " साल",
+			"about": "आधे लोगों की उम्र इससे ज़्यादा है और आधे लोगों की इससे कम।",
+			"most": "सबसे ज़्यादा मध्यिका आयु",
+			"least": "सबसे कम मध्यिका आयु",
+			"question": "किस स्थान की मध्यिका आयु ज़्यादा है?"
+		},
+		"children": {
+			"name": "प्रति महिला बच्चे",
+			"unit": "बच्चे प्रति महिला",
+			"suffix": " प्रति महिला",
+			"about": "यह उन बच्चों की औसत संख्या है जो एक महिला के जीवन में होते हैं, अगर जन्म दरें आज जैसी रहें।",
+			"most": "प्रति महिला सबसे ज़्यादा बच्चे",
+			"least": "प्रति महिला सबसे कम बच्चे",
+			"question": "किस स्थान पर प्रति महिला ज़्यादा बच्चे हैं?"
+		},
+		"life-expectancy": {
+			"name": "जीवन प्रत्याशा",
+			"unit": "साल",
+			"suffix": " साल",
+			"about": "आज वहाँ पैदा हुआ बच्चा औसतन इतने साल जिएगा, अगर मृत्यु दरें न बदलें।",
+			"most": "सबसे ज़्यादा जीवन प्रत्याशा",
+			"least": "सबसे कम जीवन प्रत्याशा",
+			"question": "किस स्थान की जीवन प्रत्याशा ज़्यादा है?"
+		},
+		"area": {
+			"name": "क्षेत्रफल",
+			"unit": "वर्ग किमी",
+			"suffix": " वर्ग किमी",
+			"about": "Learn Maps इस नक्शे पर क्षेत्रफल मापता है और उसमें झीलें भी गिनता है। जो स्थान मापने के लिए बहुत छोटा है, उसके लिए यह ज़मीन का वह क्षेत्रफल लेता है जो World Bank प्रकाशित करता है।",
+			"most": "सबसे ज़्यादा क्षेत्रफल",
+			"least": "सबसे कम क्षेत्रफल",
+			"question": "किस स्थान का क्षेत्रफल ज़्यादा है?"
+		},
+		"farmland": {
+			"name": "खेती की ज़मीन",
+			"unit": "% ज़मीन",
+			"suffix": "%",
+			"about": "यह ज़मीन का वह हिस्सा है जिसे लोग फ़सलों और पालतू पशुओं के लिए इस्तेमाल करते हैं।",
+			"most": "सबसे ज़्यादा खेती की ज़मीन",
+			"least": "सबसे कम खेती की ज़मीन",
+			"question": "किस स्थान पर खेती की ज़मीन का हिस्सा ज़्यादा है?"
+		},
+		"forest": {
+			"name": "वन",
+			"unit": "% ज़मीन",
+			"suffix": "%",
+			"about": "यह ज़मीन का वह हिस्सा है जो वन से ढका है।",
+			"most": "सबसे ज़्यादा वन",
+			"least": "सबसे कम वन",
+			"question": "किस स्थान पर वन का हिस्सा ज़्यादा है?"
+		},
+		"protected": {
+			"name": "संरक्षित ज़मीन",
+			"unit": "% ज़मीन",
+			"suffix": "%",
+			"about": "यह ज़मीन का वह हिस्सा है जो राष्ट्रीय उद्यानों और अभयारण्यों के रूप में संरक्षित है।",
+			"most": "सबसे ज़्यादा संरक्षित ज़मीन",
+			"least": "सबसे कम संरक्षित ज़मीन",
+			"question": "किस स्थान पर संरक्षित ज़मीन का हिस्सा ज़्यादा है?"
+		},
+		"temperature": {
+			"name": "तापमान",
+			"unit": "°C, एक साल का औसत",
+			"suffix": " °C",
+			"about": "यह एक साल में पूरे स्थान की हवा का औसत तापमान है। यह कई सालों का औसत नहीं है।",
+			"most": "सबसे ज़्यादा तापमान",
+			"least": "सबसे कम तापमान",
+			"question": "उस साल किस स्थान का औसत तापमान ज़्यादा था?"
+		},
+		"rain": {
+			"name": "बारिश और बर्फ़",
+			"unit": "मिमी, एक साल में",
+			"suffix": " मिमी",
+			"about": "यह एक साल में पूरे स्थान पर गिरी बारिश और बर्फ़ का औसत है। यह कई सालों का औसत नहीं है।",
+			"most": "सबसे ज़्यादा बारिश और बर्फ़",
+			"least": "सबसे कम बारिश और बर्फ़",
+			"question": "उस साल किस स्थान पर ज़्यादा बारिश और बर्फ़ गिरी?"
+		},
+		"income": {
+			"name": "प्रति व्यक्ति उत्पादन",
+			"unit": "अंतरराष्ट्रीय $ प्रति व्यक्ति प्रति साल",
+			"suffix": "",
+			"prefix": "$",
+			"about": "यह वहाँ एक साल में बनी सभी चीज़ों का मूल्य है, जिसे लोगों की संख्या से भाग दिया गया है। डॉलर वहाँ की कीमतों के हिसाब से समायोजित हैं।",
+			"most": "सबसे ज़्यादा प्रति व्यक्ति उत्पादन",
+			"least": "सबसे कम प्रति व्यक्ति उत्पादन",
+			"question": "किस स्थान का प्रति व्यक्ति उत्पादन ज़्यादा है?"
+		},
+		"farming": {
+			"name": "खेती का हिस्सा",
+			"unit": "% अर्थव्यवस्था",
+			"suffix": "%",
+			"about": "यह वहाँ बनी सभी चीज़ों के मूल्य का वह हिस्सा है जो खेती, वानिकी और मछली पकड़ने से आता है।",
+			"most": "खेती का सबसे ज़्यादा हिस्सा",
+			"least": "खेती का सबसे कम हिस्सा",
+			"question": "किस स्थान के उत्पादन में खेती का हिस्सा ज़्यादा है?"
+		},
+		"farm-workers": {
+			"name": "खेती के कामगार",
+			"unit": "% कामगार",
+			"suffix": "%",
+			"about": "यह उन कामगारों का हिस्सा है जो खेती, वानिकी या मछली पकड़ने का काम करते हैं।",
+			"most": "खेती के सबसे ज़्यादा कामगार",
+			"least": "खेती के सबसे कम कामगार",
+			"question": "किस स्थान पर खेती के कामगारों का हिस्सा ज़्यादा है?"
+		},
+		"manufacturing": {
+			"name": "विनिर्माण का हिस्सा",
+			"unit": "% अर्थव्यवस्था",
+			"suffix": "%",
+			"about": "यह वहाँ बनी सभी चीज़ों के मूल्य का वह हिस्सा है जो कारखानों और कार्यशालाओं में बने सामान से आता है।",
+			"most": "विनिर्माण का सबसे ज़्यादा हिस्सा",
+			"least": "विनिर्माण का सबसे कम हिस्सा",
+			"question": "किस स्थान के उत्पादन में विनिर्माण का हिस्सा ज़्यादा है?"
+		},
+		"poverty": {
+			"name": "अत्यधिक गरीबी",
+			"unit": "% लोग",
+			"suffix": "%",
+			"about": "यह उन लोगों का हिस्सा है जो हर दिन $3 से कम पर गुज़ारा करते हैं। यह रकम वहाँ की कीमतों के हिसाब से समायोजित है। आँकड़े सर्वेक्षणों से आते हैं, इसलिए हर स्थान का साल अलग है।",
+			"most": "अत्यधिक गरीबी में सबसे ज़्यादा लोग",
+			"least": "अत्यधिक गरीबी में सबसे कम लोग",
+			"question": "किस स्थान पर अत्यधिक गरीबी में रहने वाले लोगों का हिस्सा ज़्यादा है?"
+		},
+		"inequality": {
+			"name": "आय की असमानता",
+			"unit": "गिनी सूचकांक, 0 से 1",
+			"suffix": "",
+			"about": "यह दिखाता है कि लोगों की आय कितनी असमान है। 0 का मतलब है कि सभी लोगों की आय बराबर है। 1 का मतलब है कि सारी आय एक ही व्यक्ति के पास है।",
+			"most": "सबसे ज़्यादा आय की असमानता",
+			"least": "सबसे कम आय की असमानता",
+			"question": "किस स्थान पर आय की असमानता ज़्यादा है?"
+		},
+		"development": {
+			"name": "मानव विकास",
+			"unit": "सूचकांक, 0 से 1",
+			"suffix": "",
+			"about": "संयुक्त राष्ट्र इससे मापता है कि जीवन कितना अच्छा है। इसमें 3 बातें शामिल हैं: लोग कितने साल जीते हैं, कितने साल स्कूल जाते हैं और कितना कमाते हैं।",
+			"most": "सबसे ज़्यादा मानव विकास",
+			"least": "सबसे कम मानव विकास",
+			"question": "किस स्थान का मानव विकास सूचकांक ज़्यादा है?"
+		},
+		"schooling": {
+			"name": "स्कूल के साल",
+			"unit": "साल",
+			"suffix": " साल",
+			"about": "25 साल और उससे ज़्यादा उम्र के लोग औसतन इतने साल स्कूल गए।",
+			"most": "स्कूल के सबसे ज़्यादा साल",
+			"least": "स्कूल के सबसे कम साल",
+			"question": "किस स्थान पर स्कूल के साल ज़्यादा हैं?"
+		},
+		"hunger": {
+			"name": "भोजन की कमी",
+			"unit": "% लोग",
+			"suffix": "%",
+			"about": "यह उन लोगों का हिस्सा है जिन्हें सक्रिय और स्वस्थ जीवन के लिए पर्याप्त भोजन नहीं मिलता। स्रोत 2.5% से नीचे का आँकड़ा नहीं देता, इसलिए सबसे कम आँकड़ा “2.5% से कम” है।",
+			"most": "भोजन की कमी वाले सबसे ज़्यादा लोग",
+			"least": "भोजन की कमी वाले सबसे कम लोग",
+			"question": "किस स्थान पर भोजन की कमी वाले लोगों का हिस्सा ज़्यादा है?"
+		},
+		"electricity": {
+			"name": "घर में बिजली",
+			"unit": "% लोग",
+			"suffix": "%",
+			"about": "यह उन लोगों का हिस्सा है जिनके घर में बिजली है।",
+			"most": "घर में बिजली वाले सबसे ज़्यादा लोग",
+			"least": "घर में बिजली वाले सबसे कम लोग",
+			"question": "किस स्थान पर घर में बिजली वाले लोगों का हिस्सा ज़्यादा है?"
+		},
+		"internet": {
+			"name": "इंटरनेट उपयोगकर्ता",
+			"unit": "% लोग",
+			"suffix": "%",
+			"about": "यह उन लोगों का हिस्सा है जिन्होंने पिछले 3 महीनों में इंटरनेट इस्तेमाल किया, किसी भी जगह से और किसी भी डिवाइस पर।",
+			"most": "सबसे ज़्यादा इंटरनेट उपयोगकर्ता",
+			"least": "सबसे कम इंटरनेट उपयोगकर्ता",
+			"question": "किस स्थान पर इंटरनेट उपयोगकर्ताओं का हिस्सा ज़्यादा है?"
+		},
+		"women-in-parliament": {
+			"name": "संसद में महिलाएँ",
+			"unit": "% सीटें",
+			"suffix": "%",
+			"about": "यह राष्ट्रीय संसद की सीटों का वह हिस्सा है जो महिलाओं के पास है। अगर संसद के 2 सदन हैं, तो यह निचले सदन का हिस्सा है।",
+			"most": "संसद में सबसे ज़्यादा महिलाएँ",
+			"least": "संसद में सबसे कम महिलाएँ",
+			"question": "किस स्थान की संसद में महिलाओं का हिस्सा ज़्यादा है?"
+		},
+		"co2": {
+			"name": "प्रति व्यक्ति CO₂",
+			"unit": "टन प्रति व्यक्ति प्रति साल",
+			"suffix": " टन",
+			"about": "यह वह कार्बन डाइऑक्साइड है जो कोयला, तेल और गैस जलाने से और सीमेंट बनाने से निकलती है। इसे लोगों की संख्या से भाग दिया गया है। इसमें वह ईंधन शामिल नहीं है जो दूसरे देशों में उस स्थान के खरीदे हुए सामान को बनाने में जलता है।",
+			"most": "सबसे ज़्यादा प्रति व्यक्ति CO₂",
+			"least": "सबसे कम प्रति व्यक्ति CO₂",
+			"question": "किस स्थान से प्रति व्यक्ति ज़्यादा CO₂ निकलती है?"
+		},
+		"air-pollution": {
+			"name": "वायु प्रदूषण",
+			"unit": "µg महीन कण प्रति m³",
+			"suffix": " µg/m³",
+			"about": "यह बाहर की हवा में महीन कणों की मात्रा है। यह उन जगहों का औसत है जहाँ लोग रहते हैं। विश्व स्वास्थ्य संगठन का दिशानिर्देश 5 है।",
+			"most": "सबसे ज़्यादा वायु प्रदूषण",
+			"least": "सबसे कम वायु प्रदूषण",
+			"question": "किस स्थान पर वायु प्रदूषण ज़्यादा है?"
+		},
+		"protected-sea": {
+			"name": "संरक्षित समुद्र",
+			"unit": "% तट के पास का समुद्र",
+			"suffix": "%",
+			"about": "यह तट के पास के समुद्र का वह हिस्सा है जो समुद्री उद्यानों और अभयारण्यों के रूप में संरक्षित है। जिस स्थान का कोई तट नहीं है, उसका कोई आँकड़ा नहीं है।",
+			"most": "सबसे ज़्यादा संरक्षित समुद्र",
+			"least": "सबसे कम संरक्षित समुद्र",
+			"question": "किस स्थान पर संरक्षित समुद्र का हिस्सा ज़्यादा है?"
+		},
+		"coffee": {
+			"name": "कॉफ़ी",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की फ़सल में मिले हरे कॉफ़ी बीजों का वज़न है, भूनने से पहले।",
+			"most": "सबसे ज़्यादा कॉफ़ी",
+			"least": "सबसे कम कॉफ़ी",
+			"question": "किस स्थान पर कॉफ़ी की फ़सल ज़्यादा होती है?"
+		},
+		"cocoa": {
+			"name": "कोको",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की फ़सल में मिले कोको बीजों का वज़न है। चॉकलेट कोको बीजों से बनती है।",
+			"most": "सबसे ज़्यादा कोको",
+			"least": "सबसे कम कोको",
+			"question": "किस स्थान पर कोको की फ़सल ज़्यादा होती है?"
+		},
+		"rice": {
+			"name": "चावल",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की चावल की फ़सल का वज़न है, मिल में छिलका उतारने से पहले।",
+			"most": "सबसे ज़्यादा चावल",
+			"least": "सबसे कम चावल",
+			"question": "किस स्थान पर चावल की फ़सल ज़्यादा होती है?"
+		},
+		"wheat": {
+			"name": "गेहूँ",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की गेहूँ की फ़सल का वज़न है।",
+			"most": "सबसे ज़्यादा गेहूँ",
+			"least": "सबसे कम गेहूँ",
+			"question": "किस स्थान पर गेहूँ की फ़सल ज़्यादा होती है?"
+		},
+		"bananas": {
+			"name": "केले",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की केले की फ़सल का वज़न है। इसमें प्लांटेन और पकाकर खाए जाने वाले दूसरे केले शामिल नहीं हैं।",
+			"most": "सबसे ज़्यादा केले",
+			"least": "सबसे कम केले",
+			"question": "किस स्थान पर केले की फ़सल ज़्यादा होती है?"
+		},
+		"sugar-cane": {
+			"name": "गन्ना",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस साल की गन्ने की फ़सल का वज़न है। दुनिया की ज़्यादातर चीनी गन्ने से बनती है।",
+			"most": "सबसे ज़्यादा गन्ना",
+			"least": "सबसे कम गन्ना",
+			"question": "किस स्थान पर गन्ने की फ़सल ज़्यादा होती है?"
+		},
+		"palm-oil": {
+			"name": "पाम तेल",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस तेल का वज़न है जो उस साल ऑयल पाम के फलों से निकाला गया।",
+			"most": "सबसे ज़्यादा पाम तेल",
+			"least": "सबसे कम पाम तेल",
+			"question": "किस स्थान पर ज़्यादा पाम तेल बनता है?"
+		},
+		"fish": {
+			"name": "मछली और समुद्री भोजन",
+			"unit": "टन प्रति साल",
+			"suffix": " टन",
+			"about": "यह उस मछली और समुद्री भोजन का वज़न है जो उस साल सागरों, नदियों और झीलों से पकड़ा गया या मछली फ़ार्मों में पाला गया।",
+			"most": "सबसे ज़्यादा मछली और समुद्री भोजन",
+			"least": "सबसे कम मछली और समुद्री भोजन",
+			"question": "किस स्थान पर ज़्यादा मछली और समुद्री भोजन पकड़ा और पाला जाता है?"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "स्थान कहाँ हैं"
+		},
+		"looks": {
+			"name": "आकृतियाँ और झंडे"
+		},
+		"capitals": {
+			"name": "राजधानियाँ"
+		},
+		"figures": {
+			"name": "आँकड़े"
+		},
+		"lands": {
+			"name": "एक देश विस्तार से"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "क्विज़",
+			"blurb": "देश खोजें, या चिह्नित देश का नाम बताएँ।"
+		},
+		"shapes": {
+			"name": "आकृतियाँ",
+			"blurb": "रूपरेखा देखकर देश का नाम बताएँ।"
+		},
+		"higher-or-lower": {
+			"name": "ज़्यादा या कम",
+			"blurb": "2 स्थानों की तुलना करें। ज़्यादा आँकड़े वाला स्थान चुनें।"
+		},
+		"which-figure": {
+			"name": "नक्शा क्या दिखाता है?",
+			"blurb": "नक्शा एक आँकड़ा दिखाता है। वह आँकड़ा चुनें।"
+		},
+		"hot-and-cold": {
+			"name": "पास या दूर",
+			"blurb": "स्थान का अनुमान लगाएँ। हर अनुमान दिखाता है कि आप कितनी दूर हैं।"
+		},
+		"border-route": {
+			"name": "सीमाओं का रास्ता",
+			"blurb": "2 देशों को जोड़ने वाले पड़ोसियों के नाम बताएँ।"
+		},
+		"size-sort": {
+			"name": "आकार का क्रम",
+			"blurb": "5 रूपरेखाओं को आकार के क्रम में लगाएँ।"
+		},
+		"resized": {
+			"name": "बदला हुआ आकार",
+			"blurb": "हर देश का आकार एक आँकड़े के हिसाब से बदला है। आँकड़े का अनुमान लगाएँ।"
+		},
+		"jigsaw": {
+			"name": "जिगसॉ",
+			"blurb": "खाली नक्शे पर हर देश को खींचकर उसकी जगह पर रखें।"
+		},
+		"further-north": {
+			"name": "ज़्यादा उत्तर में?",
+			"blurb": "वह राजधानी चुनें जो ज़्यादा उत्तर में है।"
+		},
+		"capitals": {
+			"name": "राजधानियाँ",
+			"blurb": "राजधानियों और देशों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"flags": {
+			"name": "झंडे",
+			"blurb": "झंडे से देश का नाम बताएँ, या देश का झंडा चुनें।"
+		},
+		"land-and-water": {
+			"name": "ज़मीन और पानी",
+			"blurb": "नदियाँ, पर्वत और सागर खोजें या उनके नाम बताएँ।"
+		},
+		"mystery-place": {
+			"name": "रहस्यमय स्थान",
+			"blurb": "आँकड़ों के सुरागों से स्थान का नाम बताएँ।"
+		},
+		"name-them-all": {
+			"name": "सबके नाम बताएँ",
+			"blurb": "हर नाम टाइप करें, जब तक नक्शा भर न जाए।"
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "संयुक्त राज्य अमेरिका",
+			"the": "संयुक्त राज्य अमेरिका",
+			"one": "राज्य",
+			"many": "राज्य",
+			"title": "संयुक्त राज्य अमेरिका का नक्शा",
+			"tagline": "इसके 50 राज्य और उनकी राजधानियाँ"
+		},
+		"mexico": {
+			"name": "मेक्सिको",
+			"the": "मेक्सिको",
+			"one": "संघीय इकाई",
+			"many": "संघीय इकाइयाँ",
+			"title": "मेक्सिको का नक्शा",
+			"tagline": "इसके 31 राज्य और मेक्सिको सिटी"
+		},
+		"canada": {
+			"name": "कनाडा",
+			"the": "कनाडा",
+			"one": "प्रांत या क्षेत्र",
+			"many": "प्रांत और क्षेत्र",
+			"title": "कनाडा का नक्शा",
+			"tagline": "इसके 10 प्रांत और 3 क्षेत्र"
+		},
+		"brazil": {
+			"name": "ब्राज़ील",
+			"the": "ब्राज़ील",
+			"one": "संघीय इकाई",
+			"many": "संघीय इकाइयाँ",
+			"title": "ब्राज़ील का नक्शा",
+			"tagline": "इसके 26 राज्य और संघीय ज़िला"
+		},
+		"germany": {
+			"name": "जर्मनी",
+			"the": "जर्मनी",
+			"one": "राज्य",
+			"many": "राज्य",
+			"title": "जर्मनी का नक्शा",
+			"tagline": "इसके 16 राज्य"
+		},
+		"italy": {
+			"name": "इटली",
+			"the": "इटली",
+			"one": "क्षेत्र",
+			"many": "क्षेत्र",
+			"title": "इटली का नक्शा",
+			"tagline": "इसके 20 क्षेत्र"
+		},
+		"spain": {
+			"name": "स्पेन",
+			"the": "स्पेन",
+			"one": "समुदाय या शहर",
+			"many": "समुदाय और शहर",
+			"title": "स्पेन का नक्शा",
+			"tagline": "इसके 17 समुदाय और 2 शहर"
+		},
+		"japan": {
+			"name": "जापान",
+			"the": "जापान",
+			"one": "प्रांत",
+			"many": "प्रांत",
+			"title": "जापान का नक्शा",
+			"tagline": "इसके 47 प्रांत"
+		},
+		"india": {
+			"name": "भारत",
+			"the": "भारत",
+			"one": "राज्य या केंद्र शासित प्रदेश",
+			"many": "राज्य और केंद्र शासित प्रदेश",
+			"title": "भारत का नक्शा",
+			"tagline": "इसके 28 राज्य और 8 केंद्र शासित प्रदेश"
+		},
+		"china": {
+			"name": "चीन",
+			"the": "चीन",
+			"one": "प्रांत या क्षेत्र",
+			"many": "प्रांत और क्षेत्र",
+			"title": "चीन का नक्शा",
+			"tagline": "इसके प्रांत और क्षेत्र, हांगकांग और मकाऊ के साथ"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "अमेरिका के राज्य",
+			"blurb": "राज्य खोजें, या चिह्नित राज्य का नाम बताएँ।"
+		},
+		"usa/capitals": {
+			"name": "राज्यों की राजधानियाँ",
+			"blurb": "राज्यों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"usa/shapes": {
+			"name": "राज्यों की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर राज्य का नाम बताएँ।"
+		},
+		"usa/jigsaw": {
+			"name": "राज्यों का जिगसॉ",
+			"blurb": "खाली नक्शे पर हर राज्य को खींचकर उसकी जगह पर रखें।"
+		},
+		"mexico/states": {
+			"name": "मेक्सिको के राज्य",
+			"blurb": "राज्य खोजें, या चिह्नित राज्य का नाम बताएँ।"
+		},
+		"mexico/capitals": {
+			"name": "मेक्सिको की राजधानियाँ",
+			"blurb": "राज्यों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"mexico/shapes": {
+			"name": "मेक्सिको की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर राज्य का नाम बताएँ।"
+		},
+		"mexico/jigsaw": {
+			"name": "मेक्सिको जिगसॉ",
+			"blurb": "खाली नक्शे पर हर राज्य को खींचकर उसकी जगह पर रखें।"
+		},
+		"canada/states": {
+			"name": "कनाडा के प्रांत",
+			"blurb": "प्रांत खोजें, या चिह्नित प्रांत का नाम बताएँ।"
+		},
+		"canada/capitals": {
+			"name": "कनाडा की राजधानियाँ",
+			"blurb": "प्रांतों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"canada/shapes": {
+			"name": "कनाडा की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर प्रांत का नाम बताएँ।"
+		},
+		"canada/jigsaw": {
+			"name": "कनाडा जिगसॉ",
+			"blurb": "खाली नक्शे पर हर प्रांत को खींचकर उसकी जगह पर रखें।"
+		},
+		"brazil/states": {
+			"name": "ब्राज़ील के राज्य",
+			"blurb": "राज्य खोजें, या चिह्नित राज्य का नाम बताएँ।"
+		},
+		"brazil/capitals": {
+			"name": "ब्राज़ील की राजधानियाँ",
+			"blurb": "राज्यों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"brazil/shapes": {
+			"name": "ब्राज़ील की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर राज्य का नाम बताएँ।"
+		},
+		"brazil/jigsaw": {
+			"name": "ब्राज़ील जिगसॉ",
+			"blurb": "खाली नक्शे पर हर राज्य को खींचकर उसकी जगह पर रखें।"
+		},
+		"germany/states": {
+			"name": "जर्मनी के राज्य",
+			"blurb": "राज्य खोजें, या चिह्नित राज्य का नाम बताएँ।"
+		},
+		"germany/capitals": {
+			"name": "जर्मनी की राजधानियाँ",
+			"blurb": "राज्यों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"germany/shapes": {
+			"name": "जर्मनी की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर राज्य का नाम बताएँ।"
+		},
+		"germany/jigsaw": {
+			"name": "जर्मनी जिगसॉ",
+			"blurb": "खाली नक्शे पर हर राज्य को खींचकर उसकी जगह पर रखें।"
+		},
+		"italy/states": {
+			"name": "इटली के क्षेत्र",
+			"blurb": "क्षेत्र खोजें, या चिह्नित क्षेत्र का नाम बताएँ।"
+		},
+		"italy/capitals": {
+			"name": "इटली की राजधानियाँ",
+			"blurb": "क्षेत्रों और राजधानियों की जोड़ी मिलाएँ, या नक्शे पर पिन लगाएँ।"
+		},
+		"italy/shapes": {
+			"name": "इटली की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर क्षेत्र का नाम बताएँ।"
+		},
+		"italy/jigsaw": {
+			"name": "इटली जिगसॉ",
+			"blurb": "खाली नक्शे पर हर क्षेत्र को खींचकर उसकी जगह पर रखें।"
+		},
+		"spain/states": {
+			"name": "स्पेन के समुदाय",
+			"blurb": "समुदाय खोजें, या चिह्नित समुदाय का नाम बताएँ।"
+		},
+		"spain/capitals": {
+			"name": "स्पेन की राजधानियाँ",
+			"blurb": "समुदायों और राजधानियों की जोड़ी मिलाएँ।"
+		},
+		"spain/shapes": {
+			"name": "स्पेन की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर समुदाय का नाम बताएँ।"
+		},
+		"spain/jigsaw": {
+			"name": "स्पेन जिगसॉ",
+			"blurb": "खाली नक्शे पर हर समुदाय को खींचकर उसकी जगह पर रखें।"
+		},
+		"japan/states": {
+			"name": "जापान के प्रांत",
+			"blurb": "प्रांत खोजें, या चिह्नित प्रांत का नाम बताएँ।"
+		},
+		"japan/shapes": {
+			"name": "जापान की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर प्रांत का नाम बताएँ।"
+		},
+		"japan/jigsaw": {
+			"name": "जापान जिगसॉ",
+			"blurb": "खाली नक्शे पर हर प्रांत को खींचकर उसकी जगह पर रखें।"
+		},
+		"india/states": {
+			"name": "भारत के राज्य",
+			"blurb": "राज्य खोजें, या चिह्नित राज्य का नाम बताएँ।"
+		},
+		"india/capitals": {
+			"name": "भारत की राजधानियाँ",
+			"blurb": "राज्यों और राजधानियों की जोड़ी मिलाएँ।"
+		},
+		"india/shapes": {
+			"name": "भारत की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर राज्य का नाम बताएँ।"
+		},
+		"india/jigsaw": {
+			"name": "भारत जिगसॉ",
+			"blurb": "खाली नक्शे पर हर राज्य को खींचकर उसकी जगह पर रखें।"
+		},
+		"china/states": {
+			"name": "चीन के प्रांत",
+			"blurb": "प्रांत खोजें, या चिह्नित प्रांत का नाम बताएँ।"
+		},
+		"china/capitals": {
+			"name": "चीन की राजधानियाँ",
+			"blurb": "प्रांतों और राजधानियों की जोड़ी मिलाएँ।"
+		},
+		"china/shapes": {
+			"name": "चीन की आकृतियाँ",
+			"blurb": "रूपरेखा देखकर प्रांत का नाम बताएँ।"
+		},
+		"china/jigsaw": {
+			"name": "चीन जिगसॉ",
+			"blurb": "खाली नक्शे पर हर प्रांत को खींचकर उसकी जगह पर रखें।"
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "एक्सोलोटल",
+			"homeName": "मेक्सिको",
+			"about": "जंगली रूप में यह केवल सोचीमिल्को की नहरों में रहता है। ये नहरें मेक्सिको सिटी के दक्षिणी किनारे पर हैं।"
+		},
+		"beaver": {
+			"name": "बीवर",
+			"homeName": "कनाडा",
+			"about": "यह पूरे कनाडा के वनों में छोटी नदियों पर बाँध बनाता है। यह कनाडा का राष्ट्रीय पशु है।"
+		},
+		"sloth": {
+			"name": "स्लॉथ",
+			"homeName": "कोस्टा रिका",
+			"about": "यह कोस्टा रिका के वर्षावन के पेड़ों पर ऊँचाई पर रहता है। यह लगभग हर हफ़्ते एक बार नीचे उतरता है।"
+		},
+		"capybara": {
+			"name": "कैपीबारा",
+			"homeName": "ब्राज़ील",
+			"about": "यह नदियों और दलदलों के पास घास खाता है। बहुत-से कैपीबारा ब्राज़ील की पैंटानल आर्द्रभूमि में रहते हैं।"
+		},
+		"llama": {
+			"name": "लामा",
+			"homeName": "पेरू",
+			"about": "लोगों ने हज़ारों साल पहले पेरू में एंडीज़ की ऊँचाइयों पर लामा पालना शुरू किया था। वे आज भी इन्हें पालते हैं।"
+		},
+		"lemur": {
+			"name": "रिंग-टेल्ड लीमर",
+			"homeName": "मेडागास्कर",
+			"about": "यह केवल मेडागास्कर में रहता है। यह द्वीप के दक्षिण के सूखे वनों और झाड़ियों में मिलता है।"
+		},
+		"fennec": {
+			"name": "फ़ेनेक लोमड़ी",
+			"homeName": "अल्जीरिया",
+			"about": "यह सहारा की रेत में अपना बिल खोदती है। यह अल्जीरिया का राष्ट्रीय पशु है।"
+		},
+		"lion": {
+			"name": "शेर",
+			"homeName": "केन्या",
+			"about": "यह केन्या के खुले घास के मैदानों में शिकार करता है, जैसे मसाई मारा में।"
+		},
+		"elephant": {
+			"name": "हाथी",
+			"homeName": "बोत्सवाना",
+			"about": "बोत्सवाना में किसी भी दूसरे देश से ज़्यादा हाथी हैं। उनमें से बहुत-से ओकावांगो डेल्टा के पास रहते हैं।"
+		},
+		"penguin": {
+			"name": "अफ़्रीकी पेंगुइन",
+			"homeName": "दक्षिण अफ़्रीका",
+			"about": "यह दक्षिण अफ़्रीका के तट और द्वीपों पर अपना घोंसला बनाता है। इसकी एक बस्ती केप टाउन के पास बोल्डर्स बीच पर है।"
+		},
+		"panda": {
+			"name": "जायंट पांडा",
+			"homeName": "चीन",
+			"about": "यह मध्य चीन के पर्वतों में बाँस के वनों में रहता है। ज़्यादातर जायंट पांडा सिचुआन में रहते हैं।"
+		},
+		"red-panda": {
+			"name": "लाल पांडा",
+			"homeName": "नेपाल",
+			"about": "यह पूर्वी हिमालय के ठंडे पर्वतीय वनों में पेड़ों पर चढ़ता है, उदाहरण के लिए नेपाल में।"
+		},
+		"snow-monkey": {
+			"name": "हिम बंदर",
+			"homeName": "जापान",
+			"about": "यह जापानी मकाक है। यह किसी भी दूसरे बंदर से ज़्यादा उत्तर में रहता है। सर्दियों में यह गर्म पानी के सोतों में बैठता है।"
+		},
+		"tiger": {
+			"name": "बाघ",
+			"homeName": "भारत",
+			"about": "दुनिया के ज़्यादातर जंगली बाघ भारत में रहते हैं। वे इसके वनों में और सुंदरबन के मैंग्रोव में रहते हैं।"
+		},
+		"orangutan": {
+			"name": "ओरंगुटान",
+			"homeName": "इंडोनेशिया",
+			"about": "यह केवल 2 द्वीपों, बोर्नियो और सुमात्रा, पर रहता है। यह वर्षावन के पेड़ों पर ऊँचाई पर रहता है।"
+		},
+		"camel": {
+			"name": "बैक्ट्रियाई ऊँट",
+			"homeName": "मंगोलिया",
+			"about": "इस ऊँट के 2 कूबड़ होते हैं और यह गोबी रेगिस्तान में रहता है। वहाँ गर्मियाँ बहुत गर्म होती हैं और सर्दियों में तापमान 0 °C से बहुत नीचे जाता है।"
+		},
+		"puffin": {
+			"name": "पफ़िन",
+			"homeName": "आइसलैंड",
+			"about": "यह सर्दियों में समुद्र पर रहता है। आइसलैंड की चट्टानों पर किसी भी दूसरे देश से ज़्यादा पफ़िन घोंसला बनाते हैं।"
+		},
+		"reindeer": {
+			"name": "रेनडियर",
+			"homeName": "फ़िनलैंड",
+			"about": "यह फ़िनलैंड के उत्तर में लैपलैंड के वनों में और बिना पेड़ों वाली पहाड़ियों पर रहता है। चरवाहे इसके झुंड पालते हैं।"
+		},
+		"hedgehog": {
+			"name": "हेजहॉग",
+			"homeName": "यूनाइटेड किंगडम",
+			"about": "यह पूरे ब्रिटेन में झाड़ियों की बाड़ों, बगीचों और वनों के किनारों पर रहता है। यह पूरी सर्दी सोता है।"
+		},
+		"brown-bear": {
+			"name": "भूरा भालू",
+			"homeName": "रोमानिया",
+			"about": "यह कार्पेथियन पर्वत के वनों में रहता है। यूरोप में केवल रूस में रोमानिया से ज़्यादा भूरे भालू हैं।"
+		},
+		"polar-bear": {
+			"name": "ध्रुवीय भालू",
+			"homeName": "नॉर्वे",
+			"about": "यह स्वालबार्ड के आसपास समुद्री बर्फ़ पर रहता है। नॉर्वे के ये द्वीप आर्कटिक वृत्त के बहुत अंदर हैं।"
+		},
+		"kiwi": {
+			"name": "कीवी",
+			"homeName": "न्यूज़ीलैंड",
+			"about": "यह पक्षी उड़ नहीं सकता और केवल न्यूज़ीलैंड में रहता है। रात में यह वन की ज़मीन पर अपना भोजन खोजता है।"
+		},
+		"quokka": {
+			"name": "क्वोका",
+			"homeName": "ऑस्ट्रेलिया",
+			"about": "ज़्यादातर क्वोका रॉटनेस्ट द्वीप पर रहते हैं। यह द्वीप वेस्टर्न ऑस्ट्रेलिया के तट के पास है।"
+		},
+		"tree-kangaroo": {
+			"name": "वृक्ष कंगारू",
+			"homeName": "पापुआ न्यू गिनी",
+			"about": "यह कंगारू पेड़ों पर चढ़ता है। यह न्यू गिनी के पर्वतीय वर्षावनों के पेड़ों पर रहता है।"
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "इससे सीमाएँ और तट रेखाएँ मिलती हैं। Learn Maps world-atlas की प्रति इस्तेमाल करता है, जिसे Mike Bostock ने बनाया है (ISC लाइसेंस)।"
+		},
+		"natural-earth-places": {
+			"note": "इससे हर राजधानी की जगह मिलती है। इसमें 18 छोटे द्वीपों और क्षेत्रों की राजधानियाँ नहीं हैं। Learn Maps ने उन 18 राजधानियों को खुद हाथ से नक्शे पर रखा है, और इक्वेटोरियल गिनी की नई राजधानी को भी।"
+		},
+		"natural-earth-physical": {
+			"note": "इससे नदियाँ, झीलें, पर्वतमालाएँ, रेगिस्तान और सागर मिलते हैं। Learn Maps ने महासागरों के नाम हाथ से नक्शे पर रखे हैं।"
+		},
+		"us-census": {
+			"note": "इससे 50 राज्यों की सीमाएँ मिलती हैं। Learn Maps us-atlas की प्रति इस्तेमाल करता है, जिसे Mike Bostock ने बनाया है (ISC लाइसेंस)। Learn Maps ने राज्यों की राजधानियाँ हाथ से नक्शे पर रखी हैं।"
+		},
+		"us-popest": {
+			"note": "इससे हर राज्य में रहने वाले लोगों की संख्या मिलती है, और 2020 की जनगणना की संख्या भी।"
+		},
+		"us-gazetteer": {
+			"note": "इससे हर राज्य में ज़मीन का क्षेत्रफल और पानी का क्षेत्रफल मिलता है।"
+		},
+		"us-acs": {
+			"note": "यह कुछ चुने हुए परिवारों का सर्वेक्षण है, इसलिए हर आँकड़ा एक आकलन है, जिसमें त्रुटि की गुंजाइश है।"
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "इससे हर उस देश के राज्यों और प्रांतों की सीमाएँ मिलती हैं जिसका अपना नक्शा है, लेकिन संयुक्त राज्य अमेरिका की नहीं। Learn Maps हर क्षेत्रफल इन्हीं सीमाओं पर मापता है। Learn Maps ने राजधानियाँ हाथ से नक्शे पर रखी हैं।"
+		},
+		"inegi-census": {
+			"note": "इससे मेक्सिको के हर राज्य के लोगों की संख्या, उनकी उम्र, उनके जन्म का स्थान, उनकी शिक्षा और उनके घरों की जानकारी मिलती है। Learn Maps कुछ आँकड़ों की गणना इन संख्याओं से करता है। वे आँकड़े INEGI ने नहीं बनाए हैं और INEGI उनका समर्थन नहीं करता।"
+		},
+		"inegi-gdp": {
+			"note": "इससे हर राज्य की अर्थव्यवस्था का आकार उस साल की कीमतों पर मिलता है। सबसे नए साल का आँकड़ा प्रारंभिक है।"
+		},
+		"statcan-estimates": {
+			"note": "इससे कनाडा के हर प्रांत और क्षेत्र में हर साल 1 जुलाई को लोगों की संख्या और उनकी उम्र मिलती है।"
+		},
+		"statcan-census": {
+			"note": "इससे हर प्रांत और क्षेत्र की ज़मीन का क्षेत्रफल मिलता है। इससे जनगणना में लोगों के जवाब भी मिलते हैं: उनकी पहली भाषा, उनके जन्म का स्थान, उनकी मूल निवासी पहचान और उनकी शिक्षा।"
+		},
+		"statcan-accounts": {
+			"note": "इससे हर प्रांत और क्षेत्र की अर्थव्यवस्था का आकार उस साल की कीमतों पर मिलता है।"
+		},
+		"statcan-life": {
+			"note": "इससे हर प्रांत और क्षेत्र में पैदा हुए बच्चे की जीवन प्रत्याशा मिलती है। Statistics Canada यूकॉन का कोई आँकड़ा नहीं देता।"
+		},
+		"ibge-census": {
+			"note": "इससे ब्राज़ील के हर राज्य में 2022 और 2010 में लोगों की संख्या, हर राज्य का क्षेत्रफल, और उसके लोगों की उम्र, घरों और शिक्षा की जानकारी मिलती है।"
+		},
+		"ibge-estimates": {
+			"note": "इससे हर साल 1 जुलाई को हर राज्य में लोगों की संख्या का IBGE का आकलन मिलता है।"
+		},
+		"ibge-accounts": {
+			"note": "इससे हर राज्य की अर्थव्यवस्था का आकार उस साल की कीमतों पर मिलता है।"
+		},
+		"japan-yearbook": {
+			"note": "इससे जापान के 47 प्रांतों के लोगों, ज़मीन और अर्थव्यवस्था के आँकड़े मिलते हैं। यह वार्षिकी इन्हें जनगणना, भूमि सर्वेक्षण, जन्म के रिकॉर्ड और प्रांतों के लेखों से लेती है।"
+		},
+		"eurostat-regions": {
+			"note": "इससे यूरोपीय संघ के क्षेत्रों के लोगों, ज़मीन, अर्थव्यवस्था और जीवन की गुणवत्ता के आँकड़े मिलते हैं। Learn Maps इन्हें जर्मनी के राज्यों, इटली के क्षेत्रों और स्पेन के समुदायों के लिए इस्तेमाल करता है।"
+		},
+		"dwd-regional": {
+			"note": "इससे जर्मनी के हर राज्य का हर साल का औसत मौसम मिलता है। Learn Maps 1991 से 2020 तक के सालों के औसत की गणना करता है।"
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "इससे हर राज्य का हर साल का औसत तापमान और औसत बारिश और बर्फ़ मिलती है। Learn Maps पिछले 30 सालों के औसत की गणना करता है।"
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "इससे हर राज्य का सबसे ऊँचा बिंदु मिलता है। Learn Maps डेनाली और कुछ दूसरी चोटियों के लिए बाद के सर्वेक्षण इस्तेमाल करता है।"
+		},
+		"commons-state-flags": {
+			"note": "इससे 50 राज्यों के झंडे मिलते हैं, हर झंडा अपनी आकृति में। Learn Maps इन्हें छोटी तस्वीरों के रूप में फिर से बनाता है।"
+		},
+		"country-flag-icons": {
+			"note": "इससे झंडे मिलते हैं, जो 3:2 के अनुपात में बने हैं। इसमें सोमालीलैंड और उत्तरी साइप्रस के झंडे नहीं हैं, इसलिए झंडों के खेलों में ये 2 स्थान शामिल नहीं हैं।"
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps इसे केवल ताइवान के लिए इस्तेमाल करता है, क्योंकि FAO ताइवान के आँकड़े नहीं देता।"
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank हर देश की ज़मीन के हिस्से की गणना करता है और उसे अपने लाइसेंस के तहत प्रकाशित करता है।"
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

@@ -1,0 +1,250 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "Hessen",
+			"regionLabel": "Kawasan",
+			"joinedLabel": "Bergabung dengan Republik Federal",
+			"figuresFrom": "Eurostat dan layanan cuaca Jerman",
+			"figuresTitle": "Angka negara bagian Jerman",
+			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa, atau dari Deutscher Wetterdienst, layanan cuaca Jerman.",
+			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya. Layanan cuaca memberikan data terbukanya dengan lisensi Creative Commons Attribution 4.0.",
+			"figuresNote": "Learn Maps menghitung 5 di antaranya. Learn Maps menghitung Kepadatan penduduk dan Pertumbuhan dalam 10 tahun dari jumlah penduduk Eurostat. Learn Maps menghitung Suhu, Hujan dan salju, serta Sinar matahari sebagai rata-rata dari angka tahunan layanan cuaca untuk 1991 sampai 2020. Eurostat dan layanan cuaca tidak bertanggung jawab atas 5 angka ini. Benderanya berasal dari Wikimedia Commons. Titik tertinggi berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi negara bagian."
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "Schleswig-Holstein",
+			"capital": "Kiel",
+			"peak": "Bungsberg"
+		},
+		"de-hamburg": {
+			"name": "Hamburg",
+			"peak": "Hasselbrack"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "Mecklenburg-Vorpommern",
+			"capital": "Schwerin",
+			"city": "Rostock",
+			"peak": "Helpter Berge"
+		},
+		"de-bremen": {
+			"name": "Bremen",
+			"capital": "Bremen",
+			"peak": "Taman Friedehorst"
+		},
+		"de-lower-saxony": {
+			"name": "Niedersachsen",
+			"capital": "Hannover",
+			"peak": "Wurmberg"
+		},
+		"de-berlin": {
+			"name": "Berlin",
+			"peak": "Arkenberge"
+		},
+		"de-brandenburg": {
+			"name": "Brandenburg",
+			"capital": "Potsdam",
+			"peak": "Kutschenberg"
+		},
+		"de-saxony-anhalt": {
+			"name": "Sachsen-Anhalt",
+			"capital": "Magdeburg",
+			"peak": "Brocken"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "Nordrhein-Westfalen",
+			"capital": "Düsseldorf",
+			"city": "Köln",
+			"peak": "Langenberg"
+		},
+		"de-hesse": {
+			"name": "Hessen",
+			"capital": "Wiesbaden",
+			"city": "Frankfurt",
+			"peak": "Wasserkuppe"
+		},
+		"de-thuringia": {
+			"name": "Thüringen",
+			"capital": "Erfurt",
+			"peak": "Großer Beerberg"
+		},
+		"de-saxony": {
+			"name": "Sachsen",
+			"capital": "Dresden",
+			"city": "Leipzig",
+			"peak": "Fichtelberg"
+		},
+		"de-rhineland-palatinate": {
+			"name": "Rheinland-Pfalz",
+			"capital": "Mainz",
+			"peak": "Erbeskopf"
+		},
+		"de-saarland": {
+			"name": "Saarland",
+			"capital": "Saarbrücken",
+			"peak": "Dollberg"
+		},
+		"de-baden-wurttemberg": {
+			"name": "Baden-Württemberg",
+			"capital": "Stuttgart",
+			"peak": "Feldberg"
+		},
+		"de-bavaria": {
+			"name": "Bayern",
+			"capital": "München",
+			"peak": "Zugspitze"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "Negara bagian kota"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "Penduduk"
+		},
+		"germany/land": {
+			"name": "Daratan"
+		},
+		"germany/economy": {
+			"name": "Ekonomi"
+		},
+		"germany/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada 1 Januari.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"germany/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² negara bagian itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"germany/growth": {
+			"name": "Pertumbuhan dalam 10 tahun",
+			"unit": "% lebih banyak penduduk daripada 10 tahun sebelumnya",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak 1 Januari 10 tahun sebelumnya.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"germany/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"germany/over-65": {
+			"name": "Usia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
+			"most": "Usia 65 tahun ke atas terbanyak",
+			"least": "Usia 65 tahun ke atas paling sedikit"
+		},
+		"germany/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas total negara bagian itu.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"germany/temperature": {
+			"name": "Suhu",
+			"unit": "°C, rata-rata satu tahun",
+			"suffix": " °C",
+			"about": "Ini adalah rata-rata suhu udara di seluruh negara bagian itu dalam satu tahun. Ini adalah rata-rata dari 30 tahun, 1991 sampai 2020. Layanan cuaca tidak memberi angka tersendiri untuk negara bagian kota.",
+			"most": "Terpanas",
+			"least": "Terdingin"
+		},
+		"germany/rain": {
+			"name": "Hujan dan salju",
+			"unit": "mm per tahun",
+			"suffix": " mm",
+			"about": "Ini adalah rata-rata hujan dan salju yang turun di seluruh negara bagian itu dalam satu tahun. Ini adalah rata-rata dari 30 tahun, 1991 sampai 2020. Layanan cuaca tidak memberi angka tersendiri untuk negara bagian kota.",
+			"most": "Terbasah",
+			"least": "Terkering"
+		},
+		"germany/sunshine": {
+			"name": "Sinar matahari",
+			"unit": "jam per tahun",
+			"suffix": " jam",
+			"about": "Ini adalah rata-rata jumlah jam sinar matahari di seluruh negara bagian itu dalam satu tahun. Ini adalah rata-rata dari 30 tahun, 1991 sampai 2020. Layanan cuaca tidak memberi angka tersendiri untuk negara bagian kota.",
+			"most": "Sinar matahari terbanyak",
+			"least": "Sinar matahari paling sedikit"
+		},
+		"germany/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "euro per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"germany/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah penduduk yang tinggal di sana.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"germany/income": {
+			"name": "Pendapatan per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah uang yang dapat dibelanjakan atau ditabung rumah tangga di sana dalam setahun setelah pajak, dibagi jumlah penduduk.",
+			"most": "Pendapatan per orang tertinggi",
+			"least": "Pendapatan per orang terendah"
+		},
+		"germany/unemployment": {
+			"name": "Pengangguran",
+			"unit": "% orang yang bekerja atau mencari kerja",
+			"suffix": "%",
+			"about": "Ini adalah bagian orang berusia 15 sampai 74 tahun yang tidak memiliki pekerjaan, di antara mereka yang bekerja atau mencari kerja.",
+			"most": "Pengangguran tertinggi",
+			"least": "Pengangguran terendah"
+		},
+		"germany/life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana hari ini jika angka kematian tidak berubah.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek"
+		},
+		"germany/degree": {
+			"name": "Lulusan pendidikan tinggi",
+			"unit": "% penduduk berusia 25 sampai 64 tahun",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
+			"most": "Lulusan pendidikan tinggi terbanyak",
+			"least": "Lulusan pendidikan tinggi paling sedikit"
+		},
+		"germany/internet": {
+			"name": "Rumah dengan internet",
+			"unit": "% rumah",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah tangga yang dapat memakai internet di rumah.",
+			"most": "Rumah dengan internet terbanyak",
+			"least": "Rumah dengan internet paling sedikit"
+		}
+	}
+}

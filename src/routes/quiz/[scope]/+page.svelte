@@ -1,19 +1,23 @@
 <script lang="ts">
 	import { onDestroy, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import { COUNTRY, isContinent, quizPool, scopeName } from '#lib/data/countries.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
 	import { REVEAL_AFTER, roundLength, type QuizType } from '#lib/quiz.ts';
+	import { highlightedPlace } from '#lib/spoken.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 	import type { PageProps } from './$types';
 
 	// How long a correct answer stays on screen before the next question appears.
 	const ADVANCE_MS = 1600;
+	const game = GAMES.find((g) => g.id === 'quiz')!;
 
 	let { data }: PageProps = $props();
 
@@ -54,20 +58,21 @@
 		const { kind, target } = question;
 		const outcome = round.answer(id);
 		if (!outcome) return;
-		const { name, capital } = COUNTRY[target];
+		const { capital } = COUNTRY[target];
+		const name = nameInSentence(target);
 		if (outcome.correct) {
-			round.note = { tone: 'good', text: `Correct — ${name}. Capital: ${capital}.` };
+			round.note = { tone: 'good', text: m.quiz.find.correct(name, capital) };
 			timer = setTimeout(next, ADVANCE_MS);
 		} else if (kind === 'name') {
-			round.note = { tone: 'bad', text: `Not ${nameOf(id)}. Try again.` };
+			round.note = { tone: 'bad', text: m.quiz.find.notCorrectName(nameOf(id)) };
 		} else {
-			const hint = outcome.neighbour
-				? `So close — that's ${nameOf(id)}. ${name} is right next door.`
-				: `That's ${nameOf(id)}.`;
-			round.note = {
-				tone: 'bad',
-				text: outcome.reveal ? `${hint} Look for the pulsing outline.` : hint
-			};
+			const say = m.quiz.find;
+			const chosen = nameInSentence(id);
+			// The outline of the answer pulses once it is given away, and the note says so.
+			const text = outcome.neighbour
+				? (outcome.reveal ? say.closeShown : say.close)(chosen, name)
+				: (outcome.reveal ? say.notCorrectShown : say.notCorrect)(chosen);
+			round.note = { tone: 'bad', text };
 		}
 	}
 
@@ -107,33 +112,39 @@
 	});
 </script>
 
-<svelte:head><title>Quiz: {title} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.quiz.find.title(game.name, title))}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Quiz · {title} · done"
+		kicker={m.quiz.play.complete(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
 		{#if isContinent(scope)}
-			<a class="btn" href={resolve('/learn/[continent]', { continent: scope })}>Learn {title}</a>
+			<a class="btn" href={resolve('/learn/[continent]', { continent: scope })}>
+				{m.quiz.find.learnContinent(title)}
+			</a>
 		{/if}
-		<a class="btn" href={resolve('/quiz')}>Change quiz</a>
+		<a class="btn" href={resolve('/quiz')}>{m.quiz.find.changeQuiz}</a>
 	</RoundResults>
 {:else if question}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Question {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<a class="btn small" href={resolve('/quiz')}>Quit</a>
+				<p class="kicker">
+					{m.quiz.play.question(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<a class="btn small" href={resolve('/quiz')}>{m.quiz.play.quit}</a>
 			</div>
 			{#if question.kind === 'find'}
-				<h1>Find {nameOf(question.target)}</h1>
-				<p class="muted">Click the country on the map.</p>
+				<h1>{m.quiz.find.findPlace(nameInSentence(question.target))}</h1>
+				<p class="muted">{m.quiz.find.chooseOnMap}</p>
 			{:else}
-				<h1>Which country is highlighted?</h1>
+				<!-- The map shows which one: a screen reader is told where it is, not its name. -->
+				<h1 aria-describedby="highlighted">{m.quiz.find.whichHighlighted}</h1>
+				<p class="visually-hidden" id="highlighted">{highlightedPlace(question.target)}</p>
 			{/if}
 		</div>
 
@@ -142,5 +153,5 @@
 		{/if}
 	</RoundPlay>
 {:else}
-	<p class="kicker" role="status">Setting up your quiz…</p>
+	<p class="kicker" role="status">{m.quiz.find.preparing}</p>
 {/if}

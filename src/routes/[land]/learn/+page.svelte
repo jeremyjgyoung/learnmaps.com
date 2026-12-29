@@ -2,12 +2,13 @@
 	// The lesson on a land's units: one at a time, region by region, as a continent's
 	// countries are taught. No scores here.
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { english } from '#lib/i18n/overlay.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import Flag from '#lib/components/Flag.svelte';
 	import RelatedGames from '#lib/components/RelatedGames.svelte';
 	import { gamesOf } from '#lib/data/lands/index.ts';
-	import { ordinal } from '#lib/figures.ts';
 	import { coordsOf, nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { byRegion, regionName } from '#lib/lands.ts';
 	import { landCapitals } from '#lib/state/capitals.svelte.ts';
@@ -34,6 +35,8 @@
 		setup: null
 	}));
 	const capital = $derived(capitals.all?.[current.id]);
+	const neighbours = $derived(neighboursOf(current.id).map((id) => nameOf(id)));
+	const say = m.learn.landLesson;
 
 	onMount(() => capitals.load());
 
@@ -91,23 +94,22 @@
 	}
 </script>
 
-<svelte:head><title>Learn the {land.count} {land.many} — Learn Maps</title></svelte:head>
+<svelte:head>
+	<title>{m.shell.title(m.learn.land.learnUnits(land.count, land.many))}</title>
+</svelte:head>
 <svelte:window {onkeydown} />
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve(`/[land]`, { land: land.id })}>‹ {land.name}</a>
+			<a class="btn small" href={resolve(`/[land]`, { land: land.id })}>{say.backTo(land.name)}</a>
 			<span class="kicker">
-				Learn the {land.many} · {done ? 'done' : `${index + 1} of ${list.length}`}
+				{done ? say.done(land.many) : say.at(land.many, index + 1, list.length)}
 			</span>
 		</div>
 		{#if done}
-			<h1>That’s all {list.length}</h1>
-			<p class="muted">
-				You have been through every one of the {land.many}. A game will show how much of it has
-				stuck.
-			</p>
+			<h1>{say.sawAll(list.length, land.many)}</h1>
+			<p class="muted">{say.doneAbout(land.many)}</p>
 		{:else}
 			<div class="named">
 				<h1 aria-live="polite">{current.name}</h1>
@@ -115,7 +117,7 @@
 			</div>
 			<p class="kicker">
 				{#if land.regions.length}{regionName(land, current.region)} ·{/if}
-				{current.code} · {coordsOf(current.id)}
+				{current.code} · <bdi>{coordsOf(current.id)}</bdi>
 			</p>
 		{/if}
 	</div>
@@ -124,35 +126,37 @@
 		<RelatedGames {games} />
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)}>‹ Back</button>
-			<a class="btn" href={resolve(`/[land]`, { land: land.id })}>Back to {land.name}</a>
+			<button class="btn" onclick={() => step(-1)}>{m.learn.common.back}</button>
+			<a class="btn" href={resolve(`/[land]`, { land: land.id })}>{say.backToLand(land.the)}</a>
 		</div>
 	{:else}
 		<dl class="stack-s">
 			{#if current.capital}
 				<div class="tile">
-					<dt class="kicker">Capital</dt>
+					<dt class="kicker">{m.atlas.unit.capital(land.id)}</dt>
 					<dd>{current.capital}</dd>
 					{#if current.note}<dd class="detail">{current.note}</dd>{/if}
 				</div>
 			{/if}
 			{#if current.city}
 				<div class="tile">
-					<dt class="kicker">Biggest city</dt>
+					<dt class="kicker">{say.largestCity}</dt>
 					<dd class="detail">
-						{current.city === current.capital ? `${current.city}, the capital` : current.city}
+						{english(current, 'city') === english(current, 'capital')
+							? say.cityIsCapital(current.city)
+							: current.city}
 					</dd>
 				</div>
 			{/if}
 			{#if current.kind}
 				<div class="tile">
-					<dt class="kicker">What it is</dt>
+					<dt class="kicker">{say.type}</dt>
 					<dd class="detail">{current.kind}</dd>
 				</div>
 			{/if}
 			{#if current.languages}
 				<div class="tile">
-					<dt class="kicker">Speaks</dt>
+					<dt class="kicker">{say.languages}</dt>
 					<dd class="detail">{current.languages}</dd>
 				</div>
 			{/if}
@@ -160,36 +164,38 @@
 				<div class="tile">
 					<dt class="kicker">{land.joinedLabel}</dt>
 					<dd class="detail">
-						In {current.joined}{current.order
-							? `, the ${ordinal(current.order)} of the ${land.count}`
-							: ''}
+						{current.order
+							? say.joinedInOrder(current.joined, current.order, land.count)
+							: say.joinedIn(current.joined)}
 					</dd>
 				</div>
 			{/if}
 			<div class="tile">
-				<dt class="kicker">Borders</dt>
+				<dt class="kicker">{m.learn.common.neighbours}</dt>
 				<dd class="detail">
-					{neighboursOf(current.id)
-						.map((id) => nameOf(id))
-						.join(', ') || `No other ${land.one}`}
+					{neighbours.length ? m.learn.common.neighbourList(neighbours) : say.noNeighbour(land.one)}
 				</dd>
 			</div>
 		</dl>
 
 		<a class="btn" href={resolve(`/[land]?at=${current.id}`, { land: land.id })}>
-			More about {nameInSentence(current.id)} ›
+			{m.learn.common.more(nameInSentence(current.id))}
 		</a>
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
-			<button class="btn primary" onclick={() => step(1)}>{last ? 'Finish ›' : 'Next ›'}</button>
+			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>
+				{m.learn.common.back}
+			</button>
+			<button class="btn primary" onclick={() => step(1)}>
+				{last ? m.learn.common.finish : m.learn.common.next}
+			</button>
 		</div>
 	{/if}
 
 	<hr class="rule" />
 
-	<nav class="stack-s" aria-label="The {land.many}">
-		<p class="kicker">{progress.seenOf(ids)} of {list.length} seen · tap to jump</p>
+	<nav class="stack-s" aria-label={say.listLabel(land.many)}>
+		<p class="kicker">{m.learn.common.seenChoose(progress.seenOf(ids), list.length)}</p>
 		{#each groups as group (group.region.id)}
 			{#if land.regions.length}<h2 class="kicker">{group.region.name}</h2>{/if}
 			<ul class="row">
@@ -212,10 +218,10 @@
 	{#if !done}
 		<div class="grid-2">
 			<a class="btn" href={resolve(`/[land]/quiz`, { land: land.id })}>
-				Quiz me on the {land.many}
+				{say.quizUnits(land.many)}
 			</a>
 			{#if land.games.capitals}
-				<a class="btn" href={resolve(`/[land]/capitals`, { land: land.id })}>Quiz me on capitals</a>
+				<a class="btn" href={resolve(`/[land]/capitals`, { land: land.id })}>{say.quizCapitals}</a>
 			{/if}
 		</div>
 	{/if}

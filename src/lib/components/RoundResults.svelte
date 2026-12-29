@@ -4,8 +4,10 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import { m } from '#lib/i18n/index.ts';
 	import { nameOf } from '#lib/geo.ts';
 	import type { Result, summarize } from '#lib/quiz.ts';
+	import { roundOver, timeHeard } from '#lib/spoken.ts';
 	import { unlocks } from '#lib/state/unlocks.svelte.ts';
 	import { gameAt } from '#lib/unlocks.ts';
 
@@ -27,14 +29,14 @@
 		onagain: () => void;
 		/** What an answer is called, when the answers are not places. */
 		label?: (id: string) => string;
-		/** The line under a missed answer, when "you picked…" does not fit the game. */
+		/** The line under a missed answer, when "You chose…" does not fit the game. */
 		said?: (miss: Result) => string;
 		children?: Snippet;
 	} = $props();
 
 	function picked(miss: Result) {
-		if (miss.wrong.length) return `you picked ${miss.wrong.map((id) => label(id)).join(', ')}`;
-		return miss.shown ? 'you asked for the answer' : 'not right first time';
+		if (miss.wrong.length) return m.round.results.chose(miss.wrong.map((id) => label(id)));
+		return miss.shown ? m.round.results.askedForAnswer : m.round.results.notFirstTry;
 	}
 
 	// A round that ends can unlock a character: for the kind of game, or for the moment.
@@ -49,30 +51,44 @@
 	);
 
 	const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+	const title = $derived(
+		summary.missed.length ? m.round.results.complete : m.round.results.perfect
+	);
+	// The results are told to a screen reader as they appear: the keyboard goes to the
+	// heading, which is read with the score. The button it was on is gone.
+	let heading = $state<HTMLHeadingElement>();
+	onMount(() => heading?.focus());
 </script>
 
 <div class="stack">
 	<div class="stack-s">
 		<p class="kicker">{kicker}</p>
-		<h1>{summary.missed.length ? 'Round complete' : 'Perfect round'}</h1>
+		<h1 bind:this={heading} tabindex="-1">
+			<span aria-hidden="true">{title}</span>
+			<span class="visually-hidden">{roundOver(title, summary.firstTry, summary.total)}</span>
+		</h1>
 	</div>
 
 	<ScoreRing value={summary.firstTry} total={summary.total} />
 
 	<dl class="grid-2">
 		<div class="tile">
-			<dt class="kicker">Accuracy</dt>
-			<dd>{Math.round(summary.accuracy * 100)}%</dd>
+			<dt class="kicker">{m.round.results.accuracy}</dt>
+			<dd>{m.round.results.percent(summary.accuracy)}</dd>
 		</div>
 		<div class="tile">
-			<dt class="kicker">Time</dt>
-			<dd>{clock(seconds)}</dd>
+			<dt class="kicker">{m.round.results.time}</dt>
+			<dd>
+				<span aria-hidden="true">{clock(seconds)}</span>
+				<span class="visually-hidden">{timeHeard(seconds)}</span>
+			</dd>
 		</div>
 	</dl>
 
 	{#if summary.missed.length}
 		<div class="stack-s">
-			<h2 class="kicker">Worth another look</h2>
+			<h2 class="kicker">{m.round.results.missed}</h2>
 			<ul class="stack-s">
 				<!-- Keyed by position: outside the Quiz the same answer can be missed twice. -->
 				{#each summary.missed as miss, i (i)}
@@ -88,11 +104,11 @@
 	<div class="stack-s">
 		{#if summary.missed.length && onreview}
 			<button class="btn primary" onclick={onreview}>
-				Review the {summary.missed.length} you missed
+				{m.round.results.replayMissed(summary.missed.length)}
 			</button>
 		{/if}
 		<button class="btn" class:primary={!summary.missed.length || !onreview} onclick={onagain}>
-			Play again
+			{m.round.results.again}
 		</button>
 		{@render children?.()}
 	</div>

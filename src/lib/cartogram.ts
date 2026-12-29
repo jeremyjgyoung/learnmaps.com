@@ -1,11 +1,13 @@
 // A map where area stands for something else: each country is redrawn, about its own
 // middle, as big as its share of a total such as people or forest. Countries only
 // shrink, so they never overlap. Pure functions; MapView does the drawing (`resize`).
+import { m, type Messages } from '#lib/i18n/index.ts';
 
 /** A total a country's area can stand for. */
 export type Total = {
-	id: string;
-	name: string;
+	id: TotalId;
+	/** Its name in the language of the page: "People in cities". */
+	readonly name: string;
 	/** The Atlas layer it is made from, and goes with. */
 	layer: string;
 	/** A share (per cent) is turned into a total by multiplying by this layer. */
@@ -17,63 +19,36 @@ export type Total = {
 	 * rightly vanishes: a crop. Otherwise a missing figure is a gap in the data.
 	 */
 	sparse?: true;
-	/** What the areas show, to finish "Each place is drawn as big as its share of …". */
-	what: string;
 };
 
-export const TOTALS: readonly Total[] = [
-	{ id: 'people', name: 'People', layer: 'population', what: 'the people' },
-	{
-		id: 'city-people',
-		name: 'People in cities',
-		layer: 'cities',
-		of: 'population',
-		what: 'the people who live in cities'
-	},
-	{ id: 'forest-area', name: 'Forest', layer: 'forest', of: 'area', what: 'the forest' },
-	{ id: 'farmland-area', name: 'Farmland', layer: 'farmland', of: 'area', what: 'the farmland' },
-	{
-		id: 'protected-area',
-		name: 'Protected land',
-		layer: 'protected',
-		of: 'area',
-		what: 'the protected land'
-	},
-	{
-		id: 'earnings',
-		name: 'Money earned',
-		layer: 'income',
-		each: 'population',
-		what: 'everything the world earns in a year'
-	},
-	{
-		id: 'co2-total',
-		name: 'CO₂ given off',
-		layer: 'co2',
-		each: 'population',
-		what: 'the CO₂ given off'
-	},
-	{ id: 'fish-catch', name: 'Fish and seafood', layer: 'fish', what: 'the fish caught and farmed' },
-	{ id: 'coffee-crop', name: 'Coffee', layer: 'coffee', what: 'the coffee grown', sparse: true },
-	{ id: 'cocoa-crop', name: 'Cocoa', layer: 'cocoa', what: 'the cocoa grown', sparse: true },
-	{ id: 'rice-crop', name: 'Rice', layer: 'rice', what: 'the rice grown', sparse: true },
-	{ id: 'wheat-crop', name: 'Wheat', layer: 'wheat', what: 'the wheat grown', sparse: true },
-	{ id: 'banana-crop', name: 'Bananas', layer: 'bananas', what: 'the bananas grown', sparse: true },
-	{
-		id: 'sugar-cane-crop',
-		name: 'Sugar cane',
-		layer: 'sugar-cane',
-		what: 'the sugar cane grown',
-		sparse: true
-	},
-	{
-		id: 'palm-oil-crop',
-		name: 'Palm oil',
-		layer: 'palm-oil',
-		what: 'the palm oil made',
-		sparse: true
-	}
+/** The totals have their words in the messages (`m.atlas.totals`), by these ids. */
+export type TotalId = keyof Messages['atlas']['totals'];
+
+const ROWS: readonly Omit<Total, 'name'>[] = [
+	{ id: 'people', layer: 'population' },
+	{ id: 'city-people', layer: 'cities', of: 'population' },
+	{ id: 'forest-area', layer: 'forest', of: 'area' },
+	{ id: 'farmland-area', layer: 'farmland', of: 'area' },
+	{ id: 'protected-area', layer: 'protected', of: 'area' },
+	{ id: 'earnings', layer: 'income', each: 'population' },
+	{ id: 'co2-total', layer: 'co2', each: 'population' },
+	{ id: 'fish-catch', layer: 'fish' },
+	{ id: 'coffee-crop', layer: 'coffee', sparse: true },
+	{ id: 'cocoa-crop', layer: 'cocoa', sparse: true },
+	{ id: 'rice-crop', layer: 'rice', sparse: true },
+	{ id: 'wheat-crop', layer: 'wheat', sparse: true },
+	{ id: 'banana-crop', layer: 'bananas', sparse: true },
+	{ id: 'sugar-cane-crop', layer: 'sugar-cane', sparse: true },
+	{ id: 'palm-oil-crop', layer: 'palm-oil', sparse: true }
 ];
+
+// A name is read when it is drawn, so it is in the language of the page.
+export const TOTALS: readonly Total[] = ROWS.map((row) => ({
+	...row,
+	get name() {
+		return m.atlas.totals[row.id].name;
+	}
+}));
 
 export const TOTAL: Record<string, Total> = Object.fromEntries(TOTALS.map((t) => [t.id, t]));
 

@@ -1,0 +1,367 @@
+{
+	"land-tables": {
+		"japan": {
+			"example": "長野県",
+			"regionLabel": "地方",
+			"figuresFrom": "総務省統計局",
+			"figuresTitle": "日本の都道府県の統計",
+			"figuresIntro": "数値は、総務省統計局の「日本統計年鑑2027」によるものです。この年鑑の数値は、国勢調査と、政府のほかの機関の統計によるものです。",
+			"figuresLicence": "総務省統計局が公表しているデータは、出典を示し、データを変更した部分を明らかにすれば、だれでも使うことができます（公共データ利用規約第1.0版）。",
+			"figuresNote": "「日本統計年鑑2027」（総務省統計局）をLearn Mapsが加工して作成しました。「10年間の変化」と、年齢別の3つの割合は、年鑑にある人数からLearn Mapsが計算しています。ほかの数値は、Learn Mapsが四捨五入しています。旗はWikimedia Commonsのものです。最高地点はWikipediaの一覧によるものです。都道府県の説明はLearn Mapsが書きました。"
+		}
+	},
+	"land-regions": {
+		"jp-hokkaido": {
+			"name": "北海道"
+		},
+		"jp-tohoku": {
+			"name": "東北"
+		},
+		"jp-kanto": {
+			"name": "関東"
+		},
+		"jp-chubu": {
+			"name": "中部"
+		},
+		"jp-kansai": {
+			"name": "関西"
+		},
+		"jp-chugoku": {
+			"name": "中国"
+		},
+		"jp-shikoku": {
+			"name": "四国"
+		},
+		"jp-kyushu": {
+			"name": "九州・沖縄"
+		}
+	},
+	"units": {
+		"jp-hokkaido": {
+			"name": "北海道",
+			"capital": "札幌",
+			"peak": "旭岳"
+		},
+		"jp-aomori": {
+			"name": "青森県",
+			"peak": "岩木山"
+		},
+		"jp-iwate": {
+			"name": "岩手県",
+			"capital": "盛岡",
+			"peak": "岩手山"
+		},
+		"jp-miyagi": {
+			"name": "宮城県",
+			"capital": "仙台",
+			"peak": "屏風岳"
+		},
+		"jp-akita": {
+			"name": "秋田県",
+			"peak": "秋田駒ヶ岳"
+		},
+		"jp-yamagata": {
+			"name": "山形県",
+			"peak": "鳥海山"
+		},
+		"jp-fukushima": {
+			"name": "福島県",
+			"city": "いわき",
+			"peak": "燧ヶ岳"
+		},
+		"jp-ibaraki": {
+			"name": "茨城県",
+			"capital": "水戸",
+			"peak": "八溝山"
+		},
+		"jp-tochigi": {
+			"name": "栃木県",
+			"capital": "宇都宮",
+			"peak": "日光白根山"
+		},
+		"jp-gunma": {
+			"name": "群馬県",
+			"capital": "前橋",
+			"city": "高崎",
+			"peak": "日光白根山"
+		},
+		"jp-saitama": {
+			"name": "埼玉県",
+			"peak": "三宝山"
+		},
+		"jp-chiba": {
+			"name": "千葉県",
+			"peak": "愛宕山"
+		},
+		"jp-tokyo": {
+			"name": "東京都",
+			"peak": "雲取山"
+		},
+		"jp-kanagawa": {
+			"name": "神奈川県",
+			"capital": "横浜",
+			"peak": "蛭ヶ岳"
+		},
+		"jp-niigata": {
+			"name": "新潟県",
+			"peak": "小蓮華山"
+		},
+		"jp-toyama": {
+			"name": "富山県",
+			"peak": "立山"
+		},
+		"jp-ishikawa": {
+			"name": "石川県",
+			"capital": "金沢",
+			"peak": "白山"
+		},
+		"jp-fukui": {
+			"name": "福井県",
+			"peak": "三ノ峰"
+		},
+		"jp-yamanashi": {
+			"name": "山梨県",
+			"capital": "甲府",
+			"peak": "富士山"
+		},
+		"jp-nagano": {
+			"name": "長野県",
+			"peak": "穂高岳"
+		},
+		"jp-gifu": {
+			"name": "岐阜県",
+			"peak": "穂高岳"
+		},
+		"jp-shizuoka": {
+			"name": "静岡県",
+			"city": "浜松",
+			"peak": "富士山"
+		},
+		"jp-aichi": {
+			"name": "愛知県",
+			"capital": "名古屋",
+			"peak": "茶臼山"
+		},
+		"jp-mie": {
+			"name": "三重県",
+			"capital": "津",
+			"city": "四日市",
+			"peak": "大台ヶ原山"
+		},
+		"jp-shiga": {
+			"name": "滋賀県",
+			"capital": "大津",
+			"peak": "伊吹山"
+		},
+		"jp-kyoto": {
+			"name": "京都府",
+			"peak": "皆子山"
+		},
+		"jp-osaka": {
+			"name": "大阪府",
+			"peak": "大和葛城山"
+		},
+		"jp-hyogo": {
+			"name": "兵庫県",
+			"capital": "神戸",
+			"peak": "氷ノ山"
+		},
+		"jp-nara": {
+			"name": "奈良県",
+			"peak": "八経ヶ岳"
+		},
+		"jp-wakayama": {
+			"name": "和歌山県",
+			"peak": "龍神岳"
+		},
+		"jp-tottori": {
+			"name": "鳥取県",
+			"peak": "大山"
+		},
+		"jp-shimane": {
+			"name": "島根県",
+			"capital": "松江",
+			"peak": "恐羅漢山"
+		},
+		"jp-okayama": {
+			"name": "岡山県",
+			"peak": "後山"
+		},
+		"jp-hiroshima": {
+			"name": "広島県",
+			"peak": "恐羅漢山"
+		},
+		"jp-yamaguchi": {
+			"name": "山口県",
+			"city": "下関",
+			"peak": "寂地山"
+		},
+		"jp-tokushima": {
+			"name": "徳島県",
+			"peak": "剣山"
+		},
+		"jp-kagawa": {
+			"name": "香川県",
+			"capital": "高松",
+			"peak": "竜王山"
+		},
+		"jp-ehime": {
+			"name": "愛媛県",
+			"capital": "松山",
+			"peak": "石鎚山"
+		},
+		"jp-kochi": {
+			"name": "高知県",
+			"peak": "三嶺"
+		},
+		"jp-fukuoka": {
+			"name": "福岡県",
+			"peak": "釈迦岳"
+		},
+		"jp-saga": {
+			"name": "佐賀県",
+			"peak": "経ヶ岳"
+		},
+		"jp-nagasaki": {
+			"name": "長崎県",
+			"peak": "雲仙岳"
+		},
+		"jp-kumamoto": {
+			"name": "熊本県",
+			"peak": "国見岳"
+		},
+		"jp-oita": {
+			"name": "大分県",
+			"peak": "九重山"
+		},
+		"jp-miyazaki": {
+			"name": "宮崎県",
+			"peak": "祖母山"
+		},
+		"jp-kagoshima": {
+			"name": "鹿児島県",
+			"peak": "宮之浦岳"
+		},
+		"jp-okinawa": {
+			"name": "沖縄県",
+			"capital": "那覇",
+			"peak": "於茂登岳"
+		}
+	},
+	"unit-kinds": {
+		"Metropolis": {
+			"name": "都"
+		}
+	},
+	"land-figure-groups": {
+		"japan/people": {
+			"name": "人口"
+		},
+		"japan/land": {
+			"name": "土地"
+		},
+		"japan/economy": {
+			"name": "経済"
+		}
+	},
+	"land-figures": {
+		"japan/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "人",
+			"about": "国勢調査で数えた、10月1日にそこに住んでいた人の数です。1,000人未満は四捨五入しています。",
+			"most": "人口が多い",
+			"least": "人口が少ない"
+		},
+		"japan/density": {
+			"name": "人口密度",
+			"unit": "人/km²",
+			"suffix": "人/km²",
+			"about": "都道府県の土地1km²あたりの人の数です。",
+			"most": "人口密度が高い",
+			"least": "人口密度が低い"
+		},
+		"japan/growth": {
+			"name": "10年間の変化",
+			"unit": "%（10年前と比べた人口の増加）",
+			"suffix": "%",
+			"about": "国勢調査で数えた人の数が、10年前の国勢調査と比べてどれだけ増えたかを、%で示します。0より小さい数値は、人が減ったことを表します。日本の都道府県の大部分では、人口が減っています。",
+			"most": "増加が大きい",
+			"least": "減少が大きい"
+		},
+		"japan/under-15": {
+			"name": "15歳未満の人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "15歳より若い人の割合です。",
+			"most": "15歳未満の割合が高い",
+			"least": "15歳未満の割合が低い"
+		},
+		"japan/over-65": {
+			"name": "65歳以上の人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "65歳以上の人の割合です。",
+			"most": "65歳以上の割合が高い",
+			"least": "65歳以上の割合が低い"
+		},
+		"japan/over-75": {
+			"name": "75歳以上の人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "75歳以上の人の割合です。",
+			"most": "75歳以上の割合が高い",
+			"least": "75歳以上の割合が低い"
+		},
+		"japan/births": {
+			"name": "出生率",
+			"unit": "人（人口1,000人あたり、年間）",
+			"suffix": "人/1,000人",
+			"about": "そこに住んでいる人1,000人あたりの、1年間に生まれた赤ちゃんの数です。",
+			"most": "出生率が高い",
+			"least": "出生率が低い"
+		},
+		"japan/household": {
+			"name": "1世帯の人数",
+			"unit": "人（1世帯あたりの平均）",
+			"suffix": "人",
+			"about": "1つの世帯でいっしょに暮らしている人の数の平均です。",
+			"most": "1世帯の人数が多い",
+			"least": "1世帯の人数が少ない"
+		},
+		"japan/area": {
+			"name": "面積",
+			"unit": "km²",
+			"suffix": "km²",
+			"about": "都道府県の面積です。",
+			"most": "面積が広い",
+			"least": "面積が狭い"
+		},
+		"japan/islands": {
+			"name": "島の数",
+			"unit": "島",
+			"suffix": "島",
+			"about": "2022年1月の地図にある、都道府県の島の数です。海岸の長さが100m以上の島をすべて含みます。海に面していない8つの県には、島がありません。",
+			"most": "島が多い",
+			"least": "島が少ない"
+		},
+		"japan/gdp": {
+			"name": "経済の規模",
+			"unit": "円（年間）",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "1年間にそこで作られたすべてのものと、売られたすべてのサービスの価値です。その年の円で示します。1年は4月から3月までです。",
+			"most": "経済の規模が大きい",
+			"least": "経済の規模が小さい"
+		},
+		"japan/income": {
+			"name": "1人あたりの所得",
+			"unit": "円（1人あたり、年間）",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "そこの人々と会社が1年間に得たお金を、人口で割った額です。1年は4月から3月までです。",
+			"most": "1人あたりの所得が多い",
+			"least": "1人あたりの所得が少ない"
+		}
+	}
+}

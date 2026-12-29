@@ -7,6 +7,7 @@
 // finished, it was night): `earnedByRound`.
 import { CHARACTERS, type Character, type Moment, type PlayGroup } from './data/characters.ts';
 import { ALL_GAMES, type Game } from './games/registry.ts';
+import { m } from './i18n/index.ts';
 
 /** The daily challenge this many days in a row unlocks a character. */
 export const STREAK_DAYS = 7;
@@ -79,6 +80,7 @@ export function gameAt(pathname: string): Game | undefined {
 	return ALL_GAMES.find((g) => pathname === g.path || pathname.startsWith(`${g.path}/`));
 }
 
+// In English whatever the language of the page: see `howOf`.
 const PLAY: Record<PlayGroup, string> = {
 	places: 'a game about where places are',
 	looks: 'a game about shapes or flags',
@@ -87,46 +89,28 @@ const PLAY: Record<PlayGroup, string> = {
 	lands: 'a game about the parts of one country'
 };
 
-/** What to do, and what was done. Each `how` goes before "to unlock the Lion". */
-const MOMENT: Record<Moment, { how: string; why: string; where: string }> = {
-	daily: {
-		how: 'Play the daily challenge',
-		why: 'You played the daily challenge.',
-		where: '/play'
-	},
-	streak: {
-		how: `Play the daily challenge ${STREAK_DAYS} days in a row`,
-		why: `You played the daily challenge ${STREAK_DAYS} days in a row.`,
-		where: '/play'
-	},
+/**
+ * What to do, and the page to do it on. Each `how` goes before "to unlock the Lion", and
+ * is in English whatever the language of the page: see `howOf`.
+ */
+const MOMENT: Record<Moment, { how: string; where: string }> = {
+	daily: { how: 'Play the daily challenge', where: '/play' },
+	streak: { how: `Play the daily challenge ${STREAK_DAYS} days in a row`, where: '/play' },
 	perfect: {
 		how: `Get every answer right in a round of ${PERFECT_LENGTH} or more`,
-		why: 'You got every answer right in a round.',
 		where: '/play'
 	},
-	review: {
-		how: 'Finish a review round',
-		why: 'You finished a review round.',
-		where: '/review'
-	},
-	night: {
-		how: 'Finish a round at night',
-		why: 'You finished a round at night.',
-		where: '/play'
-	},
-	december: {
-		how: 'Finish a round in December',
-		why: 'You finished a round in December.',
-		where: '/play'
-	},
-	fifty: {
-		how: `Know ${KNOWN_PLACES} places`,
-		why: `You know ${KNOWN_PLACES} places.`,
-		where: '/learn'
-	}
+	review: { how: 'Finish a review round', where: '/review' },
+	night: { how: 'Finish a round at night', where: '/play' },
+	december: { how: 'Finish a round in December', where: '/play' },
+	fifty: { how: `Know ${KNOWN_PLACES} places`, where: '/learn' }
 };
 
-/** How to unlock a character, as an instruction with no full stop: "Learn Mexico". */
+/**
+ * How to unlock a character, in English whatever the language of the page. Only the
+ * server uses it, in an answer (server/profile.ts): the server reads no dictionary. No
+ * page shows it. The pages say it with `howTo`.
+ */
 export function howOf(c: Character): string {
 	const rule = c.unlock;
 	if (rule.by === 'start') return 'Open from the start';
@@ -135,13 +119,57 @@ export function howOf(c: Character): string {
 	return MOMENT[rule.moment].how;
 }
 
-/** What the player did to unlock a character, as a sentence: "You learned Mexico." */
+/**
+ * How to unlock a character, in the language of the page, as an instruction with no full
+ * stop: "Learn Mexico".
+ */
+export function howTo(c: Character): string {
+	const rule = c.unlock;
+	const how = m.account.animals.how;
+	if (rule.by === 'start') return how.start;
+	if (rule.by === 'learn') return how.learn(c.homeName);
+	if (rule.by === 'play') return how.play[rule.group];
+	switch (rule.moment) {
+		case 'daily':
+			return how.daily;
+		case 'streak':
+			return how.streak(STREAK_DAYS);
+		case 'perfect':
+			return how.perfect(PERFECT_LENGTH);
+		case 'review':
+			return how.review;
+		case 'night':
+			return how.night;
+		case 'december':
+			return how.december;
+		case 'fifty':
+			return how.known(KNOWN_PLACES);
+	}
+}
+
+/** What the player did to unlock a character, as a sentence: "You learnt Mexico." */
 export function whyOf(c: Character): string {
 	const rule = c.unlock;
-	if (rule.by === 'start') return 'It is open from the start.';
-	if (rule.by === 'learn') return `You learned ${c.homeName}.`;
-	if (rule.by === 'play') return `You finished ${PLAY[rule.group]}.`;
-	return MOMENT[rule.moment].why;
+	const why = m.account.animals.why;
+	if (rule.by === 'start') return why.start;
+	if (rule.by === 'learn') return why.learn(c.homeName);
+	if (rule.by === 'play') return why.play[rule.group];
+	switch (rule.moment) {
+		case 'daily':
+			return why.daily;
+		case 'streak':
+			return why.streak(STREAK_DAYS);
+		case 'perfect':
+			return why.perfect;
+		case 'review':
+			return why.review;
+		case 'night':
+			return why.night;
+		case 'december':
+			return why.december;
+		case 'fifty':
+			return why.known(KNOWN_PLACES);
+	}
 }
 
 /** The page to go to, to unlock a character: a path on this site, with its query. */

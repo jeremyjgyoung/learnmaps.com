@@ -1,0 +1,2464 @@
+{
+	"continents": {
+		"africa": {
+			"name": "Afrika"
+		},
+		"asia": {
+			"name": "Asia"
+		},
+		"europe": {
+			"name": "Eropa"
+		},
+		"north-america": {
+			"name": "Amerika Utara"
+		},
+		"south-america": {
+			"name": "Amerika Selatan"
+		},
+		"oceania": {
+			"name": "Oseania"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "Maroko",
+			"capital": "Rabat"
+		},
+		"algeria": {
+			"name": "Aljazair",
+			"capital": "Aljir"
+		},
+		"tunisia": {
+			"name": "Tunisia",
+			"capital": "Tunis"
+		},
+		"libya": {
+			"name": "Libya",
+			"capital": "Tripoli"
+		},
+		"egypt": {
+			"name": "Mesir",
+			"capital": "Kairo"
+		},
+		"sudan": {
+			"name": "Sudan",
+			"capital": "Khartoum"
+		},
+		"mauritania": {
+			"name": "Mauritania",
+			"capital": "Nouakchott"
+		},
+		"mali": {
+			"name": "Mali",
+			"capital": "Bamako"
+		},
+		"niger": {
+			"name": "Niger",
+			"capital": "Niamey"
+		},
+		"nigeria": {
+			"name": "Nigeria",
+			"capital": "Abuja"
+		},
+		"senegal": {
+			"name": "Senegal",
+			"capital": "Dakar"
+		},
+		"cabo-verde": {
+			"name": "Tanjung Verde",
+			"capital": "Praia"
+		},
+		"gambia": {
+			"name": "Gambia",
+			"capital": "Banjul"
+		},
+		"guinea-bissau": {
+			"name": "Guinea-Bissau",
+			"capital": "Bissau"
+		},
+		"guinea": {
+			"name": "Guinea",
+			"capital": "Conakry"
+		},
+		"sierra-leone": {
+			"name": "Sierra Leone",
+			"capital": "Freetown"
+		},
+		"liberia": {
+			"name": "Liberia",
+			"capital": "Monrovia"
+		},
+		"cote-d-ivoire": {
+			"name": "Pantai Gading",
+			"capital": "Yamoussoukro"
+		},
+		"ghana": {
+			"name": "Ghana",
+			"capital": "Accra"
+		},
+		"togo": {
+			"name": "Togo",
+			"capital": "Lomé"
+		},
+		"benin": {
+			"name": "Benin",
+			"capital": "Porto-Novo"
+		},
+		"burkina-faso": {
+			"name": "Burkina Faso",
+			"capital": "Ouagadougou"
+		},
+		"chad": {
+			"name": "Chad",
+			"capital": "N'Djamena"
+		},
+		"cameroon": {
+			"name": "Kamerun",
+			"capital": "Yaoundé"
+		},
+		"central-african-republic": {
+			"name": "Republik Afrika Tengah",
+			"capital": "Bangui"
+		},
+		"dr-congo": {
+			"name": "RD Kongo",
+			"capital": "Kinshasa"
+		},
+		"republic-of-the-congo": {
+			"name": "Republik Kongo",
+			"capital": "Brazzaville"
+		},
+		"gabon": {
+			"name": "Gabon",
+			"capital": "Libreville"
+		},
+		"equatorial-guinea": {
+			"name": "Guinea Ekuatorial",
+			"capital": "Ciudad de la Paz"
+		},
+		"sao-tome-and-principe": {
+			"name": "São Tomé dan Príncipe",
+			"capital": "São Tomé"
+		},
+		"south-sudan": {
+			"name": "Sudan Selatan",
+			"capital": "Juba"
+		},
+		"ethiopia": {
+			"name": "Etiopia",
+			"capital": "Addis Ababa"
+		},
+		"eritrea": {
+			"name": "Eritrea",
+			"capital": "Asmara"
+		},
+		"djibouti": {
+			"name": "Jibuti",
+			"capital": "Kota Jibuti"
+		},
+		"somalia": {
+			"name": "Somalia",
+			"capital": "Mogadishu"
+		},
+		"kenya": {
+			"name": "Kenya",
+			"capital": "Nairobi"
+		},
+		"uganda": {
+			"name": "Uganda",
+			"capital": "Kampala"
+		},
+		"rwanda": {
+			"name": "Rwanda",
+			"capital": "Kigali"
+		},
+		"burundi": {
+			"name": "Burundi",
+			"capital": "Gitega"
+		},
+		"tanzania": {
+			"name": "Tanzania",
+			"capital": "Dodoma"
+		},
+		"madagascar": {
+			"name": "Madagaskar",
+			"capital": "Antananarivo"
+		},
+		"comoros": {
+			"name": "Komoro",
+			"capital": "Moroni"
+		},
+		"seychelles": {
+			"name": "Seychelles",
+			"capital": "Victoria"
+		},
+		"mauritius": {
+			"name": "Mauritius",
+			"capital": "Port Louis"
+		},
+		"angola": {
+			"name": "Angola",
+			"capital": "Luanda"
+		},
+		"zambia": {
+			"name": "Zambia",
+			"capital": "Lusaka"
+		},
+		"malawi": {
+			"name": "Malawi",
+			"capital": "Lilongwe"
+		},
+		"mozambique": {
+			"name": "Mozambik",
+			"capital": "Maputo"
+		},
+		"zimbabwe": {
+			"name": "Zimbabwe",
+			"capital": "Harare"
+		},
+		"botswana": {
+			"name": "Botswana",
+			"capital": "Gaborone"
+		},
+		"namibia": {
+			"name": "Namibia",
+			"capital": "Windhoek"
+		},
+		"south-africa": {
+			"name": "Afrika Selatan",
+			"capital": "Pretoria (salah satu dari 3 ibu kota, bersama Cape Town dan Bloemfontein)"
+		},
+		"lesotho": {
+			"name": "Lesotho",
+			"capital": "Maseru"
+		},
+		"eswatini": {
+			"name": "Eswatini",
+			"capital": "Mbabane"
+		},
+		"western-sahara": {
+			"name": "Sahara Barat",
+			"capital": "Laayoune (di bagian yang dikuasai Maroko)",
+			"ownName": "Republik Demokratik Arab Sahrawi"
+		},
+		"somaliland": {
+			"name": "Somaliland",
+			"capital": "Hargeisa",
+			"ownName": "Republik Somaliland"
+		},
+		"saint-helena": {
+			"name": "Saint Helena",
+			"capital": "Jamestown"
+		},
+		"mayotte": {
+			"name": "Mayotte",
+			"capital": "Mamoudzou"
+		},
+		"reunion": {
+			"name": "Réunion",
+			"capital": "Saint-Denis"
+		},
+		"kazakhstan": {
+			"name": "Kazakhstan",
+			"capital": "Astana"
+		},
+		"uzbekistan": {
+			"name": "Uzbekistan",
+			"capital": "Tashkent"
+		},
+		"turkmenistan": {
+			"name": "Turkmenistan",
+			"capital": "Ashgabat"
+		},
+		"kyrgyzstan": {
+			"name": "Kirgizstan",
+			"capital": "Bishkek"
+		},
+		"tajikistan": {
+			"name": "Tajikistan",
+			"capital": "Dushanbe"
+		},
+		"georgia": {
+			"name": "Georgia",
+			"capital": "Tbilisi"
+		},
+		"armenia": {
+			"name": "Armenia",
+			"capital": "Yerevan"
+		},
+		"azerbaijan": {
+			"name": "Azerbaijan",
+			"capital": "Baku"
+		},
+		"turkey": {
+			"name": "Turki",
+			"capital": "Ankara"
+		},
+		"syria": {
+			"name": "Suriah",
+			"capital": "Damaskus"
+		},
+		"lebanon": {
+			"name": "Lebanon",
+			"capital": "Beirut"
+		},
+		"israel": {
+			"name": "Israel",
+			"capital": "Yerusalem (status disengketakan)"
+		},
+		"palestine": {
+			"name": "Palestina",
+			"capital": "Ramallah (administratif)",
+			"ownName": "Negara Palestina"
+		},
+		"jordan": {
+			"name": "Yordania",
+			"capital": "Amman"
+		},
+		"iraq": {
+			"name": "Irak",
+			"capital": "Bagdad"
+		},
+		"iran": {
+			"name": "Iran",
+			"capital": "Teheran"
+		},
+		"saudi-arabia": {
+			"name": "Arab Saudi",
+			"capital": "Riyadh"
+		},
+		"yemen": {
+			"name": "Yaman",
+			"capital": "Sana'a"
+		},
+		"oman": {
+			"name": "Oman",
+			"capital": "Muskat"
+		},
+		"united-arab-emirates": {
+			"name": "Uni Emirat Arab",
+			"capital": "Abu Dhabi"
+		},
+		"qatar": {
+			"name": "Qatar",
+			"capital": "Doha"
+		},
+		"kuwait": {
+			"name": "Kuwait",
+			"capital": "Kota Kuwait"
+		},
+		"bahrain": {
+			"name": "Bahrain",
+			"capital": "Manama"
+		},
+		"cyprus": {
+			"name": "Siprus",
+			"capital": "Nikosia"
+		},
+		"india": {
+			"name": "India",
+			"capital": "New Delhi"
+		},
+		"pakistan": {
+			"name": "Pakistan",
+			"capital": "Islamabad"
+		},
+		"afghanistan": {
+			"name": "Afganistan",
+			"capital": "Kabul"
+		},
+		"nepal": {
+			"name": "Nepal",
+			"capital": "Kathmandu"
+		},
+		"bhutan": {
+			"name": "Bhutan",
+			"capital": "Thimphu"
+		},
+		"bangladesh": {
+			"name": "Bangladesh",
+			"capital": "Dhaka"
+		},
+		"sri-lanka": {
+			"name": "Sri Lanka",
+			"capital": "Sri Jayawardenepura Kotte"
+		},
+		"maldives": {
+			"name": "Maladewa",
+			"capital": "Malé"
+		},
+		"china": {
+			"name": "Tiongkok",
+			"capital": "Beijing"
+		},
+		"mongolia": {
+			"name": "Mongolia",
+			"capital": "Ulaanbaatar"
+		},
+		"japan": {
+			"name": "Jepang",
+			"capital": "Tokyo"
+		},
+		"south-korea": {
+			"name": "Korea Selatan",
+			"capital": "Seoul"
+		},
+		"north-korea": {
+			"name": "Korea Utara",
+			"capital": "Pyongyang"
+		},
+		"taiwan": {
+			"name": "Taiwan",
+			"capital": "Taipei",
+			"ownName": "Republik Tiongkok (Taiwan)"
+		},
+		"myanmar": {
+			"name": "Myanmar",
+			"capital": "Naypyidaw"
+		},
+		"thailand": {
+			"name": "Thailand",
+			"capital": "Bangkok"
+		},
+		"laos": {
+			"name": "Laos",
+			"capital": "Vientiane"
+		},
+		"vietnam": {
+			"name": "Vietnam",
+			"capital": "Hanoi"
+		},
+		"cambodia": {
+			"name": "Kamboja",
+			"capital": "Phnom Penh"
+		},
+		"malaysia": {
+			"name": "Malaysia",
+			"capital": "Kuala Lumpur"
+		},
+		"singapore": {
+			"name": "Singapura",
+			"capital": "Singapura"
+		},
+		"indonesia": {
+			"name": "Indonesia",
+			"capital": "Jakarta"
+		},
+		"philippines": {
+			"name": "Filipina",
+			"capital": "Manila"
+		},
+		"brunei": {
+			"name": "Brunei",
+			"capital": "Bandar Seri Begawan"
+		},
+		"timor-leste": {
+			"name": "Timor Leste",
+			"capital": "Dili"
+		},
+		"northern-cyprus": {
+			"name": "Siprus Utara",
+			"capital": "Nikosia Utara",
+			"ownName": "Republik Turki Siprus Utara"
+		},
+		"hong-kong": {
+			"name": "Hong Kong",
+			"capital": "Hong Kong"
+		},
+		"macao": {
+			"name": "Makau",
+			"capital": "Makau"
+		},
+		"iceland": {
+			"name": "Islandia",
+			"capital": "Reykjavík"
+		},
+		"norway": {
+			"name": "Norwegia",
+			"capital": "Oslo"
+		},
+		"sweden": {
+			"name": "Swedia",
+			"capital": "Stockholm"
+		},
+		"finland": {
+			"name": "Finlandia",
+			"capital": "Helsinki"
+		},
+		"denmark": {
+			"name": "Denmark",
+			"capital": "Kopenhagen"
+		},
+		"estonia": {
+			"name": "Estonia",
+			"capital": "Tallinn"
+		},
+		"latvia": {
+			"name": "Latvia",
+			"capital": "Riga"
+		},
+		"lithuania": {
+			"name": "Lituania",
+			"capital": "Vilnius"
+		},
+		"ireland": {
+			"name": "Irlandia",
+			"capital": "Dublin"
+		},
+		"united-kingdom": {
+			"name": "Inggris Raya",
+			"capital": "London"
+		},
+		"france": {
+			"name": "Prancis",
+			"capital": "Paris"
+		},
+		"germany": {
+			"name": "Jerman",
+			"capital": "Berlin"
+		},
+		"netherlands": {
+			"name": "Belanda",
+			"capital": "Amsterdam"
+		},
+		"belgium": {
+			"name": "Belgia",
+			"capital": "Brussel"
+		},
+		"luxembourg": {
+			"name": "Luksemburg",
+			"capital": "Luksemburg"
+		},
+		"switzerland": {
+			"name": "Swiss",
+			"capital": "Bern"
+		},
+		"austria": {
+			"name": "Austria",
+			"capital": "Wina"
+		},
+		"portugal": {
+			"name": "Portugal",
+			"capital": "Lisabon"
+		},
+		"spain": {
+			"name": "Spanyol",
+			"capital": "Madrid"
+		},
+		"italy": {
+			"name": "Italia",
+			"capital": "Roma"
+		},
+		"andorra": {
+			"name": "Andorra",
+			"capital": "Andorra la Vella"
+		},
+		"monaco": {
+			"name": "Monako",
+			"capital": "Monako"
+		},
+		"liechtenstein": {
+			"name": "Liechtenstein",
+			"capital": "Vaduz"
+		},
+		"san-marino": {
+			"name": "San Marino",
+			"capital": "San Marino"
+		},
+		"vatican-city": {
+			"name": "Vatikan",
+			"capital": "Kota Vatikan",
+			"ownName": "Negara Kota Vatikan"
+		},
+		"malta": {
+			"name": "Malta",
+			"capital": "Valletta"
+		},
+		"poland": {
+			"name": "Polandia",
+			"capital": "Warsawa"
+		},
+		"czechia": {
+			"name": "Ceko",
+			"capital": "Praha"
+		},
+		"slovakia": {
+			"name": "Slovakia",
+			"capital": "Bratislava"
+		},
+		"hungary": {
+			"name": "Hungaria",
+			"capital": "Budapest"
+		},
+		"romania": {
+			"name": "Rumania",
+			"capital": "Bukares"
+		},
+		"bulgaria": {
+			"name": "Bulgaria",
+			"capital": "Sofia"
+		},
+		"serbia": {
+			"name": "Serbia",
+			"capital": "Beograd"
+		},
+		"croatia": {
+			"name": "Kroasia",
+			"capital": "Zagreb"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "Bosnia dan Herzegovina",
+			"capital": "Sarajevo"
+		},
+		"slovenia": {
+			"name": "Slovenia",
+			"capital": "Ljubljana"
+		},
+		"albania": {
+			"name": "Albania",
+			"capital": "Tirana"
+		},
+		"north-macedonia": {
+			"name": "Makedonia Utara",
+			"capital": "Skopje"
+		},
+		"greece": {
+			"name": "Yunani",
+			"capital": "Athena"
+		},
+		"kosovo": {
+			"name": "Kosovo",
+			"capital": "Pristina",
+			"ownName": "Republik Kosovo"
+		},
+		"montenegro": {
+			"name": "Montenegro",
+			"capital": "Podgorica"
+		},
+		"moldova": {
+			"name": "Moldova",
+			"capital": "Chișinău"
+		},
+		"ukraine": {
+			"name": "Ukraina",
+			"capital": "Kyiv"
+		},
+		"belarus": {
+			"name": "Belarus",
+			"capital": "Minsk"
+		},
+		"russia": {
+			"name": "Rusia",
+			"capital": "Moskow"
+		},
+		"faroe-islands": {
+			"name": "Kepulauan Faroe",
+			"capital": "Tórshavn"
+		},
+		"aland": {
+			"name": "Kepulauan Åland",
+			"capital": "Mariehamn"
+		},
+		"isle-of-man": {
+			"name": "Pulau Man",
+			"capital": "Douglas"
+		},
+		"guernsey": {
+			"name": "Guernsey",
+			"capital": "Saint Peter Port"
+		},
+		"jersey": {
+			"name": "Jersey",
+			"capital": "Saint Helier"
+		},
+		"gibraltar": {
+			"name": "Gibraltar",
+			"capital": "Gibraltar"
+		},
+		"canada": {
+			"name": "Kanada",
+			"capital": "Ottawa"
+		},
+		"united-states": {
+			"name": "Amerika Serikat",
+			"capital": "Washington, D.C."
+		},
+		"mexico": {
+			"name": "Meksiko",
+			"capital": "Kota Meksiko"
+		},
+		"guatemala": {
+			"name": "Guatemala",
+			"capital": "Kota Guatemala"
+		},
+		"belize": {
+			"name": "Belize",
+			"capital": "Belmopan"
+		},
+		"honduras": {
+			"name": "Honduras",
+			"capital": "Tegucigalpa"
+		},
+		"el-salvador": {
+			"name": "El Salvador",
+			"capital": "San Salvador"
+		},
+		"nicaragua": {
+			"name": "Nikaragua",
+			"capital": "Managua"
+		},
+		"costa-rica": {
+			"name": "Kosta Rika",
+			"capital": "San José"
+		},
+		"panama": {
+			"name": "Panama",
+			"capital": "Kota Panama"
+		},
+		"cuba": {
+			"name": "Kuba",
+			"capital": "Havana"
+		},
+		"haiti": {
+			"name": "Haiti",
+			"capital": "Port-au-Prince"
+		},
+		"dominican-republic": {
+			"name": "Republik Dominika",
+			"capital": "Santo Domingo"
+		},
+		"jamaica": {
+			"name": "Jamaika",
+			"capital": "Kingston"
+		},
+		"bahamas": {
+			"name": "Bahama",
+			"capital": "Nassau"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "Saint Kitts dan Nevis",
+			"capital": "Basseterre"
+		},
+		"antigua-and-barbuda": {
+			"name": "Antigua dan Barbuda",
+			"capital": "St. John's"
+		},
+		"dominica": {
+			"name": "Dominika",
+			"capital": "Roseau"
+		},
+		"saint-lucia": {
+			"name": "Saint Lucia",
+			"capital": "Castries"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "Saint Vincent dan Grenadine",
+			"capital": "Kingstown"
+		},
+		"barbados": {
+			"name": "Barbados",
+			"capital": "Bridgetown"
+		},
+		"grenada": {
+			"name": "Grenada",
+			"capital": "St. George's"
+		},
+		"trinidad-and-tobago": {
+			"name": "Trinidad dan Tobago",
+			"capital": "Port of Spain"
+		},
+		"greenland": {
+			"name": "Greenland",
+			"capital": "Nuuk"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "Saint Pierre dan Miquelon",
+			"capital": "Saint-Pierre"
+		},
+		"bermuda": {
+			"name": "Bermuda",
+			"capital": "Hamilton"
+		},
+		"turks-and-caicos-islands": {
+			"name": "Kepulauan Turks dan Caicos",
+			"capital": "Cockburn Town"
+		},
+		"cayman-islands": {
+			"name": "Kepulauan Cayman",
+			"capital": "George Town"
+		},
+		"puerto-rico": {
+			"name": "Puerto Riko",
+			"capital": "San Juan"
+		},
+		"u-s-virgin-islands": {
+			"name": "Kepulauan Virgin AS",
+			"capital": "Charlotte Amalie"
+		},
+		"british-virgin-islands": {
+			"name": "Kepulauan Virgin Inggris",
+			"capital": "Road Town"
+		},
+		"anguilla": {
+			"name": "Anguilla",
+			"capital": "The Valley"
+		},
+		"saint-martin": {
+			"name": "Saint Martin",
+			"capital": "Marigot"
+		},
+		"sint-maarten": {
+			"name": "Sint Maarten",
+			"capital": "Philipsburg"
+		},
+		"saint-barthelemy": {
+			"name": "Saint Barthélemy",
+			"capital": "Gustavia"
+		},
+		"montserrat": {
+			"name": "Montserrat",
+			"capital": "Brades (Plymouth telah ditinggalkan)"
+		},
+		"guadeloupe": {
+			"name": "Guadeloupe",
+			"capital": "Basse-Terre"
+		},
+		"martinique": {
+			"name": "Martinik",
+			"capital": "Fort-de-France"
+		},
+		"aruba": {
+			"name": "Aruba",
+			"capital": "Oranjestad"
+		},
+		"curacao": {
+			"name": "Curaçao",
+			"capital": "Willemstad"
+		},
+		"brazil": {
+			"name": "Brasil",
+			"capital": "Brasília"
+		},
+		"argentina": {
+			"name": "Argentina",
+			"capital": "Buenos Aires"
+		},
+		"chile": {
+			"name": "Cile",
+			"capital": "Santiago"
+		},
+		"peru": {
+			"name": "Peru",
+			"capital": "Lima"
+		},
+		"colombia": {
+			"name": "Kolombia",
+			"capital": "Bogotá"
+		},
+		"venezuela": {
+			"name": "Venezuela",
+			"capital": "Caracas"
+		},
+		"ecuador": {
+			"name": "Ekuador",
+			"capital": "Quito"
+		},
+		"bolivia": {
+			"name": "Bolivia",
+			"capital": "Sucre (pemerintahnya berada di La Paz)"
+		},
+		"paraguay": {
+			"name": "Paraguay",
+			"capital": "Asunción"
+		},
+		"uruguay": {
+			"name": "Uruguay",
+			"capital": "Montevideo"
+		},
+		"guyana": {
+			"name": "Guyana",
+			"capital": "Georgetown"
+		},
+		"suriname": {
+			"name": "Suriname",
+			"capital": "Paramaribo"
+		},
+		"french-guiana": {
+			"name": "Guyana Prancis",
+			"capital": "Cayenne"
+		},
+		"falkland-islands": {
+			"name": "Kepulauan Falkland",
+			"capital": "Stanley"
+		},
+		"australia": {
+			"name": "Australia",
+			"capital": "Canberra"
+		},
+		"new-zealand": {
+			"name": "Selandia Baru",
+			"capital": "Wellington"
+		},
+		"papua-new-guinea": {
+			"name": "Papua Nugini",
+			"capital": "Port Moresby"
+		},
+		"fiji": {
+			"name": "Fiji",
+			"capital": "Suva"
+		},
+		"solomon-islands": {
+			"name": "Kepulauan Solomon",
+			"capital": "Honiara"
+		},
+		"vanuatu": {
+			"name": "Vanuatu",
+			"capital": "Port Vila"
+		},
+		"palau": {
+			"name": "Palau",
+			"capital": "Ngerulmud"
+		},
+		"micronesia": {
+			"name": "Mikronesia",
+			"capital": "Palikir"
+		},
+		"marshall-islands": {
+			"name": "Kepulauan Marshall",
+			"capital": "Majuro"
+		},
+		"nauru": {
+			"name": "Nauru",
+			"capital": "Yaren (tidak ada ibu kota resmi)"
+		},
+		"kiribati": {
+			"name": "Kiribati",
+			"capital": "Tarawa Selatan"
+		},
+		"tuvalu": {
+			"name": "Tuvalu",
+			"capital": "Funafuti"
+		},
+		"samoa": {
+			"name": "Samoa",
+			"capital": "Apia"
+		},
+		"tonga": {
+			"name": "Tonga",
+			"capital": "Nukuʻalofa"
+		},
+		"new-caledonia": {
+			"name": "Kaledonia Baru",
+			"capital": "Nouméa"
+		},
+		"norfolk-island": {
+			"name": "Pulau Norfolk",
+			"capital": "Kingston"
+		},
+		"guam": {
+			"name": "Guam",
+			"capital": "Hagåtña"
+		},
+		"northern-mariana-islands": {
+			"name": "Kepulauan Mariana Utara",
+			"capital": "Saipan"
+		},
+		"wallis-and-futuna": {
+			"name": "Wallis dan Futuna",
+			"capital": "Mata-Utu"
+		},
+		"tokelau": {
+			"name": "Tokelau",
+			"capital": "Tidak ada (masing-masing dari 3 atol memerintah sendiri)"
+		},
+		"american-samoa": {
+			"name": "Samoa Amerika",
+			"capital": "Pago Pago"
+		},
+		"niue": {
+			"name": "Niue",
+			"capital": "Alofi"
+		},
+		"cook-islands": {
+			"name": "Kepulauan Cook",
+			"capital": "Avarua"
+		},
+		"french-polynesia": {
+			"name": "Polinesia Prancis",
+			"capital": "Papeete"
+		},
+		"pitcairn-islands": {
+			"name": "Kepulauan Pitcairn",
+			"capital": "Adamstown"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "Negara anggota PBB"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "Wilayah sengketa: peta hanya menampilkan bagian yang tidak dikuasai Maroko"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "Negara yang mendeklarasikan diri, diklaim oleh Somalia"
+		},
+		"British Overseas Territory": {
+			"name": "Teritori Seberang Laut Inggris Raya"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "Departemen seberang laut Prancis, diklaim oleh Komoro"
+		},
+		"Overseas department of France": {
+			"name": "Departemen seberang laut Prancis"
+		},
+		"UN observer state": {
+			"name": "Negara pengamat PBB"
+		},
+		"Partially recognised state": {
+			"name": "Negara yang diakui sebagian"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "Negara yang mendeklarasikan diri, hanya diakui oleh Turki"
+		},
+		"Special administrative region of China": {
+			"name": "Daerah administratif khusus Tiongkok"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "Teritori otonom Denmark"
+		},
+		"Autonomous region of Finland": {
+			"name": "Daerah otonom Finlandia"
+		},
+		"British Crown Dependency": {
+			"name": "Dependensi Mahkota Inggris Raya"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "Teritori Seberang Laut Inggris Raya, diklaim oleh Spanyol"
+		},
+		"Overseas collectivity of France": {
+			"name": "Kolektivitas seberang laut Prancis"
+		},
+		"Territory of the United States": {
+			"name": "Teritori Amerika Serikat"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "Negara di dalam Kerajaan Belanda"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "Teritori Seberang Laut Inggris Raya, diklaim oleh Argentina"
+		},
+		"Special collectivity of France": {
+			"name": "Kolektivitas khusus Prancis"
+		},
+		"External territory of Australia": {
+			"name": "Teritori luar Australia"
+		},
+		"Territory of New Zealand": {
+			"name": "Teritori Selandia Baru"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "Berpemerintahan sendiri, dalam asosiasi bebas dengan Selandia Baru"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "Afrika Utara"
+		},
+		"West Africa": {
+			"name": "Afrika Barat"
+		},
+		"Central Africa": {
+			"name": "Afrika Tengah"
+		},
+		"East Africa": {
+			"name": "Afrika Timur"
+		},
+		"Southern Africa": {
+			"name": "Afrika bagian Selatan"
+		},
+		"Territories & disputed areas": {
+			"name": "Teritori & wilayah sengketa"
+		},
+		"Central Asia & Caucasus": {
+			"name": "Asia Tengah & Kaukasus"
+		},
+		"Middle East": {
+			"name": "Timur Tengah"
+		},
+		"South Asia": {
+			"name": "Asia Selatan"
+		},
+		"East Asia": {
+			"name": "Asia Timur"
+		},
+		"South-East Asia": {
+			"name": "Asia Tenggara"
+		},
+		"Northern Europe": {
+			"name": "Eropa Utara"
+		},
+		"Western Europe": {
+			"name": "Eropa Barat"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "Eropa Timur & Balkan"
+		},
+		"Territories": {
+			"name": "Teritori"
+		},
+		"North America": {
+			"name": "Amerika Utara"
+		},
+		"Central America & Caribbean": {
+			"name": "Amerika Tengah & Karibia"
+		},
+		"South America": {
+			"name": "Amerika Selatan"
+		},
+		"Oceania": {
+			"name": "Oseania"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "Nil",
+			"inSentence": "Sungai Nil"
+		},
+		"congo-river": {
+			"name": "Kongo",
+			"inSentence": "Sungai Kongo"
+		},
+		"niger-river": {
+			"name": "Niger",
+			"inSentence": "Sungai Niger"
+		},
+		"zambezi": {
+			"name": "Zambezi",
+			"inSentence": "Sungai Zambezi"
+		},
+		"orange-river": {
+			"name": "Orange",
+			"inSentence": "Sungai Orange"
+		},
+		"limpopo": {
+			"name": "Limpopo",
+			"inSentence": "Sungai Limpopo"
+		},
+		"lake-victoria": {
+			"name": "Danau Victoria"
+		},
+		"lake-tanganyika": {
+			"name": "Danau Tanganyika"
+		},
+		"lake-malawi": {
+			"name": "Danau Malawi"
+		},
+		"lake-chad": {
+			"name": "Danau Chad"
+		},
+		"lake-volta": {
+			"name": "Danau Volta"
+		},
+		"atlas-mountains": {
+			"name": "Pegunungan Atlas"
+		},
+		"ethiopian-highlands": {
+			"name": "Dataran Tinggi Etiopia"
+		},
+		"drakensberg": {
+			"name": "Drakensberg",
+			"inSentence": "Pegunungan Drakensberg"
+		},
+		"sahara": {
+			"name": "Sahara",
+			"inSentence": "Gurun Sahara"
+		},
+		"kalahari": {
+			"name": "Kalahari",
+			"inSentence": "Gurun Kalahari"
+		},
+		"namib": {
+			"name": "Namib",
+			"inSentence": "Gurun Namib"
+		},
+		"gulf-of-guinea": {
+			"name": "Teluk Guinea"
+		},
+		"mozambique-channel": {
+			"name": "Selat Mozambik"
+		},
+		"yangtze": {
+			"name": "Yangtze",
+			"inSentence": "Sungai Yangtze"
+		},
+		"yellow-river": {
+			"name": "Sungai Kuning"
+		},
+		"mekong": {
+			"name": "Mekong",
+			"inSentence": "Sungai Mekong"
+		},
+		"ganges": {
+			"name": "Gangga",
+			"inSentence": "Sungai Gangga"
+		},
+		"indus": {
+			"name": "Indus",
+			"inSentence": "Sungai Indus"
+		},
+		"brahmaputra": {
+			"name": "Brahmaputra",
+			"inSentence": "Sungai Brahmaputra"
+		},
+		"euphrates": {
+			"name": "Efrat",
+			"inSentence": "Sungai Efrat"
+		},
+		"tigris": {
+			"name": "Tigris",
+			"inSentence": "Sungai Tigris"
+		},
+		"ob": {
+			"name": "Ob",
+			"inSentence": "Sungai Ob"
+		},
+		"yenisey": {
+			"name": "Yenisei",
+			"inSentence": "Sungai Yenisei"
+		},
+		"lena": {
+			"name": "Lena",
+			"inSentence": "Sungai Lena"
+		},
+		"amur": {
+			"name": "Amur",
+			"inSentence": "Sungai Amur"
+		},
+		"irrawaddy": {
+			"name": "Irawadi",
+			"inSentence": "Sungai Irawadi"
+		},
+		"lake-baikal": {
+			"name": "Danau Baikal"
+		},
+		"lake-balkhash": {
+			"name": "Danau Balkhash"
+		},
+		"aral-sea": {
+			"name": "Laut Aral"
+		},
+		"dead-sea": {
+			"name": "Laut Mati"
+		},
+		"himalayas": {
+			"name": "Himalaya",
+			"inSentence": "Pegunungan Himalaya"
+		},
+		"hindu-kush": {
+			"name": "Hindu Kush",
+			"inSentence": "Pegunungan Hindu Kush"
+		},
+		"tian-shan": {
+			"name": "Tian Shan",
+			"inSentence": "Pegunungan Tian Shan"
+		},
+		"kunlun-mountains": {
+			"name": "Pegunungan Kunlun"
+		},
+		"zagros-mountains": {
+			"name": "Pegunungan Zagros"
+		},
+		"gobi": {
+			"name": "Gobi",
+			"inSentence": "Gurun Gobi"
+		},
+		"arabian-desert": {
+			"name": "Rub’ al Khali",
+			"inSentence": "Gurun Rub’ al Khali"
+		},
+		"thar": {
+			"name": "Thar",
+			"inSentence": "Gurun Thar"
+		},
+		"karakum": {
+			"name": "Karakum",
+			"inSentence": "Gurun Karakum"
+		},
+		"syrian-desert": {
+			"name": "Gurun Suriah"
+		},
+		"caspian-sea": {
+			"name": "Laut Kaspia"
+		},
+		"red-sea": {
+			"name": "Laut Merah"
+		},
+		"persian-gulf": {
+			"name": "Teluk Persia"
+		},
+		"arabian-sea": {
+			"name": "Laut Arab"
+		},
+		"bay-of-bengal": {
+			"name": "Teluk Benggala"
+		},
+		"south-china-sea": {
+			"name": "Laut Tiongkok Selatan"
+		},
+		"east-china-sea": {
+			"name": "Laut Tiongkok Timur"
+		},
+		"sea-of-japan": {
+			"name": "Laut Jepang"
+		},
+		"sea-of-okhotsk": {
+			"name": "Laut Okhotsk"
+		},
+		"philippine-sea": {
+			"name": "Laut Filipina"
+		},
+		"volga": {
+			"name": "Volga",
+			"inSentence": "Sungai Volga"
+		},
+		"danube": {
+			"name": "Donau",
+			"inSentence": "Sungai Donau"
+		},
+		"rhine": {
+			"name": "Rhein",
+			"inSentence": "Sungai Rhein"
+		},
+		"dnieper": {
+			"name": "Dnieper",
+			"inSentence": "Sungai Dnieper"
+		},
+		"don": {
+			"name": "Don",
+			"inSentence": "Sungai Don"
+		},
+		"vistula": {
+			"name": "Vistula",
+			"inSentence": "Sungai Vistula"
+		},
+		"elbe": {
+			"name": "Elbe",
+			"inSentence": "Sungai Elbe"
+		},
+		"loire": {
+			"name": "Loire",
+			"inSentence": "Sungai Loire"
+		},
+		"thames": {
+			"name": "Thames",
+			"inSentence": "Sungai Thames"
+		},
+		"lake-ladoga": {
+			"name": "Danau Ladoga"
+		},
+		"alps": {
+			"name": "Alpen",
+			"inSentence": "Pegunungan Alpen"
+		},
+		"pyrenees": {
+			"name": "Pirenia",
+			"inSentence": "Pegunungan Pirenia"
+		},
+		"carpathians": {
+			"name": "Karpatia",
+			"inSentence": "Pegunungan Karpatia"
+		},
+		"caucasus": {
+			"name": "Kaukasus",
+			"inSentence": "Pegunungan Kaukasus"
+		},
+		"ural-mountains": {
+			"name": "Pegunungan Ural"
+		},
+		"scandinavian-mountains": {
+			"name": "Pegunungan Skandinavia"
+		},
+		"mediterranean-sea": {
+			"name": "Laut Tengah"
+		},
+		"black-sea": {
+			"name": "Laut Hitam"
+		},
+		"baltic-sea": {
+			"name": "Laut Baltik"
+		},
+		"north-sea": {
+			"name": "Laut Utara"
+		},
+		"adriatic-sea": {
+			"name": "Laut Adriatik"
+		},
+		"aegean-sea": {
+			"name": "Laut Aegea"
+		},
+		"barents-sea": {
+			"name": "Laut Barents"
+		},
+		"bay-of-biscay": {
+			"name": "Teluk Biscay"
+		},
+		"english-channel": {
+			"name": "Selat Inggris"
+		},
+		"mississippi": {
+			"name": "Mississippi",
+			"inSentence": "Sungai Mississippi"
+		},
+		"missouri": {
+			"name": "Missouri",
+			"inSentence": "Sungai Missouri"
+		},
+		"st-lawrence": {
+			"name": "Saint Lawrence",
+			"inSentence": "Sungai Saint Lawrence"
+		},
+		"colorado-river": {
+			"name": "Colorado",
+			"inSentence": "Sungai Colorado"
+		},
+		"rio-grande": {
+			"name": "Rio Grande",
+			"inSentence": "Sungai Rio Grande"
+		},
+		"yukon": {
+			"name": "Yukon",
+			"inSentence": "Sungai Yukon"
+		},
+		"mackenzie": {
+			"name": "Mackenzie",
+			"inSentence": "Sungai Mackenzie"
+		},
+		"lake-superior": {
+			"name": "Danau Superior"
+		},
+		"lake-michigan": {
+			"name": "Danau Michigan"
+		},
+		"lake-huron": {
+			"name": "Danau Huron"
+		},
+		"lake-erie": {
+			"name": "Danau Erie"
+		},
+		"lake-ontario": {
+			"name": "Danau Ontario"
+		},
+		"great-bear-lake": {
+			"name": "Danau Great Bear"
+		},
+		"great-slave-lake": {
+			"name": "Danau Great Slave"
+		},
+		"lake-winnipeg": {
+			"name": "Danau Winnipeg"
+		},
+		"rocky-mountains": {
+			"name": "Pegunungan Rocky"
+		},
+		"appalachians": {
+			"name": "Pegunungan Appalachia"
+		},
+		"sierra-madre-occidental": {
+			"name": "Sierra Madre Occidental",
+			"inSentence": "Pegunungan Sierra Madre Occidental"
+		},
+		"gulf-of-mexico": {
+			"name": "Teluk Meksiko"
+		},
+		"caribbean-sea": {
+			"name": "Laut Karibia"
+		},
+		"hudson-bay": {
+			"name": "Teluk Hudson"
+		},
+		"gulf-of-alaska": {
+			"name": "Teluk Alaska"
+		},
+		"gulf-of-california": {
+			"name": "Teluk California"
+		},
+		"amazon": {
+			"name": "Amazon",
+			"inSentence": "Sungai Amazon"
+		},
+		"parana": {
+			"name": "Paraná",
+			"inSentence": "Sungai Paraná"
+		},
+		"orinoco": {
+			"name": "Orinoco",
+			"inSentence": "Sungai Orinoco"
+		},
+		"sao-francisco": {
+			"name": "São Francisco",
+			"inSentence": "Sungai São Francisco"
+		},
+		"lake-titicaca": {
+			"name": "Danau Titicaca"
+		},
+		"andes": {
+			"name": "Andes",
+			"inSentence": "Pegunungan Andes"
+		},
+		"atacama": {
+			"name": "Atacama",
+			"inSentence": "Gurun Atacama"
+		},
+		"rio-de-la-plata": {
+			"name": "Río de la Plata"
+		},
+		"murray": {
+			"name": "Murray",
+			"inSentence": "Sungai Murray"
+		},
+		"darling": {
+			"name": "Darling",
+			"inSentence": "Sungai Darling"
+		},
+		"lake-eyre": {
+			"name": "Danau Eyre"
+		},
+		"great-dividing-range": {
+			"name": "Pegunungan Great Dividing"
+		},
+		"southern-alps": {
+			"name": "Pegunungan Alpen Selatan"
+		},
+		"great-victoria-desert": {
+			"name": "Gurun Victoria Besar"
+		},
+		"great-sandy-desert": {
+			"name": "Gurun Pasir Besar"
+		},
+		"coral-sea": {
+			"name": "Laut Koral"
+		},
+		"tasman-sea": {
+			"name": "Laut Tasman"
+		},
+		"timor-sea": {
+			"name": "Laut Timor"
+		},
+		"gulf-of-carpentaria": {
+			"name": "Teluk Carpentaria"
+		},
+		"pacific-ocean": {
+			"name": "Samudra Pasifik"
+		},
+		"atlantic-ocean": {
+			"name": "Samudra Atlantik"
+		},
+		"indian-ocean": {
+			"name": "Samudra Hindia"
+		},
+		"arctic-ocean": {
+			"name": "Samudra Arktik"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "sungai",
+			"many": "Sungai"
+		},
+		"lake": {
+			"one": "danau",
+			"many": "Danau"
+		},
+		"range": {
+			"one": "pegunungan",
+			"many": "Pegunungan"
+		},
+		"desert": {
+			"one": "gurun",
+			"many": "Gurun"
+		},
+		"sea": {
+			"one": "laut",
+			"many": "Laut dan teluk"
+		},
+		"ocean": {
+			"one": "samudra",
+			"many": "Samudra"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "Penduduk"
+		},
+		"land": {
+			"name": "Daratan"
+		},
+		"economy": {
+			"name": "Ekonomi"
+		},
+		"living": {
+			"name": "Kualitas hidup"
+		},
+		"air": {
+			"name": "Udara dan laut"
+		},
+		"grows": {
+			"name": "Tanaman dan ikan"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit",
+			"question": "Tempat mana yang penduduknya lebih banyak?"
+		},
+		"density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² daratan.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat",
+			"question": "Tempat mana yang lebih padat?"
+		},
+		"cities": {
+			"name": "Penduduk kota",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tinggal di kota kecil dan kota besar, bukan di perdesaan.",
+			"most": "Penduduk kota terbanyak",
+			"least": "Penduduk kota paling sedikit",
+			"question": "Tempat mana yang bagian penduduk kotanya lebih besar?"
+		},
+		"median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah",
+			"question": "Tempat mana yang usia mediannya lebih tinggi?"
+		},
+		"children": {
+			"name": "Anak per perempuan",
+			"unit": "anak per perempuan",
+			"suffix": " per perempuan",
+			"about": "Ini adalah rata-rata jumlah anak yang dilahirkan seorang perempuan selama hidupnya, menurut angka kelahiran saat ini.",
+			"most": "Anak per perempuan terbanyak",
+			"least": "Anak per perempuan paling sedikit",
+			"question": "Tempat mana yang jumlah anak per perempuannya lebih banyak?"
+		},
+		"life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana hari ini jika angka kematian tidak berubah.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek",
+			"question": "Tempat mana yang harapan hidupnya lebih panjang?"
+		},
+		"area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Learn Maps mengukur luas pada peta ini dan menyertakan danau. Untuk tempat yang terlalu kecil untuk diukur, Learn Maps memakai luas daratan yang diterbitkan World Bank.",
+			"most": "Terluas",
+			"least": "Terkecil",
+			"question": "Tempat mana yang lebih luas?"
+		},
+		"farmland": {
+			"name": "Lahan pertanian",
+			"unit": "% daratan",
+			"suffix": "%",
+			"about": "Ini adalah bagian daratan yang dipakai orang untuk tanaman dan hewan ternak.",
+			"most": "Lahan pertanian terbanyak",
+			"least": "Lahan pertanian paling sedikit",
+			"question": "Tempat mana yang bagian lahan pertaniannya lebih besar?"
+		},
+		"forest": {
+			"name": "Hutan",
+			"unit": "% daratan",
+			"suffix": "%",
+			"about": "Ini adalah bagian daratan yang tertutup hutan.",
+			"most": "Hutan terbanyak",
+			"least": "Hutan paling sedikit",
+			"question": "Tempat mana yang bagian hutannya lebih besar?"
+		},
+		"protected": {
+			"name": "Daratan dilindungi",
+			"unit": "% daratan",
+			"suffix": "%",
+			"about": "Ini adalah bagian daratan yang dilindungi sebagai taman nasional dan cagar alam.",
+			"most": "Daratan dilindungi terbanyak",
+			"least": "Daratan dilindungi paling sedikit",
+			"question": "Tempat mana yang bagian daratan dilindunginya lebih besar?"
+		},
+		"temperature": {
+			"name": "Suhu",
+			"unit": "°C, rata-rata satu tahun",
+			"suffix": " °C",
+			"about": "Ini adalah rata-rata suhu udara di seluruh tempat itu dalam satu tahun. Ini bukan rata-rata dari banyak tahun.",
+			"most": "Terpanas",
+			"least": "Terdingin",
+			"question": "Tempat mana yang suhu rata-ratanya pada tahun itu lebih tinggi?"
+		},
+		"rain": {
+			"name": "Hujan dan salju",
+			"unit": "mm dalam satu tahun",
+			"suffix": " mm",
+			"about": "Ini adalah rata-rata hujan dan salju yang turun di seluruh tempat itu dalam satu tahun. Ini bukan rata-rata dari banyak tahun.",
+			"most": "Terbasah",
+			"least": "Terkering",
+			"question": "Tempat mana yang hujan dan saljunya pada tahun itu lebih banyak?"
+		},
+		"income": {
+			"name": "Produksi per orang",
+			"unit": "$ internasional per orang per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah nilai semua yang diproduksi di sana dalam setahun, dibagi jumlah penduduk. Nilai dolarnya disesuaikan dengan harga di sana.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit",
+			"question": "Tempat mana yang produksi per orangnya lebih banyak?"
+		},
+		"farming": {
+			"name": "Bagian dari pertanian",
+			"unit": "% ekonomi",
+			"suffix": "%",
+			"about": "Ini adalah bagian nilai semua yang diproduksi di sana yang berasal dari pertanian, kehutanan, dan perikanan.",
+			"most": "Terbanyak dari pertanian",
+			"least": "Paling sedikit dari pertanian",
+			"question": "Tempat mana yang bagian produksinya dari pertanian lebih besar?"
+		},
+		"farm-workers": {
+			"name": "Pekerja pertanian",
+			"unit": "% pekerja",
+			"suffix": "%",
+			"about": "Ini adalah bagian pekerja yang bekerja di bidang pertanian, kehutanan, atau perikanan.",
+			"most": "Pekerja pertanian terbanyak",
+			"least": "Pekerja pertanian paling sedikit",
+			"question": "Tempat mana yang bagian pekerja pertaniannya lebih besar?"
+		},
+		"manufacturing": {
+			"name": "Bagian dari manufaktur",
+			"unit": "% ekonomi",
+			"suffix": "%",
+			"about": "Ini adalah bagian nilai semua yang diproduksi di sana yang berasal dari barang buatan pabrik dan bengkel.",
+			"most": "Terbanyak dari manufaktur",
+			"least": "Paling sedikit dari manufaktur",
+			"question": "Tempat mana yang bagian produksinya dari manufaktur lebih besar?"
+		},
+		"poverty": {
+			"name": "Kemiskinan ekstrem",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang hidup dengan kurang dari $3 setiap hari, disesuaikan dengan harga di sana. Angka-angkanya berasal dari survei, jadi tahunnya berbeda untuk setiap tempat.",
+			"most": "Kemiskinan ekstrem tertinggi",
+			"least": "Kemiskinan ekstrem terendah",
+			"question": "Tempat mana yang bagian penduduk dalam kemiskinan ekstremnya lebih besar?"
+		},
+		"inequality": {
+			"name": "Ketimpangan pendapatan",
+			"unit": "indeks Gini, 0 sampai 1",
+			"suffix": "",
+			"about": "Ini menunjukkan seberapa timpang pendapatan penduduk. Pada angka 0, semua orang memiliki pendapatan yang sama. Pada angka 1, satu orang memiliki semua pendapatan.",
+			"most": "Ketimpangan pendapatan tertinggi",
+			"least": "Ketimpangan pendapatan terendah",
+			"question": "Tempat mana yang ketimpangan pendapatannya lebih tinggi?"
+		},
+		"development": {
+			"name": "Pembangunan manusia",
+			"unit": "indeks, 0 sampai 1",
+			"suffix": "",
+			"about": "Ini adalah ukuran yang dipakai Perserikatan Bangsa-Bangsa untuk kehidupan yang baik. Ukuran ini menggabungkan 3 hal: berapa lama orang hidup, berapa lama mereka bersekolah, dan berapa banyak penghasilan mereka.",
+			"most": "Pembangunan manusia tertinggi",
+			"least": "Pembangunan manusia terendah",
+			"question": "Tempat mana yang indeks pembangunan manusianya lebih tinggi?"
+		},
+		"schooling": {
+			"name": "Lama sekolah",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata berapa tahun orang dewasa berusia 25 tahun ke atas pernah bersekolah.",
+			"most": "Lama sekolah terpanjang",
+			"least": "Lama sekolah terpendek",
+			"question": "Tempat mana yang lama sekolahnya lebih panjang?"
+		},
+		"hunger": {
+			"name": "Kekurangan makanan",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tidak mendapat cukup makanan untuk hidup aktif dan sehat. Sumbernya tidak memberi angka di bawah 2,5%, jadi angka terendah adalah “di bawah 2,5%”.",
+			"most": "Kekurangan makanan terbanyak",
+			"least": "Kekurangan makanan paling sedikit",
+			"question": "Tempat mana yang bagian penduduk kekurangan makanannya lebih besar?"
+		},
+		"electricity": {
+			"name": "Listrik di rumah",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang memiliki listrik di rumah.",
+			"most": "Listrik di rumah terbanyak",
+			"least": "Listrik di rumah paling sedikit",
+			"question": "Tempat mana yang bagian penduduk dengan listrik di rumahnya lebih besar?"
+		},
+		"internet": {
+			"name": "Pengguna internet",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang memakai internet dalam 3 bulan terakhir, dari lokasi mana saja dan pada perangkat apa saja.",
+			"most": "Pengguna internet terbanyak",
+			"least": "Pengguna internet paling sedikit",
+			"question": "Tempat mana yang bagian pengguna internetnya lebih besar?"
+		},
+		"women-in-parliament": {
+			"name": "Perempuan di parlemen",
+			"unit": "% kursi",
+			"suffix": "%",
+			"about": "Ini adalah bagian kursi di parlemen nasional yang dipegang perempuan. Jika parlemen memiliki 2 majelis, ini adalah bagian di majelis rendah.",
+			"most": "Perempuan di parlemen terbanyak",
+			"least": "Perempuan di parlemen paling sedikit",
+			"question": "Tempat mana yang bagian perempuan di parlemennya lebih besar?"
+		},
+		"co2": {
+			"name": "CO₂ per orang",
+			"unit": "ton per orang per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah karbon dioksida yang dilepaskan ketika batu bara, minyak, dan gas dibakar dan ketika semen dibuat, dibagi jumlah penduduk. Angka ini tidak menyertakan bahan bakar yang dibakar di negara lain untuk membuat barang yang dibeli tempat itu.",
+			"most": "CO₂ per orang terbanyak",
+			"least": "CO₂ per orang paling sedikit",
+			"question": "Tempat mana yang melepaskan lebih banyak CO₂ per orang?"
+		},
+		"air-pollution": {
+			"name": "Polusi udara",
+			"unit": "µg partikel halus per m³",
+			"suffix": " µg/m³",
+			"about": "Ini adalah jumlah partikel halus di udara luar ruangan, sebagai rata-rata untuk tempat orang tinggal. Angka pedoman dari Organisasi Kesehatan Dunia adalah 5.",
+			"most": "Polusi udara tertinggi",
+			"least": "Polusi udara terendah",
+			"question": "Tempat mana yang polusi udaranya lebih tinggi?"
+		},
+		"protected-sea": {
+			"name": "Laut dilindungi",
+			"unit": "% laut di dekat pantai",
+			"suffix": "%",
+			"about": "Ini adalah bagian laut di dekat pantai yang dilindungi sebagai taman laut dan cagar alam laut. Tempat tanpa pantai tidak memiliki angka.",
+			"most": "Laut dilindungi terbanyak",
+			"least": "Laut dilindungi paling sedikit",
+			"question": "Tempat mana yang bagian laut dilindunginya lebih besar?"
+		},
+		"coffee": {
+			"name": "Kopi",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat biji kopi hijau yang dipanen pada tahun itu, sebelum disangrai.",
+			"most": "Kopi terbanyak",
+			"least": "Kopi paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak kopi?"
+		},
+		"cocoa": {
+			"name": "Kakao",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat biji kakao yang dipanen pada tahun itu. Cokelat dibuat dari biji kakao.",
+			"most": "Kakao terbanyak",
+			"least": "Kakao paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak kakao?"
+		},
+		"rice": {
+			"name": "Padi",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat padi yang dipanen pada tahun itu, sebelum digiling.",
+			"most": "Padi terbanyak",
+			"least": "Padi paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak padi?"
+		},
+		"wheat": {
+			"name": "Gandum",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat gandum yang dipanen pada tahun itu.",
+			"most": "Gandum terbanyak",
+			"least": "Gandum paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak gandum?"
+		},
+		"bananas": {
+			"name": "Pisang",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat pisang yang dipanen pada tahun itu. Angka ini tidak menyertakan pisang tanduk dan pisang lain untuk dimasak.",
+			"most": "Pisang terbanyak",
+			"least": "Pisang paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak pisang?"
+		},
+		"sugar-cane": {
+			"name": "Tebu",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat tebu yang dipanen pada tahun itu. Sebagian besar gula di dunia dibuat dari tebu.",
+			"most": "Tebu terbanyak",
+			"least": "Tebu paling sedikit",
+			"question": "Tempat mana yang memanen lebih banyak tebu?"
+		},
+		"palm-oil": {
+			"name": "Minyak sawit",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat minyak yang diperas pada tahun itu dari buah kelapa sawit.",
+			"most": "Minyak sawit terbanyak",
+			"least": "Minyak sawit paling sedikit",
+			"question": "Tempat mana yang membuat lebih banyak minyak sawit?"
+		},
+		"fish": {
+			"name": "Ikan dan makanan laut",
+			"unit": "ton per tahun",
+			"suffix": " ton",
+			"about": "Ini adalah berat ikan dan makanan laut yang ditangkap di laut, sungai, dan danau, atau dihasilkan dari budidaya ikan, pada tahun itu.",
+			"most": "Ikan dan makanan laut terbanyak",
+			"least": "Ikan dan makanan laut paling sedikit",
+			"question": "Tempat mana yang menangkap dan membudidayakan lebih banyak ikan dan makanan laut?"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "Letak tempat"
+		},
+		"looks": {
+			"name": "Bentuk dan bendera"
+		},
+		"capitals": {
+			"name": "Ibu kota"
+		},
+		"figures": {
+			"name": "Angka"
+		},
+		"lands": {
+			"name": "Satu negara secara rinci"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "Kuis",
+			"blurb": "Cari negara, atau sebutkan negara yang disorot."
+		},
+		"shapes": {
+			"name": "Bentuk",
+			"blurb": "Sebutkan negara dari garis tepinya."
+		},
+		"higher-or-lower": {
+			"name": "Tinggi atau rendah",
+			"blurb": "Bandingkan 2 tempat. Pilih tempat dengan angka yang lebih tinggi."
+		},
+		"which-figure": {
+			"name": "Peta apa ini?",
+			"blurb": "Peta menampilkan satu angka. Pilih angka yang ditampilkan."
+		},
+		"hot-and-cold": {
+			"name": "Dekat atau jauh",
+			"blurb": "Tebak tempatnya. Setiap tebakan menampilkan seberapa jauh jarak Anda."
+		},
+		"border-route": {
+			"name": "Rute lintas batas",
+			"blurb": "Sebutkan tetangga yang menghubungkan 2 negara."
+		},
+		"size-sort": {
+			"name": "Urut ukuran",
+			"blurb": "Susun 5 garis tepi menurut urutan ukuran."
+		},
+		"resized": {
+			"name": "Ukuran diubah",
+			"blurb": "Ukuran setiap negara diubah menurut satu angka. Tebak angkanya."
+		},
+		"jigsaw": {
+			"name": "Puzzle",
+			"blurb": "Seret setiap negara ke posisinya di peta kosong."
+		},
+		"further-north": {
+			"name": "Lebih ke utara?",
+			"blurb": "Pilih ibu kota yang letaknya lebih ke utara."
+		},
+		"capitals": {
+			"name": "Ibu kota",
+			"blurb": "Pasangkan ibu kota dan negara, atau pasang pin di peta."
+		},
+		"flags": {
+			"name": "Bendera",
+			"blurb": "Sebutkan negara pemilik bendera, atau pilih bendera suatu negara."
+		},
+		"land-and-water": {
+			"name": "Daratan dan perairan",
+			"blurb": "Cari atau sebutkan sungai, pegunungan, dan laut."
+		},
+		"mystery-place": {
+			"name": "Tempat misterius",
+			"blurb": "Sebutkan tempat dari petunjuk tentang angka-angkanya."
+		},
+		"name-them-all": {
+			"name": "Sebutkan semuanya",
+			"blurb": "Ketik setiap nama sampai peta penuh."
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "Amerika Serikat",
+			"the": "Amerika Serikat",
+			"one": "negara bagian",
+			"many": "negara bagian",
+			"title": "Peta Amerika Serikat",
+			"tagline": "50 negara bagian dan ibu kotanya"
+		},
+		"mexico": {
+			"name": "Meksiko",
+			"the": "Meksiko",
+			"one": "entitas federal",
+			"many": "entitas federal",
+			"title": "Peta Meksiko",
+			"tagline": "31 negara bagian dan Kota Meksiko"
+		},
+		"canada": {
+			"name": "Kanada",
+			"the": "Kanada",
+			"one": "provinsi atau teritori",
+			"many": "provinsi dan teritori",
+			"title": "Peta Kanada",
+			"tagline": "10 provinsi dan 3 teritori"
+		},
+		"brazil": {
+			"name": "Brasil",
+			"the": "Brasil",
+			"one": "unit federatif",
+			"many": "unit federatif",
+			"title": "Peta Brasil",
+			"tagline": "26 negara bagian dan Distrik Federal"
+		},
+		"germany": {
+			"name": "Jerman",
+			"the": "Jerman",
+			"one": "negara bagian",
+			"many": "negara bagian",
+			"title": "Peta Jerman",
+			"tagline": "16 negara bagian"
+		},
+		"italy": {
+			"name": "Italia",
+			"the": "Italia",
+			"one": "region",
+			"many": "region",
+			"title": "Peta Italia",
+			"tagline": "20 region"
+		},
+		"spain": {
+			"name": "Spanyol",
+			"the": "Spanyol",
+			"one": "komunitas atau kota",
+			"many": "komunitas dan kota",
+			"title": "Peta Spanyol",
+			"tagline": "17 komunitas dan 2 kota"
+		},
+		"japan": {
+			"name": "Jepang",
+			"the": "Jepang",
+			"one": "prefektur",
+			"many": "prefektur",
+			"title": "Peta Jepang",
+			"tagline": "47 prefektur"
+		},
+		"india": {
+			"name": "India",
+			"the": "India",
+			"one": "negara bagian atau teritori",
+			"many": "negara bagian dan teritori",
+			"title": "Peta India",
+			"tagline": "28 negara bagian dan 8 teritori persatuan"
+		},
+		"china": {
+			"name": "Tiongkok",
+			"the": "Tiongkok",
+			"one": "provinsi atau daerah",
+			"many": "provinsi dan daerah",
+			"title": "Peta Tiongkok",
+			"tagline": "Provinsi dan daerahnya, dengan Hong Kong dan Makau"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "Negara bagian AS",
+			"blurb": "Cari negara bagian, atau sebutkan negara bagian yang disorot."
+		},
+		"usa/capitals": {
+			"name": "Ibu kota di AS",
+			"blurb": "Pasangkan negara bagian dan ibu kota, atau pasang pin di peta."
+		},
+		"usa/shapes": {
+			"name": "Bentuk di AS",
+			"blurb": "Sebutkan negara bagian dari garis tepinya."
+		},
+		"usa/jigsaw": {
+			"name": "Puzzle AS",
+			"blurb": "Seret setiap negara bagian ke posisinya di peta kosong."
+		},
+		"mexico/states": {
+			"name": "Negara bagian Meksiko",
+			"blurb": "Cari negara bagian, atau sebutkan negara bagian yang disorot."
+		},
+		"mexico/capitals": {
+			"name": "Ibu kota di Meksiko",
+			"blurb": "Pasangkan negara bagian dan ibu kota, atau pasang pin di peta."
+		},
+		"mexico/shapes": {
+			"name": "Bentuk di Meksiko",
+			"blurb": "Sebutkan negara bagian dari garis tepinya."
+		},
+		"mexico/jigsaw": {
+			"name": "Puzzle Meksiko",
+			"blurb": "Seret setiap negara bagian ke posisinya di peta kosong."
+		},
+		"canada/states": {
+			"name": "Provinsi Kanada",
+			"blurb": "Cari provinsi, atau sebutkan provinsi yang disorot."
+		},
+		"canada/capitals": {
+			"name": "Ibu kota di Kanada",
+			"blurb": "Pasangkan provinsi dan ibu kota, atau pasang pin di peta."
+		},
+		"canada/shapes": {
+			"name": "Bentuk di Kanada",
+			"blurb": "Sebutkan provinsi dari garis tepinya."
+		},
+		"canada/jigsaw": {
+			"name": "Puzzle Kanada",
+			"blurb": "Seret setiap provinsi ke posisinya di peta kosong."
+		},
+		"brazil/states": {
+			"name": "Negara bagian Brasil",
+			"blurb": "Cari negara bagian, atau sebutkan negara bagian yang disorot."
+		},
+		"brazil/capitals": {
+			"name": "Ibu kota di Brasil",
+			"blurb": "Pasangkan negara bagian dan ibu kota, atau pasang pin di peta."
+		},
+		"brazil/shapes": {
+			"name": "Bentuk di Brasil",
+			"blurb": "Sebutkan negara bagian dari garis tepinya."
+		},
+		"brazil/jigsaw": {
+			"name": "Puzzle Brasil",
+			"blurb": "Seret setiap negara bagian ke posisinya di peta kosong."
+		},
+		"germany/states": {
+			"name": "Negara bagian Jerman",
+			"blurb": "Cari negara bagian, atau sebutkan negara bagian yang disorot."
+		},
+		"germany/capitals": {
+			"name": "Ibu kota di Jerman",
+			"blurb": "Pasangkan negara bagian dan ibu kota, atau pasang pin di peta."
+		},
+		"germany/shapes": {
+			"name": "Bentuk di Jerman",
+			"blurb": "Sebutkan negara bagian dari garis tepinya."
+		},
+		"germany/jigsaw": {
+			"name": "Puzzle Jerman",
+			"blurb": "Seret setiap negara bagian ke posisinya di peta kosong."
+		},
+		"italy/states": {
+			"name": "Region Italia",
+			"blurb": "Cari region, atau sebutkan region yang disorot."
+		},
+		"italy/capitals": {
+			"name": "Ibu kota di Italia",
+			"blurb": "Pasangkan region dan ibu kota, atau pasang pin di peta."
+		},
+		"italy/shapes": {
+			"name": "Bentuk di Italia",
+			"blurb": "Sebutkan region dari garis tepinya."
+		},
+		"italy/jigsaw": {
+			"name": "Puzzle Italia",
+			"blurb": "Seret setiap region ke posisinya di peta kosong."
+		},
+		"spain/states": {
+			"name": "Komunitas Spanyol",
+			"blurb": "Cari komunitas, atau sebutkan komunitas yang disorot."
+		},
+		"spain/capitals": {
+			"name": "Ibu kota di Spanyol",
+			"blurb": "Pasangkan komunitas dan ibu kota."
+		},
+		"spain/shapes": {
+			"name": "Bentuk di Spanyol",
+			"blurb": "Sebutkan komunitas dari garis tepinya."
+		},
+		"spain/jigsaw": {
+			"name": "Puzzle Spanyol",
+			"blurb": "Seret setiap komunitas ke posisinya di peta kosong."
+		},
+		"japan/states": {
+			"name": "Prefektur Jepang",
+			"blurb": "Cari prefektur, atau sebutkan prefektur yang disorot."
+		},
+		"japan/shapes": {
+			"name": "Bentuk di Jepang",
+			"blurb": "Sebutkan prefektur dari garis tepinya."
+		},
+		"japan/jigsaw": {
+			"name": "Puzzle Jepang",
+			"blurb": "Seret setiap prefektur ke posisinya di peta kosong."
+		},
+		"india/states": {
+			"name": "Negara bagian India",
+			"blurb": "Cari negara bagian, atau sebutkan negara bagian yang disorot."
+		},
+		"india/capitals": {
+			"name": "Ibu kota di India",
+			"blurb": "Pasangkan negara bagian dan ibu kota."
+		},
+		"india/shapes": {
+			"name": "Bentuk di India",
+			"blurb": "Sebutkan negara bagian dari garis tepinya."
+		},
+		"india/jigsaw": {
+			"name": "Puzzle India",
+			"blurb": "Seret setiap negara bagian ke posisinya di peta kosong."
+		},
+		"china/states": {
+			"name": "Provinsi Tiongkok",
+			"blurb": "Cari provinsi, atau sebutkan provinsi yang disorot."
+		},
+		"china/capitals": {
+			"name": "Ibu kota di Tiongkok",
+			"blurb": "Pasangkan provinsi dan ibu kota."
+		},
+		"china/shapes": {
+			"name": "Bentuk di Tiongkok",
+			"blurb": "Sebutkan provinsi dari garis tepinya."
+		},
+		"china/jigsaw": {
+			"name": "Puzzle Tiongkok",
+			"blurb": "Seret setiap provinsi ke posisinya di peta kosong."
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "Aksolotl",
+			"homeName": "Meksiko",
+			"about": "Di alam liar, hewan ini hanya hidup di kanal-kanal Xochimilco, di tepi selatan Kota Meksiko."
+		},
+		"beaver": {
+			"name": "Biwara",
+			"homeName": "Kanada",
+			"about": "Hewan ini membangun bendungan di sungai kecil di hutan di seluruh Kanada. Biwara adalah hewan nasional Kanada."
+		},
+		"sloth": {
+			"name": "Kungkang",
+			"homeName": "Kosta Rika",
+			"about": "Hewan ini hidup tinggi di pohon-pohon hutan hujan Kosta Rika. Kungkang turun sekitar sekali setiap minggu."
+		},
+		"capybara": {
+			"name": "Kapibara",
+			"homeName": "Brasil",
+			"about": "Hewan ini makan rumput di dekat sungai dan rawa. Banyak kapibara hidup di lahan basah Pantanal di Brasil."
+		},
+		"llama": {
+			"name": "Llama",
+			"homeName": "Peru",
+			"about": "Orang mulai memelihara llama tinggi di Pegunungan Andes di Peru ribuan tahun lalu, dan masih memeliharanya sampai sekarang."
+		},
+		"lemur": {
+			"name": "Lemur ekor cincin",
+			"homeName": "Madagaskar",
+			"about": "Hewan ini hanya hidup di Madagaskar, di hutan kering dan semak belukar di bagian selatan pulau itu."
+		},
+		"fennec": {
+			"name": "Rubah fennec",
+			"homeName": "Aljazair",
+			"about": "Hewan ini menggali liangnya di pasir Gurun Sahara. Rubah fennec adalah hewan nasional Aljazair."
+		},
+		"lion": {
+			"name": "Singa",
+			"homeName": "Kenya",
+			"about": "Hewan ini berburu di padang rumput terbuka Kenya, misalnya Maasai Mara."
+		},
+		"elephant": {
+			"name": "Gajah",
+			"homeName": "Botswana",
+			"about": "Botswana memiliki lebih banyak gajah daripada negara lain mana pun. Banyak di antaranya hidup di dekat Delta Okavango."
+		},
+		"penguin": {
+			"name": "Penguin Afrika",
+			"homeName": "Afrika Selatan",
+			"about": "Hewan ini membuat sarang di pantai dan pulau-pulau Afrika Selatan. Satu koloni hidup di Boulders Beach, di dekat Cape Town."
+		},
+		"panda": {
+			"name": "Panda raksasa",
+			"homeName": "Tiongkok",
+			"about": "Hewan ini hidup di hutan bambu di pegunungan Tiongkok tengah. Sebagian besar hidup di Sichuan."
+		},
+		"red-panda": {
+			"name": "Panda merah",
+			"homeName": "Nepal",
+			"about": "Hewan ini memanjat pohon di hutan pegunungan yang sejuk di Pegunungan Himalaya bagian timur, misalnya di Nepal."
+		},
+		"snow-monkey": {
+			"name": "Monyet salju",
+			"homeName": "Jepang",
+			"about": "Makaka Jepang hidup lebih ke utara daripada monyet lain mana pun. Pada musim dingin, hewan ini duduk di mata air panas."
+		},
+		"tiger": {
+			"name": "Harimau",
+			"homeName": "India",
+			"about": "Sebagian besar harimau liar di dunia hidup di India, di hutan-hutannya dan di hutan bakau Sundarbans."
+		},
+		"orangutan": {
+			"name": "Orang utan",
+			"homeName": "Indonesia",
+			"about": "Hewan ini hanya hidup di 2 pulau, Kalimantan dan Sumatra, tinggi di pohon-pohon hutan hujan."
+		},
+		"camel": {
+			"name": "Unta baktria",
+			"homeName": "Mongolia",
+			"about": "Unta ini memiliki 2 punuk dan hidup di Gurun Gobi. Musim panas di sana panas dan musim dinginnya jauh di bawah 0 °C."
+		},
+		"puffin": {
+			"name": "Puffin",
+			"homeName": "Islandia",
+			"about": "Hewan ini tinggal di laut pada musim dingin. Lebih banyak puffin membuat sarang di tebing Islandia daripada di negara lain mana pun."
+		},
+		"reindeer": {
+			"name": "Rusa kutub",
+			"homeName": "Finlandia",
+			"about": "Hewan ini hidup di hutan dan di bukit gundul Lapland, di utara Finlandia. Para penggembala memelihara kawanannya."
+		},
+		"hedgehog": {
+			"name": "Landak susu",
+			"homeName": "Inggris Raya",
+			"about": "Hewan ini hidup di pagar tanaman, kebun, dan tepi hutan di seluruh Pulau Britania Raya. Landak susu tidur sepanjang musim dingin."
+		},
+		"brown-bear": {
+			"name": "Beruang cokelat",
+			"homeName": "Rumania",
+			"about": "Hewan ini hidup di hutan Pegunungan Karpatia. Di Eropa, hanya Rusia yang memiliki lebih banyak beruang cokelat daripada Rumania."
+		},
+		"polar-bear": {
+			"name": "Beruang kutub",
+			"homeName": "Norwegia",
+			"about": "Hewan ini hidup di es laut di sekitar Svalbard. Kepulauan milik Norwegia ini terletak jauh di dalam Lingkar Arktik."
+		},
+		"kiwi": {
+			"name": "Kiwi",
+			"homeName": "Selandia Baru",
+			"about": "Burung ini tidak dapat terbang dan hanya hidup di Selandia Baru. Pada malam hari, burung ini mencari makanannya di lantai hutan."
+		},
+		"quokka": {
+			"name": "Quokka",
+			"homeName": "Australia",
+			"about": "Sebagian besar quokka hidup di Pulau Rottnest, di lepas pantai Australia Barat."
+		},
+		"tree-kangaroo": {
+			"name": "Kanguru pohon",
+			"homeName": "Papua Nugini",
+			"about": "Kanguru ini memanjat. Hewan ini hidup di pohon-pohon hutan hujan pegunungan di Pulau Papua."
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "Sumber ini memberi perbatasan dan garis pantai. Learn Maps memakai salinan di world-atlas oleh Mike Bostock (lisensi ISC)."
+		},
+		"natural-earth-places": {
+			"note": "Sumber ini memberi posisi setiap ibu kota. Sumber ini tidak mencantumkan ibu kota 18 pulau kecil dan teritori. Learn Maps memasang 18 ibu kota itu di peta secara manual, dan juga ibu kota baru Guinea Ekuatorial."
+		},
+		"natural-earth-physical": {
+			"note": "Sumber ini memberi sungai, danau, pegunungan, gurun, dan laut. Learn Maps memasang nama samudra di peta secara manual."
+		},
+		"us-census": {
+			"note": "Sumber ini memberi perbatasan 50 negara bagian. Learn Maps memakai salinan di us-atlas oleh Mike Bostock (lisensi ISC). Learn Maps memasang ibu kota negara bagian di peta secara manual."
+		},
+		"us-popest": {
+			"note": "Sumber ini memberi jumlah orang yang tinggal di setiap negara bagian, dan jumlahnya pada Sensus 2020."
+		},
+		"us-gazetteer": {
+			"note": "Sumber ini memberi luas daratan dan luas perairan di setiap negara bagian."
+		},
+		"us-acs": {
+			"note": "Ini adalah survei terhadap sampel rumah tangga, jadi setiap angka adalah perkiraan dengan batas kesalahan."
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "Sumber ini memberi perbatasan negara bagian dan provinsi setiap negara yang memiliki peta sendiri, tetapi tidak untuk Amerika Serikat. Learn Maps mengukur setiap luas pada perbatasan ini. Learn Maps memasang ibu kota di peta secara manual."
+		},
+		"inegi-census": {
+			"note": "Sumber ini memberi jumlah penduduk di setiap negara bagian Meksiko, usia mereka, tempat lahir mereka, pendidikan mereka, dan rumah mereka. Learn Maps menghitung beberapa angka dari data ini. INEGI tidak membuat angka-angka itu dan tidak mendukungnya."
+		},
+		"inegi-gdp": {
+			"note": "Sumber ini memberi ukuran ekonomi setiap negara bagian menurut harga pada tahun itu. Angka untuk tahun terbaru bersifat sementara."
+		},
+		"statcan-estimates": {
+			"note": "Sumber ini memberi jumlah penduduk di setiap provinsi dan teritori Kanada pada 1 Juli setiap tahun, dan usia mereka."
+		},
+		"statcan-census": {
+			"note": "Sumber ini memberi luas daratan setiap provinsi dan teritori. Sumber ini juga memberi jawaban penduduk dalam sensus tentang bahasa pertama mereka, tempat lahir mereka, identitas Pribumi mereka, dan pendidikan mereka."
+		},
+		"statcan-accounts": {
+			"note": "Sumber ini memberi ukuran ekonomi setiap provinsi dan teritori menurut harga pada tahun itu."
+		},
+		"statcan-life": {
+			"note": "Sumber ini memberi harapan hidup bayi yang lahir di setiap provinsi dan teritori. Statistics Canada tidak memberi angka untuk Yukon."
+		},
+		"ibge-census": {
+			"note": "Sumber ini memberi jumlah penduduk di setiap negara bagian Brasil pada 2022 dan pada 2010, luas setiap negara bagian, serta usia, rumah, dan pendidikan penduduknya."
+		},
+		"ibge-estimates": {
+			"note": "Sumber ini memberi perkiraan IBGE tentang jumlah penduduk di setiap negara bagian pada 1 Juli setiap tahun."
+		},
+		"ibge-accounts": {
+			"note": "Sumber ini memberi ukuran ekonomi setiap negara bagian menurut harga pada tahun itu."
+		},
+		"japan-yearbook": {
+			"note": "Sumber ini memberi angka tentang penduduk, daratan, dan ekonomi 47 prefektur Jepang. Buku tahunan ini mengambilnya dari sensus, survei lahan, catatan kelahiran, dan neraca prefektur."
+		},
+		"eurostat-regions": {
+			"note": "Sumber ini memberi angka tentang penduduk, daratan, ekonomi, dan kualitas hidup kawasan-kawasan di Uni Eropa. Learn Maps memakainya untuk negara bagian Jerman, region Italia, dan komunitas Spanyol."
+		},
+		"dwd-regional": {
+			"note": "Sumber ini memberi cuaca rata-rata setiap tahun untuk setiap negara bagian Jerman. Learn Maps menghitung rata-rata dari tahun 1991 sampai 2020."
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "Sumber ini memberi suhu dan curah hujan rata-rata setiap tahun untuk setiap negara bagian. Learn Maps menghitung rata-rata dari 30 tahun terakhir."
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "Sumber ini memberi titik tertinggi setiap negara bagian. Learn Maps memakai survei yang lebih baru untuk Denali dan sejumlah kecil puncak lain."
+		},
+		"commons-state-flags": {
+			"note": "Sumber ini memberi bendera 50 negara bagian, masing-masing dengan bentuknya sendiri. Learn Maps menggambarnya lagi sebagai gambar kecil."
+		},
+		"country-flag-icons": {
+			"note": "Sumber ini memberi bendera, yang digambar dengan perbandingan 3:2. Sumber ini tidak memiliki bendera Somaliland atau Siprus Utara, jadi permainan bendera tidak menyertakan 2 tempat ini."
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps memakai sumber ini untuk Taiwan saja, karena FAO tidak melaporkan data tentang Taiwan."
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank menghitung bagian daratan setiap negara dan menerbitkannya dengan lisensinya."
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

@@ -3,15 +3,17 @@
 	// first, each with where it comes and a figure or two beside it. The world's lesson is
 	// its top twenty. No scores here; it ends with games that test what it taught.
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Flag from '#lib/components/Flag.svelte';
 	import RelatedGames from '#lib/components/RelatedGames.svelte';
 	import { COUNTRY, quizPool } from '#lib/data/countries.ts';
 	import { LAYER } from '#lib/data/layers.ts';
-	import { ordinal, rankOf, say, sayShare, shadeBy, shadeOf, write } from '#lib/figures.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { rankOf, say, sayShare, shadeBy, shadeOf, write } from '#lib/figures.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
 	import {
 		barOf,
+		continentOf,
 		figureTopic,
 		lessonKey,
 		lessonRows,
@@ -19,6 +21,7 @@
 		sayStanding,
 		shareIn,
 		standingIn,
+		topicName,
 		whereName,
 		WORLD
 	} from '#lib/learn.ts';
@@ -33,7 +36,10 @@
 	const where = $derived(data.where);
 	const world = $derived(where === WORLD);
 	const title = $derived(whereName(where));
-	const among = $derived(world ? 'in the world' : `in ${title}`);
+	// The continent's name for a sentence: null for the world, which each sentence words itself.
+	const continent = $derived(continentOf(where));
+	const name = $derived(topicName(topic));
+	const words = m.learn.topic;
 	const key = $derived(lessonKey(topic.id, where));
 
 	const layer = $derived(LAYER[topic.layer]);
@@ -71,15 +77,18 @@
 
 	const fact = $derived.by(() => {
 		if (!shown || !current) return null;
-		const global = world ? null : rankOf(shown.values, current.id);
+		const global = rankOf(shown.values, current.id);
 		const share = layer.sum ? shareIn(where, shown.values, current.id) : null;
 		return {
 			figure: write(layer, current.value),
 			// Said only when it is not the year most of the figures are for.
 			year: shown.years[current.id] ?? null,
 			standing:
-				`${ordinal(current.place)} of ${world ? `${rankOf(shown.values, current.id)?.of} countries` : rows.length} ${among}` +
-				(global ? ` · ${ordinal(global.place)} of ${global.of} in the world` : ''),
+				continent === null
+					? words.rankInWorld(current.place, global?.of ?? rows.length)
+					: global
+						? words.rankInBoth(current.place, rows.length, continent, global.place, global.of)
+						: words.rankInContinent(current.place, rows.length, continent),
 			bar: barOf(rows, current.value),
 			share: share === null ? null : sayShare(share)
 		};
@@ -95,7 +104,7 @@
 				{
 					layer: LAYER[id],
 					figure: write(LAYER[id], values[current.id]),
-					standing: `${sayStanding(at, ordinal(at.place))} ${among}`
+					standing: sayStanding(at, where)
 				}
 			];
 		})
@@ -145,32 +154,36 @@
 	}
 </script>
 
-<svelte:head><title>{topic.name}: {title} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(words.title(name, title))}</title></svelte:head>
 <svelte:window {onkeydown} />
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve(`/learn?topic=${topic.id}`)}>‹ Learn</a>
+			<a class="btn small" href={resolve(`/learn?topic=${topic.id}`)}>
+				{m.learn.common.backToLearn}
+			</a>
 			<span class="kicker">
-				{title} · {topic.name}
-				{#if rows.length}· {done ? 'done' : `${index + 1} of ${rows.length}`}{/if}
+				{#if !rows.length}
+					{words.kicker(title, name)}
+				{:else if done}
+					{words.kickerDone(title, name)}
+				{:else}
+					{words.kickerAt(title, name, index + 1, rows.length)}
+				{/if}
 			</span>
 		</div>
 		{#if done}
-			<h1>That’s {world ? `the top ${rows.length}` : `all ${rows.length}`}</h1>
-			<p class="muted">
-				{layer.name}
-				{world ? 'around the world' : among}, from the {layer.most.toLowerCase()} down.
-			</p>
+			<h1>{world ? words.sawTop(rows.length) : words.sawAll(rows.length)}</h1>
+			<p class="muted">{words.summary(layer.name, continent, layer.most)}</p>
 		{:else if current}
 			<div class="named">
 				<h1 aria-live="polite">{nameOf(current.id)}</h1>
 				<Flag id={current.id} width={72} />
 			</div>
-			<p class="kicker">{COUNTRY[current.id].region} · {layer.most} first</p>
+			<p class="kicker">{words.regionOrder(COUNTRY[current.id].region, layer.most)}</p>
 		{:else}
-			<h1>{topic.name}</h1>
+			<h1>{name}</h1>
 			<p class="kicker" role="status">{figures.waiting}</p>
 		{/if}
 	</div>
@@ -202,8 +215,8 @@
 		<RelatedGames games={relatedGames(topic, where)} />
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)}>‹ Back</button>
-			<a class="btn" href={resolve(`/learn?topic=${topic.id}`)}>Another lesson</a>
+			<button class="btn" onclick={() => step(-1)}>{m.learn.common.back}</button>
+			<a class="btn" href={resolve(`/learn?topic=${topic.id}`)}>{m.learn.common.anotherLesson}</a>
 		</div>
 	{:else if current && fact}
 		<dl class="stack-s">
@@ -217,7 +230,7 @@
 			</div>
 			{#if fact.share}
 				<div class="tile">
-					<dt class="kicker">Share of {world ? 'the world' : title}</dt>
+					<dt class="kicker">{words.shareOf(continent)}</dt>
 					<dd>{fact.share}</dd>
 				</div>
 			{/if}
@@ -230,12 +243,16 @@
 			{/each}
 		</dl>
 
-		<a class="btn" href={resolve(`/?at=${current.id}`)}>More about {nameOf(current.id)} ›</a>
+		<a class="btn" href={resolve(`/?at=${current.id}`)}>
+			{m.learn.common.more(nameInSentence(current.id))}
+		</a>
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
+			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>
+				{m.learn.common.back}
+			</button>
 			<button class="btn primary" onclick={() => step(1)}>
-				{index === rows.length - 1 ? 'Finish ›' : 'Next ›'}
+				{index === rows.length - 1 ? m.learn.common.finish : m.learn.common.next}
 			</button>
 		</div>
 	{/if}
@@ -243,8 +260,8 @@
 	{#if rows.length}
 		<hr class="rule" />
 
-		<nav class="stack-s" aria-label="{topic.name} {among}, in order">
-			<p class="kicker">{reached} of {rows.length} seen · tap to jump</p>
+		<nav class="stack-s" aria-label={words.listLabel(name, continent)}>
+			<p class="kicker">{m.learn.common.seenChoose(reached, rows.length)}</p>
 			<ol class="ranks">
 				{#each rows as row, i (row.id)}
 					<li>
@@ -264,10 +281,8 @@
 			</ol>
 			<p class="muted fine">
 				{layer.about}
-				{#if shown?.year}Figures for {shown.year}.{/if}
-				<a href={resolve('/atlas/[figure]', { figure: layer.id })}>
-					Every place and the sources, in the Atlas
-				</a>
+				{#if shown?.year}{words.figuresFor(shown.year)}{/if}
+				<a href={resolve('/atlas/[figure]', { figure: layer.id })}>{words.atlasLink}</a>
 			</p>
 		</nav>
 	{/if}
@@ -288,13 +303,13 @@
 	}
 
 	.top .kicker {
-		text-align: right;
+		text-align: end;
 	}
 
 	/* The lesson's own figure is the biggest thing in its tile. */
 	.tile .figure {
 		font-size: 26px;
-		line-height: 1.15;
+		line-height: calc(1.15 * var(--leading));
 	}
 
 	.meter {
@@ -341,7 +356,7 @@
 		padding: 6px 12px;
 		border: 0;
 		background: none;
-		text-align: left;
+		text-align: start;
 	}
 
 	.rank:hover {
@@ -362,12 +377,12 @@
 	.rank .place {
 		color: var(--ink-2);
 		font-size: 13px;
-		text-align: right;
+		text-align: end;
 	}
 
 	.rank .name {
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	/* Not yet reached: there to jump to, but set back. */

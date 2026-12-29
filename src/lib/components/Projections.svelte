@@ -3,6 +3,7 @@
 	// flat maps melt into each other; the globe fades in over them and turns when dragged.
 	// It takes the map's place while the tool is open (the page hands it to the map).
 	import { onDestroy, untrack } from 'svelte';
+	import { m } from '#lib/i18n/index.ts';
 	import { blend, clamp, ease, type ProjectionId, type Raw } from '#lib/projections.ts';
 	import { motion } from '#lib/state/motion.svelte.ts';
 	import type { World } from '#lib/world.ts';
@@ -156,9 +157,7 @@
 	class:globe
 	role={globe ? 'application' : 'img'}
 	tabindex={globe ? 0 : undefined}
-	aria-label={globe
-		? 'The world on a globe. Drag it, or use the arrow keys, to turn it.'
-		: 'The world, flattened'}
+	aria-label={globe ? m.atlas.projections.globe : m.atlas.projections.flat}
 	{onpointerdown}
 	{onpointermove}
 	{onpointerup}

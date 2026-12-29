@@ -1,0 +1,367 @@
+{
+	"land-tables": {
+		"japan": {
+			"example": "Nagano",
+			"regionLabel": "Kawasan",
+			"figuresFrom": "Statistics Bureau of Japan",
+			"figuresTitle": "Angka prefektur Jepang",
+			"figuresIntro": "Angka-angka ini berasal dari Japan Statistical Yearbook 2027 terbitan Statistics Bureau of Japan. Buku tahunan ini mengambilnya dari sensus dan dari kantor pemerintah lain.",
+			"figuresLicence": "Statistics Bureau mengizinkan semua orang memakai data yang diterbitkannya jika mereka menyebutkan sumbernya dan menyatakan di mana mereka mengubah data itu (Public Data License, versi 1.0).",
+			"figuresNote": "Dibuat oleh Learn Maps dengan mengolah Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications). Learn Maps menghitung Perubahan dalam 10 tahun dan 3 bagian menurut usia dari jumlah di buku tahunan itu, dan membulatkan angka lainnya. Benderanya berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi prefektur."
+		}
+	},
+	"land-regions": {
+		"jp-hokkaido": {
+			"name": "Hokkaido"
+		},
+		"jp-tohoku": {
+			"name": "Tohoku"
+		},
+		"jp-kanto": {
+			"name": "Kanto"
+		},
+		"jp-chubu": {
+			"name": "Chubu"
+		},
+		"jp-kansai": {
+			"name": "Kansai"
+		},
+		"jp-chugoku": {
+			"name": "Chugoku"
+		},
+		"jp-shikoku": {
+			"name": "Shikoku"
+		},
+		"jp-kyushu": {
+			"name": "Kyushu dan Okinawa"
+		}
+	},
+	"units": {
+		"jp-hokkaido": {
+			"name": "Hokkaido",
+			"capital": "Sapporo",
+			"peak": "Asahi-dake"
+		},
+		"jp-aomori": {
+			"name": "Aomori",
+			"peak": "Gunung Iwaki"
+		},
+		"jp-iwate": {
+			"name": "Iwate",
+			"capital": "Morioka",
+			"peak": "Gunung Iwate"
+		},
+		"jp-miyagi": {
+			"name": "Miyagi",
+			"capital": "Sendai",
+			"peak": "Gunung Byōbu"
+		},
+		"jp-akita": {
+			"name": "Akita",
+			"peak": "Gunung Akita-Komagatake"
+		},
+		"jp-yamagata": {
+			"name": "Yamagata",
+			"peak": "Gunung Chōkai"
+		},
+		"jp-fukushima": {
+			"name": "Fukushima",
+			"city": "Iwaki",
+			"peak": "Gunung Hiuchigatake"
+		},
+		"jp-ibaraki": {
+			"name": "Ibaraki",
+			"capital": "Mito",
+			"peak": "Gunung Yamizo"
+		},
+		"jp-tochigi": {
+			"name": "Tochigi",
+			"capital": "Utsunomiya",
+			"peak": "Gunung Nikkō-Shirane"
+		},
+		"jp-gunma": {
+			"name": "Gunma",
+			"capital": "Maebashi",
+			"city": "Takasaki",
+			"peak": "Gunung Nikkō-Shirane"
+		},
+		"jp-saitama": {
+			"name": "Saitama",
+			"peak": "Gunung Sanpō"
+		},
+		"jp-chiba": {
+			"name": "Chiba",
+			"peak": "Gunung Atago"
+		},
+		"jp-tokyo": {
+			"name": "Tokyo",
+			"peak": "Gunung Kumotori"
+		},
+		"jp-kanagawa": {
+			"name": "Kanagawa",
+			"capital": "Yokohama",
+			"peak": "Gunung Hiru"
+		},
+		"jp-niigata": {
+			"name": "Niigata",
+			"peak": "Gunung Korenge"
+		},
+		"jp-toyama": {
+			"name": "Toyama",
+			"peak": "Gunung Tate"
+		},
+		"jp-ishikawa": {
+			"name": "Ishikawa",
+			"capital": "Kanazawa",
+			"peak": "Gunung Haku"
+		},
+		"jp-fukui": {
+			"name": "Fukui",
+			"peak": "Gunung Sannomine"
+		},
+		"jp-yamanashi": {
+			"name": "Yamanashi",
+			"capital": "Kofu",
+			"peak": "Gunung Fuji"
+		},
+		"jp-nagano": {
+			"name": "Nagano",
+			"peak": "Gunung Hotakadake"
+		},
+		"jp-gifu": {
+			"name": "Gifu",
+			"peak": "Gunung Hotakadake"
+		},
+		"jp-shizuoka": {
+			"name": "Shizuoka",
+			"city": "Hamamatsu",
+			"peak": "Gunung Fuji"
+		},
+		"jp-aichi": {
+			"name": "Aichi",
+			"capital": "Nagoya",
+			"peak": "Gunung Chausu"
+		},
+		"jp-mie": {
+			"name": "Mie",
+			"capital": "Tsu",
+			"city": "Yokkaichi",
+			"peak": "Gunung Ōdaigahara"
+		},
+		"jp-shiga": {
+			"name": "Shiga",
+			"capital": "Otsu",
+			"peak": "Gunung Ibuki"
+		},
+		"jp-kyoto": {
+			"name": "Kyoto",
+			"peak": "Gunung Minago"
+		},
+		"jp-osaka": {
+			"name": "Osaka",
+			"peak": "Gunung Yamato Katsuragi"
+		},
+		"jp-hyogo": {
+			"name": "Hyogo",
+			"capital": "Kobe",
+			"peak": "Gunung Hyōno"
+		},
+		"jp-nara": {
+			"name": "Nara",
+			"peak": "Gunung Hakkyō"
+		},
+		"jp-wakayama": {
+			"name": "Wakayama",
+			"peak": "Gunung Ryūjin"
+		},
+		"jp-tottori": {
+			"name": "Tottori",
+			"peak": "Gunung Daisen"
+		},
+		"jp-shimane": {
+			"name": "Shimane",
+			"capital": "Matsue",
+			"peak": "Gunung Osorakan"
+		},
+		"jp-okayama": {
+			"name": "Okayama",
+			"peak": "Gunung Ushiro"
+		},
+		"jp-hiroshima": {
+			"name": "Hiroshima",
+			"peak": "Gunung Osorakan"
+		},
+		"jp-yamaguchi": {
+			"name": "Yamaguchi",
+			"city": "Shimonoseki",
+			"peak": "Gunung Jakuchi"
+		},
+		"jp-tokushima": {
+			"name": "Tokushima",
+			"peak": "Gunung Tsurugi"
+		},
+		"jp-kagawa": {
+			"name": "Kagawa",
+			"capital": "Takamatsu",
+			"peak": "Gunung Ryūō"
+		},
+		"jp-ehime": {
+			"name": "Ehime",
+			"capital": "Matsuyama",
+			"peak": "Gunung Ishizuchi"
+		},
+		"jp-kochi": {
+			"name": "Kochi",
+			"peak": "Gunung Miune"
+		},
+		"jp-fukuoka": {
+			"name": "Fukuoka",
+			"peak": "Gunung Shaka"
+		},
+		"jp-saga": {
+			"name": "Saga",
+			"peak": "Gunung Kyō"
+		},
+		"jp-nagasaki": {
+			"name": "Nagasaki",
+			"peak": "Gunung Unzen"
+		},
+		"jp-kumamoto": {
+			"name": "Kumamoto",
+			"peak": "Gunung Kunimi"
+		},
+		"jp-oita": {
+			"name": "Oita",
+			"peak": "Gunung Kujū"
+		},
+		"jp-miyazaki": {
+			"name": "Miyazaki",
+			"peak": "Gunung Sobo"
+		},
+		"jp-kagoshima": {
+			"name": "Kagoshima",
+			"peak": "Gunung Miyanoura"
+		},
+		"jp-okinawa": {
+			"name": "Okinawa",
+			"capital": "Naha",
+			"peak": "Gunung Omoto"
+		}
+	},
+	"unit-kinds": {
+		"Metropolis": {
+			"name": "Metropolis"
+		}
+	},
+	"land-figure-groups": {
+		"japan/people": {
+			"name": "Penduduk"
+		},
+		"japan/land": {
+			"name": "Daratan"
+		},
+		"japan/economy": {
+			"name": "Ekonomi"
+		}
+	},
+	"land-figures": {
+		"japan/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah penduduk yang dihitung sensus di sana pada 1 Oktober, dibulatkan ke 1.000 terdekat.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"japan/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² prefektur itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"japan/growth": {
+			"name": "Perubahan dalam 10 tahun",
+			"unit": "% penduduk lebih banyak daripada 10 tahun sebelumnya",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa banyak tambahan penduduk yang dihitung sensus di sana dibandingkan dengan sensus 10 tahun sebelumnya, dalam persen. Angka di bawah 0 berarti penduduknya berkurang. Sebagian besar prefektur Jepang kehilangan penduduk.",
+			"most": "Kenaikan terbesar",
+			"least": "Penurunan terbesar"
+		},
+		"japan/under-15": {
+			"name": "Berusia di bawah 15 tahun",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia di bawah 15 tahun.",
+			"most": "Terbanyak berusia di bawah 15 tahun",
+			"least": "Paling sedikit berusia di bawah 15 tahun"
+		},
+		"japan/over-65": {
+			"name": "Berusia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
+			"most": "Terbanyak berusia 65 tahun ke atas",
+			"least": "Paling sedikit berusia 65 tahun ke atas"
+		},
+		"japan/over-75": {
+			"name": "Berusia 75 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 75 tahun atau lebih.",
+			"most": "Terbanyak berusia 75 tahun ke atas",
+			"least": "Paling sedikit berusia 75 tahun ke atas"
+		},
+		"japan/births": {
+			"name": "Kelahiran",
+			"unit": "kelahiran per 1.000 penduduk per tahun",
+			"suffix": " per 1.000",
+			"about": "Ini adalah jumlah bayi yang lahir di sana dalam setahun untuk setiap 1.000 orang yang tinggal di sana.",
+			"most": "Kelahiran terbanyak",
+			"least": "Kelahiran paling sedikit"
+		},
+		"japan/household": {
+			"name": "Orang per rumah tangga",
+			"unit": "orang per rumah tangga, rata-rata",
+			"suffix": " orang",
+			"about": "Ini adalah rata-rata jumlah orang yang tinggal bersama dalam satu rumah tangga.",
+			"most": "Rumah tangga terbesar",
+			"least": "Rumah tangga terkecil"
+		},
+		"japan/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas prefektur itu.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"japan/islands": {
+			"name": "Pulau",
+			"unit": "pulau",
+			"suffix": " pulau",
+			"about": "Ini adalah jumlah pulau di prefektur itu pada peta Januari 2022. Angka ini menyertakan setiap pulau dengan garis pantai 100 m atau lebih. Jepang memiliki 8 prefektur tanpa pantai, dan prefektur itu tidak memiliki pulau.",
+			"most": "Pulau terbanyak",
+			"least": "Pulau paling sedikit"
+		},
+		"japan/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "yen per tahun",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "Ini adalah nilai semua barang yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam yen pada tahun itu. Tahunnya dihitung dari April sampai Maret.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"japan/income": {
+			"name": "Pendapatan per orang",
+			"unit": "yen per orang per tahun",
+			"suffix": "",
+			"prefix": "¥",
+			"about": "Ini adalah uang yang diperoleh penduduk dan perusahaan di sana dalam setahun, dibagi jumlah penduduk. Tahunnya dihitung dari April sampai Maret.",
+			"most": "Pendapatan per orang tertinggi",
+			"least": "Pendapatan per orang terendah"
+		}
+	}
+}

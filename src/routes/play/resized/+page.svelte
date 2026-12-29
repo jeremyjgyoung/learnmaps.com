@@ -12,12 +12,15 @@
 	import { amountsOf, cartogram, TOTAL, TOTALS } from '#lib/cartogram.ts';
 	import { CONTINENTS, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { nameOf, POINTS } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
+	const game = ALL_GAMES.find((g) => g.id === 'resized')!;
 	const SCOPES = ['world', ...CONTINENTS.map((c) => c.id)];
 	// A total has to cover most of a view, or too many countries simply vanish.
 	const COVERAGE = 0.7;
@@ -79,13 +82,14 @@
 	function pick(id: string) {
 		const outcome = round.answer(id);
 		if (!outcome || !total) return;
-		const kept = redrawn?.anchor ? ` ${nameOf(redrawn.anchor)} keeps its size.` : '';
 		round.note = outcome.correct
 			? {
 					tone: 'good',
-					text: `Correct — each place is drawn as big as its share of ${total.what}.${kept}`
+					text: redrawn?.anchor
+						? m.games.resized.correctKept(total.id, nameOf(redrawn.anchor))
+						: m.games.resized.correct(total.id)
 				}
-			: { tone: 'bad', text: `Not ${name(id).toLowerCase()}.` };
+			: { tone: 'bad', text: m.games.resized.notCorrect(name(id)) };
 	}
 
 	$effect(() => {
@@ -103,7 +107,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ length });
-	const summary = $derived(`${length} maps · the world and its continents`);
+	const summary = $derived(m.games.resized.summary(Number(length)));
 	recall(
 		'resized',
 		() => settings,
@@ -113,41 +117,45 @@
 	);
 </script>
 
-<svelte:head><title>Resized — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Resized · done"
+		kicker={m.games.common.doneBare(game.name)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
 		label={name}
 	>
 		<AfterRound game="resized" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && shown && total}
 	<RoundPlay {round}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Map {round.state.index + 1} of {round.questions.length} · {scopeName(shown.scope)}
+					{m.games.common.progress.map(
+						round.state.index + 1,
+						round.questions.length,
+						scopeName(shown.scope)
+					)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>{round.state.answered ? total.name : 'What sets the sizes on this map?'}</h1>
-			<p class="muted">Each country has shrunk until its area matches its share of something.</p>
+			<h1>{round.state.answered ? total.name : m.games.resized.ask}</h1>
+			<p class="muted">{m.games.resized.note}</p>
 		</div>
 
 		<Choices {round} onpick={pick} label={name} />
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="resized"
-		about="Every country is redrawn as big as its share of a total: people, forest, farmland and so on. A country with a lot for its size stays large; one with little shrinks. Pick the total from four."
-		label="Start — {length} maps"
+		about={m.games.resized.about}
+		label={m.games.common.start.maps(Number(length))}
 		onstart={begin}
 		waiting={figures.all ? null : figures.waiting}
 		{summary}
@@ -157,7 +165,7 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many maps"
+			many={m.games.common.howMany.maps}
 			lengths={['5', '10', '20']}
 			where={false}
 			kinds={false}

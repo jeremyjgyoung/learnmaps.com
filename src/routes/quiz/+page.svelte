@@ -1,17 +1,25 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Choice from '#lib/components/Choice.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { placesName, quizPool } from '#lib/data/countries.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence } from '#lib/geo.ts';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { roundLength, type QuizType } from '#lib/quiz.ts';
 
+	const game = GAMES.find((g) => g.id === 'quiz')!;
 	const TYPES: { id: QuizType; name: string; detail: string }[] = [
-		{ id: 'find', name: 'Find on the map', detail: '"Find Peru" — click the country' },
-		{ id: 'name', name: 'Name the country', detail: 'One lights up — pick its name' },
-		{ id: 'mix', name: 'Mix', detail: 'Both kinds, alternating' }
+		{
+			id: 'find',
+			name: m.quiz.find.types.find,
+			detail: m.quiz.find.findDetail(nameInSentence('peru'))
+		},
+		{ id: 'name', name: m.quiz.find.types.name, detail: m.quiz.find.nameDetail },
+		{ id: 'mix', name: m.quiz.find.types.mix, detail: m.quiz.find.mixDetail }
 	];
 
 	let scope = $state('world');
@@ -29,7 +37,7 @@
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, type, length });
 	const summary = $derived(
-		`${placesName(scope, territories)} · ${TYPES.find((t) => t.id === type)!.name.toLowerCase()}`
+		m.quiz.setup.summary(placesName(scope, territories), m.quiz.find.types[type])
 	);
 	recall(
 		'quiz',
@@ -40,17 +48,17 @@
 	);
 </script>
 
-<svelte:head><title>Quiz — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 <GameSetup
 	game="quiz"
-	about="Find each country on the map, or name the one that lights up. Countries you miss come back under Review."
-	label="Start — {count} questions"
+	about={m.quiz.find.about}
+	label={m.quiz.setup.startQuestions(count)}
 	href={resolve(`/quiz/[scope]?type=${type}&n=${length}${territories ? '&t=1' : ''}`, { scope })}
 	{summary}
 	{settings}
 >
-	<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-		<Choice legend="Question type" bind:value={type} options={TYPES} />
+	<RoundSetup bind:scope bind:territories bind:length many={m.quiz.setup.questionCount}>
+		<Choice legend={m.quiz.setup.questionType} bind:value={type} options={TYPES} />
 	</RoundSetup>
 </GameSetup>

@@ -1,10 +1,11 @@
 <script lang="ts">
 	// The characters still locked, each with what unlocks it. Each is a link to the page
 	// where that can be done.
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Character from '#lib/components/Character.svelte';
 	import type { Character as Animal } from '#lib/data/characters.ts';
-	import { howOf, whereOf } from '#lib/unlocks.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { howTo, whereOf } from '#lib/unlocks.ts';
 
 	let { locked }: { locked: readonly Animal[] } = $props();
 </script>
@@ -13,10 +14,10 @@
 	{#each locked as c (c.id)}
 		<li>
 			<a class="lock" href={resolve(whereOf(c) as '/play')} title={c.about}>
-				<Character id={c.id} size={32} locked label="{c.name}, locked" />
+				<Character id={c.id} size={32} locked label={m.account.animals.lockedLabel(c.name)} />
 				<span>
 					<strong>{c.name}</strong>
-					<span class="muted">{howOf(c)}</span>
+					<span class="muted">{howTo(c)}</span>
 				</span>
 			</a>
 		</li>
@@ -50,7 +51,7 @@
 		flex-direction: column;
 		min-width: 0;
 		font-size: 12px;
-		line-height: 1.25;
+		line-height: calc(1.25 * var(--leading));
 	}
 
 	.lock strong {

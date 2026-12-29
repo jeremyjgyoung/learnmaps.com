@@ -2,6 +2,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { ALL_GAMES } from '#lib/games/registry.ts';
 import { drawCard, png } from '#lib/server/card.ts';
+import { useEnglish } from '#lib/server/english.ts';
 import { scoreCard, shareImageFor } from '#lib/share.ts';
 import { decodeShare } from '#lib/sharecode.ts';
 import type { RequestHandler } from './$types';
@@ -15,6 +16,7 @@ export const GET: RequestHandler = async ({ params }) => {
 	if (!shared) error(404, 'No such challenge');
 	let image: Uint8Array;
 	try {
+		useEnglish();
 		image = await drawCard(scoreCard(shared));
 	} catch (err) {
 		console.error('[card] score', err);

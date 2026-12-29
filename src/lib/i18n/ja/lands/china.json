@@ -1,0 +1,214 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "四川省",
+			"regionLabel": "地方",
+			"figuresTitle": "中国の省と自治区など",
+			"figuresNote": "Learn Mapsは、現在、中国の省や自治区などの数値を示していません。中国の統計局は表を画像としてインターネットで公表していますが、Learn Mapsは画像を読み取ることができません。香港とマカオの旗はWikimedia Commonsのものです。最高地点はWikipediaの一覧によるものです。説明はLearn Mapsが書きました。"
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "華北"
+		},
+		"cn-north-east": {
+			"name": "東北"
+		},
+		"cn-east": {
+			"name": "華東"
+		},
+		"cn-south-central": {
+			"name": "中南"
+		},
+		"cn-south-west": {
+			"name": "西南"
+		},
+		"cn-north-west": {
+			"name": "西北"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "北京市",
+			"peak": "霊山"
+		},
+		"cn-tianjin": {
+			"name": "天津市",
+			"peak": "九山頂"
+		},
+		"cn-hebei": {
+			"name": "河北省",
+			"capital": "石家荘",
+			"peak": "小五台山"
+		},
+		"cn-shanxi": {
+			"name": "山西省",
+			"capital": "太原",
+			"peak": "五台山"
+		},
+		"cn-inner-mongolia": {
+			"name": "内モンゴル自治区",
+			"capital": "フフホト",
+			"peak": "賀蘭山脈"
+		},
+		"cn-liaoning": {
+			"name": "遼寧省",
+			"capital": "瀋陽",
+			"peak": "花脖子山"
+		},
+		"cn-jilin": {
+			"name": "吉林省",
+			"capital": "長春",
+			"peak": "白雲峰"
+		},
+		"cn-heilongjiang": {
+			"name": "黒竜江省",
+			"capital": "ハルビン",
+			"peak": "大禿頂子山"
+		},
+		"cn-shanghai": {
+			"name": "上海市"
+		},
+		"cn-jiangsu": {
+			"name": "江蘇省",
+			"capital": "南京",
+			"city": "蘇州",
+			"peak": "花果山"
+		},
+		"cn-zhejiang": {
+			"name": "浙江省",
+			"capital": "杭州",
+			"peak": "黄茅尖"
+		},
+		"cn-anhui": {
+			"name": "安徽省",
+			"capital": "合肥",
+			"peak": "蓮花峰"
+		},
+		"cn-fujian": {
+			"name": "福建省",
+			"capital": "福州",
+			"peak": "黄崗山"
+		},
+		"cn-jiangxi": {
+			"name": "江西省",
+			"capital": "南昌",
+			"peak": "黄崗山"
+		},
+		"cn-shandong": {
+			"name": "山東省",
+			"capital": "済南",
+			"city": "青島",
+			"peak": "泰山"
+		},
+		"cn-henan": {
+			"name": "河南省",
+			"capital": "鄭州",
+			"peak": "老鴉岔垴"
+		},
+		"cn-hubei": {
+			"name": "湖北省",
+			"capital": "武漢",
+			"peak": "神農頂"
+		},
+		"cn-hunan": {
+			"name": "湖南省",
+			"capital": "長沙",
+			"peak": "壺瓶山"
+		},
+		"cn-guangdong": {
+			"name": "広東省",
+			"capital": "広州",
+			"peak": "石坑崆"
+		},
+		"cn-guangxi": {
+			"name": "広西チワン族自治区",
+			"capital": "南寧",
+			"peak": "猫児山"
+		},
+		"cn-hainan": {
+			"name": "海南省",
+			"capital": "海口",
+			"peak": "五指山"
+		},
+		"cn-hong-kong": {
+			"name": "香港",
+			"peak": "大帽山"
+		},
+		"cn-macau": {
+			"name": "マカオ",
+			"peak": "畳石塘山"
+		},
+		"cn-chongqing": {
+			"name": "重慶市",
+			"peak": "光頭山"
+		},
+		"cn-sichuan": {
+			"name": "四川省",
+			"capital": "成都",
+			"peak": "ミニヤコンカ山"
+		},
+		"cn-guizhou": {
+			"name": "貴州省",
+			"capital": "貴陽",
+			"peak": "韭菜坪"
+		},
+		"cn-yunnan": {
+			"name": "雲南省",
+			"capital": "昆明",
+			"peak": "カワカブ山"
+		},
+		"cn-tibet": {
+			"name": "チベット自治区",
+			"capital": "ラサ",
+			"peak": "エベレスト山"
+		},
+		"cn-shaanxi": {
+			"name": "陝西省",
+			"capital": "西安",
+			"peak": "太白山"
+		},
+		"cn-gansu": {
+			"name": "甘粛省",
+			"capital": "蘭州",
+			"peak": "アルティン山脈"
+		},
+		"cn-qinghai": {
+			"name": "青海省",
+			"capital": "西寧",
+			"peak": "ブカダバン峰"
+		},
+		"cn-ningxia": {
+			"name": "寧夏回族自治区",
+			"capital": "銀川",
+			"peak": "賀蘭山脈"
+		},
+		"cn-xinjiang": {
+			"name": "新疆ウイグル自治区",
+			"capital": "ウルムチ",
+			"peak": "K2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "直轄市"
+		},
+		"Special administrative region": {
+			"name": "特別行政区"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "広東語と英語"
+		},
+		"Cantonese and Portuguese": {
+			"name": "広東語とポルトガル語"
+		},
+		"Tibetan": {
+			"name": "チベット語"
+		},
+		"Uyghur": {
+			"name": "ウイグル語"
+		}
+	}
+}

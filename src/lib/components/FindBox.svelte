@@ -4,13 +4,14 @@
 	// click picks the place.
 	import { tick } from 'svelte';
 	import { suggest } from '#lib/guess.ts';
+	import { m } from '#lib/i18n/index.ts';
 
 	type Place = { id: string; name: string; note?: string };
 
 	let {
 		id,
 		places,
-		placeholder = 'Type a country',
+		placeholder = m.atlas.find.placeholder,
 		onpick
 	}: {
 		/** The text box's id, for a label; the list's id is made from it. */
@@ -113,7 +114,7 @@
 		type="button"
 		class="toggle"
 		tabindex="-1"
-		aria-label={open ? 'Hide the list' : 'Show the list'}
+		aria-label={open ? m.atlas.find.hide : m.atlas.find.show}
 		onmousedown={(e) => e.preventDefault()}
 		onclick={toggle}
 	>
@@ -128,7 +129,7 @@
 			<ul
 				id="{id}-list"
 				role="listbox"
-				aria-label="Places"
+				aria-label={m.atlas.find.list}
 				bind:this={list}
 				onmousedown={(e) => e.preventDefault()}
 			>
@@ -147,7 +148,7 @@
 					</li>
 				{:else}
 					<li class="none muted" role="option" aria-selected="false" aria-disabled="true">
-						No place matches
+						{m.atlas.find.none}
 					</li>
 				{/each}
 			</ul>
@@ -165,7 +166,8 @@
 	input {
 		width: 100%;
 		height: 44px;
-		padding: 0 42px 0 14px;
+		padding-block: 0;
+		padding-inline: 14px 42px;
 		border: var(--bw) solid var(--line);
 		border-radius: var(--r1);
 		background: var(--paper);
@@ -187,7 +189,7 @@
 	.toggle {
 		position: absolute;
 		top: 0;
-		right: 0;
+		inset-inline-end: 0;
 		display: grid;
 		place-items: center;
 		width: 42px;
@@ -213,8 +215,7 @@
 	.menu {
 		position: absolute;
 		top: calc(100% + 6px);
-		left: 0;
-		right: 0;
+		inset-inline: 0;
 		z-index: 4;
 		overflow: hidden;
 		border: var(--bw) solid var(--ink);
@@ -242,7 +243,7 @@
 		padding: 6px 10px;
 		border-radius: 8px;
 		font-weight: 600;
-		line-height: 1.25;
+		line-height: calc(1.25 * var(--leading));
 		cursor: pointer;
 	}
 
@@ -251,7 +252,7 @@
 		font-family: var(--mono);
 		font-size: 11px;
 		font-weight: 400;
-		letter-spacing: 0.06em;
+		letter-spacing: calc(0.06em * var(--tracking));
 		text-transform: uppercase;
 		color: var(--ink-2);
 	}

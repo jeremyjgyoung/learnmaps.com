@@ -43,7 +43,7 @@ export const SOURCES = {
 		url: 'https://www.naturalearthdata.com',
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
-		note: 'The borders and coastlines, as packaged in world-atlas by Mike Bostock (ISC licence).'
+		note: 'This gives the borders and coastlines. Learn Maps uses the copy in world-atlas by Mike Bostock (ISC licence).'
 	},
 	'natural-earth-places': {
 		by: 'Natural Earth',
@@ -51,7 +51,7 @@ export const SOURCES = {
 		url: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/',
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
-		note: 'Where each capital is. The capitals of eighteen small territories it does not list were placed by hand.'
+		note: 'This gives the position of each capital. It does not list the capitals of 18 small islands and territories. Learn Maps put those 18 capitals on the map manually, and also the new capital of Equatorial Guinea.'
 	},
 	'natural-earth-physical': {
 		by: 'Natural Earth',
@@ -59,35 +59,35 @@ export const SOURCES = {
 		url: 'https://www.naturalearthdata.com/downloads/50m-physical-vectors/',
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
-		note: 'The rivers, lakes, mountain ranges, deserts and seas. The names of the oceans were placed by hand.'
+		note: 'This gives the rivers, lakes, mountain ranges, deserts and seas. Learn Maps put the names of the oceans on the map manually.'
 	},
 	'us-census': {
 		by: 'United States Census Bureau',
 		work: 'Cartographic Boundary Files: States, 2017 edition',
 		url: 'https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html',
 		licence: 'US government work',
-		note: 'The borders of the 50 states, as packaged in us-atlas by Mike Bostock (ISC licence). The state capitals were placed by hand.'
+		note: 'This gives the borders of the 50 states. Learn Maps uses the copy in us-atlas by Mike Bostock (ISC licence). Learn Maps put the state capitals on the map manually.'
 	},
 	'us-popest': {
 		by: 'United States Census Bureau',
 		work: 'Population Estimates, Vintage 2026: state totals',
 		url: 'https://www.census.gov/programs-surveys/popest.html',
 		licence: 'US government work',
-		note: 'How many people live in each state, and how many did at the 2020 Census.'
+		note: 'This gives the number of people who live in each state, and the number at the 2020 Census.'
 	},
 	'us-gazetteer': {
 		by: 'United States Census Bureau',
 		work: 'Gazetteer Files: States, 2025',
 		url: 'https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html',
 		licence: 'US government work',
-		note: 'The land and the water of each state.'
+		note: 'This gives the area of land and the area of water in each state.'
 	},
 	'us-acs': {
 		by: 'United States Census Bureau',
 		work: 'American Community Survey, 1-year estimates, 2025',
 		url: 'https://www.census.gov/programs-surveys/acs',
 		licence: 'US government work',
-		note: 'A survey of a sample of households, so each figure is an estimate with a margin of error.'
+		note: 'This is a survey of a sample of households, so each figure is an estimate with a margin of error.'
 	},
 	'us-urban': {
 		by: 'United States Census Bureau',
@@ -101,7 +101,7 @@ export const SOURCES = {
 		url: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/',
 		licence: 'Public domain',
 		notice: 'Made with Natural Earth.',
-		note: 'The borders of the states and provinces of every country with a map of its own, bar the United States. Learn Maps measures each one’s area on them, and placed the capitals by hand.'
+		note: 'This gives the borders of the states and provinces of each country that has its own map, but not the United States. Learn Maps measures each area on these borders. Learn Maps put the capitals on the map manually.'
 	},
 	'inegi-census': {
 		by: 'INEGI, the National Institute of Statistics and Geography of Mexico',
@@ -109,7 +109,7 @@ export const SOURCES = {
 		url: 'https://www.inegi.org.mx/programas/ccpv/2020/',
 		licence: 'INEGI free use',
 		notice: 'Fuente: INEGI, Censo de Población y Vivienda 2020 y 2010.',
-		note: 'How many people each state of Mexico has, their ages, where they were born, their schooling and their homes. Learn Maps works some figures out of these counts; INEGI did not make those and does not endorse them.'
+		note: 'This gives the number of people in each state of Mexico, their ages, where they were born, their schooling and their homes. Learn Maps calculates some figures from these counts. INEGI did not make those figures and does not endorse them.'
 	},
 	'inegi-gdp': {
 		by: 'INEGI, the National Institute of Statistics and Geography of Mexico',
@@ -117,7 +117,7 @@ export const SOURCES = {
 		url: 'https://www.inegi.org.mx/programas/pibent/2018/',
 		licence: 'INEGI free use',
 		notice: 'Fuente: INEGI, Producto Interno Bruto por Entidad Federativa.',
-		note: 'The size of each state’s economy at the prices of the year. The newest year is a first, preliminary count.'
+		note: 'This gives the size of the economy of each state at the prices of the year. The figure for the newest year is preliminary.'
 	},
 	'statcan-estimates': {
 		by: 'Statistics Canada',
@@ -126,7 +126,7 @@ export const SOURCES = {
 		licence: 'Statistics Canada Open Licence',
 		notice:
 			'Adapted from Statistics Canada, Table 17-10-0005-01, released 23 September 2026. This does not constitute an endorsement by Statistics Canada of this product.',
-		note: 'How many people each province and territory of Canada has each 1 July, and their ages.'
+		note: 'This gives the number of people in each province and territory of Canada on 1 July of each year, and their ages.'
 	},
 	'statcan-census': {
 		by: 'Statistics Canada',
@@ -135,7 +135,7 @@ export const SOURCES = {
 		licence: 'Statistics Canada Open Licence',
 		notice:
 			'Adapted from Statistics Canada, Census of Population 2021, tables released 2022 and 2023. This does not constitute an endorsement by Statistics Canada of this product.',
-		note: 'The land area of each province and territory, and what its people said in the census of their first language, where they were born, their Indigenous identity and their schooling.'
+		note: 'This gives the land area of each province and territory. It also gives the answers of the people in the census about their first language, where they were born, their Indigenous identity and their schooling.'
 	},
 	'statcan-accounts': {
 		by: 'Statistics Canada',
@@ -144,7 +144,7 @@ export const SOURCES = {
 		licence: 'Statistics Canada Open Licence',
 		notice:
 			'Adapted from Statistics Canada, Table 36-10-0222-01, released 5 November 2026. This does not constitute an endorsement by Statistics Canada of this product.',
-		note: 'The size of the economy of each province and territory, at the prices of the year.'
+		note: 'This gives the size of the economy of each province and territory at the prices of the year.'
 	},
 	'statcan-life': {
 		by: 'Statistics Canada',
@@ -153,7 +153,7 @@ export const SOURCES = {
 		licence: 'Statistics Canada Open Licence',
 		notice:
 			'Adapted from Statistics Canada, Table 13-10-0988-01, released 30 October 2026. This does not constitute an endorsement by Statistics Canada of this product.',
-		note: 'How long a baby born in each province and territory can expect to live. Statistics Canada gives no figure for Yukon.'
+		note: 'This gives the life expectancy of a baby born in each province and territory. Statistics Canada gives no figure for Yukon.'
 	},
 	'ibge-census': {
 		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
@@ -161,7 +161,7 @@ export const SOURCES = {
 		url: 'https://sidra.ibge.gov.br/pesquisa/censo-demografico/demografico-2022/inicial',
 		licence: 'Free use (Brazil, Decree 8.777)',
 		notice: 'Fonte: IBGE, Censo Demográfico 2022.',
-		note: 'How many people each state of Brazil had in 2022 and in 2010, its area, and the ages, homes and schooling of its people.'
+		note: 'This gives the number of people in each state of Brazil in 2022 and in 2010, the area of each state, and the ages, homes and schooling of its people.'
 	},
 	'ibge-estimates': {
 		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
@@ -169,7 +169,7 @@ export const SOURCES = {
 		url: 'https://sidra.ibge.gov.br/tabela/6579',
 		licence: 'Free use (Brazil, Decree 8.777)',
 		notice: 'Fonte: IBGE, Estimativas de População.',
-		note: 'How many people IBGE estimates each state has on 1 July of each year.'
+		note: 'This gives the IBGE estimate of the number of people in each state on 1 July of each year.'
 	},
 	'ibge-accounts': {
 		by: 'IBGE, the Brazilian Institute of Geography and Statistics',
@@ -177,7 +177,7 @@ export const SOURCES = {
 		url: 'https://sidra.ibge.gov.br/tabela/5938',
 		licence: 'Free use (Brazil, Decree 8.777)',
 		notice: 'Fonte: IBGE, Produto Interno Bruto dos Municípios.',
-		note: 'The size of the economy of each state, at the prices of the year.'
+		note: 'This gives the size of the economy of each state at the prices of the year.'
 	},
 	'japan-yearbook': {
 		by: 'Statistics Bureau of Japan, Ministry of Internal Affairs and Communications',
@@ -186,7 +186,7 @@ export const SOURCES = {
 		licence: 'Public Data License 1.0 (Japan)',
 		notice:
 			'Created by Learn Maps by editing the Japan Statistical Yearbook 2027 (Statistics Bureau, Ministry of Internal Affairs and Communications) (https://www.stat.go.jp/english/data/nenkan/76nenkan/index.html).',
-		note: 'The people, land and economy of the 47 prefectures of Japan, gathered from the census, the land survey, the records of births and the prefectures’ accounts.'
+		note: 'This gives figures about the people, land and economy of the 47 prefectures of Japan. The yearbook takes them from the census, the land survey, the records of births and the accounts of the prefectures.'
 	},
 	'eurostat-regions': {
 		by: 'Eurostat, the statistics office of the European Union',
@@ -195,7 +195,7 @@ export const SOURCES = {
 		licence: 'CC BY 4.0',
 		notice:
 			'Source: Eurostat, the datasets named here. Learn Maps has rounded the figures and worked some out from them; Eurostat is not responsible for those.',
-		note: 'The people, land, economy and living standards of the regions of the European Union’s countries: the states of Germany, the regions of Italy and the communities of Spain.'
+		note: 'This gives figures about the people, land, economy and quality of life of regions in the European Union. Learn Maps uses them for the states of Germany, the regions of Italy and the communities of Spain.'
 	},
 	'dwd-regional': {
 		by: 'Deutscher Wetterdienst, the weather service of Germany',
@@ -203,7 +203,7 @@ export const SOURCES = {
 		url: 'https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/',
 		licence: 'CC BY 4.0',
 		notice: 'Based on data from Deutscher Wetterdienst, averaged over individual values.',
-		note: 'The weather of each year averaged over each state of Germany. Learn Maps averages the years 1991 to 2020.'
+		note: 'This gives the average weather of each year for each state of Germany. Learn Maps calculates the average of the years 1991 to 2020.'
 	},
 	'bea-gdp': {
 		by: 'United States Bureau of Economic Analysis',
@@ -216,7 +216,7 @@ export const SOURCES = {
 		work: 'Climate at a Glance: Statewide Time Series',
 		url: 'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series',
 		licence: 'US government work',
-		note: 'Each year’s average temperature and precipitation for each state. Learn Maps averages the last 30 years.'
+		note: 'This gives the average temperature and precipitation of each year for each state. Learn Maps calculates the average of the last 30 years.'
 	},
 	'nchs-life': {
 		by: 'National Center for Health Statistics',
@@ -229,21 +229,21 @@ export const SOURCES = {
 		work: 'Elevations and Distances in the United States',
 		url: 'https://pubs.usgs.gov/gip/Elevations-Distances/elvadist.html',
 		licence: 'US government work',
-		note: 'The highest point of each state, with later surveys of Denali and a few other summits.'
+		note: 'This gives the highest point of each state. Learn Maps uses later surveys for Denali and a small number of other summits.'
 	},
 	'commons-state-flags': {
 		by: 'Wikimedia Commons contributors',
 		work: 'Flags of the states of the United States',
 		url: 'https://commons.wikimedia.org/wiki/Flags_of_the_U.S._states',
 		licence: 'Public domain (Wikimedia Commons)',
-		note: 'The flags of the 50 states, each in its own shape. Learn Maps redraws them as small pictures.'
+		note: 'This gives the flags of the 50 states, each in its own shape. Learn Maps draws them again as small pictures.'
 	},
 	'country-flag-icons': {
 		by: 'Nikolay Kuchumov and contributors',
 		work: 'country-flag-icons, version 1.6',
 		url: 'https://gitlab.com/catamphetamine/country-flag-icons',
 		licence: 'MIT',
-		note: 'The flags, drawn at 3:2. Somaliland and Northern Cyprus have none in it, so they are left out of the flag games.'
+		note: 'This gives the flags, drawn at 3:2. It has no flag for Somaliland or Northern Cyprus, so the flag games do not include these 2 places.'
 	},
 	wpp: {
 		by: 'United Nations, Department of Economic and Social Affairs, Population Division',
@@ -274,7 +274,7 @@ export const SOURCES = {
 		work: 'Reconstructing Taiwan’s land cover changes between 1904 and 2015 from historical maps and satellite images',
 		url: 'https://www.nature.com/articles/s41598-019-40063-1',
 		licence: 'CC BY 4.0',
-		note: 'Taiwan only, which the FAO does not report on.'
+		note: 'Learn Maps uses this for Taiwan only, because the FAO does not report on Taiwan.'
 	},
 	wdi: {
 		by: 'World Bank',
@@ -286,7 +286,7 @@ export const SOURCES = {
 		by: 'UNEP-WCMC and IUCN',
 		work: 'Protected Planet: the World Database on Protected Areas and the World Database on Other Effective Area-based Conservation Measures',
 		url: 'https://www.protectedplanet.net',
-		note: 'The share of each country’s land is worked out and published by the World Bank, under its licence.'
+		note: 'The World Bank calculates the share of the land of each country and publishes it under its licence.'
 	},
 	'faostat-crops': {
 		by: 'Food and Agriculture Organization of the United Nations',
@@ -349,7 +349,10 @@ export const OWID = {
 	licence: 'CC BY 4.0'
 } as const satisfies { name: string; url: string; licence: Licence };
 
-/** How much Our World in Data changed the figures, in the words it asks to be credited with. */
+/**
+ * How much Our World in Data changed the figures. The pages say it in their own words
+ * (i18n: account.sources.credit); these are the words it asks for, in English.
+ */
 export const PROCESSING = {
 	some: 'processed by',
 	minor: 'with minor processing by',

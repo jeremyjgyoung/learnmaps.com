@@ -3,7 +3,7 @@
 	// learner names it by typing or by picking it on the map. A wrong guess brings the
 	// next clue; so does asking for one.
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import GuessBox from '#lib/components/GuessBox.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import AfterRound from '#lib/components/AfterRound.svelte';
@@ -14,7 +14,9 @@
 	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { LAYER } from '#lib/data/layers.ts';
 	import { buildMystery, cluesFor, describable } from '#lib/games/mystery.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { shapePool, type Level } from '#lib/guess.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
 	import { DailyRound } from '#lib/state/daily.svelte.ts';
@@ -23,12 +25,14 @@
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 
-	const LEVELS: { id: Level | 'all'; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'The biggest and best-known countries' },
-		{ id: 'medium', name: 'Medium', detail: 'Mid-sized countries' },
-		{ id: 'hard', name: 'Hard', detail: 'Small countries' },
-		{ id: 'all', name: 'All', detail: 'Every one of them' }
-	];
+	const game = ALL_GAMES.find((g) => g.id === 'mystery-place')!;
+	const LEVELS: { id: Level | 'all'; name: string; detail: string }[] = (
+		['easy', 'medium', 'hard', 'all'] as const
+	).map((id) => ({
+		id,
+		name: m.games.common.levels[id],
+		detail: m.games.common.placesOfLevel[id]
+	}));
 
 	let scope = $state('world');
 	let territories = $state(false);
@@ -51,7 +55,9 @@
 
 	onMount(() => figures.load());
 
-	const title = $derived(scopeName(scope) + (level === 'all' ? '' : `, ${level}`));
+	const title = $derived(
+		level === 'all' ? scopeName(scope) : m.games.common.title(scopeName(scope), level)
+	);
 	// Only a place with enough figures can be described by them.
 	const poolFor = (where: string, withTerritories: boolean) =>
 		shapePool(where, withTerritories, level).filter((c) => {
@@ -97,26 +103,25 @@
 		const outcome = round.answer(id);
 		if (!outcome) return;
 		if (outcome.correct) {
-			const after = used === 1 ? 'the first clue' : `${used} clues`;
-			round.note = { tone: 'good', text: `Correct — ${target.name}, from ${after}.` };
+			round.note = { tone: 'good', text: m.games.mystery.found(nameInSentence(target.id), used) };
 		} else if (last) {
 			reveal();
 		} else {
-			round.note = { tone: 'bad', text: `Not ${nameOf(id)}. Here is another clue.` };
+			round.note = { tone: 'bad', text: m.games.mystery.notCorrect(nameInSentence(id)) };
 		}
 	}
 
 	// The line under a missed place at the end of the round.
 	function said(miss: Result): string {
 		return miss.wrong.length
-			? `you guessed ${miss.wrong.map((id) => nameOf(id)).join(', ')}`
-			: 'you asked for the answer';
+			? m.games.mystery.youGuessed(miss.wrong.map(nameInSentence))
+			: m.games.mystery.askedForAnswer;
 	}
 
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		round.note = { tone: 'bad', text: `It is ${target.name}.` };
+		round.note = { tone: 'bad', text: m.games.common.answerIs(nameInSentence(target.id)) };
 	}
 
 	$effect(() => {
@@ -150,9 +155,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, level, length });
-	const summary = $derived(
-		`${placesName(scope, territories)} · ${level === 'all' ? 'every level' : level}`
-	);
+	const summary = $derived(m.games.common.summary(placesName(scope, territories), level));
 	recall(
 		'mystery-place',
 		() => settings,
@@ -162,11 +165,11 @@
 	);
 </script>
 
-<svelte:head><title>Mystery place — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Mystery place · {title} · done"
+		kicker={m.games.common.done(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
@@ -174,22 +177,24 @@
 		{said}
 	>
 		<AfterRound game="mystery-place" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Place {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{m.games.common.progress.place(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>{round.state.answered ? target.name : 'Which place is this?'}</h1>
+			<h1>{round.state.answered ? target.name : m.games.mystery.ask}</h1>
 		</div>
 
-		<ol class="stack-s" aria-label="Clues" aria-live="polite">
+		<ol class="stack-s" aria-label={m.games.mystery.clues} aria-live="polite">
 			{#each clues.slice(0, showing) as clue, i (i)}
 				<li class="tile clue">
-					<span class="kicker">Clue {i + 1}</span>
+					<span class="kicker">{m.games.mystery.clue(i + 1)}</span>
 					<span>{clue.text}</span>
 				</li>
 			{/each}
@@ -199,31 +204,29 @@
 			<div class="stack-s">
 				<GuessBox {places} tried={round.state.wrong} onpick={pick} />
 				<p class="kicker">
-					{more
-						? `Type a guess or pick it on the map · ${clues.length - showing} more ${clues.length - showing === 1 ? 'clue' : 'clues'}`
-						: 'That was the last clue'}
+					{more ? m.games.mystery.hint(clues.length - showing) : m.games.mystery.lastClue}
 				</p>
 			</div>
 		{:else if COUNTRY[target.id]}
-			<a class="btn" href={resolve(`/?at=${target.id}`)}>All its figures</a>
+			<a class="btn" href={resolve(`/?at=${target.id}`)}>{m.games.mystery.allFigures}</a>
 		{/if}
 
 		{#snippet pending()}
 			<div class="grid-2">
-				<button class="btn" disabled={!more} onclick={() => asked++}>Another clue</button>
-				<button class="btn" onclick={reveal}>Show the answer</button>
+				<button class="btn" disabled={!more} onclick={() => asked++}>
+					{m.games.mystery.nextClue}
+				</button>
+				<button class="btn" onclick={reveal}>{m.games.common.showAnswer}</button>
 			</div>
 		{/snippet}
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="mystery-place"
-		about="A place is described a clue at a time: how big it is, the figures it stands out for, its continent, its neighbours and at last its capital. Name it from as few clues as you can. A wrong guess brings the next clue."
-		label={count
-			? `Start — ${count} ${count === 1 ? 'place' : 'places'}`
-			: 'No places in this choice'}
+		about={m.games.mystery.about}
+		label={count ? m.games.common.start.places(count) : m.games.common.noPlaces}
 		onstart={() => begin(pool, count)}
 		disabled={!count}
 		waiting={figures.world ? null : figures.waiting}
@@ -234,11 +237,11 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many places"
+			many={m.games.common.howMany.places}
 			pool={poolFor}
 			lengths={['3', '5', '10']}
 		>
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+			<Choice legend={m.games.common.howHard} bind:value={level} options={LEVELS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

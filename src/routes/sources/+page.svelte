@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { lang, m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import SourceList from '#lib/components/SourceList.svelte';
 	import { GROUPS, LAYERS, layersIn } from '#lib/data/layers.ts';
-	import { LICENCES, OWID, PROCESSING, SOURCES, type SourceId } from '#lib/data/sources.ts';
+	import { LICENCES, OWID, SOURCES, type SourceId } from '#lib/data/sources.ts';
 	import { LANDS } from '#lib/data/lands/index.ts';
 	import { land, layersIn as landLayersIn } from '#lib/lands.ts';
 	import { figures, landFigures } from '#lib/state/figures.svelte.ts';
@@ -31,10 +32,10 @@
 		...new Set(land(id).layers.flatMap((l) => l.sources))
 	];
 
-	// "29 November 2026" from "2026-11-29".
+	// "29 November 2026" from "2026-11-29", as the language of the page writes it.
 	const day = (date: string | null) =>
 		date &&
-		new Date(date).toLocaleDateString('en-GB', {
+		new Date(date).toLocaleDateString(lang().tag, {
 			day: 'numeric',
 			month: 'long',
 			year: 'numeric',
@@ -43,70 +44,69 @@
 		});
 
 	const fetched = $derived(day(figures.fetched));
+	// The sentence on where the figures were downloaded, around its two links.
+	const downloaded = $derived(
+		fetched
+			? m.account.sources.downloadedOn(LAYERS.length, fetched)
+			: m.account.sources.downloaded(LAYERS.length)
+	);
 </script>
 
-<svelte:head><title>Sources — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.account.sources.title)}</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker">Sources</p>
-		<h1>Where the data comes from</h1>
-		<p class="muted">
-			Learn Maps gathers no data of its own. This page credits the people who did, and names the
-			licence each shares it under.
-		</p>
+		<p class="kicker">{m.account.sources.title}</p>
+		<h1>{m.account.sources.heading}</h1>
+		<p class="muted">{m.account.sources.intro}</p>
 	</div>
 
 	<div class="stack-s">
-		<h2>The map</h2>
+		<h2>{m.account.sources.mapTitle}</h2>
 		<SourceList ids={['natural-earth', 'natural-earth-places']} />
-		<p class="fine muted">
-			Learn Maps redraws it in one projection, leaves out Antarctica, and cuts a few territories out
-			of the country they are drawn in. Areas are measured from it.
-		</p>
+		<p class="fine muted">{m.account.sources.mapChanges}</p>
+		<p class="fine muted">{m.account.sources.borders}</p>
+		<p class="fine muted">{m.account.sources.countries}</p>
 	</div>
 
 	<div class="stack-s">
-		<h2>The United States</h2>
+		<h2>{m.account.sources.usaTitle}</h2>
 		<SourceList ids={['us-census']} />
-		<p class="fine muted">
-			The map of the states is drawn the usual way, with Alaska and Hawaii moved in under the
-			south-west; Alaska is drawn smaller than the other states. The four regions are the Census
-			Bureau’s.
-		</p>
+		<p class="fine muted">{m.account.sources.usaMap}</p>
 	</div>
 
 	<div class="stack-s">
-		<h2>Land and water</h2>
+		<h2>{m.account.sources.physicalTitle}</h2>
 		<SourceList ids={['natural-earth-physical']} />
-		<p class="fine muted">
-			Learn Maps keeps a hundred or so of the best-known features, simplifies their outlines and
-			redraws them in the map’s projection.
-		</p>
+		<p class="fine muted">{m.account.sources.physical}</p>
 	</div>
 
 	<div class="stack-s">
-		<h2>Flags</h2>
+		<h2>{m.account.sources.flagsTitle}</h2>
 		<SourceList ids={['country-flag-icons', 'commons-state-flags']} />
 	</div>
 
 	<div class="stack-s">
-		<h2>The figures</h2>
+		<h2>{m.account.sources.figuresTitle}</h2>
 		<p class="fine">
-			All {LAYERS.length} were downloaded from
-			<a href={OWID.url} rel="external">{OWID.name}</a>{fetched ? ` on ${fetched}` : ''}. It gathers
-			them from the publishers below and shares its own work under
-			<a href={LICENCES[OWID.licence]} rel="external license">{OWID.licence}</a>.
+			{downloaded.before}<a href={OWID.url} rel="external">{OWID.name}</a>{downloaded.between}<a
+				href={LICENCES[OWID.licence]}
+				rel="external license"
+			>
+				{OWID.licence}
+			</a>{downloaded.after}
 		</p>
 		{#each GROUPS as group (group.id)}
 			<h3 class="kicker">{group.name}</h3>
 			<dl class="fine">
 				{#each layersIn(group.id) as l (l.id)}
+					{@const credit = m.account.sources.credit[l.processing](l.cite)}
 					<div>
 						<dt><a href={resolve('/atlas/[figure]', { figure: l.id })}>{l.name}</a></dt>
 						<dd class="muted">
-							{l.cite} – {PROCESSING[l.processing]}
-							<a href="{OWID.url}/grapher/{l.chart}" rel="external">{OWID.name}</a>
+							{credit.before}<a href="{OWID.url}/grapher/{l.chart}" rel="external">
+								{OWID.name}
+							</a>{credit.after}
 						</dd>
 					</div>
 				{/each}
@@ -115,15 +115,11 @@
 	</div>
 
 	<div class="stack-s">
-		<h2>Who published them first</h2>
-		<p class="fine muted">
-			Our World in Data lists every work a chart has ever drawn on. These are the ones the figures
-			here, all from 2010 or later, come from.
-		</p>
+		<h2>{m.account.sources.firstTitle}</h2>
+		<p class="fine muted">{m.account.sources.first}</p>
 		<SourceList ids={behind} />
 		<p class="fine muted">
-			The share of land that is protected rests on {SOURCES['protected-planet'].by}’s data, which
-			may not be put to commercial use without their leave.
+			{m.account.sources.protectedLand(SOURCES['protected-planet'].by)}
 		</p>
 	</div>
 
@@ -134,8 +130,10 @@
 			<h2>{l.figuresTitle}</h2>
 			{#if l.layers.length}
 				<p class="fine">
-					All {l.layers.length}
-					{l.figuresIntro}{fetchedOn ? ` on ${fetchedOn}` : ''}. {l.figuresLicence}
+					{m.account.sources.landFigures(l.layers.length)}
+					{l.figuresIntro}
+					{#if fetchedOn}{m.account.sources.landFiguresOn(fetchedOn)}{/if}
+					{l.figuresLicence}
 				</p>
 			{/if}
 			{#each l.groups as group (group.id)}
@@ -147,7 +145,11 @@
 							<dt>
 								<a href={resolve(`/[land]?show=${layer.id}`, { land: l.id })}>{layer.name}</a>
 							</dt>
-							<dd class="muted">{layer.cite}{year ? `, ${year}` : ''}.</dd>
+							<dd class="muted">
+								{year
+									? m.account.sources.citedYear(layer.cite, year)
+									: m.account.sources.cited(layer.cite)}
+							</dd>
 						</div>
 					{/each}
 				</dl>
@@ -158,12 +160,8 @@
 	{/each}
 
 	<div class="stack-s">
-		<h2>What Learn Maps changes</h2>
-		<p class="fine muted">
-			It keeps the latest figure for each place, rounds it, ranks the places and sorts them into
-			five shades. None of the publishers has checked or endorsed the result; any mistake in it is
-			this app’s.
-		</p>
+		<h2>{m.account.sources.changesTitle}</h2>
+		<p class="fine muted">{m.account.sources.changes}</p>
 	</div>
 </div>
 

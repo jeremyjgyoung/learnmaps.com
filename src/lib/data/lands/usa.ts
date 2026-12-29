@@ -14,10 +14,10 @@ export const TABLE: LandTable = {
 	joinedLabel: 'Became a state',
 	figuresFrom: 'the Census Bureau and other agencies of the United States',
 	figuresTitle: 'The figures of the states of the United States',
-	figuresIntro: 'were downloaded from the agencies of the United States that publish them',
+	figuresIntro: 'The figures come from the agencies of the United States that publish them.',
 	figuresLicence: 'Works of the national government are in the public domain.',
 	figuresNote:
-		'Learn Maps works out four of them from the others: how crowded a state is, its growth since 2020, the share of it that is water, and its output for each person. The temperature and the rain and snow are averages of 30 years. The descriptions of the states are its own.',
+		'Learn Maps calculates 4 of them from the others. These are How crowded, Growth since 2020, Water and Output per person. Temperature and Rain and snow are averages of 30 years. Learn Maps wrote the descriptions of the states.',
 	groups: STATE_GROUPS,
 	layers: STATE_LAYERS
 };

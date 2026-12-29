@@ -14,13 +14,16 @@
 	import { GROUPS, LAYER, LAYERS, type GroupId } from '#lib/data/layers.ts';
 	import { shadeBy } from '#lib/figures.ts';
 	import { buildFigureRound, type Shown } from '#lib/games/figure.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
+	const game = ALL_GAMES.find((g) => g.id === 'which-figure')!;
 	const WHICH: { id: 'all' | GroupId; name: string }[] = [
-		{ id: 'all', name: `All ${LAYERS.length}` },
+		{ id: 'all', name: m.games.common.allFigures(LAYERS.length) },
 		...GROUPS.map((g) => ({ id: g.id, name: g.name }))
 	];
 	const SCOPES = ['world', ...CONTINENTS.map((c) => c.id)];
@@ -80,8 +83,8 @@
 		const outcome = round.answer(id);
 		if (!outcome || !layer) return;
 		round.note = outcome.correct
-			? { tone: 'good', text: `Correct — ${layer.name}. ${layer.about}` }
-			: { tone: 'bad', text: `Not ${name(id).toLowerCase()}.` };
+			? { tone: 'good', text: m.games.whichFigure.correct(layer.name, layer.about) }
+			: { tone: 'bad', text: m.games.whichFigure.notCorrect(name(id)) };
 	}
 
 	$effect(() => {
@@ -100,7 +103,9 @@
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ length, which });
 	const summary = $derived(
-		`${WHICH.find((w) => w.id === which)!.name} figures · the world and its continents`
+		which === 'all'
+			? m.games.whichFigure.summaryAll(LAYERS.length)
+			: m.games.whichFigure.summaryGroup(GROUPS.find((g) => g.id === which)!.name)
 	);
 	recall(
 		'which-figure',
@@ -111,41 +116,45 @@
 	);
 </script>
 
-<svelte:head><title>Which figure? — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Which figure? · done"
+		kicker={m.games.common.doneBare(game.name)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
 		label={name}
 	>
 		<AfterRound game="which-figure" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && shown && layer}
 	<RoundPlay {round}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Map {round.state.index + 1} of {round.questions.length} · {scopeName(shown.scope)}
+					{m.games.common.progress.map(
+						round.state.index + 1,
+						round.questions.length,
+						scopeName(shown.scope)
+					)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>{round.state.answered ? layer.name : 'What is this map showing?'}</h1>
-			<p class="muted">The darker a place, the higher its figure.</p>
+			<h1>{round.state.answered ? layer.name : m.games.whichFigure.ask}</h1>
+			<p class="muted">{m.games.whichFigure.darker}</p>
 		</div>
 
 		<Choices {round} onpick={pick} label={name} />
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="which-figure"
-		about="The map is shaded by one figure, such as rain or median age, but does not say which. Pick it from four. Each map is of the world or one continent."
-		label="Start — {length} maps"
+		about={m.games.whichFigure.about}
+		label={m.games.common.start.maps(Number(length))}
 		onstart={begin}
 		waiting={figures.all ? null : figures.waiting}
 		{summary}
@@ -155,12 +164,12 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many maps"
+			many={m.games.common.howMany.maps}
 			lengths={['5', '10', '20']}
 			where={false}
 			kinds={false}
 		>
-			<Choice legend="Which figures" bind:value={which} options={WHICH} />
+			<Choice legend={m.games.common.whichFigures} bind:value={which} options={WHICH} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

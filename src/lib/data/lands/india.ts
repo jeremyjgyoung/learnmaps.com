@@ -264,7 +264,7 @@ export const TABLE: LandTable = {
 	regionLabel: 'Zone',
 	figuresTitle: 'The states and territories of India',
 	figuresNote:
-		'Learn Maps shows no figures for the states and territories of India yet: it found no official table of them that it could read and credit. The highest points are as Wikipedia lists them. The descriptions are Learn Maps’ own.',
+		'Learn Maps shows no figures for the states and territories of India at this time. It found no official table of them that it can read and credit. The highest points are from the lists in Wikipedia. Learn Maps wrote the descriptions.',
 	groups: [],
 	layers: []
 };

@@ -1,9 +1,10 @@
 <script lang="ts">
 	// What a round's results end with, in the games that have a fixed round: the daily
 	// streak, the score sent to the leaderboard, a friend's score to compare with, and
-	// one way to share. After an ordinary round it only offers the ranked one.
+	// one way to share. After an ordinary round it only offers the leaderboard round.
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import DailyDone from '#lib/components/DailyDone.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import type { ScoreAnswer, ScoreSent } from '#lib/account.ts';
@@ -39,13 +40,13 @@
 			: null
 	);
 	const path = $derived(code ? `/s/${code}` : '');
-	const words = $derived(`I got ${right} of ${total} at ${name} on Learn Maps. Can you beat it?`);
+	const words = $derived(m.round.after.shareWords(right, total, name));
 
 	const verdict = $derived.by(() => {
 		if (!friend) return '';
 		const me = { right, seconds };
-		if (beats(me, friend)) return 'You win.';
-		return beats(friend, me) ? 'They win this one.' : 'A dead heat.';
+		if (beats(me, friend)) return m.round.after.youWin;
+		return beats(friend, me) ? m.round.after.theyWin : m.round.after.tie;
 	});
 
 	// What the leaderboard made of the score.
@@ -77,47 +78,50 @@
 	<DailyDone {game} day={link.day} results={round.state.results} {seconds} link={path} />
 {:else if kind === 'ranked'}
 	<div class="stack-s box">
-		<p class="kicker">Ranked round</p>
+		<p class="kicker">{m.round.after.leaderboardRound}</p>
 		<p>
-			<strong>{right} of {total} in {clock(seconds)}.</strong>
-			Send it to a friend and they get these very questions.
+			<strong>{m.round.after.score(right, total, clock(seconds))}</strong>
+			{m.round.after.sendToFriend}
 		</p>
 		{#if path}
-			<ShareButton {path} text={words} label="Challenge a friend" />
+			<ShareButton {path} text={words} label={m.round.after.challengeFriend} />
 		{/if}
-		<button class="btn" onclick={() => link.rank()}>Another ranked round</button>
+		<button class="btn" onclick={() => link.rank()}>
+			{m.round.after.anotherLeaderboardRound}
+		</button>
 	</div>
 {:else if friend}
 	<div class="stack-s box">
-		<p class="kicker">Challenge</p>
+		<p class="kicker">{m.round.after.challenge}</p>
 		<p>
-			{friend.name || 'Your friend'} got {friend.right} of {friend.total} in {clock(
-				friend.seconds
-			)}. You got {right} of {total} in {clock(seconds)}.
+			{m.round.after.friendScore(friend.name, friend.right, friend.total, clock(friend.seconds))}
+			{m.round.after.yourScore(right, total, clock(seconds))}
 			<strong>{verdict}</strong>
 		</p>
 		{#if path}
-			<ShareButton {path} text={words} label="Send your score back" />
+			<ShareButton {path} text={words} label={m.round.after.sendScoreBack} />
 		{/if}
 	</div>
 {:else if !kind}
-	<button class="btn" onclick={() => link.rank()}>Play the ranked round</button>
+	<button class="btn" onclick={() => link.rank()}>{m.round.after.playLeaderboardRound}</button>
+	<!-- Said where a visitor first meets a leaderboard round, when it is true of them. -->
+	{#if account.signedIn}
+		<p class="muted fine board">{m.round.after.countsForLeaderboard}</p>
+	{/if}
 {/if}
 
 {#if account.exist && (kind === 'daily' || kind === 'ranked')}
 	<p class="muted fine board" role="status">
 		{#if sent === 'kept'}
-			{kind === 'daily' ? 'Today’s score is in.' : 'Your best this week.'}
-			<a href={resolve('/leaderboard')}>See the leaderboard</a>
+			{kind === 'daily' ? m.round.after.todayKept : m.round.after.bestThisWeek}
+			<a href={resolve('/leaderboard')}>{m.round.after.seeLeaderboard}</a>
 		{:else if sent === 'not-best'}
-			{kind === 'daily'
-				? 'Your first go today is the one that counts.'
-				: 'Not your best this week, so your earlier score stands.'}
-			<a href={resolve('/leaderboard')}>See the leaderboard</a>
+			{kind === 'daily' ? m.round.after.firstTryCounts : m.round.after.notBest}
+			<a href={resolve('/leaderboard')}>{m.round.after.seeLeaderboard}</a>
 		{:else if sent === 'failed'}
-			This score could not be sent to the leaderboard.
+			{m.round.after.notSent}
 		{:else if account.status === 'signed-out'}
-			<a href={resolve('/account')}>Sign in</a> to put scores like this on the leaderboard.
+			<a href={resolve('/account')}>{m.round.after.signIn}</a>
 		{/if}
 	</p>
 {/if}

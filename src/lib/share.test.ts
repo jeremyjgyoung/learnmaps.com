@@ -9,7 +9,7 @@ import {
 	scoreCard,
 	shareCardFor,
 	shareImageFor,
-	SITE_CARD
+	siteCard
 } from './share.ts';
 import { sitePaths } from './sitemap.ts';
 
@@ -54,8 +54,8 @@ describe('share cards', () => {
 	});
 
 	it('falls back to the site’s own card', () => {
-		expect(shareCardFor('/')).toBe(SITE_CARD);
-		expect(shareCardFor('/no/such/page')).toBe(SITE_CARD);
+		expect(shareCardFor('/')).toEqual(siteCard());
+		expect(shareCardFor('/no/such/page')).toEqual(siteCard());
 	});
 
 	it('names each page’s picture, and reads the name back', () => {
@@ -78,7 +78,7 @@ describe('share cards', () => {
 		const score = { game: 'flags', seed: 1, right: 4, total: 5, seconds: 52, character: 'lion' };
 		const card = scoreCard({ ...score, name: 'Mika' });
 		expect(card.title).toBe('Can you beat 4 of 5?');
-		expect(card.line).toBe('Mika got 4 of 5 in 0:52. Same questions for you.');
+		expect(card.line).toBe('Mika got 4 of 5 in 0:52. Play the same questions.');
 		expect(card.face).toBe('lion');
 		expect(scoreCard({ ...score, name: '佐藤' }).line).toMatch(/^A friend got/);
 		expect(scoreCard({ ...score, name: '' }).line).toMatch(/^A friend got/);

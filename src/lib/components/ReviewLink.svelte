@@ -1,7 +1,8 @@
 <script lang="ts">
 	// A tile that says how much is due for review today, shown only when something is.
-	import { resolve } from '$app/paths';
-	import { countOf, SKILLS } from '#lib/review.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
+	import { SKILLS } from '#lib/review.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 
 	const counts = $derived(
@@ -11,8 +12,8 @@
 
 {#if counts.length}
 	<a class="card due" href={resolve('/review')}>
-		<span class="kicker">Review</span>
-		<strong>{counts.map((c) => countOf(c.skill, c.n)).join(', ')} to look at again</strong>
+		<span class="kicker">{m.round.review.title}</span>
+		<strong>{m.round.review.link(counts)}</strong>
 	</a>
 {/if}
 

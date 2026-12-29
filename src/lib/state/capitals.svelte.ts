@@ -2,6 +2,7 @@
 // the figures are. scripts/build-capitals.ts (`pnpm capitals`) writes the file.
 
 import { landFile } from '#lib/lands.ts';
+import { m } from '#lib/i18n/index.ts';
 
 export type Capital = {
 	/** The capital's name without any note: "Sucre", not "Sucre and La Paz". */
@@ -37,9 +38,7 @@ class CapitalsStore {
 
 	/** What to say in place of the capitals while there are none to show. */
 	get waiting(): string {
-		return this.failed
-			? 'Could not load the capitals. Reload to try again.'
-			: 'Finding the capitals…';
+		return this.failed ? m.atlas.loading.capitalsFailed : m.atlas.loading.capitals;
 	}
 }
 

@@ -4,70 +4,66 @@
 
 	Written as /privacy is: short, what is true now, an address to write to. It does not
 	list what a leaderboard name may not be: a list of rules is a list of edges to test.
+	The sentences are in the dictionary (lib/i18n/en/account.ts, `terms` and `policy`).
 -->
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { lang, m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { CONTACT_EMAIL } from '#lib/site.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 
-	const UPDATED = '28 December 2026';
+	// The day this page last changed, and the same day as the language of the page writes it.
+	const UPDATED = '2026-12-28';
+	const updated = new Date(UPDATED).toLocaleDateString(lang().tag, {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		// The day is written without a time, so it is read as midnight in UTC.
+		timeZone: 'UTC'
+	});
 
 	$effect(() => {
 		setMap({ view: 'world', colour: 'plain' });
 	});
 </script>
 
-<svelte:head><title>Terms — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.account.terms.title)}</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker">Terms</p>
-		<h1>Terms</h1>
-		<p class="muted">What using Learn Maps comes with. Last updated {UPDATED}.</p>
+		<p class="kicker">{m.account.terms.title}</p>
+		<h1>{m.account.terms.title}</h1>
+		<p class="muted">{m.account.terms.intro(updated)}</p>
 	</div>
 
 	<section class="stack-s">
-		<h2>Using the site</h2>
+		<h2>{m.account.terms.usingTitle}</h2>
+		<p>{m.account.terms.about}</p>
+		<p>{m.account.terms.doNot}</p>
+	</section>
+
+	<section class="stack-s">
+		<h2>{m.account.terms.accountsTitle}</h2>
 		<p>
-			Learn Maps is a free site for learning the countries of the world, with lessons and games. An
-			account is optional. By using the site you agree to these terms.
+			{m.account.terms.yours.before}<a href={resolve('/privacy')}>{m.account.terms.yours.link}</a>{m
+				.account.terms.yours.after}
 		</p>
+		<p>{m.account.terms.board}</p>
+	</section>
+
+	<section class="stack-s">
+		<h2>{m.account.terms.dataTitle}</h2>
 		<p>
-			Do not try to break the site, overload it, get into anyone else's account, or collect other
-			people's names and scores in bulk.
+			{m.account.terms.data.before}<a href={resolve('/sources')}>{m.account.terms.data.link}</a>{m
+				.account.terms.data.after}
 		</p>
 	</section>
 
 	<section class="stack-s">
-		<h2>Accounts and the leaderboard</h2>
-		<p>
-			You sign in with Google, and the account is yours alone.
-			<a href={resolve('/privacy')}>Privacy</a> says what we store, and how to delete it.
-		</p>
-		<p>
-			Joining the leaderboard is your choice. Send only scores from rounds you played yourself. We
-			may hide a name or a score, or remove an account.
-		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>The maps and the figures</h2>
-		<p>
-			They come from the sources listed under
-			<a href={resolve('/sources')}>Sources and licences</a>, each under its own licence. The site
-			is for learning. It can be out of date or wrong, so do not rely on it for travel, navigation
-			or anything official. Borders and names are shown as those sources give them.
-		</p>
-	</section>
-
-	<section class="stack-s">
-		<h2>As it is</h2>
-		<p>
-			The site is provided as it is, without a guarantee. It may change, be unavailable for a time,
-			or close, and saved progress and scores could be lost.
-		</p>
-		<p>Contact: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
-		<p>We may update this page. The date at the top is the date of the latest version.</p>
+		<h2>{m.account.terms.asIsTitle}</h2>
+		<p>{m.account.terms.asIs}</p>
+		<p>{m.account.policy.contact} <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+		<p>{m.account.policy.mayUpdate}</p>
 	</section>
 </div>
 

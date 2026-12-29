@@ -15,16 +15,13 @@
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { CONTINENTS } from '#lib/data/countries.ts';
-	import {
-		called,
-		FEATURE,
-		KINDS,
-		kindName,
-		PHYSICAL,
-		type PhysicalKind
-	} from '#lib/data/physical.ts';
+	import { FEATURE, KINDS, kindName, PHYSICAL, type PhysicalKind } from '#lib/data/physical.ts';
 	import { makeRules } from '#lib/games/naming.ts';
 	import { buildPhysicalRound, physicalPool, type PhysicalMode } from '#lib/games/physical.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { featureInSentence } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { english } from '#lib/i18n/overlay.ts';
 	import { REVEAL_AFTER, roundLength } from '#lib/quiz.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
@@ -35,18 +32,20 @@
 	/** The two kinds of question, or 'all': every feature is named by typing, in any order. */
 	type Mode = PhysicalMode | 'all';
 
-	const MODES: { id: Mode; name: string; detail: string }[] = [
-		{ id: 'find', name: 'Find it', detail: 'A feature is named: tap it on the map' },
-		{ id: 'name', name: 'Name it', detail: 'A feature is lit up: pick its name' },
-		{
-			id: 'all',
-			name: 'Name them all',
-			detail: 'Tap any feature and type its name, until every one is named'
-		}
-	];
+	// The game's own name, and the ways to answer with their words (i18n/en/naming.ts).
+	const game = GAMES.find((g) => g.id === 'land-and-water')!;
+	const t = m.naming.landAndWater;
+	const MODES: readonly Mode[] = ['find', 'name', 'all'];
+	const modes = MODES.map((id) => ({ id, ...t.modes[id] }));
 	const ADVANCE_MS = 1600;
-	// Naming them all, any feature's name can be typed, wherever the round is.
-	const ITEMS = PHYSICAL.map((p) => ({ id: p.id, name: p.name, also: [] }));
+	// Naming them all, any feature's name can be typed, wherever the round is: the one the
+	// map shows, or another it goes by.
+	// The English name is an answer in every language.
+	const ITEMS = PHYSICAL.map((p) => ({
+		id: p.id,
+		name: p.name,
+		also: [...(p.also ?? []), english(p, 'name')]
+	}));
 	// The features last named have their names written on the map, and at the end the
 	// ones not named do, unless there are too many to read.
 	const WRITTEN = 3;
@@ -84,15 +83,16 @@
 
 	const pool = $derived(physicalPool({ kind, region }));
 	const count = $derived(roundLength(length, pool.length));
-	const where = $derived(CONTINENTS.find((c) => c.id === region)?.name ?? 'Everywhere');
-	const what = $derived(kind === 'all' ? 'Everything' : KINDS.find((k) => k.id === kind)!.many);
-	const title = $derived(`${where}, ${what}, ${MODES.find((m) => m.id === mode)!.name}`);
+	const where = $derived(CONTINENTS.find((c) => c.id === region)?.name ?? t.everywhere);
+	const what = $derived(kind === 'all' ? t.everything : KINDS.find((k) => k.id === kind)!.many);
+	// The choices of the round, for the line above its heading.
+	const choices = $derived([where, what, t.modes[mode].name]);
 
 	const question = $derived(round.question);
 	const target = $derived(question ? FEATURE[question.target] : undefined);
 	const label = (id: string) => FEATURE[id].name;
-	const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
-	const say = (id: string) => called(FEATURE[id]);
+	const correct = (id: string) => m.naming.play.correct(featureInSentence(FEATURE[id]));
+	const revealed = (id: string) => m.naming.play.answerIs(featureInSentence(FEATURE[id]));
 
 	function begin(only: readonly string[] = pool, size = count) {
 		clearTimeout(timer);
@@ -107,7 +107,10 @@
 	/** Tap a feature to name it, when naming them all. */
 	function choose(id: string) {
 		if (id in naming.play.marks) {
-			naming.note = { tone: 'good', text: `${upper(called(FEATURE[id]))}: already done.` };
+			naming.note = {
+				tone: 'good',
+				text: m.naming.play.alreadyDone(featureInSentence(FEATURE[id]))
+			};
 		} else {
 			naming.choose(id);
 		}
@@ -142,16 +145,18 @@
 		const outcome = round.answer(id);
 		if (!outcome) return;
 		if (outcome.correct) {
-			round.note = { tone: 'good', text: `Correct — ${called(target)}.` };
+			round.note = { tone: 'good', text: m.naming.play.correct(featureInSentence(target)) };
 			timer = setTimeout(next, ADVANCE_MS);
 		} else {
-			const missed = FEATURE[id];
+			const missed = featureInSentence(FEATURE[id]);
 			round.note = {
 				tone: 'bad',
 				text:
-					question.kind === 'find'
-						? `That is ${called(missed)}. ${outcome.reveal ? `${upper(called(target))} is lit up.` : 'Try again.'}`
-						: `Not ${called(missed)}. Try again.`
+					question.kind !== 'find'
+						? m.naming.play.notCorrect(missed)
+						: outcome.reveal
+							? t.findShown(missed, featureInSentence(target))
+							: t.findNotCorrect(missed)
 			};
 		}
 	}
@@ -218,11 +223,11 @@
 		});
 	});
 
-	const features = (n: number) => (n ? `${n} features` : 'None here');
+	const features = (n: number) => (n ? t.features(n) : t.noFeatures);
 	const wheres = $derived([
 		{
 			id: 'world',
-			name: 'Everywhere',
+			name: t.everywhere,
 			detail: features(physicalPool({ kind, region: 'world' }).length)
 		},
 		...CONTINENTS.map((c) => ({
@@ -234,7 +239,7 @@
 	const whats = $derived([
 		{
 			id: 'all' as const,
-			name: 'Everything',
+			name: t.everything,
 			detail: features(physicalPool({ kind: 'all', region }).length)
 		},
 		...KINDS.map((k) => {
@@ -245,9 +250,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ region, kind, length, mode });
-	const summary = $derived(
-		`${where} · ${what.toLowerCase()} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
-	);
+	const summary = $derived(m.naming.summary(where, [what, t.modes[mode].name]));
 	recall(
 		'land-and-water',
 		() => settings,
@@ -257,35 +260,36 @@
 	);
 </script>
 
-<svelte:head><title>Land and water — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if naming.over}
 	<NamingResults
 		{naming}
-		kicker="Land and water · {title} · done"
+		kicker={m.naming.kickerResults(game.name, choices)}
 		name={label}
 		shown={naming.tally.left.length <= NAMED_MISSES
-			? 'They are lit up and named on the map.'
-			: 'They are lit up on the map.'}
+			? t.highlightedAndNamed(naming.tally.left.length)
+			: t.highlighted(naming.tally.left.length)}
 		onreview={() => begin(naming.tally.missed)}
 		onagain={() => begin(naming.rules?.pool)}
 	>
-		<button class="btn" onclick={() => naming.clear()}>Change game</button>
+		<button class="btn" onclick={() => naming.clear()}>{m.naming.changeGame}</button>
 	</NamingResults>
 {:else if naming.rules}
 	{@const picked = naming.target === null ? undefined : FEATURE[naming.target]}
 	<NamingPlay
 		{naming}
-		kicker="Land and water · {where}, {what}"
-		heading={picked ? `Which ${kindName(picked.kind)} is this?` : 'Tap a feature to name it'}
-		lead={picked ? undefined : `${naming.open.length} to go. Start wherever you like.`}
+		kicker={m.naming.kicker(game.name, [where, what])}
+		heading={picked ? t.whichKind(kindName(picked.kind)) : t.chooseFeature}
+		lead={picked ? undefined : t.featuresRemain(naming.open.length)}
 		typing="list"
-		placeholder="Type its name"
-		{say}
+		placeholder={t.typeName}
+		{correct}
+		{revealed}
 	/>
 {:else if round.finished}
 	<RoundResults
-		kicker="Land and water · {title} · done"
+		kicker={m.naming.kickerResults(game.name, choices)}
 		summary={round.summary}
 		seconds={round.seconds}
 		{label}
@@ -293,22 +297,22 @@
 		onagain={() => begin(pool, round.summary.total)}
 	>
 		<AfterRound game="land-and-water" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.naming.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Question {round.state.index + 1} of {round.questions.length} · {title}
+					{t.question(round.state.index + 1, round.questions.length, choices)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.naming.play.quit}</button>
 			</div>
 			{#if question.kind === 'find'}
-				<h1>Where is {called(target)}?</h1>
-				<p class="muted">Tap it on the map. It is a {kindName(target.kind)}.</p>
+				<h1>{t.findHeading(featureInSentence(target))}</h1>
+				<p class="muted">{t.findLead(kindName(target.kind))}</p>
 			{:else}
-				<h1>Which {kindName(target.kind)} is lit up?</h1>
+				<h1>{t.nameHeading(kindName(target.kind))}</h1>
 			{/if}
 		</div>
 
@@ -318,21 +322,21 @@
 	</RoundPlay>
 {:else if daily.waiting}
 	<p class="kicker" role="status">
-		{physical.failed ? physical.waiting : 'Setting up today’s game…'}
+		{physical.failed ? physical.waiting : t.preparing}
 	</p>
 {:else}
 	<GameSetup
 		game="land-and-water"
-		about="Find a feature on the map from its name, name the one lit up, or name them all by typing. Each is shown among the others of its kind, so a river is told from the rivers around it."
-		label={mode === 'all' ? `Start — ${pool.length} features` : `Start — ${count} questions`}
+		about={t.about}
+		label={mode === 'all' ? t.startFeatures(pool.length) : t.startQuestions(count)}
 		onstart={() => begin()}
 		disabled={(mode === 'all' ? pool.length : count) === 0}
 		waiting={physical.all ? null : physical.waiting}
 		{summary}
 		{settings}
 	>
-		<Choice legend="Where" bind:value={region} options={wheres} />
-		<Choice legend="What" bind:value={kind} options={whats} />
+		<Choice legend={t.where} bind:value={region} options={wheres} />
+		<Choice legend={t.what} bind:value={kind} options={whats} />
 
 		<RoundSetup
 			bind:scope
@@ -341,9 +345,9 @@
 			where={false}
 			kinds={false}
 			count={mode !== 'all'}
-			many="How many questions"
+			many={t.howMany}
 		>
-			<Choice legend="How to answer" bind:value={mode} options={MODES} />
+			<Choice legend={t.mode} bind:value={mode} options={modes} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

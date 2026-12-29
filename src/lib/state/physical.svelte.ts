@@ -2,6 +2,7 @@
 // fetched the first time a page asks. scripts/build-physical.ts (`pnpm physical`) writes
 // the file; src/lib/data/physical.ts names what is in it.
 import { FEATURE, type PhysicalKind } from '#lib/data/physical.ts';
+import { m } from '#lib/i18n/index.ts';
 import type { Feature } from './map.svelte.ts';
 
 /** A feature's drawing in map units: its path (empty for an ocean) and where its name goes. */
@@ -24,9 +25,7 @@ class PhysicalStore {
 
 	/** What to say in place of the features while there are none to show. */
 	get waiting(): string {
-		return this.failed
-			? 'Could not load the rivers and seas. Reload to try again.'
-			: 'Fetching the rivers and seas…';
+		return this.failed ? m.atlas.loading.waterFailed : m.atlas.loading.water;
 	}
 }
 

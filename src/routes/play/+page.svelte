@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { gamesOf, LANDS } from '#lib/data/lands/index.ts';
 	import { ALL_GAMES, GAME_GROUPS, GAMES } from '#lib/games/registry.ts';
@@ -16,17 +17,17 @@
 	const again = $derived(ALL_GAMES.find((g) => g.id === recent.game?.id));
 </script>
 
-<svelte:head><title>Play — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.round.playPage.title)}</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<p class="kicker">{ALL_GAMES.length} games</p>
+			<p class="kicker">{m.round.playPage.games(ALL_GAMES.length)}</p>
 			{#if account.exist}
-				<a class="btn small" href={resolve('/leaderboard')}>Leaderboard</a>
+				<a class="btn small" href={resolve('/leaderboard')}>{m.round.playPage.leaderboard}</a>
 			{/if}
 		</div>
-		<h1>Pick a game</h1>
+		<h1>{m.round.playPage.heading}</h1>
 	</div>
 
 	<!-- The two games most likely wanted, before the list. -->
@@ -36,7 +37,7 @@
 			{#if again && recent.game}
 				<!-- A land's game has its land in its address, which the list of pages cannot name. -->
 				<a class="card again" href={resolve(again.path as '/play')}>
-					<span class="kicker">Play again</span>
+					<span class="kicker">{m.round.playPage.again}</span>
 					<strong>{again.name}</strong>
 					<span class="muted">{recent.game.summary}</span>
 				</a>
@@ -56,8 +57,7 @@
 								<span class="words">
 									<strong>{land.name}</strong>
 									<span class="muted">
-										{land.count}
-										{land.many} · {gamesOf(land).length} games
+										{m.round.playPage.land(land.count, land.many, gamesOf(land).length)}
 									</span>
 								</span>
 								<span class="go" aria-hidden="true">›</span>
@@ -75,7 +75,9 @@
 								<span class="muted">{game.blurb}</span>
 							</span>
 							{#if today}
-								<span class="chip kicker mark">{daily.done ? 'Today · done' : 'Today'}</span>
+								<span class="chip kicker mark">
+									{daily.done ? m.round.daily.todayDone : m.round.daily.today}
+								</span>
 							{/if}
 							<span class="go" aria-hidden="true">›</span>
 						</a>
@@ -138,7 +140,7 @@
 	.words strong {
 		font-weight: 900;
 		font-size: 16px;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	.words .muted {

@@ -5,6 +5,7 @@
 	// map's place while the tool is open (the page hands it to the map as its `stage`).
 	import type { Spot } from '#lib/geo.ts';
 	import { nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { carry, moveLand } from '#lib/sphere.ts';
 	import type { World } from '#lib/world.ts';
 
@@ -56,7 +57,7 @@
 
 	const LINES = [60, 30, 0, -30];
 	const lineName = (lat: number) =>
-		lat === 0 ? 'Equator' : `${Math.abs(lat)}° ${lat > 0 ? 'N' : 'S'}`;
+		lat === 0 ? m.atlas.trueSize.equator : m.atlas.numbers.latitude(lat);
 
 	let svg = $state<SVGSVGElement>();
 	let dragging = $state(false);
@@ -120,7 +121,7 @@
 	bind:this={svg}
 	viewBox={box.join(' ')}
 	role="group"
-	aria-label="World map in the Mercator projection. Choose a country."
+	aria-label={m.atlas.trueSize.map}
 	{onclick}
 >
 	<g class="lines">
@@ -152,7 +153,7 @@
 			d={moved}
 			role="button"
 			tabindex="0"
-			aria-label="{nameOf(chosen)}. Drag it to another latitude, or move it with the arrow keys."
+			aria-label={m.atlas.trueSize.piece(nameOf(chosen))}
 			{onpointerdown}
 			{onpointermove}
 			{onpointerup}

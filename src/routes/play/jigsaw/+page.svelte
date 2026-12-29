@@ -10,15 +10,21 @@
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { COUNTRY, quizPool, scopeName, type Country } from '#lib/data/countries.ts';
 	import { DROPS, HINT_AFTER, piecesFor, type Level } from '#lib/games/jigsaw.ts';
-	import { POINTS, VIEWS } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, POINTS, VIEWS } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
+	import { towards as whichWay } from '#lib/spoken.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const LEVELS: { id: Level; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'The borders are drawn in' },
-		{ id: 'hard', name: 'Hard', detail: 'One blank shape, no borders' }
-	];
+	const game = GAMES.find((g) => g.id === 'jigsaw')!;
+	const say = m.quiz.jigsaw;
+	const LEVELS = (['easy', 'hard'] as const).map((id) => ({
+		id,
+		name: say.levels[id],
+		detail: say.levelDetails[id]
+	}));
 
 	let scope = $state('south-america');
 	let territories = $state(false);
@@ -29,7 +35,7 @@
 
 	const round = new Round();
 
-	const title = $derived(`${scopeName(scope)}, ${level}`);
+	const title = $derived(m.quiz.play.whereAndChoice(scopeName(scope), say.levels[level]));
 	// The places that make good pieces: big enough to hold and small enough to fit.
 	const poolFor = (where: string): Country[] =>
 		piecesFor(
@@ -57,28 +63,30 @@
 		round.next();
 	}
 
-	function drop(hit: boolean) {
+	function drop(hit: boolean, towards: string) {
 		if (!target || round.state.answered) return;
 		if (hit) {
 			round.settle(drops === 0);
-			round.note = { tone: 'good', text: `In place — ${target.name}.` };
+			round.note = { tone: 'good', text: say.correct(target.name) };
 			return;
 		}
 		drops += 1;
 		if (drops >= DROPS) return reveal();
 		round.note = {
 			tone: 'bad',
-			text: drops >= HINT_AFTER ? 'Not there. Its place is outlined now.' : 'Not there. Try again.'
+			text: drops >= HINT_AFTER ? say.notCorrectOutlined : say.notCorrect,
+			// The board shows how far off the piece is; a screen reader is told which way to go.
+			heard: whichWay(towards)
 		};
 	}
 
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		round.note = { tone: 'bad', text: `${target.name} goes here.` };
+		round.note = { tone: 'bad', text: say.positionOf(nameInSentence(target.id)) };
 	}
 
-	const said = (miss: Result) => (miss.shown ? 'it was placed for you' : 'not placed first time');
+	const said = (miss: Result) => (miss.shown ? say.putForYou : say.notFirstTry);
 
 	$effect(() => {
 		if (question) setMap({ view: scope, colour: 'plain', stage: jigsaw });
@@ -94,7 +102,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, length, level });
-	const summary = $derived(`${scopeName(scope)} · ${level}`);
+	const summary = $derived(m.quiz.setup.summary(scopeName(scope), say.levels[level]));
 	recall(
 		'jigsaw',
 		() => settings,
@@ -104,7 +112,7 @@
 	);
 </script>
 
-<svelte:head><title>Jigsaw — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#snippet jigsaw()}
 	<Jigsaw
@@ -121,40 +129,39 @@
 
 {#if round.finished}
 	<RoundResults
-		kicker="Jigsaw · {title} · done"
+		kicker={m.quiz.play.complete(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 		{said}
 	>
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Piece {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
-			</div>
-			<h1>{round.state.answered ? target.name : `Where does ${target.name} go?`}</h1>
-			{#if !round.state.answered}
-				<p class="muted">
-					Drag the piece into place on the board. From the keyboard, move it with the arrow keys and
-					press Enter to drop it.
+				<p class="kicker">
+					{say.piece(round.state.index + 1, round.questions.length, title)}
 				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
+			</div>
+			<h1>{round.state.answered ? target.name : say.whereGoes(nameInSentence(target.id))}</h1>
+			{#if !round.state.answered}
+				<p class="muted">{say.how}</p>
 			{/if}
 		</div>
 
 		{#snippet pending()}
-			<button class="btn" onclick={reveal}>Place it for me</button>
+			<button class="btn" onclick={reveal}>{say.putForMe}</button>
 		{/snippet}
 	</RoundPlay>
 {:else}
 	<GameSetup
 		game="jigsaw"
-		about="A continent is drawn blank. Its countries are dealt to you one at a time, each at its true size, and you drag each to where it goes. Countries too small to pick up are left out."
-		label="Start — {count} {count === 1 ? 'piece' : 'pieces'}"
+		about={say.about}
+		label={m.quiz.setup.startPieces(count)}
 		onstart={() => begin(pool, count)}
 		disabled={!count}
 		{summary}
@@ -164,11 +171,11 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many pieces"
+			many={m.quiz.setup.pieceCount}
 			pool={poolFor}
 			kinds={false}
 		>
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+			<Choice legend={m.quiz.setup.level} bind:value={level} options={LEVELS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "Rajasthan",
+			"regionLabel": "Kawasan",
+			"figuresTitle": "Negara bagian dan teritori India",
+			"figuresNote": "Saat ini Learn Maps tidak menampilkan angka untuk negara bagian dan teritori India. Learn Maps tidak menemukan tabel resmi yang dapat dibaca dan dicantumkan sumbernya. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsinya."
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "Utara"
+		},
+		"in-central": {
+			"name": "Tengah"
+		},
+		"in-east": {
+			"name": "Timur"
+		},
+		"in-north-east": {
+			"name": "Timur Laut"
+		},
+		"in-west": {
+			"name": "Barat"
+		},
+		"in-south": {
+			"name": "Selatan"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "Jammu dan Kashmir",
+			"capital": "Srinagar",
+			"peak": "Puncak Nun",
+			"note": "Jammu pada musim dingin"
+		},
+		"in-ladakh": {
+			"name": "Ladakh",
+			"capital": "Leh",
+			"peak": "Saltoro Kangri",
+			"note": "Bersama Kargil"
+		},
+		"in-himachal-pradesh": {
+			"name": "Himachal Pradesh",
+			"capital": "Shimla",
+			"peak": "Reo Purgyil",
+			"note": "Dharamshala pada musim dingin"
+		},
+		"in-punjab": {
+			"name": "Punjab",
+			"capital": "Chandigarh",
+			"city": "Ludhiana",
+			"note": "Bersama Haryana"
+		},
+		"in-chandigarh": {
+			"name": "Chandigarh",
+			"capital": "Chandigarh"
+		},
+		"in-haryana": {
+			"name": "Haryana",
+			"capital": "Chandigarh",
+			"city": "Faridabad",
+			"peak": "Puncak Karoh",
+			"note": "Bersama Punjab"
+		},
+		"in-delhi": {
+			"name": "Delhi",
+			"capital": "New Delhi",
+			"peak": "Deheri"
+		},
+		"in-rajasthan": {
+			"name": "Rajasthan",
+			"capital": "Jaipur",
+			"peak": "Guru Shikhar"
+		},
+		"in-uttarakhand": {
+			"name": "Uttarakhand",
+			"capital": "Dehradun",
+			"peak": "Nanda Devi",
+			"note": "Gairsain pada musim panas"
+		},
+		"in-uttar-pradesh": {
+			"name": "Uttar Pradesh",
+			"capital": "Lucknow",
+			"peak": "Puncak Amsot"
+		},
+		"in-madhya-pradesh": {
+			"name": "Madhya Pradesh",
+			"capital": "Bhopal",
+			"city": "Indore",
+			"peak": "Dhupgarh"
+		},
+		"in-chhattisgarh": {
+			"name": "Chhattisgarh",
+			"capital": "Raipur",
+			"peak": "Nandiraj"
+		},
+		"in-bihar": {
+			"name": "Bihar",
+			"capital": "Patna",
+			"peak": "Benteng Someshwar"
+		},
+		"in-jharkhand": {
+			"name": "Jharkhand",
+			"capital": "Ranchi",
+			"city": "Jamshedpur",
+			"peak": "Parasnath"
+		},
+		"in-west-bengal": {
+			"name": "Benggala Barat",
+			"capital": "Kolkata",
+			"peak": "Sandakphu"
+		},
+		"in-odisha": {
+			"name": "Odisha",
+			"capital": "Bhubaneswar",
+			"peak": "Deomali"
+		},
+		"in-sikkim": {
+			"name": "Sikkim",
+			"capital": "Gangtok",
+			"peak": "Kangchenjunga"
+		},
+		"in-arunachal-pradesh": {
+			"name": "Arunachal Pradesh",
+			"capital": "Itanagar",
+			"peak": "Kangto"
+		},
+		"in-assam": {
+			"name": "Assam",
+			"capital": "Dispur",
+			"city": "Guwahati"
+		},
+		"in-nagaland": {
+			"name": "Nagaland",
+			"capital": "Kohima",
+			"city": "Dimapur",
+			"peak": "Gunung Saramati"
+		},
+		"in-manipur": {
+			"name": "Manipur",
+			"capital": "Imphal",
+			"peak": "Gunung Tempü"
+		},
+		"in-mizoram": {
+			"name": "Mizoram",
+			"capital": "Aizawl",
+			"peak": "Phawngpui"
+		},
+		"in-tripura": {
+			"name": "Tripura",
+			"capital": "Agartala",
+			"peak": "Betlingchhip"
+		},
+		"in-meghalaya": {
+			"name": "Meghalaya",
+			"capital": "Shillong",
+			"peak": "Puncak Shillong"
+		},
+		"in-gujarat": {
+			"name": "Gujarat",
+			"capital": "Gandhinagar",
+			"city": "Ahmedabad",
+			"peak": "Palghatiya Dongar"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "Dadra dan Nagar Haveli serta Daman dan Diu",
+			"capital": "Daman",
+			"city": "Silvassa"
+		},
+		"in-maharashtra": {
+			"name": "Maharashtra",
+			"capital": "Mumbai",
+			"peak": "Kalsubai",
+			"note": "Nagpur pada musim dingin"
+		},
+		"in-goa": {
+			"name": "Goa",
+			"capital": "Panaji",
+			"city": "Vasco da Gama",
+			"peak": "Sonsogor"
+		},
+		"in-telangana": {
+			"name": "Telangana",
+			"capital": "Hyderabad",
+			"peak": "Doli Gutta"
+		},
+		"in-andhra-pradesh": {
+			"name": "Andhra Pradesh",
+			"capital": "Amaravati",
+			"city": "Visakhapatnam",
+			"peak": "Arma Konda"
+		},
+		"in-karnataka": {
+			"name": "Karnataka",
+			"capital": "Bengaluru",
+			"peak": "Mullayyanagiri"
+		},
+		"in-kerala": {
+			"name": "Kerala",
+			"capital": "Thiruvananthapuram",
+			"peak": "Anamudi"
+		},
+		"in-tamil-nadu": {
+			"name": "Tamil Nadu",
+			"capital": "Chennai",
+			"peak": "Doddabetta"
+		},
+		"in-puducherry": {
+			"name": "Puducherry",
+			"capital": "Puducherry"
+		},
+		"in-lakshadweep": {
+			"name": "Lakshadweep",
+			"capital": "Kavaratti"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "Kepulauan Andaman dan Nikobar",
+			"capital": "Sri Vijaya Puram",
+			"peak": "Puncak Saddle",
+			"note": "Bernama Port Blair sampai 2024"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "Teritori persatuan"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "Kashmir dan Dogri"
+		},
+		"Ladakhi": {
+			"name": "Ladakh"
+		},
+		"Punjabi": {
+			"name": "Punjabi"
+		},
+		"Bengali": {
+			"name": "Bengali"
+		},
+		"Odia": {
+			"name": "Odia"
+		},
+		"Nepali": {
+			"name": "Nepali"
+		},
+		"Assamese": {
+			"name": "Assam"
+		},
+		"Meitei": {
+			"name": "Meitei"
+		},
+		"Mizo": {
+			"name": "Mizo"
+		},
+		"Bengali and Kokborok": {
+			"name": "Bengali dan Kokborok"
+		},
+		"Khasi and Garo": {
+			"name": "Khasi dan Garo"
+		},
+		"Gujarati": {
+			"name": "Gujarati"
+		},
+		"Marathi": {
+			"name": "Marathi"
+		},
+		"Konkani": {
+			"name": "Konkani"
+		},
+		"Telugu": {
+			"name": "Telugu"
+		},
+		"Kannada": {
+			"name": "Kannada"
+		},
+		"Malayalam": {
+			"name": "Malayalam"
+		},
+		"Tamil": {
+			"name": "Tamil"
+		}
+	}
+}

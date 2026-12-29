@@ -3,8 +3,9 @@
 	// player's face with a short menu once they are. A site built without accounts shows
 	// nothing here.
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Face from '#lib/components/Face.svelte';
+	import { m } from '#lib/i18n/index.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 
 	let menu = $state<HTMLDetailsElement>();
@@ -31,7 +32,7 @@
 {#if account.exist}
 	{#if account.signedIn && account.user && account.profile}
 		<details class="menu" bind:this={menu}>
-			<summary class="btn small" aria-label="Your account: {account.profile.name}">
+			<summary class="btn small" aria-label={m.account.button.label(account.profile.name)}>
 				<Face
 					picture={account.profile.picture}
 					character={account.profile.character}
@@ -41,13 +42,13 @@
 				<span class="name">{account.profile.name}</span>
 			</summary>
 			<div class="sheet">
-				<a href={resolve('/leaderboard')}>Leaderboard</a>
-				<a href={resolve('/account')}>Your profile</a>
-				<button onclick={() => account.signOut()}>Sign out</button>
+				<a href={resolve('/leaderboard')}>{m.account.common.leaderboard}</a>
+				<a href={resolve('/account')}>{m.account.common.profile}</a>
+				<button onclick={() => account.signOut()}>{m.account.common.signOut}</button>
 			</div>
 		</details>
 	{:else if account.status !== 'unknown'}
-		<a class="btn small" href={resolve('/account')}>Sign in</a>
+		<a class="btn small" href={resolve('/account')}>{m.account.common.signIn}</a>
 	{/if}
 {/if}
 
@@ -58,7 +59,8 @@
 
 	summary {
 		list-style: none;
-		padding: 4px 12px 4px 5px;
+		padding-block: 4px;
+		padding-inline: 5px 12px;
 		cursor: pointer;
 	}
 
@@ -76,7 +78,7 @@
 	.sheet {
 		position: absolute;
 		top: calc(100% + 6px);
-		right: 0;
+		inset-inline-end: 0;
 		z-index: 5;
 		display: flex;
 		flex-direction: column;
@@ -98,7 +100,7 @@
 		border-radius: var(--r1);
 		background: none;
 		font-weight: 700;
-		text-align: left;
+		text-align: start;
 		text-decoration: none;
 	}
 
@@ -113,7 +115,7 @@
 		}
 
 		summary {
-			padding-right: 5px;
+			padding-inline-end: 5px;
 		}
 	}
 </style>

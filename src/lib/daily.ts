@@ -1,5 +1,7 @@
-// The daily challenge: one game a day, the same short round for everyone that day.
+// Today's game: one game a day, the same short round for everyone that day.
 // Pure functions only; the day is passed in, as "2026-12-06" in the learner's own time.
+
+import { m } from './i18n/index.ts';
 
 /** The first daily challenge: day 1. */
 export const FIRST_DAY = '2026-12-01';
@@ -57,12 +59,12 @@ export function shareText(o: {
 	marks: readonly boolean[];
 	streak: number;
 }): string {
-	const right = o.marks.filter(Boolean).length;
-	const squares = o.marks.map((m) => (m ? '🟩' : '⬜')).join('');
-	const days = o.streak === 1 ? '1 day' : `${o.streak} days`;
-	return [
-		`Learn Maps · day ${dayNumber(o.day)} · ${o.game}`,
-		`${squares} ${right}/${o.marks.length} first try`,
-		`Streak: ${days}`
-	].join('\n');
+	return m.round.daily.result({
+		day: dayNumber(o.day),
+		game: o.game,
+		squares: o.marks.map((mark) => (mark ? '🟩' : '⬜')).join(''),
+		right: o.marks.filter(Boolean).length,
+		total: o.marks.length,
+		streak: o.streak
+	});
 }

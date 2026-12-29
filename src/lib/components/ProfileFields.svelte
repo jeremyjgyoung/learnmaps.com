@@ -6,7 +6,8 @@
 	import LockedAnimals from '#lib/components/LockedAnimals.svelte';
 	import type { Picture } from '#lib/account.ts';
 	import { CHARACTER, CHARACTERS, isOpen } from '#lib/data/characters.ts';
-	import { NAME_MAX, nameProblem } from '#lib/names.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { NAME_MAX, NAME_MIN, nameFault } from '#lib/names.ts';
 	import { unlocks } from '#lib/state/unlocks.svelte.ts';
 
 	let {
@@ -31,12 +32,19 @@
 	const open = (id: string) => id === worn || isOpen(CHARACTER[id], (c) => unlocks.has(c));
 	const mine = $derived(CHARACTERS.filter((c) => open(c.id)));
 	const locked = $derived(CHARACTERS.filter((c) => !open(c.id)));
-	const problem = $derived(name.trim() ? nameProblem(name) : null);
+	// What is wrong with the name, said in the language of the page.
+	const problem = $derived.by(() => {
+		const fault = name.trim() ? nameFault(name) : null;
+		if (!fault) return null;
+		const say = m.account.profile.name;
+		if (fault === 'short') return say.short(NAME_MIN);
+		return fault === 'long' ? say.long(NAME_MAX) : say[fault];
+	});
 	const chosen = $derived(CHARACTER[character]);
 </script>
 
 <div class="stack-s">
-	<label class="kicker" for="profile-name">Name on the leaderboard</label>
+	<label class="kicker" for="profile-name">{m.account.profile.nameLabel}</label>
 	<input
 		id="profile-name"
 		class="field"
@@ -48,23 +56,29 @@
 		aria-invalid={problem ? 'true' : undefined}
 	/>
 	<p id="profile-name-note" class="fine" class:bad={problem} class:muted={!problem}>
-		{problem ?? 'A first name or a nickname. Others see it.'}
+		{problem ?? m.account.profile.nameNote}
 	</p>
 </div>
 
 <fieldset class="stack-s">
-	<legend class="kicker">Picture</legend>
+	<legend class="kicker">{m.account.profile.picture}</legend>
 	<div class="grid-2">
 		<label class="pick" class:on={picture === 'character'}>
 			<input type="radio" bind:group={picture} value="character" />
 			<Character id={character} size={48} />
-			<span><strong>Character</strong><span class="muted fine">{chosen?.name}</span></span>
+			<span>
+				<strong>{m.account.profile.animal}</strong>
+				<span class="muted fine">{chosen?.name}</span>
+			</span>
 		</label>
 		{#if image}
 			<label class="pick" class:on={picture === 'photo'}>
 				<input type="radio" bind:group={picture} value="photo" />
 				<Face picture="photo" {character} {image} size={48} />
-				<span><strong>Photo</strong><span class="muted fine">From Google</span></span>
+				<span>
+					<strong>{m.account.profile.photo}</strong>
+					<span class="muted fine">{m.account.profile.fromGoogle}</span>
+				</span>
 			</label>
 		{/if}
 	</div>
@@ -72,29 +86,30 @@
 
 {#if picture === 'character'}
 	<fieldset class="stack-s">
-		<legend class="kicker">Your characters · {mine.length} of {CHARACTERS.length}</legend>
+		<legend class="kicker">{m.account.animals.yours(mine.length, CHARACTERS.length)}</legend>
 		<div class="faces">
 			{#each mine as c (c.id)}
-				<label class="face" class:on={character === c.id} title="{c.name}, {c.homeName}">
+				<label
+					class="face"
+					class:on={character === c.id}
+					title={m.account.animals.titled(c.name, c.homeName)}
+				>
 					<input type="radio" bind:group={character} value={c.id} />
-					<Character id={c.id} size={48} label="{c.name}, from {c.homeName}" />
+					<Character id={c.id} size={48} label={m.account.animals.from(c.name, c.homeName)} />
 				</label>
 			{/each}
 		</div>
 		{#if chosen}
 			<!-- Where the one picked lives: read out when another is picked. -->
 			<p class="about" aria-live="polite">
-				<strong>{chosen.name} · {chosen.homeName}.</strong>
+				<strong>{m.account.animals.heading(chosen.name, chosen.homeName)}</strong>
 				{chosen.about}
 			</p>
 		{/if}
 		{#if all && locked.length}
-			<p class="kicker">Locked · {locked.length} to unlock</p>
+			<p class="kicker">{m.account.animals.locked(locked.length)}</p>
 			<LockedAnimals {locked} />
-			<p class="muted fine">
-				You have learned a place when your right answers for it are as many as your wrong answers,
-				or more.
-			</p>
+			<p class="muted fine">{m.account.profile.learntMeans}</p>
 		{/if}
 	</fieldset>
 {/if}
@@ -184,12 +199,13 @@
 
 	.about {
 		padding: 10px 12px;
-		border-left: 3px solid var(--primary);
-		border-radius: 0 var(--r1) var(--r1) 0;
+		border-inline-start: 3px solid var(--primary);
+		border-start-end-radius: var(--r1);
+		border-end-end-radius: var(--r1);
 		background: var(--paper);
 		color: var(--ink-2);
 		font-size: 14px;
-		line-height: 1.4;
+		line-height: calc(1.4 * var(--leading));
 	}
 
 	.about strong {

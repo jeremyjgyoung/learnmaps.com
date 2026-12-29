@@ -1,5 +1,6 @@
 // Capitals: name a country's capital, name the country a capital belongs to, or pin the
 // capital on the map. Pure functions only.
+import { m } from '#lib/i18n/index.ts';
 import type { Question } from '#lib/quiz.ts';
 import { buildChoiceRound, type ChoiceOptions } from './choices.ts';
 
@@ -23,5 +24,5 @@ export function pinKm(pin: { x: number; y: number }, capital: { x: number; y: nu
 /** "40 km", "1,250 km": near enough, as a distance is said. */
 export function sayKm(km: number): string {
 	const rounded = km < 100 ? Math.round(km / 5) * 5 : Math.round(km / 10) * 10;
-	return `${rounded.toLocaleString('en-GB')} km`;
+	return m.quiz.capitals.km(rounded);
 }

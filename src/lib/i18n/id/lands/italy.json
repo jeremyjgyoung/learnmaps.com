@@ -1,0 +1,262 @@
+{
+	"land-tables": {
+		"italy": {
+			"example": "Umbria",
+			"regionLabel": "Bagian Italia",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Angka region Italia",
+			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa.",
+			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya.",
+			"figuresNote": "Learn Maps menghitung 2 di antaranya dari jumlah penduduk Eurostat. Kedua angka itu adalah Kepadatan penduduk dan Pertumbuhan dalam 10 tahun. Eurostat menghitung Trentino-Alto Adige sebagai 2 provinsi, yaitu Bolzano dan Trento. Learn Maps menggabungkan 2 provinsi itu jika angka region dapat dihitung dengan tepat dari angka keduanya. Jika tidak, Learn Maps tidak menampilkan angka: Harapan hidup, Lulusan pendidikan tinggi, dan Rumah dengan internet. Eurostat tidak bertanggung jawab atas angka-angka ini. Benderanya berasal dari Wikimedia Commons, untuk region yang benderanya ada dalam domain publik di sana. Titik tertinggi berasal dari daftar di Wikipedia. Learn Maps menulis deskripsi region."
+		}
+	},
+	"land-regions": {
+		"it-north-west": {
+			"name": "Barat Laut"
+		},
+		"it-north-east": {
+			"name": "Timur Laut"
+		},
+		"it-centre": {
+			"name": "Tengah"
+		},
+		"it-south": {
+			"name": "Selatan"
+		},
+		"it-islands": {
+			"name": "Kepulauan"
+		}
+	},
+	"units": {
+		"it-aosta-valley": {
+			"name": "Lembah Aosta",
+			"capital": "Aosta",
+			"peak": "Mont Blanc"
+		},
+		"it-piedmont": {
+			"name": "Piemonte",
+			"capital": "Torino",
+			"peak": "Monte Rosa"
+		},
+		"it-liguria": {
+			"name": "Liguria",
+			"capital": "Genova",
+			"peak": "Monte Saccarello"
+		},
+		"it-lombardy": {
+			"name": "Lombardia",
+			"capital": "Milano",
+			"peak": "Piz Bernina"
+		},
+		"it-trentino-alto-adige": {
+			"name": "Trentino-Alto Adige",
+			"capital": "Trento",
+			"peak": "Ortler"
+		},
+		"it-veneto": {
+			"name": "Veneto",
+			"capital": "Venesia",
+			"peak": "Marmolada"
+		},
+		"it-friuli-venezia-giulia": {
+			"name": "Friuli-Venezia Giulia",
+			"capital": "Trieste",
+			"peak": "Monte Coglians"
+		},
+		"it-emilia-romagna": {
+			"name": "Emilia-Romagna",
+			"capital": "Bologna",
+			"peak": "Monte Cimone"
+		},
+		"it-tuscany": {
+			"name": "Toscana",
+			"capital": "Firenze",
+			"peak": "Monte Prado"
+		},
+		"it-umbria": {
+			"name": "Umbria",
+			"capital": "Perugia",
+			"peak": "Cima del Redentore"
+		},
+		"it-marche": {
+			"name": "Marche",
+			"capital": "Ancona",
+			"peak": "Monte Vettore"
+		},
+		"it-lazio": {
+			"name": "Lazio",
+			"capital": "Roma",
+			"peak": "Monte Gorzano"
+		},
+		"it-abruzzo": {
+			"name": "Abruzzo",
+			"capital": "L’Aquila",
+			"city": "Pescara",
+			"peak": "Corno Grande"
+		},
+		"it-molise": {
+			"name": "Molise",
+			"capital": "Campobasso",
+			"peak": "La Meta"
+		},
+		"it-campania": {
+			"name": "Campania",
+			"capital": "Napoli",
+			"peak": "La Gallinola"
+		},
+		"it-apulia": {
+			"name": "Puglia",
+			"capital": "Bari",
+			"peak": "Monte Cornacchia"
+		},
+		"it-basilicata": {
+			"name": "Basilicata",
+			"capital": "Potenza",
+			"peak": "Monte Pollino"
+		},
+		"it-calabria": {
+			"name": "Calabria",
+			"capital": "Catanzaro",
+			"city": "Reggio Calabria",
+			"peak": "Serra Dolcedorme"
+		},
+		"it-sicily": {
+			"name": "Sisilia",
+			"capital": "Palermo",
+			"peak": "Gunung Etna"
+		},
+		"it-sardinia": {
+			"name": "Sardinia",
+			"capital": "Cagliari",
+			"peak": "Punta La Marmora"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous region": {
+			"name": "Region otonom"
+		}
+	},
+	"land-figure-groups": {
+		"italy/people": {
+			"name": "Penduduk"
+		},
+		"italy/land": {
+			"name": "Daratan"
+		},
+		"italy/economy": {
+			"name": "Ekonomi"
+		},
+		"italy/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"italy/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada 1 Januari.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"italy/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² region itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"italy/growth": {
+			"name": "Pertumbuhan dalam 10 tahun",
+			"unit": "% lebih banyak penduduk daripada 10 tahun sebelumnya",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak 1 Januari 10 tahun sebelumnya.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"italy/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"italy/over-65": {
+			"name": "Usia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
+			"most": "Usia 65 tahun ke atas terbanyak",
+			"least": "Usia 65 tahun ke atas paling sedikit"
+		},
+		"italy/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas total region itu.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"italy/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "euro per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"italy/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah penduduk yang tinggal di sana.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"italy/income": {
+			"name": "Pendapatan per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah uang yang dapat dibelanjakan atau ditabung rumah tangga di sana dalam setahun setelah pajak, dibagi jumlah penduduk.",
+			"most": "Pendapatan per orang tertinggi",
+			"least": "Pendapatan per orang terendah"
+		},
+		"italy/unemployment": {
+			"name": "Pengangguran",
+			"unit": "% orang yang bekerja atau mencari kerja",
+			"suffix": "%",
+			"about": "Ini adalah bagian orang berusia 15 sampai 74 tahun yang tidak memiliki pekerjaan, di antara mereka yang bekerja atau mencari kerja.",
+			"most": "Pengangguran tertinggi",
+			"least": "Pengangguran terendah"
+		},
+		"italy/life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana hari ini jika angka kematian tidak berubah.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek"
+		},
+		"italy/degree": {
+			"name": "Lulusan pendidikan tinggi",
+			"unit": "% penduduk berusia 25 sampai 64 tahun",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
+			"most": "Lulusan pendidikan tinggi terbanyak",
+			"least": "Lulusan pendidikan tinggi paling sedikit"
+		},
+		"italy/internet": {
+			"name": "Rumah dengan internet",
+			"unit": "% rumah",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah tangga yang dapat memakai internet di rumah.",
+			"most": "Rumah dengan internet terbanyak",
+			"least": "Rumah dengan internet paling sedikit"
+		}
+	}
+}

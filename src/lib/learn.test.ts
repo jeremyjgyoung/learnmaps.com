@@ -6,6 +6,7 @@ import { unpack } from './figures.ts';
 import { ALL_GAMES } from './games/registry.ts';
 import {
 	barOf,
+	continentOf,
 	FIGURE_TOPICS,
 	figureTopic,
 	isWhere,
@@ -18,6 +19,8 @@ import {
 	standingIn,
 	TOP,
 	TOPICS,
+	topicAbout,
+	topicName,
 	topicOf,
 	WHERES,
 	whereName,
@@ -29,12 +32,13 @@ const people = { nigeria: 200, egypt: 100, chad: 20, france: 60, greenland: 1 };
 
 describe('the topics of Learn', () => {
 	it('gives every topic its own id and name, with places first', () => {
-		for (const key of ['id', 'name'] as const) {
-			const values = TOPICS.map((t) => t[key]);
-			expect(new Set(values).size, key).toBe(values.length);
+		for (const values of [TOPICS.map((t) => t.id), TOPICS.map(topicName)]) {
+			expect(new Set(values).size).toBe(values.length);
 		}
 		expect(PLACES.id).toBe('places');
-		expect(topicOf('population')?.name).toBe('Population');
+		expect(topicName(topicOf('population')!)).toBe('Population');
+		expect(topicName(topicOf('income')!)).toBe('Output per person');
+		for (const topic of TOPICS) expect(topicAbout(topic), topic.id).toMatch(/\.$/);
 		expect(topicOf('nowhere')).toBeUndefined();
 		expect(figureTopic('places')).toBeUndefined();
 	});
@@ -65,6 +69,8 @@ describe('the topics of Learn', () => {
 		expect(isWhere('atlantis')).toBe(false);
 		expect(whereName('asia')).toBe('Asia');
 		expect(whereName(WORLD)).toBe('The world');
+		expect(continentOf('asia')).toBe('Asia');
+		expect(continentOf(WORLD)).toBeNull();
 		expect(lessonKey('size', 'asia')).toBe('size:asia');
 	});
 });
@@ -88,15 +94,23 @@ describe('a lesson on a figure', () => {
 	});
 
 	it('places a country in its continent, or in the world', () => {
-		expect(standingIn('africa', people, 'egypt')).toEqual({ place: 2, of: 3 });
-		expect(standingIn(WORLD, people, 'egypt')).toEqual({ place: 2, of: 4 });
+		expect(standingIn('africa', people, 'egypt')).toEqual({ place: 2, of: 3, joint: false });
+		expect(standingIn(WORLD, people, 'egypt')).toEqual({ place: 2, of: 4, joint: false });
 		expect(standingIn('africa', people, 'mali')).toBeNull();
 	});
 
 	it('puts a standing in words', () => {
-		expect(sayStanding({ place: 1, of: 54 }, '1st')).toBe('Highest of 54');
-		expect(sayStanding({ place: 12, of: 54 }, '12th')).toBe('12th highest of 54');
-		expect(sayStanding({ place: 54, of: 54 }, '54th')).toBe('Lowest of 54');
+		expect(sayStanding({ place: 1, of: 54 }, 'africa')).toBe('Highest of 54 in Africa');
+		expect(sayStanding({ place: 12, of: 54 }, 'africa')).toBe('12th highest of 54 in Africa');
+		expect(sayStanding({ place: 54, of: 54 }, 'africa')).toBe('Lowest of 54 in Africa');
+		expect(sayStanding({ place: 1, of: 54, joint: true }, 'africa')).toBe(
+			'Joint highest of 54 in Africa'
+		);
+		expect(sayStanding({ place: 12, of: 54, joint: true }, 'africa')).toBe(
+			'Joint 12th highest of 54 in Africa'
+		);
+		expect(sayStanding({ place: 2, of: 195 }, WORLD)).toBe('2nd highest of 195 in the world');
+		expect(sayStanding({ place: 113, of: 195 }, WORLD)).toBe('113th highest of 195 in the world');
 	});
 
 	it('works out a share of the continent’s total, or the world’s', () => {

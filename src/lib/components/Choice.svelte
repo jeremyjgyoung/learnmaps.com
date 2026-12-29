@@ -1,6 +1,8 @@
 <script lang="ts" generics="T extends string | boolean">
 	// One choice in a round's setup: a heading and a row of options, one of them picked.
 	// The picked option's detail is written under the row, so the row itself stays short.
+	import { m } from '#lib/i18n/index.ts';
+
 	let {
 		legend,
 		value = $bindable(),
@@ -23,7 +25,7 @@
 			<label class="pick">
 				<input type="radio" bind:group={value} value={o.id} disabled={o.disabled} />
 				{o.name}
-				{#if o.detail}<span class="visually-hidden">: {o.detail}</span>{/if}
+				{#if o.detail}<span class="visually-hidden">{m.round.setup.detail(o.detail)}</span>{/if}
 			</label>
 		{/each}
 	</div>

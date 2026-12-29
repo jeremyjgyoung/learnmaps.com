@@ -1,6 +1,9 @@
 // The Shapes game's own rules: which outlines are easy, matching what was typed to a
 // country, and the hints given after a wrong guess. Pure functions, like quiz.ts.
-import { continentName, quizPool, slug, type Country } from './data/countries.ts';
+import { continentName, COUNTRY, quizPool, type Country } from './data/countries.ts';
+import { byName } from './i18n/format.ts';
+import { m } from './i18n/index.ts';
+import { english } from './i18n/overlay.ts';
 
 export type Level = 'easy' | 'medium' | 'hard';
 
@@ -67,7 +70,7 @@ export function shapePool(scope: string, territories: boolean, level: Level | 'a
 
 /** Other names people type, by country id. */
 export const ALSO: Record<string, string[]> = {
-	'united-states': ['USA', 'America'],
+	'united-states': ['USA', 'US', 'United States of America', 'America'],
 	'united-kingdom': ['UK', 'Great Britain', 'Britain'],
 	'united-arab-emirates': ['UAE'],
 	'dr-congo': ['Democratic Republic of the Congo', 'DRC', 'Congo-Kinshasa'],
@@ -81,42 +84,108 @@ export const ALSO: Record<string, string[]> = {
 	turkey: ['Türkiye'],
 	netherlands: ['Holland'],
 	'north-macedonia': ['Macedonia'],
-	'vatican-city': ['Holy See']
+	'vatican-city': ['Holy See', 'Vatican'],
+	russia: ['Russian Federation'],
+	micronesia: ['Federated States of Micronesia', 'FSM'],
+	macao: ['Macau'],
+	'falkland-islands': ['Falklands', 'Malvinas', 'Islas Malvinas']
 };
 
-/** "Côte d'Ivoire" -> "cote d ivoire": what is compared, so accents and case never matter. */
+// Letters that are typed in more than one way, each as the one it is compared as. An
+// accent on a Latin letter is taken off by rule; these have no accent to take off. The
+// Arabic and Urdu letters are the ones that two keyboards write differently.
+const SAME: Record<string, string> = {
+	ø: 'o',
+	đ: 'd',
+	ð: 'd',
+	ł: 'l',
+	ı: 'i',
+	ß: 'ss',
+	æ: 'ae',
+	œ: 'oe',
+	þ: 'th',
+	ى: 'ي',
+	ی: 'ي',
+	ے: 'ي',
+	ئ: 'ي',
+	ة: 'ه',
+	ۃ: 'ه',
+	ہ: 'ه',
+	ھ: 'ه',
+	ک: 'ك',
+	ؤ: 'و'
+};
+const SAME_LETTERS = new RegExp(`[${Object.keys(SAME).join('')}]`, 'g');
+
+// Marks that a name is often typed without: the accents of Latin, Greek and Cyrillic
+// letters, the short vowels and the lengthening stroke of Arabic, and the dot under a
+// Devanagari or Bengali letter. The vowel signs of the Indian scripts are letters of the
+// name and stay.
+// eslint-disable-next-line no-misleading-character-class -- the marks are meant one by one
+const LOOSE_MARKS = /[\u0300-\u036f\u064b-\u065f\u0670\u0640\u093c\u09bc]/g;
+
+/**
+ * "Côte d'Ivoire" -> "cote d ivoire": what is compared, so accents, case and punctuation
+ * never matter. It works in every script: a name in Arabic, Hindi or Japanese is folded
+ * by the same rule, and Japanese typed in hiragana matches a name written in katakana.
+ */
 export function fold(text: string): string {
-	return slug(text).replaceAll('-', ' ');
+	return text
+		.normalize('NFKD')
+		.replace(LOOSE_MARKS, '')
+		.toLowerCase()
+		.replace(SAME_LETTERS, (letter) => SAME[letter])
+		.replace(/[\u3041-\u3096]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60))
+		.replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
+		.trim();
+}
+
+/**
+ * A folded name read as people write it: "st" is "saint", and a "the" in front is left
+ * out, so that "st lucia" is "saint lucia" and "the gambia" is "gambia".
+ */
+export function plain(folded: string): string {
+	return folded.replace(/\bst\b/g, 'saint').replace(/^the (?=.)/, '');
 }
 
 /**
  * Ids of the places that match what has been typed so far, best first: a name that
  * starts with it, then a word in a name that starts with it, then a name containing it.
- * A place's other names count too: its own `also` when it has one (a capital's, say),
- * or else the country's in `ALSO`.
+ * The text counts as it was typed and as `plain` reads it. A place's other names count
+ * too: its own `also` when it has one (a capital's, say), or else the country's in `ALSO`
+ * and its English name, which many people know and type in any language.
  */
+/** A country's other names: the ones in `ALSO`, and its name in English. */
+export function otherNames(id: string): string[] {
+	const country = COUNTRY[id];
+	return [...(ALSO[id] ?? []), ...(country ? [english(country, 'name')] : [])];
+}
+
 export function suggest(
 	typed: string,
 	places: readonly { id: string; name: string; also?: readonly string[] }[],
 	limit = 6
 ): string[] {
-	const query = fold(typed);
-	if (!query) return [];
-	const run = query.replaceAll(' ', '');
-	const rank = (name: string) => {
-		const folded = fold(name);
+	const typedAs = fold(typed);
+	if (!typedAs) return [];
+	const near = (folded: string, query: string) => {
 		// "ndj" starts "N'Djamena": a gap the name has and the typing has not is no matter.
+		const run = query.replaceAll(' ', '');
 		if (folded.startsWith(query) || folded.replaceAll(' ', '').startsWith(run)) return 0;
 		if (folded.includes(` ${query}`)) return 1;
 		return folded.includes(query) ? 2 : 3;
 	};
+	const rank = (name: string) => {
+		const folded = fold(name);
+		return Math.min(near(folded, typedAs), near(plain(folded), plain(typedAs)));
+	};
 	return places
 		.map((place) => ({
 			place,
-			rank: Math.min(...[place.name, ...(place.also ?? ALSO[place.id] ?? [])].map(rank))
+			rank: Math.min(...[place.name, ...(place.also ?? otherNames(place.id))].map(rank))
 		}))
 		.filter((match) => match.rank < 3)
-		.sort((a, b) => a.rank - b.rank || a.place.name.localeCompare(b.place.name))
+		.sort((a, b) => a.rank - b.rank || byName(a.place.name, b.place.name))
 		.slice(0, limit)
 		.map((match) => match.place.id);
 }
@@ -129,17 +198,26 @@ export type Hint = { label: string; value: string };
  */
 export function hintsFor(country: Country, neighbours: readonly string[], world: boolean): Hint[] {
 	const continent = continentName(country.continent);
+	const say = m.quiz.shapes;
 	const hints: Hint[] = [];
-	if (world) hints.push({ label: 'Continent', value: continent });
-	if (country.kind === 'territory') hints.push({ label: 'Status', value: country.status });
-	else if (country.region !== continent) hints.push({ label: 'Region', value: country.region });
-	const more = neighbours.length - 3;
-	hints.push({
-		label: 'Borders',
-		value: !neighbours.length
-			? 'No land borders'
-			: neighbours.slice(0, 3).join(', ') + (more > 0 ? ` and ${more} more` : '')
-	});
-	hints.push({ label: 'Capital', value: country.capital });
+	if (world) hints.push({ label: say.hintContinent, value: continent });
+	if (country.kind === 'territory') hints.push({ label: say.hintStatus, value: country.status });
+	else if (country.region !== continent) {
+		hints.push({ label: say.hintRegion, value: country.region });
+	}
+	hints.push({ label: say.hintNeighbours, value: neighbourHint(neighbours) ?? say.noNeighbours });
+	hints.push({ label: say.hintCapital, value: country.capital });
 	return hints;
+}
+
+/**
+ * The neighbours of a place as a hint: the first three by name, and how many more there
+ * are. Null for a place with none.
+ */
+export function neighbourHint(neighbours: readonly string[]): string | null {
+	if (!neighbours.length) return null;
+	const more = neighbours.length - 3;
+	return more > 0
+		? m.quiz.shapes.neighboursAndMore(neighbours.slice(0, 3), more)
+		: m.quiz.shapes.neighbours(neighbours);
 }

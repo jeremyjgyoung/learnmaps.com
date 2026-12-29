@@ -4,6 +4,7 @@
 import { COUNTRIES } from './data/countries.ts';
 import { isLand, landOf } from './data/lands/index.ts';
 import { HEIGHT, POINTS, VIEWS, WIDTH, type Box, type Point } from './geo.ts';
+import { m } from './i18n/index.ts';
 import { land, landFile } from './lands.ts';
 
 /** "world", or a land's id: "usa". */
@@ -38,8 +39,13 @@ const WORLD: Sheet = {
 	views: VIEWS,
 	points: POINTS,
 	places: COUNTRIES.map((c) => c.id),
-	title: 'World map',
-	one: 'country',
+	// Read when the map is drawn, so that they are in the language of the page.
+	get title() {
+		return m.learn.map.world;
+	},
+	get one() {
+		return m.learn.map.country;
+	},
 	shapes: () => import('./data/generated/shapes.json').then((m) => m.default),
 	outlines: () => import('./data/generated/outlines.json').then((m) => m.default)
 };
@@ -57,8 +63,13 @@ export function sheetFor(id: SheetId): Sheet {
 		views: l.views,
 		points: l.points,
 		places: l.units.map((u) => u.id),
-		title: l.title,
-		one: l.one,
+		// Read from the land each time: a sheet is made once, for the pages of every language.
+		get title() {
+			return l.title;
+		},
+		get one() {
+			return l.one;
+		},
 		shapes: () => landFile(id, 'shapes'),
 		outlines: () => landFile(id, 'outlines')
 	});

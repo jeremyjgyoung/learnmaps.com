@@ -4,7 +4,8 @@
 	// answer moves the card on, or back to the start. The units of a land (the states of
 	// the United States) come back with the countries, each asked on its own map.
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Choices from '#lib/components/Choices.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
@@ -13,10 +14,11 @@
 	import Flag from '#lib/components/Flag.svelte';
 	import { buildCapitalRound } from '#lib/games/capitals.ts';
 	import { buildFlagRound } from '#lib/games/flags.ts';
-	import { capitalOf, groupOf, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { nameInSentence, capitalOf, groupOf, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { land, loadLand } from '#lib/lands.ts';
 	import { REVEAL_AFTER } from '#lib/quiz.ts';
-	import { addDays, countOf, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
+	import { highlightedPlace } from '#lib/spoken.ts';
+	import { addDays, dayOf, GAPS, SKILLS, splitKey, type Skill } from '#lib/review.ts';
 	import { capitals, landCapitals } from '#lib/state/capitals.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
@@ -92,8 +94,6 @@
 			later: days.filter((d) => d > week).length
 		};
 	});
-	const things = (n: number) => (n === 1 ? '1 thing' : `${n} things`);
-
 	const city = (id: string) => {
 		const from = landOf(id);
 		return (from ? landCapitals(from.id).all : capitals.all)?.[id]?.name ?? capitalOf(id);
@@ -144,30 +144,30 @@
 		if (!question) return;
 		const outcome = round.answer(id);
 		if (!outcome) return;
-		const name = nameOf(question.target);
+		const name = nameInSentence(question.target);
 		const capital = capitalOf(question.target);
+		const say = m.round.review.feedback;
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
 				text:
 					question.kind === 'capital'
-						? `Correct — ${city(question.target)} is the capital of ${name}.`
+						? say.capital(city(question.target), name)
 						: question.kind === 'flag'
-							? `Correct — the flag of ${name}.`
+							? say.flag(name)
 							: capital
-								? `Correct — ${name}. Capital: ${capital}.`
-								: `Correct — ${name}.`
+								? say.placeWithCapital(name, capital)
+								: say.place(name)
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else if (question.kind !== 'find') {
-			round.note = { tone: 'bad', text: `Not ${label(id)}. Try again.` };
+			round.note = { tone: 'bad', text: say.notThat(label(id)) };
 		} else {
-			const hint = outcome.neighbour
-				? `So close — that's ${nameOf(id)}. ${name} is right next door.`
-				: `That's ${nameOf(id)}.`;
 			round.note = {
 				tone: 'bad',
-				text: outcome.reveal ? `${hint} Look for the pulsing outline.` : hint
+				text: outcome.neighbour
+					? say.close(nameInSentence(id), name, outcome.reveal)
+					: say.notCorrect(nameInSentence(id), outcome.reveal)
 			};
 		}
 	}
@@ -218,37 +218,41 @@
 	});
 </script>
 
-<svelte:head><title>Review — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.round.review.title)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Review · done"
+		kicker={m.round.review.doneKicker}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={() => (due[0] ? begin(due[0].id, due[0].ids) : round.clear())}
 		{label}
 	>
-		<a class="btn" href={resolve('/play')}>Back to Play</a>
+		<a class="btn" href={resolve('/play')}>{m.round.review.backToPlay}</a>
 	</RoundResults>
 {:else if question}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Review · {round.state.index + 1} of {round.questions.length}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{m.round.review.progress(round.state.index + 1, round.questions.length)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.round.review.quit}</button>
 			</div>
 			{#if question.kind === 'find'}
-				<h1>Find {nameOf(question.target)}</h1>
-				<p class="muted">Click the {one} on the map.</p>
+				<h1>{m.round.review.find(nameInSentence(question.target))}</h1>
+				<p class="muted">{m.round.review.findHow(one)}</p>
 			{:else if question.kind === 'capital'}
-				<h1>What is the capital of {nameOf(question.target)}?</h1>
+				<h1>{m.round.review.capitalOf(nameInSentence(question.target))}</h1>
 			{:else if question.kind === 'flag'}
-				<h1>Whose flag is this?</h1>
+				<h1>{m.round.review.whoseFlag}</h1>
 				<div class="shown">
-					<Flag id={question.target} width={240} alt="The flag to name" />
+					<Flag id={question.target} width={240} alt={m.round.review.flagAlt} />
 				</div>
 			{:else}
-				<h1>Which {one} is highlighted?</h1>
+				<!-- The map shows which one: a screen reader is told where it is, not its name. -->
+				<h1 aria-describedby="highlighted">{m.round.review.whichHighlighted(one)}</h1>
+				<p class="visually-hidden" id="highlighted">{highlightedPlace(question.target)}</p>
 			{/if}
 		</div>
 
@@ -259,42 +263,36 @@
 {:else}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">Review</p>
+			<p class="kicker">{m.round.review.title}</p>
 			<h1>
 				{#if !progress.ready}
-					Looking for what is due…
+					{m.round.review.loading}
 				{:else if total}
-					{due.map((s) => countOf(s.id, s.ids.length)).join(', ')} to look at again today
+					{m.round.review.dueToday(due.map((s) => ({ skill: s.id, n: s.ids.length })))}
 				{:else}
-					Nothing to look at again today
+					{m.round.review.nothingDue}
 				{/if}
 			</h1>
-			<p class="muted">
-				Whatever you miss in any game comes back the next day. Get it right first time and it comes
-				back after {GAPS.slice(1, -1).join(', ')} and then {GAPS[GAPS.length - 1]} days, until you know
-				it.
-			</p>
+			<p class="muted">{m.round.review.how(GAPS.slice(1))}</p>
 		</div>
 
 		{#each due as s (s.id)}
 			<button class="btn primary" disabled={!READY[s.id]()} onclick={() => begin(s.id, s.ids)}>
-				Start — {Math.min(MOST, s.ids.length)}
-				{s.ids.length > MOST ? `of ${s.ids.length}` : ''}
-				{s.ids.length === 1 ? s.one : s.many}
+				{m.round.review.start(s.id, Math.min(MOST, s.ids.length), s.ids.length)}
 			</button>
 		{:else}
 			{#if progress.ready}
-				<a class="btn primary" href={resolve('/play')}>Play a game</a>
+				<a class="btn primary" href={resolve('/play')}>{m.round.review.playGame}</a>
 			{/if}
 		{/each}
 
 		{#if ahead.tomorrow || ahead.week || ahead.later}
 			<div class="stack-s">
-				<h2 class="kicker">Coming up</h2>
+				<h2 class="kicker">{m.round.review.later}</h2>
 				<ul class="stack-s">
-					{#if ahead.tomorrow}<li>{things(ahead.tomorrow)} tomorrow</li>{/if}
-					{#if ahead.week}<li>{things(ahead.week)} later this week</li>{/if}
-					{#if ahead.later}<li>{things(ahead.later)} after that</li>{/if}
+					{#if ahead.tomorrow}<li>{m.round.review.tomorrow(ahead.tomorrow)}</li>{/if}
+					{#if ahead.week}<li>{m.round.review.thisWeek(ahead.week)}</li>{/if}
+					{#if ahead.later}<li>{m.round.review.afterThisWeek(ahead.later)}</li>{/if}
 				</ul>
 			</div>
 		{/if}

@@ -23,6 +23,8 @@
 		type Mark,
 		type Order
 	} from '#lib/games/naming.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { setMap, type Shade } from '#lib/state/map.svelte.ts';
 	import { Naming } from '#lib/state/naming.svelte.ts';
@@ -34,29 +36,14 @@
 	type Ends = 'none' | 'clock' | 'lives';
 	type Which = 'all' | 'missed';
 
-	const ORDERS: { id: Order; name: string; detail: string }[] = [
-		{ id: 'pick', name: 'You choose', detail: 'Click any place on the map, then type its name' },
-		{ id: 'any', name: 'Any order', detail: 'No clicking: type any name and its place fills in' },
-		{ id: 'next', name: 'One at a time', detail: 'The map lights up one place after another' },
-		{
-			id: 'chain',
-			name: 'Neighbours',
-			detail: 'Only places bordering the ones you have done are open. Islands come last'
-		},
-		{ id: 'flag', name: 'By flag', detail: 'A flag is shown, and its place fills in when named' }
-	];
-	const WHATS: { id: What; name: string; detail: string }[] = [
-		{ id: 'country', name: 'Names', detail: 'Type what each place is called' },
-		{ id: 'capital', name: 'Capitals', detail: 'Type the capital of each place' }
-	];
-	const TYPINGS: { id: Typing; name: string; detail: string }[] = [
-		{ id: 'list', name: 'With a list', detail: 'Pick from the names that match what you type' },
-		{
-			id: 'free',
-			name: 'Spell it yourself',
-			detail: 'No list. A letter or two wrong in a long name still counts'
-		}
-	];
+	// The game's own name, and the choices with their words (i18n/en/naming.ts).
+	const game = GAMES.find((g) => g.id === 'name-them-all')!;
+	const ORDERS: readonly Order[] = ['pick', 'any', 'next', 'chain', 'flag'];
+	const WHATS: readonly What[] = ['country', 'capital'];
+	const TYPINGS: readonly Typing[] = ['list', 'free'];
+	const orders = ORDERS.map((id) => ({ id, ...m.naming.setup.orders[id] }));
+	const whats = WHATS.map((id) => ({ id, ...m.naming.setup.whats[id] }));
+	const typings = TYPINGS.map((id) => ({ id, ...m.naming.setup.typings[id] }));
 	// How each finished place is shaded, lightest first; the darkest shade is the place chosen.
 	const SHADES: Record<Mark, number> = { shown: 0, helped: 1, named: 2 };
 	const CHOSEN = 4;
@@ -104,7 +91,6 @@
 		return what === 'capital' ? capitalItems(world) : countryItems(world);
 	});
 	const title = $derived(scopeName(scope));
-	const noun = $derived(territories ? 'place' : 'country');
 
 	// Choices that cannot go together. In any order no name is wrong, so there are no
 	// lives to lose; and "missed last time" needs something to have been missed here.
@@ -116,31 +102,40 @@
 	});
 
 	const whiches = $derived([
-		{ id: 'all' as const, name: 'Every one', detail: `${everyone.length} places` },
+		{
+			id: 'all' as const,
+			name: m.naming.setup.all,
+			detail: m.naming.setup.allDetail(everyone.length)
+		},
 		{
 			id: 'missed' as const,
-			name: 'Missed last time',
+			name: m.naming.setup.missed,
 			detail: missedHere.length
-				? `The ${missedHere.length} here that you did not name outright last round`
-				: 'Nothing missed here yet',
+				? m.naming.setup.missedDetail(missedHere.length)
+				: m.naming.setup.missedNone,
 			disabled: !missedHere.length
 		}
 	]);
-	const endings = $derived([
-		{ id: 'none' as const, name: 'No limit', detail: 'Play until the map is full, or give up' },
-		{
-			id: 'clock' as const,
-			name: 'Against the clock',
-			detail: `${clock(timeFor(pool.length))} for these ${pool.length} places`
-		},
-		{
-			id: 'lives' as const,
-			name: 'Three lives',
-			detail:
-				order === 'any' ? 'Not in any order: no name is wrong' : 'Three wrong names end the round',
-			disabled: order === 'any'
-		}
-	]);
+	const endings = $derived.by(() => {
+		const { none, clock: timed, lives } = m.naming.setup.endings;
+		return [
+			{ id: 'none' as const, ...none },
+			{
+				id: 'clock' as const,
+				name: timed.name,
+				detail: timed.detail(clock(timeFor(pool.length)), pool.length)
+			},
+			{
+				id: 'lives' as const,
+				name: lives.name(LIVES),
+				detail:
+					order === 'any'
+						? lives.notWithAnyOrder(m.naming.setup.orders.any.name)
+						: lives.detail(LIVES),
+				disabled: order === 'any'
+			}
+		];
+	});
 
 	function begin(ids: readonly string[] = pool) {
 		naming.start(
@@ -174,38 +169,56 @@
 
 	function choose(id: string) {
 		if (id in naming.play.marks) {
-			naming.note = { tone: 'good', text: `${say(id)}: already done.` };
+			naming.note = { tone: 'good', text: already(id) };
 		} else {
 			naming.choose(id);
 		}
 	}
 
 	const typed = (id: string) => naming.item(id)?.name ?? nameOf(id);
-	const say = (id: string) =>
-		what === 'capital' ? `${typed(id)}, the capital of ${nameInSentence(id)}` : nameOf(id);
-	const listed = (id: string) => (what === 'capital' ? `${typed(id)}, ${nameOf(id)}` : nameOf(id));
+	// What is said of an answer: that it is correct, what it was, or that it is done.
+	const correct = (id: string) =>
+		what === 'capital'
+			? m.naming.play.correctCapital(typed(id), nameInSentence(id))
+			: m.naming.play.correct(nameInSentence(id));
+	const revealed = (id: string) =>
+		what === 'capital'
+			? m.naming.play.capitalIs(typed(id), nameInSentence(id))
+			: m.naming.play.answerIs(nameInSentence(id));
+	const already = (id: string) =>
+		what === 'capital'
+			? m.naming.play.capitalAlreadyDone(typed(id), nameInSentence(id))
+			: m.naming.play.alreadyDone(nameInSentence(id));
+	const listed = (id: string) =>
+		what === 'capital' ? m.naming.results.capitalAndPlace(typed(id), nameOf(id)) : nameOf(id);
 
 	const target = $derived(naming.target);
 	const heading = $derived.by(() => {
-		if (order === 'any') return what === 'capital' ? 'Name every capital' : `Name every ${noun}`;
-		if (target === null) return 'Click a place to name it';
-		if (order === 'flag') {
-			return what === 'capital' ? 'What is the capital under this flag?' : 'Whose flag is this?';
+		const t = m.naming.play;
+		if (order === 'any') {
+			return what === 'capital' ? t.everyCapital : territories ? t.everyPlace : t.everyCountry;
 		}
-		return what === 'capital'
-			? `What is the capital of ${nameInSentence(target)}?`
-			: `Which ${noun} is this?`;
+		if (target === null) return t.choosePlace;
+		if (order === 'flag') {
+			return what === 'capital' ? t.flagCapital : territories ? t.flagPlace : t.flagCountry;
+		}
+		if (what === 'capital') return t.capitalOf(nameInSentence(target));
+		return territories ? t.whichPlace : t.whichCountry;
 	});
 	const lead = $derived.by(() => {
 		const open = naming.open.length;
-		if (order === 'any') return 'In any order. Each one fills in on the map as you name it.';
+		if (order === 'any') return m.naming.play.anyOrder;
 		if (target !== null) return undefined;
-		if (order === 'chain' && naming.play.done.length) {
-			return `${open} ${open === 1 ? 'place is' : 'places are'} open: the ones that border what you have done.`;
-		}
-		return `${open} to go. Start wherever you like.`;
+		if (order === 'chain' && naming.play.done.length) return m.naming.play.neighboursOpen(open);
+		return m.naming.play.placesRemain(open);
 	});
-	const placeholder = $derived(what === 'capital' ? 'Type a capital' : `Type a ${noun}`);
+	const placeholder = $derived(
+		what === 'capital'
+			? m.naming.play.typeCapital
+			: territories
+				? m.naming.play.typePlace
+				: m.naming.play.typeCountry
+	);
 
 	$effect(() => {
 		const rules = naming.rules;
@@ -214,10 +227,11 @@
 		// A flag's place is not lit: where it is would give it away.
 		const lights = order !== 'flag' && order !== 'any';
 		const lit = lights ? play.target : null;
+		const key = m.naming.map;
 		const shade: Shade = {
-			title: what === 'capital' ? 'Capitals' : 'Places',
+			title: what === 'capital' ? key.capitals : key.places,
 			// The key names the chosen place's shade for as long as places are being lit.
-			key: ['Shown', 'With help', 'Named', '', play.over || !lights ? '' : 'Chosen'],
+			key: [key.shown, key.withHelp, key.named, '', play.over || !lights ? '' : key.chosen],
 			bare: true,
 			shadeOf: (id) => (id === lit ? CHOSEN : id in play.marks ? SHADES[play.marks[id]] : null),
 			textOf: (id) => (what === 'capital' && id in play.marks ? typed(id) : null)
@@ -256,14 +270,13 @@
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, order, what, typing, ends, which, missed });
 	const summary = $derived(
-		[
-			placesName(scope, territories),
-			what === 'capital' ? 'capitals' : 'names',
-			ORDERS.find((o) => o.id === order)!.name.toLowerCase(),
-			...(typing === 'free' ? ['spelt yourself'] : []),
-			...(ends === 'none' ? [] : [endings.find((e) => e.id === ends)!.name.toLowerCase()]),
-			...(which === 'missed' ? ['missed last time'] : [])
-		].join(' · ')
+		m.naming.summary(placesName(scope, territories), [
+			m.naming.setup.whats[what].name,
+			m.naming.setup.orders[order].name,
+			...(typing === 'free' ? [m.naming.setup.typings.free.name] : []),
+			...(ends === 'none' ? [] : [endings.find((e) => e.id === ends)!.name]),
+			...(which === 'missed' ? [m.naming.setup.missed] : [])
+		])
 	);
 	recall(
 		'name-them-all',
@@ -274,52 +287,51 @@
 	);
 </script>
 
-<svelte:head><title>Name them all — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if naming.over}
 	<NamingResults
 		{naming}
-		kicker="Name them all · {title} · done"
+		kicker={m.naming.kickerResults(game.name, [title])}
 		name={listed}
 		onreview={() => begin(naming.tally.missed)}
 		onagain={() => begin(naming.rules?.pool)}
 	>
-		<button class="btn" onclick={() => naming.clear()}>Change game</button>
+		<button class="btn" onclick={() => naming.clear()}>{m.naming.changeGame}</button>
 	</NamingResults>
 {:else if naming.rules}
 	<NamingPlay
 		{naming}
-		kicker="Name them all · {title}"
+		kicker={m.naming.kicker(game.name, [title])}
 		{heading}
 		{lead}
 		{typing}
 		{placeholder}
-		{say}
+		{correct}
+		{revealed}
 	>
 		{#if order === 'flag' && target !== null}
-			<Flag id={target} width={200} alt="The flag to name" />
+			<Flag id={target} width={200} alt={m.naming.play.flagAlt} />
 		{/if}
 	</NamingPlay>
 {:else}
 	<GameSetup
 		game="name-them-all"
-		about="Type the name of every place until the map is full. Click a place and name it, or change below how the places come up, what you type for each and what ends the round."
-		label={pool.length
-			? `Start — ${pool.length} ${pool.length === 1 ? 'place' : 'places'}`
-			: 'No places in this choice'}
+		about={m.naming.setup.about}
+		label={pool.length ? m.naming.setup.start(pool.length) : m.naming.setup.noPlaces}
 		onstart={() => begin()}
 		disabled={!pool.length}
 		{summary}
 		{settings}
 	>
-		<Choice legend="How the places come up" bind:value={order} options={ORDERS} />
-		<Choice legend="What to type" bind:value={what} options={WHATS} />
+		<Choice legend={m.naming.setup.order} bind:value={order} options={orders} />
+		<Choice legend={m.naming.setup.what} bind:value={what} options={whats} />
 
 		<RoundSetup bind:scope bind:territories pool={poolFor} count={false}>
-			<Choice legend="How many" bind:value={which} options={whiches} />
+			<Choice legend={m.naming.setup.which} bind:value={which} options={whiches} />
 		</RoundSetup>
 
-		<Choice legend="How to type" bind:value={typing} options={TYPINGS} />
-		<Choice legend="What ends the round" bind:value={ends} options={endings} />
+		<Choice legend={m.naming.setup.typing} bind:value={typing} options={typings} />
+		<Choice legend={m.naming.setup.ends} bind:value={ends} options={endings} />
 	</GameSetup>
 {/if}

@@ -1,10 +1,10 @@
 <script lang="ts">
-	// Two figures: every country is a dot, placed across by one figure and up by another,
-	// so the pattern between them shows. The map beside it is shaded by the one going up,
-	// and a place picked on either is marked on both.
+	// Two figures: every country is a dot, placed from left to right by one figure and from
+	// bottom to top by another, so the pattern between them shows. The map beside it is
+	// shaded by the one that goes up, and a place picked on either is marked on both.
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import {
 		CONTINENTS,
@@ -16,7 +16,9 @@
 	import { GROUPS, LAYER, layersIn, type Layer } from '#lib/data/layers.ts';
 	import { say, shadeBy, write } from '#lib/figures.ts';
 	import { nameOf } from '#lib/geo.ts';
-	import { axisFor, sayTogether, together } from '#lib/scatter.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { english } from '#lib/i18n/overlay.ts';
+	import { axisFor, sayHidden, sayLines, sayTogether, together } from '#lib/scatter.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 
@@ -27,7 +29,7 @@
 
 	let across = $state('income');
 	let up = $state('life-expectancy');
-	// A continent picked here is brought out on the chart; the rest are still drawn.
+	// A continent picked here is highlighted on the chart; the rest are still drawn.
 	let where = $state('world');
 	let selected = $state<string | null>(null);
 	let pointed = $state<string | null>(null);
@@ -65,7 +67,7 @@
 	const y = $derived(LAYER[up]);
 	const xs = $derived(figures.of(across)?.values);
 	const ys = $derived(figures.of(up)?.values);
-	const isShare = (l: Layer) => l.suffix === '%';
+	const isShare = (l: Layer) => english(l, 'suffix') === '%';
 
 	const both = $derived(
 		xs && ys ? quizPool('world', false).filter((c) => c.id in xs && c.id in ys) : []
@@ -98,12 +100,17 @@
 	const named = $derived(dots.filter((d) => d.id === selected || d.id === pointed));
 	const off = $derived(both.length - dots.length);
 
+	const near = $derived(dots.filter((d) => d.near));
 	const link = $derived(
-		sayTogether(together(dots.filter((d) => d.near).map((d) => [xs![d.id], ys![d.id]] as const)))
+		sayTogether(together(near.map((d) => [xs![d.id], ys![d.id]] as const)), near.length)
 	);
-	const them = $derived(
-		`${dots.filter((d) => d.near).length} countries` +
-			(isContinent(where) ? ` in ${continentName(where)}` : '')
+	// The heading over the pattern: "What the 48 countries in Africa show".
+	const heading = $derived(
+		m.atlas.compare.shows(near.length, isContinent(where) ? continentName(where) : null)
+	);
+	// What needs saying about the chart itself: lines that multiply, countries left out.
+	const notes = $derived(
+		m.atlas.compare.sentences([sayLines(sides.x, sides.y), sayHidden(off)].filter(Boolean))
 	);
 
 	const shade = $derived.by(() => {
@@ -125,7 +132,9 @@
 	});
 </script>
 
-<svelte:head><title>Two figures — Atlas — Learn Maps</title></svelte:head>
+<svelte:head>
+	<title>{m.shell.title(m.atlas.common.inAtlas(m.atlas.common.twoFigures))}</title>
+</svelte:head>
 
 {#snippet chooser(label: string, value: string, set: (id: string) => void)}
 	<label class="pick">
@@ -151,26 +160,28 @@
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve('/')}>‹ Countries</a>
-			<span class="kicker">Two figures</span>
+			<a class="btn small" href={resolve('/')}>‹ {m.atlas.common.countries}</a>
+			<span class="kicker">{m.atlas.common.twoFigures}</span>
 		</div>
-		<h1>One figure against another</h1>
-		<p class="muted">
-			Every country is a dot. Pick what places it across and what places it up, and see whether the
-			two go together.
-		</p>
+		<h1>{m.atlas.compare.heading}</h1>
+		<p class="muted">{m.atlas.compare.intro}</p>
 	</div>
 
 	<div class="stack-s">
-		{@render chooser('Up', up, (id) => (up = id))}
-		{@render chooser('Across', across, (id) => (across = id))}
-		<button class="btn small" onclick={swap}>Swap the two</button>
+		{@render chooser(m.atlas.compare.up, up, (id) => (up = id))}
+		{@render chooser(m.atlas.compare.across, across, (id) => (across = id))}
+		<button class="btn small" onclick={swap}>{m.atlas.compare.swap}</button>
 	</div>
 
 	{#if xs && ys}
 		<figure class="stack-s">
-			<figcaption class="kicker">↑ {y.name} · {y.unit}</figcaption>
-			<svg viewBox="0 0 {W} {H}" role="img" aria-label="{y.name} against {x.name}: {link}">
+			<!-- The names of the two sides stand where the sides are, and those never change places. -->
+			<figcaption class="kicker ltr">↑ <bdi>{y.name} · {y.unit}</bdi></figcaption>
+			<svg
+				viewBox="0 0 {W} {H}"
+				role="img"
+				aria-label={m.atlas.compare.chart(y.name, x.name, link)}
+			>
 				{#each sides.y.ticks as tick (tick)}
 					{@const at = toY(sides.y.at(tick) ?? 0)}
 					<line class="grid" x1={EDGE.left} x2={W - EDGE.right} y1={at} y2={at} />
@@ -212,16 +223,18 @@
 					</text>
 				{/each}
 			</svg>
-			<figcaption class="kicker end">{x.name} · {x.unit} →</figcaption>
+			<figcaption class="kicker ltr end"><bdi>{x.name} · {x.unit}</bdi> →</figcaption>
 		</figure>
 
 		{#if selected}
 			<div class="tile chosen" role="status">
 				<div class="top">
 					<span class="kicker">
-						{COUNTRY[selected]?.kind === 'country' ? 'Country' : 'Territory'}
+						{COUNTRY[selected]?.kind === 'country'
+							? m.atlas.common.country
+							: m.atlas.common.territory}
 					</span>
-					<button class="btn small" aria-label="Clear the selection" onclick={() => pick(null)}>
+					<button class="btn small" aria-label={m.atlas.common.clear} onclick={() => pick(null)}>
 						×
 					</button>
 				</div>
@@ -231,23 +244,23 @@
 						{@const value = figures.of(l.id)?.values[selected]}
 						<div>
 							<dt class="muted">{l.name}</dt>
-							<dd>{value === undefined ? 'No figure' : write(l, value)}</dd>
+							<dd>{value === undefined ? m.atlas.common.noData : write(l, value)}</dd>
 						</div>
 					{/each}
 				</dl>
-				<a class="btn small" href={resolve(`/?at=${selected}`)}>All its figures</a>
+				<a class="btn small" href={resolve(`/?at=${selected}`)}>{m.atlas.figure.allFigures}</a>
 			</div>
 		{/if}
 
 		<div class="stack-s">
-			<h2 class="kicker">Bring out</h2>
+			<h2 class="kicker">{m.atlas.compare.highlight}</h2>
 			<div class="row">
 				<button
 					class="btn small"
 					aria-pressed={where === 'world'}
 					onclick={() => (where = 'world')}
 				>
-					World
+					{m.atlas.common.world}
 				</button>
 				{#each CONTINENTS as c (c.id)}
 					<button class="btn small" aria-pressed={where === c.id} onclick={() => (where = c.id)}>
@@ -258,18 +271,11 @@
 		</div>
 
 		<div class="stack-s">
-			<h2 class="kicker">What the {them} show</h2>
+			<h2 class="kicker">{heading}</h2>
 			<p>{link}</p>
 			<p class="muted fine">
-				That is a pattern and not a cause: two figures can rise together because of something else
-				that drives them both.
-				{#if sides.x.log || sides.y.log}
-					{sides.x.log && sides.y.log ? 'Both sides go' : sides.x.log ? 'Across goes' : 'Up goes'}
-					up in tens, because the figures run from very small to very large.
-				{/if}
-				{#if off}
-					{off} with none of one figure {off === 1 ? 'has' : 'have'} no place on a side like that.
-				{/if}
+				{m.atlas.compare.caution}
+				{notes}
 			</p>
 		</div>
 
@@ -277,7 +283,7 @@
 			<a class="btn small" href={resolve('/atlas/[figure]', { figure: up })}>{y.name} ›</a>
 			<a class="btn small" href={resolve('/atlas/[figure]', { figure: across })}>{x.name} ›</a>
 		</div>
-		<p class="fine"><a href={resolve('/sources')}>Sources and licences</a></p>
+		<p class="fine"><a href={resolve('/sources')}>{m.atlas.common.sources}</a></p>
 	{:else}
 		<p class="kicker" role="status">{figures.waiting}</p>
 	{/if}
@@ -286,7 +292,7 @@
 <style>
 	.pick {
 		display: grid;
-		grid-template-columns: 64px minmax(0, 1fr);
+		grid-template-columns: 8em minmax(0, 1fr);
 		align-items: center;
 		gap: 8px;
 	}
@@ -316,7 +322,7 @@
 	}
 
 	.end {
-		text-align: right;
+		text-align: end;
 	}
 
 	.grid {
@@ -375,7 +381,7 @@
 
 	.chosen h2 {
 		font-size: 22px;
-		line-height: 1.15;
+		line-height: calc(1.15 * var(--leading));
 	}
 
 	dl div {

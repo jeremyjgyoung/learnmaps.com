@@ -3,6 +3,8 @@
 // the day it is due moves it up a box and further off. Past the last box it is known, and
 // the card is dropped. Pure functions only: days are passed in, never read from a clock.
 
+import { m } from './i18n/index.ts';
+
 /** What a card tests: where a place is, its capital, or its flag. */
 export type Skill = 'place' | 'capital' | 'flag';
 
@@ -18,10 +20,11 @@ export type Cards = Record<string, Card>;
 /** Days until a card in each box is due again: a card in box 1 is due a day later. */
 export const GAPS = [1, 2, 4, 8, 16] as const;
 
-export const SKILLS: readonly { id: Skill; one: string; many: string }[] = [
-	{ id: 'place', one: 'place', many: 'places' },
-	{ id: 'capital', one: 'capital', many: 'capitals' },
-	{ id: 'flag', one: 'flag', many: 'flags' }
+/** In the order Review lists them. Their words are with the site's: `m.round.review.count`. */
+export const SKILLS: readonly { id: Skill }[] = [
+	{ id: 'place' },
+	{ id: 'capital' },
+	{ id: 'flag' }
 ];
 
 export function cardKey(skill: Skill, id: string): string {
@@ -70,8 +73,7 @@ export function dueOn(cards: Cards, today: string, skill?: Skill): string[] {
 
 /** "3 places", "1 capital". */
 export function countOf(skill: Skill, n: number): string {
-	const s = SKILLS.find((k) => k.id === skill)!;
-	return `${n} ${n === 1 ? s.one : s.many}`;
+	return m.round.review.count[skill](n);
 }
 
 /**

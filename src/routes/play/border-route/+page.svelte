@@ -19,18 +19,22 @@
 		type Length,
 		type Route
 	} from '#lib/games/route.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import type { Result } from '#lib/quiz.ts';
 	import { DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const LENGTHS: { id: Length; name: string }[] = [
-		{ id: 'short', name: 'Short' },
-		{ id: 'medium', name: 'Medium' },
-		{ id: 'long', name: 'Long' }
-	];
-	const between = (id: Length) => `${BETWEEN[id][0]} to ${BETWEEN[id][1]} between`;
+	const game = ALL_GAMES.find((g) => g.id === 'border-route')!;
+	const LENGTHS: { id: Length; name: string; detail: string }[] = (
+		['short', 'medium', 'long'] as const
+	).map((id) => ({
+		id,
+		name: m.games.route.lengths[id],
+		detail: m.games.route.between(BETWEEN[id][0], BETWEEN[id][1])
+	}));
 
 	let scope = $state('world');
 	let territories = $state(false);
@@ -52,7 +56,7 @@
 		}
 	);
 
-	const title = $derived(`${scopeName(scope)}, ${far}`);
+	const title = $derived(m.games.route.title(scopeName(scope), far));
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 	const places = $derived(quizPool('world', territories));
 
@@ -75,8 +79,11 @@
 	}
 	const isCountry = (id: string) => COUNTRY[id].kind === 'country';
 
-	const ends = (target: string) => target.split('>').map(nameOf).join(' to ');
-	const names = (ids: readonly string[]) => ids.map(nameOf).join(', ');
+	const ends = (target: string) => {
+		const [from, to] = target.split('>').map(nameOf);
+		return m.games.route.ends(from, to);
+	};
+	const names = (ids: readonly string[]) => ids.map(nameOf);
 
 	function begin() {
 		chosen = [];
@@ -109,26 +116,31 @@
 			round.note = {
 				tone: 'good',
 				text: least
-					? `Joined — ${names(now.path)}. No shorter way.`
-					: `Joined — ${names(now.path)}. It can be done with ${route.least}.`
+					? m.games.route.joinedShortest(names(now.path))
+					: m.games.route.joinedLonger(names(now.path), route.least)
 			};
 		} else if (route.least + SPARE - chosen.length <= 0) {
 			reveal();
 		} else {
 			round.note = now.joined.has(id)
-				? { tone: 'good', text: `${nameOf(id)} joins the route.` }
-				: { tone: 'bad', text: `${nameOf(id)} does not touch the route yet.` };
+				? { tone: 'good', text: m.games.route.connected(nameOf(id)) }
+				: { tone: 'bad', text: m.games.route.notConnected(nameOf(id)) };
 		}
 	}
 
 	function reveal() {
 		if (!route) return;
 		round.giveUp();
-		round.note = { tone: 'bad', text: `One way: ${names(best)}.` };
+		round.note = { tone: 'bad', text: m.games.route.oneRoute(names(best)) };
 	}
 
+	// A route with nothing spare can still be missed: it took more countries than the shortest.
 	const said = (miss: Result) =>
-		miss.shown ? 'you asked for a route' : `not needed: ${names(miss.wrong)}`;
+		miss.shown
+			? m.games.route.askedForRoute
+			: miss.wrong.length
+				? m.games.route.notNecessary(names(miss.wrong))
+				: m.games.route.longer;
 
 	$effect(() => {
 		if (!route || !joining) return setMap({ view: scope, scope: pool, colour: 'plain' });
@@ -141,8 +153,14 @@
 			outline: way,
 			labels: [...new Set(done && way.length <= 8 ? way : [route.from, route.to, ...chosen])],
 			shade: {
-				title: 'Route',
-				key: ['Not joined yet', '', 'Joined', '', 'Start and end'],
+				title: m.games.route.keyTitle,
+				key: [
+					m.games.route.keyNotConnected,
+					'',
+					m.games.route.keyConnected,
+					'',
+					m.games.route.keyEnds
+				],
 				bare: true,
 				shadeOf: (id) => {
 					if (id === route.from || id === route.to) return 4;
@@ -156,7 +174,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, far });
-	const summary = $derived(`${placesName(scope, territories)} · ${far} routes`);
+	const summary = $derived(m.games.route.summary(placesName(scope, territories), far));
 	recall(
 		'border-route',
 		() => settings,
@@ -166,11 +184,11 @@
 	);
 </script>
 
-<svelte:head><title>Border route — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Border route · {title} · done"
+		kicker={m.games.common.done(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
@@ -178,34 +196,32 @@
 		{said}
 	>
 		<AfterRound game="border-route" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && route}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Route {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{m.games.common.progress.route(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>{nameOf(route.from)} to {nameOf(route.to)}</h1>
-			<p class="muted">
-				Name the countries between them, each bordering the next. The shortest way passes through
-				{route.least}
-				{route.least === 1 ? 'country' : 'countries'}.
-			</p>
+			<h1>{m.games.route.ends(nameOf(route.from), nameOf(route.to))}</h1>
+			<p class="muted">{m.games.route.instruction(route.least)}</p>
 		</div>
 
 		{#if !round.state.answered}
 			<div class="stack-s">
 				<GuessBox {places} tried={[route.from, route.to, ...chosen]} onpick={pick} />
 				<p class="kicker">
-					{guessesLeft === 1 ? 'Last guess' : `${guessesLeft} guesses left`}
+					{guessesLeft === 1 ? m.games.common.lastGuess : m.games.common.guessesLeft(guessesLeft)}
 				</p>
 			</div>
 		{/if}
 
 		{#if chosen.length}
-			<ul class="row" aria-label="Countries named so far">
+			<ul class="row" aria-label={m.games.route.given}>
 				{#each chosen as id (id)}
 					<li class="chip" class:loose={!joining?.joined.has(id) && !joining?.path?.includes(id)}>
 						{nameOf(id)}
@@ -215,16 +231,16 @@
 		{/if}
 
 		{#snippet pending()}
-			<button class="btn" onclick={reveal}>Show a route</button>
+			<button class="btn" onclick={reveal}>{m.games.route.showRoute}</button>
 		{/snippet}
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="border-route"
-		about="You are given two countries that do not touch. Name the countries between them, each one bordering the next, in as few as you can. Any order will do."
-		label="Start — {length} routes"
+		about={m.games.route.about}
+		label={m.games.common.start.routes(Number(length))}
 		onstart={begin}
 		{summary}
 		{settings}
@@ -233,14 +249,10 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many routes"
+			many={m.games.common.howMany.routes}
 			lengths={['3', '5', '10']}
 		>
-			<Choice
-				legend="How far apart"
-				bind:value={far}
-				options={LENGTHS.map((l) => ({ ...l, detail: between(l.id) }))}
-			/>
+			<Choice legend={m.games.route.howFar} bind:value={far} options={LENGTHS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

@@ -2,13 +2,14 @@
 	// What a lesson ends with: a few games that test what it has just taught, the closest
 	// first. A game opens set up for the lesson (its continent, its kind of figure), so
 	// the learner has only to press Start.
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import type { Suggestion } from '#lib/learn.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
 
 	let {
 		games,
-		heading = 'Now try it in a game'
+		heading = m.round.related.heading
 	}: { games: readonly Suggestion[]; heading?: string } = $props();
 </script>
 

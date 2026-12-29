@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHARACTERS } from './data/characters.ts';
 import { COUNTRIES } from './data/countries.ts';
-import { firstName, isRude, nameProblem, tidyName } from './names.ts';
+import { firstName, isRude, nameFault, nameProblem, tidyName } from './names.ts';
 
 describe('display names', () => {
 	it('takes ordinary names in any alphabet', () => {
@@ -20,6 +20,14 @@ describe('display names', () => {
 		expect(nameProblem('<script>')).toMatch(/letters/);
 		expect(nameProblem('...')).toMatch(/letter or number/);
 		expect(nameProblem('hi 👋')).toMatch(/letters/);
+	});
+
+	it('says what is wrong as a code, for a page in any language', () => {
+		expect(nameFault('Mika')).toBeNull();
+		expect(nameFault('A')).toBe('short');
+		expect(nameFault('A'.repeat(21))).toBe('long');
+		expect(nameFault('<script>')).toBe('letters');
+		expect(nameFault('...')).toBe('empty');
 	});
 
 	const refusedAll = (names: string[]) => {

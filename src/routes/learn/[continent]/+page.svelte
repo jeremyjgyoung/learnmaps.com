@@ -2,7 +2,9 @@
 	import Flag from '#lib/components/Flag.svelte';
 	import RelatedGames from '#lib/components/RelatedGames.svelte';
 	import { untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { english } from '#lib/i18n/overlay.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import { continentName, countriesIn, MEMBER, regionsIn } from '#lib/data/countries.ts';
 	import { coordsOf, nameOf, neighboursOf } from '#lib/geo.ts';
@@ -18,10 +20,12 @@
 	const title = $derived(continentName(continent));
 	const list = $derived(countriesIn(continent));
 	const groups = $derived(regionsIn(continent));
+	const say = m.learn.lesson;
 
 	let index = $state(0);
 	const current = $derived(list[Math.min(index, list.length - 1)]);
 	const last = $derived(index >= list.length - 1);
+	const neighbours = $derived(neighboursOf(current.id).map((id) => nameOf(id)));
 	// After the last country comes the ending: what to play next.
 	let done = $state(false);
 
@@ -74,73 +78,72 @@
 	}
 </script>
 
-<svelte:head><title>Learn {title} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(say.title(title))}</title></svelte:head>
 <svelte:window {onkeydown} />
 
 <div class="stack">
 	{#if done}
 		<div class="stack-s">
-			<p class="kicker">Learn {title} · done</p>
-			<h1>That’s all {list.length}</h1>
-			<p class="muted">
-				Every place in {title}: where it is, its capital and who it borders. A game will show how
-				much of it has stuck.
-			</p>
+			<p class="kicker">{say.done(title)}</p>
+			<h1>{say.sawAll(list.length)}</h1>
+			<p class="muted">{say.doneAbout(title)}</p>
 		</div>
 
 		<RelatedGames games={relatedGames(PLACES, continent)} />
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)}>‹ Back</button>
-			<a class="btn" href={resolve('/learn')}>Another lesson</a>
+			<button class="btn" onclick={() => step(-1)}>{m.learn.common.back}</button>
+			<a class="btn" href={resolve('/learn')}>{m.learn.common.anotherLesson}</a>
 		</div>
 	{:else}
 		<div class="stack-s">
-			<p class="kicker">Learn {title} · {index + 1} of {list.length}</p>
+			<p class="kicker">{say.at(title, index + 1, list.length)}</p>
 			<div class="named">
 				<h1 aria-live="polite">{current.name}</h1>
 				<Flag id={current.id} width={72} />
 			</div>
-			<p class="kicker">{current.region} · {coordsOf(current.id)}</p>
+			<p class="kicker">{current.region} · <bdi>{coordsOf(current.id)}</bdi></p>
 		</div>
 
 		<dl class="stack-s">
 			<div class="tile">
-				<dt class="kicker">Capital</dt>
+				<dt class="kicker">{m.learn.common.capital}</dt>
 				<dd>{current.capital}</dd>
 			</div>
-			{#if current.status !== MEMBER}
+			{#if english(current, 'status') !== MEMBER}
 				<div class="tile">
-					<dt class="kicker">Status</dt>
+					<dt class="kicker">{say.status}</dt>
 					<dd class="detail">{current.status}</dd>
 				</div>
 			{/if}
 			{#if current.ownName}
 				<div class="tile">
-					<dt class="kicker">Calls itself</dt>
+					<dt class="kicker">{say.ownName}</dt>
 					<dd class="detail">{current.ownName}</dd>
 				</div>
 			{/if}
 			<div class="tile">
-				<dt class="kicker">Borders</dt>
+				<dt class="kicker">{m.learn.common.neighbours}</dt>
 				<dd class="detail">
-					{neighboursOf(current.id)
-						.map((id) => nameOf(id))
-						.join(', ') || 'No land borders'}
+					{neighbours.length ? m.learn.common.neighbourList(neighbours) : say.noLandBorders}
 				</dd>
 			</div>
 		</dl>
 
 		<div class="grid-2">
-			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>‹ Back</button>
-			<button class="btn primary" onclick={() => step(1)}>{last ? 'Finish ›' : 'Next ›'}</button>
+			<button class="btn" onclick={() => step(-1)} disabled={index === 0}>
+				{m.learn.common.back}
+			</button>
+			<button class="btn primary" onclick={() => step(1)}>
+				{last ? m.learn.common.finish : m.learn.common.next}
+			</button>
 		</div>
 	{/if}
 
 	<hr class="rule" />
 
-	<nav class="stack-s" aria-label="Countries in {title}">
-		<p class="kicker">{progress.seenIn(continent)} of {list.length} seen · tap to jump</p>
+	<nav class="stack-s" aria-label={say.listLabel(title)}>
+		<p class="kicker">{m.learn.common.seenChoose(progress.seenIn(continent), list.length)}</p>
 		{#each groups as group (group.region)}
 			{#if groups.length > 1}<h2 class="kicker">{group.region}</h2>{/if}
 			<ul class="row">
@@ -161,7 +164,7 @@
 	</nav>
 
 	{#if !done}
-		<a class="btn" href={resolve('/quiz/[scope]', { scope: continent })}>Quiz me on {title}</a>
+		<a class="btn" href={resolve('/quiz/[scope]', { scope: continent })}>{say.quiz(title)}</a>
 	{/if}
 </div>
 

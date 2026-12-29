@@ -3,7 +3,8 @@
 	// choices come after, as the page's content, already set as they were last time, so
 	// playing again is one press.
 	import type { Snippet } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { ALL_GAMES, GAME_GROUPS, type GameId } from '#lib/games/registry.ts';
 	import { recent, type Setup } from '#lib/state/recent.svelte.ts';
 
@@ -54,7 +55,7 @@
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve('/play')}>‹ Games</a>
+			<a class="btn small" href={resolve('/play')}>‹ {m.round.setup.games}</a>
 			<span class="kicker">{group}</span>
 		</div>
 		<h1>{info.name}</h1>
@@ -77,8 +78,8 @@
 
 	<div class="choices">
 		<div class="top">
-			<h2>Change the round</h2>
-			<span class="muted fine">Kept for next time</span>
+			<h2>{m.round.setup.change}</h2>
+			<span class="muted fine">{m.round.setup.kept}</span>
 		</div>
 		{@render children()}
 	</div>

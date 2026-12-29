@@ -6,6 +6,7 @@ import {
 	earnedByStanding,
 	gameAt,
 	howOf,
+	howTo,
 	KNOWN_PLACES,
 	STREAK_DAYS,
 	whereOf,
@@ -108,12 +109,14 @@ describe('the words', () => {
 	it('say how each animal is unlocked, what was done and where to go', () => {
 		for (const c of CHARACTERS) {
 			expect(howOf(c), c.id).toMatch(/^[A-Z].*[^.]$/);
+			expect(howTo(c), c.id).toMatch(/^[A-Z].*[^.]$/);
 			expect(whyOf(c), c.id).toMatch(/^[A-Z].*\.$/);
 			expect(whereOf(c), c.id).toMatch(/^\//);
 		}
 		const axolotl = CHARACTERS.find((c) => c.id === 'axolotl')!;
 		expect(howOf(axolotl)).toBe('Learn Mexico');
-		expect(whyOf(axolotl)).toBe('You learned Mexico.');
+		expect(howTo(axolotl)).toBe('Learn Mexico');
+		expect(whyOf(axolotl)).toBe('You learnt Mexico.');
 		expect(whereOf(axolotl)).toBe('/?at=mexico');
 	});
 });

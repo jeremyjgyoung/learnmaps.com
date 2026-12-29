@@ -3,7 +3,7 @@ import { COUNTRIES, type Country } from './data/countries';
 import packed from './data/generated/figures.json';
 import { LAYERS, type Layer } from './data/layers';
 import { ordinal, unpack, type Figures } from './figures';
-import { buildWorld, percentileOf, PEERS, sayStandout, versus } from './profile';
+import { buildWorld, percentileOf, PEERS, sayAmong, sayStandout, versus } from './profile';
 
 const layer = (id: string, extra: Partial<Layer> = {}): Layer => ({
 	id,
@@ -21,6 +21,7 @@ const layer = (id: string, extra: Partial<Layer> = {}): Layer => ({
 	processing: 'some',
 	sources: [],
 	range: [0, 100],
+	question: '',
 	...extra
 });
 
@@ -203,6 +204,18 @@ describe('standouts', () => {
 	it('says where a standout comes', () => {
 		expect(sayStandout({ end: 'top', place: 1 }, ordinal)).toBe('the highest');
 		expect(sayStandout({ end: 'bottom', place: 3 }, ordinal)).toBe('the 3rd lowest');
+	});
+
+	it('says how many places a standout is among, in a continent as in the world', () => {
+		const asia = { kind: 'continent', name: 'Asia' } as const;
+		const top = { end: 'top', place: 2, of: 197, within: 'world' } as const;
+		expect(sayAmong(top, asia)).toBe('the 2nd highest of 197');
+		// "The highest in Asia" can be the highest of the 38 countries of 49 that have a figure.
+		const local = { end: 'top', place: 1, of: 38, within: 'continent' } as const;
+		expect(sayAmong(local, asia)).toBe('the highest of 38 in Asia');
+		expect(sayAmong({ ...local, end: 'bottom', joint: true }, asia)).toBe(
+			'the joint lowest of 38 in Asia'
+		);
 	});
 });
 

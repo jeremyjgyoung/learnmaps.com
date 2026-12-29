@@ -123,8 +123,8 @@ export type LandTable = {
 	 */
 	figuresFrom?: string;
 	/**
-	 * For the Sources page: the heading over the land's figures, how they were got (to
-	 * follow "All 19 "), the terms they come under, and what Learn Maps did to them. A
+	 * For the Sources page: the heading over the land's figures, where they come from (whole
+	 * sentences), the terms they come under, and what Learn Maps did to them. A
 	 * land with no figures says why under the same heading.
 	 */
 	figuresTitle: string;

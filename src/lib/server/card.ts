@@ -16,6 +16,7 @@ import packedFigures from '#lib/data/generated/figures.json';
 import worldMeta from '#lib/data/generated/meta.json';
 import worldShapes from '#lib/data/generated/shapes.json';
 import { LAYER } from '#lib/data/layers.ts';
+import { useEnglish } from './english.ts';
 import { keyOf, shadeOf, unpack } from '#lib/figures.ts';
 import type { MapSpec, ShareCard } from '#lib/share.ts';
 
@@ -209,6 +210,8 @@ const frame = (style: Style, ...children: Node[]): Node =>
 /** Draw a card. Returns the PNG. */
 export async function drawCard(card: ShareCard): Promise<Uint8Array> {
 	const sheet = await sheetOf(card.map.sheet);
+	// The legend's words are read below, before anything else waits.
+	useEnglish();
 	const zoomed = Boolean(card.map.continent || card.map.pick);
 	// A whole sheet is much wider than tall: it goes under the words. A continent or a
 	// place sits beside them.

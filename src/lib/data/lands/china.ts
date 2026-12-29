@@ -81,7 +81,7 @@ const UNITS: readonly Unit[] = [
 	province('north', 'Shanxi', 'SX', 'Taiyuan', { peak: 'Mount Wutai', height: 3058 }),
 	region('north', 'Inner Mongolia', 'NM', 'Hohhot', { peak: 'Helan Mountains', height: 3556 }),
 	province('north-east', 'Liaoning', 'LN', 'Shenyang', { peak: 'Mount Huabozi', height: 1336 }),
-	province('north-east', 'Jilin', 'JL', 'Changchun', { peak: 'Mount Changbai', height: 2744 }),
+	province('north-east', 'Jilin', 'JL', 'Changchun', { peak: 'Baiyun Peak', height: 2691 }),
 	province('north-east', 'Heilongjiang', 'HL', 'Harbin', {
 		peak: 'Datudingzi Mountain',
 		height: 1690
@@ -149,7 +149,7 @@ export const TABLE: LandTable = {
 	regionLabel: 'Region',
 	figuresTitle: 'The provinces and regions of China',
 	figuresNote:
-		'Learn Maps shows no figures for the provinces and regions of China yet: the statistics bureau of China publishes its tables online as pictures, which Learn Maps cannot read. The flags of Hong Kong and Macau are from Wikimedia Commons. The highest points are as Wikipedia lists them. The descriptions are Learn Maps’ own.',
+		'Learn Maps shows no figures for the provinces and regions of China at this time. The statistics bureau of China publishes its tables online as pictures, and Learn Maps cannot read pictures. The flags of Hong Kong and Macau are from Wikimedia Commons. The highest points are from the lists in Wikipedia. Learn Maps wrote the descriptions.',
 	groups: [],
 	layers: []
 };

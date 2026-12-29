@@ -2,12 +2,13 @@
 	// The account: "Save your progress" for someone signed out, and for someone signed in
 	// their profile, whether they are on the leaderboards, and the ways out.
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Character from '#lib/components/Character.svelte';
 	import LockedAnimals from '#lib/components/LockedAnimals.svelte';
 	import ProfileFields from '#lib/components/ProfileFields.svelte';
 	import type { Picture } from '#lib/account.ts';
 	import { CHARACTERS, isOpen } from '#lib/data/characters.ts';
+	import { lang, m } from '#lib/i18n/index.ts';
 	import { nameProblem } from '#lib/names.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
@@ -52,6 +53,9 @@
 	const locked = $derived(CHARACTERS.filter((c) => !isOpen(c, (id) => unlocks.has(id))));
 
 	// When this browser last synced. The sync code is loaded only once someone is signed in.
+	// A time of day, as the language of the page writes it.
+	const timeOf = (at: number) =>
+		new Date(at).toLocaleTimeString(lang().tag, { hour: 'numeric', minute: '2-digit' });
 	let syncedAt = $state<number | null>(null);
 	let syncing = $state<'idle' | 'syncing' | 'ok' | 'error'>('idle');
 	$effect(() => {
@@ -105,22 +109,22 @@
 </script>
 
 <svelte:head>
-	<title>Your account — Learn Maps</title>
+	<title>{m.shell.title(m.account.common.profile)}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 {#snippet animals()}
 	<div class="stack-s">
-		<h2>Your animals · {mine.length} of {CHARACTERS.length}</h2>
+		<h2>{m.account.animals.yours(mine.length, CHARACTERS.length)}</h2>
 		<ul class="row">
 			{#each mine as c (c.id)}
-				<li title="{c.name}, {c.homeName}">
-					<Character id={c.id} size={48} label="{c.name}, from {c.homeName}" />
+				<li title={m.account.animals.titled(c.name, c.homeName)}>
+					<Character id={c.id} size={48} label={m.account.animals.from(c.name, c.homeName)} />
 				</li>
 			{/each}
 		</ul>
 		{#if locked.length}
-			<p class="kicker">Locked · {locked.length} to unlock</p>
+			<p class="kicker">{m.account.animals.locked(locked.length)}</p>
 			<LockedAnimals {locked} />
 		{/if}
 	</div>
@@ -129,40 +133,36 @@
 {#if !account.exist || account.status === 'off' || account.status === 'no-sign-in'}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">Account</p>
-			<h1>Not switched on yet</h1>
-			<p class="muted">
-				Accounts are not set up on this site yet. Your progress is saved in this browser, as it
-				always has been.
-			</p>
-			<a class="btn" href={resolve('/')}>Back to the map</a>
+			<p class="kicker">{m.account.page.kicker}</p>
+			<h1>{m.account.page.offTitle}</h1>
+			<p class="muted">{m.account.page.offText}</p>
+			<a class="btn" href={resolve('/')}>{m.account.page.backToMap}</a>
 		</div>
 		{@render animals()}
 	</div>
 {:else if account.status === 'unknown'}
-	<p class="kicker" role="status">Checking who is signed in…</p>
+	<p class="kicker" role="status">{m.account.page.checking}</p>
 {:else if account.status === 'unreachable'}
 	<div class="stack-s">
-		<p class="kicker">Account</p>
-		<h1>No connection</h1>
-		<p class="muted">The account could not be reached. Your progress is safe in this browser.</p>
-		<button class="btn primary" onclick={() => account.refresh()}>Try again</button>
+		<p class="kicker">{m.account.page.kicker}</p>
+		<h1>{m.account.page.noConnection}</h1>
+		<p class="muted">{m.account.page.unreachable}</p>
+		<button class="btn primary" onclick={() => account.refresh()}>
+			{m.account.page.tryAgain}
+		</button>
 	</div>
 {:else if account.signedIn && account.user && profile}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">Signed in as {account.user.email}</p>
-			<h1>Your profile</h1>
+			<p class="kicker">{m.account.page.signedInAs(account.user.email)}</p>
+			<h1>{m.account.common.profile}</h1>
 			<p class="muted fine" role="status">
 				{#if syncing === 'error'}
-					Could not save just now. It will try again by itself.
+					{m.account.page.saveFailed}
 				{:else if syncedAt}
-					Progress saved to your account at {new Date(syncedAt).toLocaleTimeString([], {
-						hour: 'numeric',
-						minute: '2-digit'
-					})}.
+					{m.account.page.savedAt(timeOf(syncedAt))}
 				{:else}
-					Saving your progress to your account…
+					{m.account.page.saving}
 				{/if}
 			</p>
 		</div>
@@ -170,11 +170,9 @@
 		<label class="board" class:on={onBoard}>
 			<input type="checkbox" bind:checked={onBoard} />
 			<span>
-				<strong>On the leaderboard</strong>
+				<strong>{m.account.page.onBoard}</strong>
 				<span class="muted fine">
-					{onBoard
-						? 'Your name, picture and scores are listed.'
-						: 'Off: nobody else sees your name or scores.'}
+					{onBoard ? m.account.page.onBoardYes : m.account.page.onBoardNo}
 				</span>
 			</span>
 		</label>
@@ -193,66 +191,66 @@
 				disabled={busy || !changed || nameProblem(name) !== null}
 				onclick={save}
 			>
-				Save
+				{m.account.page.save}
 			</button>
 			<p class="fine status" class:bad={said} role="status">
-				{said || (saved && !changed ? 'Saved.' : '')}
+				{said || (saved && !changed ? m.account.page.saved : '')}
 			</p>
-			<a class="btn" href={resolve('/leaderboard')}>See the leaderboard</a>
-			<button class="btn" disabled={busy} onclick={() => account.signOut()}>Sign out</button>
+			<a class="btn" href={resolve('/leaderboard')}>{m.account.page.seeLeaderboard}</a>
+			<button class="btn" disabled={busy} onclick={() => account.signOut()}>
+				{m.account.common.signOut}
+			</button>
 		</div>
 
 		<hr class="rule" />
 
 		<div class="stack-s">
-			<h2>Delete your account</h2>
-			<p class="muted fine">
-				This removes your sign-in, your profile, every score and the copy of your progress kept for
-				you. It cannot be undone. What is saved in this browser stays here.
-			</p>
+			<h2>{m.account.page.deleteTitle}</h2>
+			<p class="muted fine">{m.account.page.deleteText}</p>
 			{#if deleting}
-				<p><strong>Delete it all for good?</strong></p>
+				<p><strong>{m.account.page.deleteAsk}</strong></p>
 				<div class="row">
-					<button class="btn danger" disabled={busy} onclick={remove}>Yes, delete</button>
-					<button class="btn" disabled={busy} onclick={() => (deleting = false)}>Keep it</button>
+					<button class="btn danger" disabled={busy} onclick={remove}>
+						{m.account.page.deleteYes}
+					</button>
+					<button class="btn" disabled={busy} onclick={() => (deleting = false)}>
+						{m.account.page.deleteNo}
+					</button>
 				</div>
 			{:else}
-				<button class="btn danger" onclick={() => (deleting = true)}>Delete account…</button>
+				<button class="btn danger" onclick={() => (deleting = true)}>
+					{m.account.page.deleteButton}
+				</button>
 			{/if}
 		</div>
 	</div>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">Free · optional</p>
-			<h1>Save your progress</h1>
-			<p class="muted">
-				Sign in to keep what you have learned on every device, and to put your scores on the
-				leaderboard if you want to. Nothing on the site needs an account.
-			</p>
+			<p class="kicker">{m.account.page.free}</p>
+			<h1>{m.account.page.saveTitle}</h1>
+			<p class="muted">{m.account.page.saveText}</p>
 		</div>
 
 		<dl class="grid-3">
 			<div class="tile">
-				<dt class="kicker">Places</dt>
-				<dd>{places}</dd>
+				<dt class="kicker">{m.account.page.places}</dt>
+				<dd>{m.account.common.number(places)}</dd>
 			</div>
 			<div class="tile">
-				<dt class="kicker">To review</dt>
-				<dd>{cards}</dd>
+				<dt class="kicker">{m.account.page.inReview}</dt>
+				<dd>{m.account.common.number(cards)}</dd>
 			</div>
 			<div class="tile">
-				<dt class="kicker">Streak</dt>
-				<dd>{daily.streak}</dd>
+				<dt class="kicker">{m.account.page.streak}</dt>
+				<dd>{m.account.common.number(daily.streak)}</dd>
 			</div>
 		</dl>
-		<p class="muted fine">
-			That is what this browser holds now. It goes with you when you sign in.
-		</p>
+		<p class="muted fine">{m.account.page.holds}</p>
 
 		<div class="stack-s">
 			{#if failed}
-				<p class="fine bad" role="alert">Signing in did not finish. Try again.</p>
+				<p class="fine bad" role="alert">{m.account.page.signInFailed}</p>
 			{/if}
 			<button class="btn primary" disabled={busy} onclick={signIn}>
 				<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
@@ -261,16 +259,17 @@
 						d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62zM9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18zM3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33zM9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"
 					/>
 				</svg>
-				Continue with Google
+				{m.account.page.withGoogle}
 			</button>
 			<p class="fine bad" role="alert">{said}</p>
-			<a class="btn" href={resolve('/')}>Not now</a>
+			<a class="btn" href={resolve('/')}>{m.account.common.notNow}</a>
 		</div>
 
 		<p class="muted fine">
-			Signing in keeps your Google name, email address and picture, and your progress here.
-			<a href={resolve('/privacy')}>What is kept, and how to delete it</a>.
-			<a href={resolve('/terms')}>Terms</a>.
+			{m.account.page.keeps}
+			<a href={resolve('/privacy')}>{m.account.page.whatIsKept}</a>
+			<span aria-hidden="true">·</span>
+			<a href={resolve('/terms')}>{m.account.page.terms}</a>
 		</p>
 
 		<hr class="rule" />

@@ -1,6 +1,7 @@
 // Further north? Two capitals, and the learner picks the one that lies further north,
 // south, east or west. Pure rules; the page is routes/play/further-north.
 import type { Spot } from '../geo.ts';
+import { m } from '../i18n/index.ts';
 import { shuffle, type Question, type Rng } from '../quiz.ts';
 
 export type Way = 'north' | 'south' | 'east' | 'west';
@@ -68,5 +69,5 @@ export function buildFacings(opts: FacingOptions): Question<Facing>[] {
 export function sayDegrees(spot: Spot, way: Way): string {
 	const value = upDown(way) ? spot.lat : spot.lon;
 	const letter = upDown(way) ? (value >= 0 ? 'N' : 'S') : value >= 0 ? 'E' : 'W';
-	return `${Math.abs(value).toFixed(1)}°${letter}`;
+	return m.games.north.degrees(Math.abs(value), letter);
 }

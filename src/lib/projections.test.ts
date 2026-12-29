@@ -1,5 +1,6 @@
 import { geoEqualEarthRaw, geoMercatorRaw } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
+import { m } from './i18n/index';
 import { blend, clamp, ease, PROJECTIONS, type Raw } from './projections';
 
 const mercator: Raw = (l, p) => geoMercatorRaw(l, p);
@@ -48,9 +49,10 @@ describe('the pace of the change', () => {
 
 describe('the projections on offer', () => {
 	it('each say what they keep and what they stretch, in full sentences', () => {
-		for (const p of PROJECTIONS) {
-			expect(p.keeps).toMatch(/\.$/);
-			expect(p.stretches).toMatch(/\.$/);
+		for (const id of PROJECTIONS) {
+			const words = m.atlas.projections.kinds[id];
+			expect(words.keeps).toMatch(/\.$/);
+			expect(words.stretches).toMatch(/\.$/);
 		}
 	});
 });

@@ -1,0 +1,2406 @@
+{
+	"continents": {
+		"africa": {
+			"name": "アフリカ"
+		},
+		"asia": {
+			"name": "アジア"
+		},
+		"europe": {
+			"name": "ヨーロッパ"
+		},
+		"north-america": {
+			"name": "北アメリカ"
+		},
+		"south-america": {
+			"name": "南アメリカ"
+		},
+		"oceania": {
+			"name": "オセアニア"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "モロッコ",
+			"capital": "ラバト"
+		},
+		"algeria": {
+			"name": "アルジェリア",
+			"capital": "アルジェ"
+		},
+		"tunisia": {
+			"name": "チュニジア",
+			"capital": "チュニス"
+		},
+		"libya": {
+			"name": "リビア",
+			"capital": "トリポリ"
+		},
+		"egypt": {
+			"name": "エジプト",
+			"capital": "カイロ"
+		},
+		"sudan": {
+			"name": "スーダン",
+			"capital": "ハルツーム"
+		},
+		"mauritania": {
+			"name": "モーリタニア",
+			"capital": "ヌアクショット"
+		},
+		"mali": {
+			"name": "マリ",
+			"capital": "バマコ"
+		},
+		"niger": {
+			"name": "ニジェール",
+			"capital": "ニアメ"
+		},
+		"nigeria": {
+			"name": "ナイジェリア",
+			"capital": "アブジャ"
+		},
+		"senegal": {
+			"name": "セネガル",
+			"capital": "ダカール"
+		},
+		"cabo-verde": {
+			"name": "カーボベルデ",
+			"capital": "プライア"
+		},
+		"gambia": {
+			"name": "ガンビア",
+			"capital": "バンジュール"
+		},
+		"guinea-bissau": {
+			"name": "ギニアビサウ",
+			"capital": "ビサウ"
+		},
+		"guinea": {
+			"name": "ギニア",
+			"capital": "コナクリ"
+		},
+		"sierra-leone": {
+			"name": "シエラレオネ",
+			"capital": "フリータウン"
+		},
+		"liberia": {
+			"name": "リベリア",
+			"capital": "モンロビア"
+		},
+		"cote-d-ivoire": {
+			"name": "コートジボワール",
+			"capital": "ヤムスクロ"
+		},
+		"ghana": {
+			"name": "ガーナ",
+			"capital": "アクラ"
+		},
+		"togo": {
+			"name": "トーゴ",
+			"capital": "ロメ"
+		},
+		"benin": {
+			"name": "ベナン",
+			"capital": "ポルトノボ"
+		},
+		"burkina-faso": {
+			"name": "ブルキナファソ",
+			"capital": "ワガドゥグー"
+		},
+		"chad": {
+			"name": "チャド",
+			"capital": "ンジャメナ"
+		},
+		"cameroon": {
+			"name": "カメルーン",
+			"capital": "ヤウンデ"
+		},
+		"central-african-republic": {
+			"name": "中央アフリカ共和国",
+			"capital": "バンギ"
+		},
+		"dr-congo": {
+			"name": "コンゴ民主共和国",
+			"capital": "キンシャサ"
+		},
+		"republic-of-the-congo": {
+			"name": "コンゴ共和国",
+			"capital": "ブラザビル"
+		},
+		"gabon": {
+			"name": "ガボン",
+			"capital": "リーブルビル"
+		},
+		"equatorial-guinea": {
+			"name": "赤道ギニア",
+			"capital": "シウダー・デ・ラ・パス"
+		},
+		"sao-tome-and-principe": {
+			"name": "サントメ・プリンシペ",
+			"capital": "サントメ"
+		},
+		"south-sudan": {
+			"name": "南スーダン",
+			"capital": "ジュバ"
+		},
+		"ethiopia": {
+			"name": "エチオピア",
+			"capital": "アディスアベバ"
+		},
+		"eritrea": {
+			"name": "エリトリア",
+			"capital": "アスマラ"
+		},
+		"djibouti": {
+			"name": "ジブチ",
+			"capital": "ジブチ市"
+		},
+		"somalia": {
+			"name": "ソマリア",
+			"capital": "モガディシュ"
+		},
+		"kenya": {
+			"name": "ケニア",
+			"capital": "ナイロビ"
+		},
+		"uganda": {
+			"name": "ウガンダ",
+			"capital": "カンパラ"
+		},
+		"rwanda": {
+			"name": "ルワンダ",
+			"capital": "キガリ"
+		},
+		"burundi": {
+			"name": "ブルンジ",
+			"capital": "ギテガ"
+		},
+		"tanzania": {
+			"name": "タンザニア",
+			"capital": "ドドマ"
+		},
+		"madagascar": {
+			"name": "マダガスカル",
+			"capital": "アンタナナリボ"
+		},
+		"comoros": {
+			"name": "コモロ",
+			"capital": "モロニ"
+		},
+		"seychelles": {
+			"name": "セーシェル",
+			"capital": "ビクトリア"
+		},
+		"mauritius": {
+			"name": "モーリシャス",
+			"capital": "ポートルイス"
+		},
+		"angola": {
+			"name": "アンゴラ",
+			"capital": "ルアンダ"
+		},
+		"zambia": {
+			"name": "ザンビア",
+			"capital": "ルサカ"
+		},
+		"malawi": {
+			"name": "マラウイ",
+			"capital": "リロングウェ"
+		},
+		"mozambique": {
+			"name": "モザンビーク",
+			"capital": "マプト"
+		},
+		"zimbabwe": {
+			"name": "ジンバブエ",
+			"capital": "ハラレ"
+		},
+		"botswana": {
+			"name": "ボツワナ",
+			"capital": "ハボローネ"
+		},
+		"namibia": {
+			"name": "ナミビア",
+			"capital": "ウィントフック"
+		},
+		"south-africa": {
+			"name": "南アフリカ共和国",
+			"capital": "プレトリア（3つの首都の1つ。ほかの2つはケープタウンとブルームフォンテーン）"
+		},
+		"lesotho": {
+			"name": "レソト",
+			"capital": "マセル"
+		},
+		"eswatini": {
+			"name": "エスワティニ",
+			"capital": "ムババーネ"
+		},
+		"western-sahara": {
+			"name": "西サハラ",
+			"capital": "アイウン（モロッコが支配する部分にある）",
+			"ownName": "サハラ・アラブ民主共和国"
+		},
+		"somaliland": {
+			"name": "ソマリランド",
+			"capital": "ハルゲイサ",
+			"ownName": "ソマリランド共和国"
+		},
+		"saint-helena": {
+			"name": "セントヘレナ",
+			"capital": "ジェームズタウン"
+		},
+		"mayotte": {
+			"name": "マヨット",
+			"capital": "マムズ"
+		},
+		"reunion": {
+			"name": "レユニオン",
+			"capital": "サンドニ"
+		},
+		"kazakhstan": {
+			"name": "カザフスタン",
+			"capital": "アスタナ"
+		},
+		"uzbekistan": {
+			"name": "ウズベキスタン",
+			"capital": "タシケント"
+		},
+		"turkmenistan": {
+			"name": "トルクメニスタン",
+			"capital": "アシガバット"
+		},
+		"kyrgyzstan": {
+			"name": "キルギス",
+			"capital": "ビシュケク"
+		},
+		"tajikistan": {
+			"name": "タジキスタン",
+			"capital": "ドゥシャンベ"
+		},
+		"georgia": {
+			"name": "ジョージア",
+			"capital": "トビリシ"
+		},
+		"armenia": {
+			"name": "アルメニア",
+			"capital": "エレバン"
+		},
+		"azerbaijan": {
+			"name": "アゼルバイジャン",
+			"capital": "バクー"
+		},
+		"turkey": {
+			"name": "トルコ",
+			"capital": "アンカラ"
+		},
+		"syria": {
+			"name": "シリア",
+			"capital": "ダマスカス"
+		},
+		"lebanon": {
+			"name": "レバノン",
+			"capital": "ベイルート"
+		},
+		"israel": {
+			"name": "イスラエル",
+			"capital": "エルサレム（地位に争いがある）"
+		},
+		"palestine": {
+			"name": "パレスチナ",
+			"capital": "ラマラ（行政の中心）",
+			"ownName": "パレスチナ国"
+		},
+		"jordan": {
+			"name": "ヨルダン",
+			"capital": "アンマン"
+		},
+		"iraq": {
+			"name": "イラク",
+			"capital": "バグダッド"
+		},
+		"iran": {
+			"name": "イラン",
+			"capital": "テヘラン"
+		},
+		"saudi-arabia": {
+			"name": "サウジアラビア",
+			"capital": "リヤド"
+		},
+		"yemen": {
+			"name": "イエメン",
+			"capital": "サヌア"
+		},
+		"oman": {
+			"name": "オマーン",
+			"capital": "マスカット"
+		},
+		"united-arab-emirates": {
+			"name": "アラブ首長国連邦",
+			"capital": "アブダビ"
+		},
+		"qatar": {
+			"name": "カタール",
+			"capital": "ドーハ"
+		},
+		"kuwait": {
+			"name": "クウェート",
+			"capital": "クウェート市"
+		},
+		"bahrain": {
+			"name": "バーレーン",
+			"capital": "マナーマ"
+		},
+		"cyprus": {
+			"name": "キプロス",
+			"capital": "ニコシア"
+		},
+		"india": {
+			"name": "インド",
+			"capital": "ニューデリー"
+		},
+		"pakistan": {
+			"name": "パキスタン",
+			"capital": "イスラマバード"
+		},
+		"afghanistan": {
+			"name": "アフガニスタン",
+			"capital": "カブール"
+		},
+		"nepal": {
+			"name": "ネパール",
+			"capital": "カトマンズ"
+		},
+		"bhutan": {
+			"name": "ブータン",
+			"capital": "ティンプー"
+		},
+		"bangladesh": {
+			"name": "バングラデシュ",
+			"capital": "ダッカ"
+		},
+		"sri-lanka": {
+			"name": "スリランカ",
+			"capital": "スリジャヤワルダナプラコッテ"
+		},
+		"maldives": {
+			"name": "モルディブ",
+			"capital": "マレ"
+		},
+		"china": {
+			"name": "中国",
+			"capital": "北京"
+		},
+		"mongolia": {
+			"name": "モンゴル",
+			"capital": "ウランバートル"
+		},
+		"japan": {
+			"name": "日本",
+			"capital": "東京"
+		},
+		"south-korea": {
+			"name": "韓国",
+			"capital": "ソウル"
+		},
+		"north-korea": {
+			"name": "北朝鮮",
+			"capital": "ピョンヤン"
+		},
+		"taiwan": {
+			"name": "台湾",
+			"capital": "台北",
+			"ownName": "中華民国（台湾）"
+		},
+		"myanmar": {
+			"name": "ミャンマー",
+			"capital": "ネーピードー"
+		},
+		"thailand": {
+			"name": "タイ",
+			"capital": "バンコク"
+		},
+		"laos": {
+			"name": "ラオス",
+			"capital": "ビエンチャン"
+		},
+		"vietnam": {
+			"name": "ベトナム",
+			"capital": "ハノイ"
+		},
+		"cambodia": {
+			"name": "カンボジア",
+			"capital": "プノンペン"
+		},
+		"malaysia": {
+			"name": "マレーシア",
+			"capital": "クアラルンプール"
+		},
+		"singapore": {
+			"name": "シンガポール",
+			"capital": "シンガポール"
+		},
+		"indonesia": {
+			"name": "インドネシア",
+			"capital": "ジャカルタ"
+		},
+		"philippines": {
+			"name": "フィリピン",
+			"capital": "マニラ"
+		},
+		"brunei": {
+			"name": "ブルネイ",
+			"capital": "バンダルスリブガワン"
+		},
+		"timor-leste": {
+			"name": "東ティモール",
+			"capital": "ディリ"
+		},
+		"northern-cyprus": {
+			"name": "北キプロス",
+			"capital": "北ニコシア",
+			"ownName": "北キプロス・トルコ共和国"
+		},
+		"hong-kong": {
+			"name": "香港",
+			"capital": "香港"
+		},
+		"macao": {
+			"name": "マカオ",
+			"capital": "マカオ"
+		},
+		"iceland": {
+			"name": "アイスランド",
+			"capital": "レイキャビク"
+		},
+		"norway": {
+			"name": "ノルウェー",
+			"capital": "オスロ"
+		},
+		"sweden": {
+			"name": "スウェーデン",
+			"capital": "ストックホルム"
+		},
+		"finland": {
+			"name": "フィンランド",
+			"capital": "ヘルシンキ"
+		},
+		"denmark": {
+			"name": "デンマーク",
+			"capital": "コペンハーゲン"
+		},
+		"estonia": {
+			"name": "エストニア",
+			"capital": "タリン"
+		},
+		"latvia": {
+			"name": "ラトビア",
+			"capital": "リガ"
+		},
+		"lithuania": {
+			"name": "リトアニア",
+			"capital": "ビリニュス"
+		},
+		"ireland": {
+			"name": "アイルランド",
+			"capital": "ダブリン"
+		},
+		"united-kingdom": {
+			"name": "イギリス",
+			"capital": "ロンドン"
+		},
+		"france": {
+			"name": "フランス",
+			"capital": "パリ"
+		},
+		"germany": {
+			"name": "ドイツ",
+			"capital": "ベルリン"
+		},
+		"netherlands": {
+			"name": "オランダ",
+			"capital": "アムステルダム"
+		},
+		"belgium": {
+			"name": "ベルギー",
+			"capital": "ブリュッセル"
+		},
+		"luxembourg": {
+			"name": "ルクセンブルク",
+			"capital": "ルクセンブルク"
+		},
+		"switzerland": {
+			"name": "スイス",
+			"capital": "ベルン"
+		},
+		"austria": {
+			"name": "オーストリア",
+			"capital": "ウィーン"
+		},
+		"portugal": {
+			"name": "ポルトガル",
+			"capital": "リスボン"
+		},
+		"spain": {
+			"name": "スペイン",
+			"capital": "マドリード"
+		},
+		"italy": {
+			"name": "イタリア",
+			"capital": "ローマ"
+		},
+		"andorra": {
+			"name": "アンドラ",
+			"capital": "アンドララベリャ"
+		},
+		"monaco": {
+			"name": "モナコ",
+			"capital": "モナコ"
+		},
+		"liechtenstein": {
+			"name": "リヒテンシュタイン",
+			"capital": "ファドーツ"
+		},
+		"san-marino": {
+			"name": "サンマリノ",
+			"capital": "サンマリノ"
+		},
+		"vatican-city": {
+			"name": "バチカン市国",
+			"capital": "バチカン",
+			"ownName": "バチカン市国"
+		},
+		"malta": {
+			"name": "マルタ",
+			"capital": "バレッタ"
+		},
+		"poland": {
+			"name": "ポーランド",
+			"capital": "ワルシャワ"
+		},
+		"czechia": {
+			"name": "チェコ",
+			"capital": "プラハ"
+		},
+		"slovakia": {
+			"name": "スロバキア",
+			"capital": "ブラチスラバ"
+		},
+		"hungary": {
+			"name": "ハンガリー",
+			"capital": "ブダペスト"
+		},
+		"romania": {
+			"name": "ルーマニア",
+			"capital": "ブカレスト"
+		},
+		"bulgaria": {
+			"name": "ブルガリア",
+			"capital": "ソフィア"
+		},
+		"serbia": {
+			"name": "セルビア",
+			"capital": "ベオグラード"
+		},
+		"croatia": {
+			"name": "クロアチア",
+			"capital": "ザグレブ"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "ボスニア・ヘルツェゴビナ",
+			"capital": "サラエボ"
+		},
+		"slovenia": {
+			"name": "スロベニア",
+			"capital": "リュブリャナ"
+		},
+		"albania": {
+			"name": "アルバニア",
+			"capital": "ティラナ"
+		},
+		"north-macedonia": {
+			"name": "北マケドニア",
+			"capital": "スコピエ"
+		},
+		"greece": {
+			"name": "ギリシャ",
+			"capital": "アテネ"
+		},
+		"kosovo": {
+			"name": "コソボ",
+			"capital": "プリシュティナ",
+			"ownName": "コソボ共和国"
+		},
+		"montenegro": {
+			"name": "モンテネグロ",
+			"capital": "ポドゴリツァ"
+		},
+		"moldova": {
+			"name": "モルドバ",
+			"capital": "キシナウ"
+		},
+		"ukraine": {
+			"name": "ウクライナ",
+			"capital": "キーウ"
+		},
+		"belarus": {
+			"name": "ベラルーシ",
+			"capital": "ミンスク"
+		},
+		"russia": {
+			"name": "ロシア",
+			"capital": "モスクワ"
+		},
+		"faroe-islands": {
+			"name": "フェロー諸島",
+			"capital": "トースハウン"
+		},
+		"aland": {
+			"name": "オーランド諸島",
+			"capital": "マリエハムン"
+		},
+		"isle-of-man": {
+			"name": "マン島",
+			"capital": "ダグラス"
+		},
+		"guernsey": {
+			"name": "ガーンジー",
+			"capital": "セントピーターポート"
+		},
+		"jersey": {
+			"name": "ジャージー",
+			"capital": "セントヘリア"
+		},
+		"gibraltar": {
+			"name": "ジブラルタル",
+			"capital": "ジブラルタル"
+		},
+		"canada": {
+			"name": "カナダ",
+			"capital": "オタワ"
+		},
+		"united-states": {
+			"name": "アメリカ合衆国",
+			"capital": "ワシントンD.C."
+		},
+		"mexico": {
+			"name": "メキシコ",
+			"capital": "メキシコシティ"
+		},
+		"guatemala": {
+			"name": "グアテマラ",
+			"capital": "グアテマラシティ"
+		},
+		"belize": {
+			"name": "ベリーズ",
+			"capital": "ベルモパン"
+		},
+		"honduras": {
+			"name": "ホンジュラス",
+			"capital": "テグシガルパ"
+		},
+		"el-salvador": {
+			"name": "エルサルバドル",
+			"capital": "サンサルバドル"
+		},
+		"nicaragua": {
+			"name": "ニカラグア",
+			"capital": "マナグア"
+		},
+		"costa-rica": {
+			"name": "コスタリカ",
+			"capital": "サンホセ"
+		},
+		"panama": {
+			"name": "パナマ",
+			"capital": "パナマシティ"
+		},
+		"cuba": {
+			"name": "キューバ",
+			"capital": "ハバナ"
+		},
+		"haiti": {
+			"name": "ハイチ",
+			"capital": "ポルトープランス"
+		},
+		"dominican-republic": {
+			"name": "ドミニカ共和国",
+			"capital": "サントドミンゴ"
+		},
+		"jamaica": {
+			"name": "ジャマイカ",
+			"capital": "キングストン"
+		},
+		"bahamas": {
+			"name": "バハマ",
+			"capital": "ナッソー"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "セントクリストファー・ネービス",
+			"capital": "バセテール"
+		},
+		"antigua-and-barbuda": {
+			"name": "アンティグア・バーブーダ",
+			"capital": "セントジョンズ"
+		},
+		"dominica": {
+			"name": "ドミニカ国",
+			"capital": "ロゾー"
+		},
+		"saint-lucia": {
+			"name": "セントルシア",
+			"capital": "カストリーズ"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "セントビンセント・グレナディーン諸島",
+			"capital": "キングスタウン"
+		},
+		"barbados": {
+			"name": "バルバドス",
+			"capital": "ブリッジタウン"
+		},
+		"grenada": {
+			"name": "グレナダ",
+			"capital": "セントジョージズ"
+		},
+		"trinidad-and-tobago": {
+			"name": "トリニダード・トバゴ",
+			"capital": "ポートオブスペイン"
+		},
+		"greenland": {
+			"name": "グリーンランド",
+			"capital": "ヌーク"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "サンピエール・ミクロン",
+			"capital": "サンピエール"
+		},
+		"bermuda": {
+			"name": "バミューダ",
+			"capital": "ハミルトン"
+		},
+		"turks-and-caicos-islands": {
+			"name": "タークス・カイコス諸島",
+			"capital": "コックバーンタウン"
+		},
+		"cayman-islands": {
+			"name": "ケイマン諸島",
+			"capital": "ジョージタウン"
+		},
+		"puerto-rico": {
+			"name": "プエルトリコ",
+			"capital": "サンフアン"
+		},
+		"u-s-virgin-islands": {
+			"name": "アメリカ領バージン諸島",
+			"capital": "シャーロットアマリー"
+		},
+		"british-virgin-islands": {
+			"name": "イギリス領バージン諸島",
+			"capital": "ロードタウン"
+		},
+		"anguilla": {
+			"name": "アンギラ",
+			"capital": "バレー"
+		},
+		"saint-martin": {
+			"name": "サンマルタン",
+			"capital": "マリゴ"
+		},
+		"sint-maarten": {
+			"name": "シントマールテン",
+			"capital": "フィリップスブルフ"
+		},
+		"saint-barthelemy": {
+			"name": "サンバルテルミー",
+			"capital": "グスタビア"
+		},
+		"montserrat": {
+			"name": "モントセラト",
+			"capital": "ブレイズ（プリマスは放棄された）"
+		},
+		"guadeloupe": {
+			"name": "グアドループ",
+			"capital": "バステール"
+		},
+		"martinique": {
+			"name": "マルティニーク",
+			"capital": "フォールドフランス"
+		},
+		"aruba": {
+			"name": "アルバ",
+			"capital": "オラニエスタッド"
+		},
+		"curacao": {
+			"name": "キュラソー",
+			"capital": "ウィレムスタット"
+		},
+		"brazil": {
+			"name": "ブラジル",
+			"capital": "ブラジリア"
+		},
+		"argentina": {
+			"name": "アルゼンチン",
+			"capital": "ブエノスアイレス"
+		},
+		"chile": {
+			"name": "チリ",
+			"capital": "サンティアゴ"
+		},
+		"peru": {
+			"name": "ペルー",
+			"capital": "リマ"
+		},
+		"colombia": {
+			"name": "コロンビア",
+			"capital": "ボゴタ"
+		},
+		"venezuela": {
+			"name": "ベネズエラ",
+			"capital": "カラカス"
+		},
+		"ecuador": {
+			"name": "エクアドル",
+			"capital": "キト"
+		},
+		"bolivia": {
+			"name": "ボリビア",
+			"capital": "スクレ（政府はラパスにある）"
+		},
+		"paraguay": {
+			"name": "パラグアイ",
+			"capital": "アスンシオン"
+		},
+		"uruguay": {
+			"name": "ウルグアイ",
+			"capital": "モンテビデオ"
+		},
+		"guyana": {
+			"name": "ガイアナ",
+			"capital": "ジョージタウン"
+		},
+		"suriname": {
+			"name": "スリナム",
+			"capital": "パラマリボ"
+		},
+		"french-guiana": {
+			"name": "フランス領ギアナ",
+			"capital": "カイエンヌ"
+		},
+		"falkland-islands": {
+			"name": "フォークランド諸島",
+			"capital": "スタンリー"
+		},
+		"australia": {
+			"name": "オーストラリア",
+			"capital": "キャンベラ"
+		},
+		"new-zealand": {
+			"name": "ニュージーランド",
+			"capital": "ウェリントン"
+		},
+		"papua-new-guinea": {
+			"name": "パプアニューギニア",
+			"capital": "ポートモレスビー"
+		},
+		"fiji": {
+			"name": "フィジー",
+			"capital": "スバ"
+		},
+		"solomon-islands": {
+			"name": "ソロモン諸島",
+			"capital": "ホニアラ"
+		},
+		"vanuatu": {
+			"name": "バヌアツ",
+			"capital": "ポートビラ"
+		},
+		"palau": {
+			"name": "パラオ",
+			"capital": "マルキョク"
+		},
+		"micronesia": {
+			"name": "ミクロネシア連邦",
+			"capital": "パリキール"
+		},
+		"marshall-islands": {
+			"name": "マーシャル諸島",
+			"capital": "マジュロ"
+		},
+		"nauru": {
+			"name": "ナウル",
+			"capital": "ヤレン（公式の首都はない）"
+		},
+		"kiribati": {
+			"name": "キリバス",
+			"capital": "南タラワ"
+		},
+		"tuvalu": {
+			"name": "ツバル",
+			"capital": "フナフティ"
+		},
+		"samoa": {
+			"name": "サモア",
+			"capital": "アピア"
+		},
+		"tonga": {
+			"name": "トンガ",
+			"capital": "ヌクアロファ"
+		},
+		"new-caledonia": {
+			"name": "ニューカレドニア",
+			"capital": "ヌメア"
+		},
+		"norfolk-island": {
+			"name": "ノーフォーク島",
+			"capital": "キングストン"
+		},
+		"guam": {
+			"name": "グアム",
+			"capital": "ハガニア"
+		},
+		"northern-mariana-islands": {
+			"name": "北マリアナ諸島",
+			"capital": "サイパン"
+		},
+		"wallis-and-futuna": {
+			"name": "ウォリス・フツナ",
+			"capital": "マタウトゥ"
+		},
+		"tokelau": {
+			"name": "トケラウ",
+			"capital": "なし（3つの環礁がそれぞれ自治を行う）"
+		},
+		"american-samoa": {
+			"name": "アメリカ領サモア",
+			"capital": "パゴパゴ"
+		},
+		"niue": {
+			"name": "ニウエ",
+			"capital": "アロフィ"
+		},
+		"cook-islands": {
+			"name": "クック諸島",
+			"capital": "アバルア"
+		},
+		"french-polynesia": {
+			"name": "フランス領ポリネシア",
+			"capital": "パペーテ"
+		},
+		"pitcairn-islands": {
+			"name": "ピトケアン諸島",
+			"capital": "アダムスタウン"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "国連加盟国"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "係争地：モロッコが支配していない部分だけを地図に示しています"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "独立を宣言した国、ソマリアが領有を主張"
+		},
+		"British Overseas Territory": {
+			"name": "イギリスの海外領土"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "フランスの海外県、コモロが領有を主張"
+		},
+		"Overseas department of France": {
+			"name": "フランスの海外県"
+		},
+		"UN observer state": {
+			"name": "国連オブザーバー国家"
+		},
+		"Partially recognised state": {
+			"name": "一部の国が承認している国"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "独立を宣言した国、トルコだけが承認"
+		},
+		"Special administrative region of China": {
+			"name": "中国の特別行政区"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "デンマークの自治領"
+		},
+		"Autonomous region of Finland": {
+			"name": "フィンランドの自治地域"
+		},
+		"British Crown Dependency": {
+			"name": "イギリスの王室属領"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "イギリスの海外領土、スペインが領有を主張"
+		},
+		"Overseas collectivity of France": {
+			"name": "フランスの海外準県"
+		},
+		"Territory of the United States": {
+			"name": "アメリカ合衆国領"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "オランダ王国を構成する国"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "イギリスの海外領土、アルゼンチンが領有を主張"
+		},
+		"Special collectivity of France": {
+			"name": "フランスの特別共同体"
+		},
+		"External territory of Australia": {
+			"name": "オーストラリアの海外領土"
+		},
+		"Territory of New Zealand": {
+			"name": "ニュージーランド領"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "自治を行い、ニュージーランドと自由連合の関係にある"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "北アフリカ"
+		},
+		"West Africa": {
+			"name": "西アフリカ"
+		},
+		"Central Africa": {
+			"name": "中部アフリカ"
+		},
+		"East Africa": {
+			"name": "東アフリカ"
+		},
+		"Southern Africa": {
+			"name": "南部アフリカ"
+		},
+		"Territories & disputed areas": {
+			"name": "国以外の地域・係争地"
+		},
+		"Central Asia & Caucasus": {
+			"name": "中央アジア・カフカス"
+		},
+		"Middle East": {
+			"name": "中東"
+		},
+		"South Asia": {
+			"name": "南アジア"
+		},
+		"East Asia": {
+			"name": "東アジア"
+		},
+		"South-East Asia": {
+			"name": "東南アジア"
+		},
+		"Northern Europe": {
+			"name": "北ヨーロッパ"
+		},
+		"Western Europe": {
+			"name": "西ヨーロッパ"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "東ヨーロッパ・バルカン"
+		},
+		"Territories": {
+			"name": "国以外の地域"
+		},
+		"North America": {
+			"name": "北アメリカ"
+		},
+		"Central America & Caribbean": {
+			"name": "中央アメリカ・カリブ海"
+		},
+		"South America": {
+			"name": "南アメリカ"
+		},
+		"Oceania": {
+			"name": "オセアニア"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "ナイル川"
+		},
+		"congo-river": {
+			"name": "コンゴ川"
+		},
+		"niger-river": {
+			"name": "ニジェール川"
+		},
+		"zambezi": {
+			"name": "ザンベジ川"
+		},
+		"orange-river": {
+			"name": "オレンジ川"
+		},
+		"limpopo": {
+			"name": "リンポポ川"
+		},
+		"lake-victoria": {
+			"name": "ビクトリア湖"
+		},
+		"lake-tanganyika": {
+			"name": "タンガニーカ湖"
+		},
+		"lake-malawi": {
+			"name": "マラウイ湖"
+		},
+		"lake-chad": {
+			"name": "チャド湖"
+		},
+		"lake-volta": {
+			"name": "ボルタ湖"
+		},
+		"atlas-mountains": {
+			"name": "アトラス山脈"
+		},
+		"ethiopian-highlands": {
+			"name": "エチオピア高原"
+		},
+		"drakensberg": {
+			"name": "ドラケンスバーグ山脈"
+		},
+		"sahara": {
+			"name": "サハラ砂漠"
+		},
+		"kalahari": {
+			"name": "カラハリ砂漠"
+		},
+		"namib": {
+			"name": "ナミブ砂漠"
+		},
+		"gulf-of-guinea": {
+			"name": "ギニア湾"
+		},
+		"mozambique-channel": {
+			"name": "モザンビーク海峡"
+		},
+		"yangtze": {
+			"name": "長江"
+		},
+		"yellow-river": {
+			"name": "黄河"
+		},
+		"mekong": {
+			"name": "メコン川"
+		},
+		"ganges": {
+			"name": "ガンジス川"
+		},
+		"indus": {
+			"name": "インダス川"
+		},
+		"brahmaputra": {
+			"name": "ブラマプトラ川"
+		},
+		"euphrates": {
+			"name": "ユーフラテス川"
+		},
+		"tigris": {
+			"name": "チグリス川"
+		},
+		"ob": {
+			"name": "オビ川"
+		},
+		"yenisey": {
+			"name": "エニセイ川"
+		},
+		"lena": {
+			"name": "レナ川"
+		},
+		"amur": {
+			"name": "アムール川"
+		},
+		"irrawaddy": {
+			"name": "エーヤワディー川"
+		},
+		"lake-baikal": {
+			"name": "バイカル湖"
+		},
+		"lake-balkhash": {
+			"name": "バルハシ湖"
+		},
+		"aral-sea": {
+			"name": "アラル海"
+		},
+		"dead-sea": {
+			"name": "死海"
+		},
+		"himalayas": {
+			"name": "ヒマラヤ山脈"
+		},
+		"hindu-kush": {
+			"name": "ヒンドゥークシュ山脈"
+		},
+		"tian-shan": {
+			"name": "テンシャン山脈"
+		},
+		"kunlun-mountains": {
+			"name": "クンルン山脈"
+		},
+		"zagros-mountains": {
+			"name": "ザグロス山脈"
+		},
+		"gobi": {
+			"name": "ゴビ砂漠"
+		},
+		"arabian-desert": {
+			"name": "ルブアルハリ砂漠"
+		},
+		"thar": {
+			"name": "タール砂漠"
+		},
+		"karakum": {
+			"name": "カラクーム砂漠"
+		},
+		"syrian-desert": {
+			"name": "シリア砂漠"
+		},
+		"caspian-sea": {
+			"name": "カスピ海"
+		},
+		"red-sea": {
+			"name": "紅海"
+		},
+		"persian-gulf": {
+			"name": "ペルシア湾"
+		},
+		"arabian-sea": {
+			"name": "アラビア海"
+		},
+		"bay-of-bengal": {
+			"name": "ベンガル湾"
+		},
+		"south-china-sea": {
+			"name": "南シナ海"
+		},
+		"east-china-sea": {
+			"name": "東シナ海"
+		},
+		"sea-of-japan": {
+			"name": "日本海"
+		},
+		"sea-of-okhotsk": {
+			"name": "オホーツク海"
+		},
+		"philippine-sea": {
+			"name": "フィリピン海"
+		},
+		"volga": {
+			"name": "ボルガ川"
+		},
+		"danube": {
+			"name": "ドナウ川"
+		},
+		"rhine": {
+			"name": "ライン川"
+		},
+		"dnieper": {
+			"name": "ドニプロ川"
+		},
+		"don": {
+			"name": "ドン川"
+		},
+		"vistula": {
+			"name": "ビスワ川"
+		},
+		"elbe": {
+			"name": "エルベ川"
+		},
+		"loire": {
+			"name": "ロワール川"
+		},
+		"thames": {
+			"name": "テムズ川"
+		},
+		"lake-ladoga": {
+			"name": "ラドガ湖"
+		},
+		"alps": {
+			"name": "アルプス山脈"
+		},
+		"pyrenees": {
+			"name": "ピレネー山脈"
+		},
+		"carpathians": {
+			"name": "カルパティア山脈"
+		},
+		"caucasus": {
+			"name": "カフカス山脈"
+		},
+		"ural-mountains": {
+			"name": "ウラル山脈"
+		},
+		"scandinavian-mountains": {
+			"name": "スカンディナビア山脈"
+		},
+		"mediterranean-sea": {
+			"name": "地中海"
+		},
+		"black-sea": {
+			"name": "黒海"
+		},
+		"baltic-sea": {
+			"name": "バルト海"
+		},
+		"north-sea": {
+			"name": "北海"
+		},
+		"adriatic-sea": {
+			"name": "アドリア海"
+		},
+		"aegean-sea": {
+			"name": "エーゲ海"
+		},
+		"barents-sea": {
+			"name": "バレンツ海"
+		},
+		"bay-of-biscay": {
+			"name": "ビスケー湾"
+		},
+		"english-channel": {
+			"name": "イギリス海峡"
+		},
+		"mississippi": {
+			"name": "ミシシッピ川"
+		},
+		"missouri": {
+			"name": "ミズーリ川"
+		},
+		"st-lawrence": {
+			"name": "セントローレンス川"
+		},
+		"colorado-river": {
+			"name": "コロラド川"
+		},
+		"rio-grande": {
+			"name": "リオグランデ川"
+		},
+		"yukon": {
+			"name": "ユーコン川"
+		},
+		"mackenzie": {
+			"name": "マッケンジー川"
+		},
+		"lake-superior": {
+			"name": "スペリオル湖"
+		},
+		"lake-michigan": {
+			"name": "ミシガン湖"
+		},
+		"lake-huron": {
+			"name": "ヒューロン湖"
+		},
+		"lake-erie": {
+			"name": "エリー湖"
+		},
+		"lake-ontario": {
+			"name": "オンタリオ湖"
+		},
+		"great-bear-lake": {
+			"name": "グレートベア湖"
+		},
+		"great-slave-lake": {
+			"name": "グレートスレーブ湖"
+		},
+		"lake-winnipeg": {
+			"name": "ウィニペグ湖"
+		},
+		"rocky-mountains": {
+			"name": "ロッキー山脈"
+		},
+		"appalachians": {
+			"name": "アパラチア山脈"
+		},
+		"sierra-madre-occidental": {
+			"name": "西シエラマドレ山脈"
+		},
+		"gulf-of-mexico": {
+			"name": "メキシコ湾"
+		},
+		"caribbean-sea": {
+			"name": "カリブ海"
+		},
+		"hudson-bay": {
+			"name": "ハドソン湾"
+		},
+		"gulf-of-alaska": {
+			"name": "アラスカ湾"
+		},
+		"gulf-of-california": {
+			"name": "カリフォルニア湾"
+		},
+		"amazon": {
+			"name": "アマゾン川"
+		},
+		"parana": {
+			"name": "パラナ川"
+		},
+		"orinoco": {
+			"name": "オリノコ川"
+		},
+		"sao-francisco": {
+			"name": "サンフランシスコ川"
+		},
+		"lake-titicaca": {
+			"name": "チチカカ湖"
+		},
+		"andes": {
+			"name": "アンデス山脈"
+		},
+		"atacama": {
+			"name": "アタカマ砂漠"
+		},
+		"rio-de-la-plata": {
+			"name": "ラプラタ川"
+		},
+		"murray": {
+			"name": "マレー川"
+		},
+		"darling": {
+			"name": "ダーリング川"
+		},
+		"lake-eyre": {
+			"name": "エーア湖"
+		},
+		"great-dividing-range": {
+			"name": "グレートディバイディング山脈"
+		},
+		"southern-alps": {
+			"name": "サザンアルプス山脈"
+		},
+		"great-victoria-desert": {
+			"name": "グレートビクトリア砂漠"
+		},
+		"great-sandy-desert": {
+			"name": "グレートサンディー砂漠"
+		},
+		"coral-sea": {
+			"name": "サンゴ海"
+		},
+		"tasman-sea": {
+			"name": "タスマン海"
+		},
+		"timor-sea": {
+			"name": "ティモール海"
+		},
+		"gulf-of-carpentaria": {
+			"name": "カーペンタリア湾"
+		},
+		"pacific-ocean": {
+			"name": "太平洋"
+		},
+		"atlantic-ocean": {
+			"name": "大西洋"
+		},
+		"indian-ocean": {
+			"name": "インド洋"
+		},
+		"arctic-ocean": {
+			"name": "北極海"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "川",
+			"many": "川"
+		},
+		"lake": {
+			"one": "湖",
+			"many": "湖"
+		},
+		"range": {
+			"one": "山脈",
+			"many": "山脈"
+		},
+		"desert": {
+			"one": "砂漠",
+			"many": "砂漠"
+		},
+		"sea": {
+			"one": "海",
+			"many": "海・湾"
+		},
+		"ocean": {
+			"one": "大洋",
+			"many": "大洋"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "人口"
+		},
+		"land": {
+			"name": "土地"
+		},
+		"economy": {
+			"name": "経済"
+		},
+		"living": {
+			"name": "暮らし"
+		},
+		"air": {
+			"name": "大気と海"
+		},
+		"grows": {
+			"name": "作物と魚介類"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "人",
+			"about": "そこに住んでいる人の数です。",
+			"most": "人口が多い",
+			"least": "人口が少ない",
+			"question": "人口が多いのはどちらですか？"
+		},
+		"density": {
+			"name": "人口密度",
+			"unit": "人/km²",
+			"suffix": "人/km²",
+			"about": "土地1km²あたりの人の数です。",
+			"most": "人口密度が高い",
+			"least": "人口密度が低い",
+			"question": "人口密度が高いのはどちらですか？"
+		},
+		"cities": {
+			"name": "都市に住む人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "農村ではなく、町や都市に住んでいる人の割合です。",
+			"most": "都市に住む人の割合が高い",
+			"least": "都市に住む人の割合が低い",
+			"question": "都市に住む人の割合が高いのはどちらですか？"
+		},
+		"median-age": {
+			"name": "年齢の中央値",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "この年齢より年上の人が半分、年下の人が半分います。",
+			"most": "年齢の中央値が高い",
+			"least": "年齢の中央値が低い",
+			"question": "年齢の中央値が高いのはどちらですか？"
+		},
+		"children": {
+			"name": "女性1人あたりの子どもの数",
+			"unit": "人（女性1人あたり）",
+			"suffix": "人",
+			"about": "今の出生率が続く場合に、1人の女性が一生の間に産む子どもの数の平均です。",
+			"most": "女性1人あたりの子どもが多い",
+			"least": "女性1人あたりの子どもが少ない",
+			"question": "女性1人あたりの子どもが多いのはどちらですか？"
+		},
+		"life-expectancy": {
+			"name": "平均寿命",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "死亡率が変わらない場合に、今そこで生まれた赤ちゃんが生きる年数の平均です。",
+			"most": "平均寿命が長い",
+			"least": "平均寿命が短い",
+			"question": "平均寿命が長いのはどちらですか？"
+		},
+		"area": {
+			"name": "面積",
+			"unit": "km²",
+			"suffix": "km²",
+			"about": "Learn Mapsがこの地図の上で測った面積です。湖も含みます。小さすぎて測れない国・地域では、World Bankが公表している陸地の面積を使います。",
+			"most": "面積が広い",
+			"least": "面積が狭い",
+			"question": "面積が広いのはどちらですか？"
+		},
+		"farmland": {
+			"name": "農地",
+			"unit": "%（土地に占める割合）",
+			"suffix": "%",
+			"about": "作物や家畜のために使われている土地の割合です。",
+			"most": "農地の割合が高い",
+			"least": "農地の割合が低い",
+			"question": "農地の割合が高いのはどちらですか？"
+		},
+		"forest": {
+			"name": "森林",
+			"unit": "%（土地に占める割合）",
+			"suffix": "%",
+			"about": "森林におおわれている土地の割合です。",
+			"most": "森林の割合が高い",
+			"least": "森林の割合が低い",
+			"question": "森林の割合が高いのはどちらですか？"
+		},
+		"protected": {
+			"name": "陸の保護区",
+			"unit": "%（土地に占める割合）",
+			"suffix": "%",
+			"about": "国立公園や保護区として守られている土地の割合です。",
+			"most": "陸の保護区の割合が高い",
+			"least": "陸の保護区の割合が低い",
+			"question": "陸の保護区の割合が高いのはどちらですか？"
+		},
+		"temperature": {
+			"name": "気温",
+			"unit": "℃（1年の平均）",
+			"suffix": "℃",
+			"about": "ある1年の、国・地域全体の平均気温です。長年の平均ではありません。",
+			"most": "気温が高い",
+			"least": "気温が低い",
+			"question": "その年の平均気温が高かったのはどちらですか？"
+		},
+		"rain": {
+			"name": "降水量",
+			"unit": "mm（1年間）",
+			"suffix": "mm",
+			"about": "ある1年に国・地域全体に降った雨と雪の量の平均です。長年の平均ではありません。",
+			"most": "降水量が多い",
+			"least": "降水量が少ない",
+			"question": "その年に雨と雪が多く降ったのはどちらですか？"
+		},
+		"income": {
+			"name": "1人あたりの生産額",
+			"unit": "国際ドル（1人あたり、年間）",
+			"suffix": "",
+			"prefix": "$",
+			"about": "1年間にそこで生産されたものすべての価値を、人口で割った額です。ドルの額は、その国・地域の物価に合わせて調整しています。",
+			"most": "1人あたりの生産額が多い",
+			"least": "1人あたりの生産額が少ない",
+			"question": "1人あたりの生産額が多いのはどちらですか？"
+		},
+		"farming": {
+			"name": "農業の割合",
+			"unit": "%（経済に占める割合）",
+			"suffix": "%",
+			"about": "そこで生産されたものすべての価値のうち、農業、林業、漁業が生み出した割合です。",
+			"most": "農業の割合が高い",
+			"least": "農業の割合が低い",
+			"question": "生産額に占める農業の割合が高いのはどちらですか？"
+		},
+		"farm-workers": {
+			"name": "農業で働く人",
+			"unit": "%（働く人に占める割合）",
+			"suffix": "%",
+			"about": "働く人のうち、農業、林業、漁業の仕事をしている人の割合です。",
+			"most": "農業で働く人の割合が高い",
+			"least": "農業で働く人の割合が低い",
+			"question": "農業で働く人の割合が高いのはどちらですか？"
+		},
+		"manufacturing": {
+			"name": "製造業の割合",
+			"unit": "%（経済に占める割合）",
+			"suffix": "%",
+			"about": "そこで生産されたものすべての価値のうち、工場や作業場で作られた製品が生み出した割合です。",
+			"most": "製造業の割合が高い",
+			"least": "製造業の割合が低い",
+			"question": "生産額に占める製造業の割合が高いのはどちらですか？"
+		},
+		"poverty": {
+			"name": "極度の貧困",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "1日3ドル未満で暮らす人の割合です。ドルの額は、その国・地域の物価に合わせて調整しています。数値は調査によるものなので、年は国・地域によって違います。",
+			"most": "極度の貧困の割合が高い",
+			"least": "極度の貧困の割合が低い",
+			"question": "極度の貧困の中で暮らす人の割合が高いのはどちらですか？"
+		},
+		"inequality": {
+			"name": "所得の格差",
+			"unit": "ジニ係数（0～1）",
+			"suffix": "",
+			"about": "所得がどれだけ不平等かを示します。0は、すべての人の所得が同じ状態です。1は、1人がすべての所得を得ている状態です。",
+			"most": "所得の格差が大きい",
+			"least": "所得の格差が小さい",
+			"question": "所得の格差が大きいのはどちらですか？"
+		},
+		"development": {
+			"name": "人間開発",
+			"unit": "指数（0～1）",
+			"suffix": "",
+			"about": "よい暮らしを測るために国連が使っている指標です。寿命の長さ、学校に通う年数、所得の額の3つを組み合わせています。",
+			"most": "人間開発指数が高い",
+			"least": "人間開発指数が低い",
+			"question": "人間開発指数が高いのはどちらですか？"
+		},
+		"schooling": {
+			"name": "学校に通った年数",
+			"unit": "年",
+			"suffix": "年",
+			"about": "25歳以上の人が学校に通った年数の平均です。",
+			"most": "学校に通った年数が長い",
+			"least": "学校に通った年数が短い",
+			"question": "学校に通った年数が長いのはどちらですか？"
+		},
+		"hunger": {
+			"name": "食料が足りない人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "活動的で健康な生活に必要な食料を得られない人の割合です。出典は2.5%を下回る数値を示していないので、最も小さい数値は「2.5%未満」です。",
+			"most": "食料が足りない人の割合が高い",
+			"least": "食料が足りない人の割合が低い",
+			"question": "食料が足りない人の割合が高いのはどちらですか？"
+		},
+		"electricity": {
+			"name": "家に電気がある人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "家に電気がある人の割合です。",
+			"most": "家に電気がある人の割合が高い",
+			"least": "家に電気がある人の割合が低い",
+			"question": "家に電気がある人の割合が高いのはどちらですか？"
+		},
+		"internet": {
+			"name": "インターネットを使う人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "過去3か月間にインターネットを使った人の割合です。使った場所や端末は問いません。",
+			"most": "インターネットを使う人の割合が高い",
+			"least": "インターネットを使う人の割合が低い",
+			"question": "インターネットを使う人の割合が高いのはどちらですか？"
+		},
+		"women-in-parliament": {
+			"name": "女性の国会議員",
+			"unit": "%（議席に占める割合）",
+			"suffix": "%",
+			"about": "国会の議席のうち、女性が占める割合です。国会が二院制の場合は、下院での割合です。",
+			"most": "女性の国会議員の割合が高い",
+			"least": "女性の国会議員の割合が低い",
+			"question": "女性の国会議員の割合が高いのはどちらですか？"
+		},
+		"co2": {
+			"name": "1人あたりのCO₂排出量",
+			"unit": "トン（1人あたり、年間）",
+			"suffix": "トン",
+			"about": "石炭、石油、ガスを燃やすときと、セメントを作るときに出る二酸化炭素の量を、人口で割ったものです。その国・地域が買う製品を作るためにほかの国で燃やした燃料は含みません。",
+			"most": "1人あたりのCO₂排出量が多い",
+			"least": "1人あたりのCO₂排出量が少ない",
+			"question": "1人あたりのCO₂排出量が多いのはどちらですか？"
+		},
+		"air-pollution": {
+			"name": "大気汚染",
+			"unit": "µg/m³（微小粒子状物質）",
+			"suffix": "µg/m³",
+			"about": "屋外の空気に含まれる微小粒子状物質の量です。人が住んでいる場所での平均です。世界保健機関（WHO）の指針値は5です。",
+			"most": "大気汚染がひどい",
+			"least": "大気汚染が少ない",
+			"question": "大気汚染がひどいのはどちらですか？"
+		},
+		"protected-sea": {
+			"name": "海の保護区",
+			"unit": "%（沿岸の海に占める割合）",
+			"suffix": "%",
+			"about": "沿岸の海のうち、海洋公園や保護区として守られている割合です。海に面していない国・地域には数値がありません。",
+			"most": "海の保護区の割合が高い",
+			"least": "海の保護区の割合が低い",
+			"question": "海の保護区の割合が高いのはどちらですか？"
+		},
+		"coffee": {
+			"name": "コーヒー",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫されたコーヒーの生豆の重さです。焙煎する前の重さです。",
+			"most": "コーヒーの収穫量が多い",
+			"least": "コーヒーの収穫量が少ない",
+			"question": "コーヒーの収穫量が多いのはどちらですか？"
+		},
+		"cocoa": {
+			"name": "カカオ",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫されたカカオ豆の重さです。チョコレートはカカオ豆から作られます。",
+			"most": "カカオの収穫量が多い",
+			"least": "カカオの収穫量が少ない",
+			"question": "カカオの収穫量が多いのはどちらですか？"
+		},
+		"rice": {
+			"name": "米",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫された米の重さです。精米する前の重さです。",
+			"most": "米の収穫量が多い",
+			"least": "米の収穫量が少ない",
+			"question": "米の収穫量が多いのはどちらですか？"
+		},
+		"wheat": {
+			"name": "小麦",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫された小麦の重さです。",
+			"most": "小麦の収穫量が多い",
+			"least": "小麦の収穫量が少ない",
+			"question": "小麦の収穫量が多いのはどちらですか？"
+		},
+		"bananas": {
+			"name": "バナナ",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫されたバナナの重さです。プランテンなどの料理用バナナは含みません。",
+			"most": "バナナの収穫量が多い",
+			"least": "バナナの収穫量が少ない",
+			"question": "バナナの収穫量が多いのはどちらですか？"
+		},
+		"sugar-cane": {
+			"name": "サトウキビ",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に収穫されたサトウキビの重さです。世界の砂糖の大部分はサトウキビから作られます。",
+			"most": "サトウキビの収穫量が多い",
+			"least": "サトウキビの収穫量が少ない",
+			"question": "サトウキビの収穫量が多いのはどちらですか？"
+		},
+		"palm-oil": {
+			"name": "パーム油",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間にアブラヤシの実からしぼった油の重さです。",
+			"most": "パーム油の生産量が多い",
+			"least": "パーム油の生産量が少ない",
+			"question": "パーム油の生産量が多いのはどちらですか？"
+		},
+		"fish": {
+			"name": "魚介類",
+			"unit": "トン（年間）",
+			"suffix": "トン",
+			"about": "1年間に海、川、湖でとった魚介類と、養殖した魚介類の重さです。",
+			"most": "魚介類の生産量が多い",
+			"least": "魚介類の生産量が少ない",
+			"question": "魚介類の漁獲量と養殖量が多いのはどちらですか？"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "国の位置"
+		},
+		"looks": {
+			"name": "形と国旗"
+		},
+		"capitals": {
+			"name": "首都"
+		},
+		"figures": {
+			"name": "統計"
+		},
+		"lands": {
+			"name": "1つの国をくわしく"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "クイズ",
+			"blurb": "国を地図で見つけます。またはハイライトされた国の名前を答えます。"
+		},
+		"shapes": {
+			"name": "国の形",
+			"blurb": "輪郭を見て、国の名前を答えます。"
+		},
+		"higher-or-lower": {
+			"name": "どちらが大きい？",
+			"blurb": "2つの国・地域を比べて、数値が大きいほうを選びます。"
+		},
+		"which-figure": {
+			"name": "何の地図？",
+			"blurb": "地図は1つの統計を示しています。どの統計かを選びます。"
+		},
+		"hot-and-cold": {
+			"name": "近い？遠い？",
+			"blurb": "国・地域を当てます。回答するたびに、答えまでの距離がわかります。"
+		},
+		"border-route": {
+			"name": "国境ルート",
+			"blurb": "2つの国をつなぐ隣の国の名前を答えます。"
+		},
+		"size-sort": {
+			"name": "大きさ順",
+			"blurb": "5つの輪郭を大きさの順に並べます。"
+		},
+		"resized": {
+			"name": "変形地図",
+			"blurb": "1つの統計に合わせて、それぞれの国の大きさを変えた地図です。どの統計かを当てます。"
+		},
+		"jigsaw": {
+			"name": "ジグソー",
+			"blurb": "それぞれの国を白地図の正しい位置にドラッグします。"
+		},
+		"further-north": {
+			"name": "どちらが北？",
+			"blurb": "より北にある首都を選びます。"
+		},
+		"capitals": {
+			"name": "首都",
+			"blurb": "首都と国を組み合わせます。または地図にピンを立てます。"
+		},
+		"flags": {
+			"name": "国旗",
+			"blurb": "国旗を見て国の名前を答えます。または国の国旗を選びます。"
+		},
+		"land-and-water": {
+			"name": "陸と水",
+			"blurb": "川、山、海を見つけます。または名前を答えます。"
+		},
+		"mystery-place": {
+			"name": "なぞの場所",
+			"blurb": "統計の手がかりから、国・地域の名前を答えます。"
+		},
+		"name-them-all": {
+			"name": "全部答える",
+			"blurb": "地図が全部うまるまで、すべての名前を入力します。"
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "アメリカ合衆国",
+			"the": "アメリカ合衆国",
+			"one": "州",
+			"many": "州",
+			"title": "アメリカ合衆国の地図",
+			"tagline": "50の州とその州都"
+		},
+		"mexico": {
+			"name": "メキシコ",
+			"the": "メキシコ",
+			"one": "州・市",
+			"many": "州・市",
+			"title": "メキシコの地図",
+			"tagline": "31の州とメキシコシティ"
+		},
+		"canada": {
+			"name": "カナダ",
+			"the": "カナダ",
+			"one": "州・準州",
+			"many": "州・準州",
+			"title": "カナダの地図",
+			"tagline": "10の州と3つの準州"
+		},
+		"brazil": {
+			"name": "ブラジル",
+			"the": "ブラジル",
+			"one": "州・直轄区",
+			"many": "州・直轄区",
+			"title": "ブラジルの地図",
+			"tagline": "26の州と連邦直轄区"
+		},
+		"germany": {
+			"name": "ドイツ",
+			"the": "ドイツ",
+			"one": "州",
+			"many": "州",
+			"title": "ドイツの地図",
+			"tagline": "16の州"
+		},
+		"italy": {
+			"name": "イタリア",
+			"the": "イタリア",
+			"one": "州",
+			"many": "州",
+			"title": "イタリアの地図",
+			"tagline": "20の州"
+		},
+		"spain": {
+			"name": "スペイン",
+			"the": "スペイン",
+			"one": "州・市",
+			"many": "州・市",
+			"title": "スペインの地図",
+			"tagline": "17の自治州と2つの自治都市"
+		},
+		"japan": {
+			"name": "日本",
+			"the": "日本",
+			"one": "都道府県",
+			"many": "都道府県",
+			"title": "日本の地図",
+			"tagline": "47の都道府県"
+		},
+		"india": {
+			"name": "インド",
+			"the": "インド",
+			"one": "州・直轄領",
+			"many": "州・直轄領",
+			"title": "インドの地図",
+			"tagline": "28の州と8つの連邦直轄領"
+		},
+		"china": {
+			"name": "中国",
+			"the": "中国",
+			"one": "省・自治区",
+			"many": "省・自治区",
+			"title": "中国の地図",
+			"tagline": "省や自治区、香港、マカオ"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "アメリカの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"usa/capitals": {
+			"name": "アメリカの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"usa/shapes": {
+			"name": "アメリカの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"usa/jigsaw": {
+			"name": "アメリカのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"mexico/states": {
+			"name": "メキシコの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"mexico/capitals": {
+			"name": "メキシコの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"mexico/shapes": {
+			"name": "メキシコの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"mexico/jigsaw": {
+			"name": "メキシコのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"canada/states": {
+			"name": "カナダの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"canada/capitals": {
+			"name": "カナダの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"canada/shapes": {
+			"name": "カナダの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"canada/jigsaw": {
+			"name": "カナダのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"brazil/states": {
+			"name": "ブラジルの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"brazil/capitals": {
+			"name": "ブラジルの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"brazil/shapes": {
+			"name": "ブラジルの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"brazil/jigsaw": {
+			"name": "ブラジルのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"germany/states": {
+			"name": "ドイツの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"germany/capitals": {
+			"name": "ドイツの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"germany/shapes": {
+			"name": "ドイツの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"germany/jigsaw": {
+			"name": "ドイツのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"italy/states": {
+			"name": "イタリアの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"italy/capitals": {
+			"name": "イタリアの州都",
+			"blurb": "州と州都を組み合わせます。または地図にピンを立てます。"
+		},
+		"italy/shapes": {
+			"name": "イタリアの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"italy/jigsaw": {
+			"name": "イタリアのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"spain/states": {
+			"name": "スペインの自治州",
+			"blurb": "自治州を地図で見つけます。またはハイライトされた自治州の名前を答えます。"
+		},
+		"spain/capitals": {
+			"name": "スペインの州都",
+			"blurb": "自治州と州都を組み合わせます。"
+		},
+		"spain/shapes": {
+			"name": "スペインの自治州の形",
+			"blurb": "輪郭を見て、自治州の名前を答えます。"
+		},
+		"spain/jigsaw": {
+			"name": "スペインのジグソー",
+			"blurb": "それぞれの自治州を白地図の正しい位置にドラッグします。"
+		},
+		"japan/states": {
+			"name": "日本の都道府県",
+			"blurb": "都道府県を地図で見つけます。またはハイライトされた都道府県の名前を答えます。"
+		},
+		"japan/shapes": {
+			"name": "日本の都道府県の形",
+			"blurb": "輪郭を見て、都道府県の名前を答えます。"
+		},
+		"japan/jigsaw": {
+			"name": "日本のジグソー",
+			"blurb": "それぞれの都道府県を白地図の正しい位置にドラッグします。"
+		},
+		"india/states": {
+			"name": "インドの州",
+			"blurb": "州を地図で見つけます。またはハイライトされた州の名前を答えます。"
+		},
+		"india/capitals": {
+			"name": "インドの州都",
+			"blurb": "州と州都を組み合わせます。"
+		},
+		"india/shapes": {
+			"name": "インドの州の形",
+			"blurb": "輪郭を見て、州の名前を答えます。"
+		},
+		"india/jigsaw": {
+			"name": "インドのジグソー",
+			"blurb": "それぞれの州を白地図の正しい位置にドラッグします。"
+		},
+		"china/states": {
+			"name": "中国の省",
+			"blurb": "省を地図で見つけます。またはハイライトされた省の名前を答えます。"
+		},
+		"china/capitals": {
+			"name": "中国の省都",
+			"blurb": "省と省都を組み合わせます。"
+		},
+		"china/shapes": {
+			"name": "中国の省の形",
+			"blurb": "輪郭を見て、省の名前を答えます。"
+		},
+		"china/jigsaw": {
+			"name": "中国のジグソー",
+			"blurb": "それぞれの省を白地図の正しい位置にドラッグします。"
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "ウーパールーパー",
+			"homeName": "メキシコ",
+			"about": "野生では、メキシコシティの南の端にあるソチミルコの運河だけにすんでいます。"
+		},
+		"beaver": {
+			"name": "ビーバー",
+			"homeName": "カナダ",
+			"about": "カナダ各地の森で、小川にダムを作ります。カナダの国の動物です。"
+		},
+		"sloth": {
+			"name": "ナマケモノ",
+			"homeName": "コスタリカ",
+			"about": "コスタリカの熱帯雨林の高い木の上でくらしています。木から下りるのは、およそ1週間に1回です。"
+		},
+		"capybara": {
+			"name": "カピバラ",
+			"homeName": "ブラジル",
+			"about": "川や沼地の近くで草を食べます。ブラジルの湿地パンタナールには、たくさんのカピバラがすんでいます。"
+		},
+		"llama": {
+			"name": "リャマ",
+			"homeName": "ペルー",
+			"about": "ペルーのアンデス山脈の高地では、人々が何千年も前にリャマを飼い始めました。今も飼っています。"
+		},
+		"lemur": {
+			"name": "ワオキツネザル",
+			"homeName": "マダガスカル",
+			"about": "マダガスカルだけにすんでいます。島の南部の乾燥した森ややぶでくらしています。"
+		},
+		"fennec": {
+			"name": "フェネック",
+			"homeName": "アルジェリア",
+			"about": "サハラ砂漠の砂に巣穴を掘ります。アルジェリアの国の動物です。"
+		},
+		"lion": {
+			"name": "ライオン",
+			"homeName": "ケニア",
+			"about": "マサイマラなど、ケニアの広い草原で狩りをします。"
+		},
+		"elephant": {
+			"name": "ゾウ",
+			"homeName": "ボツワナ",
+			"about": "ボツワナには、ほかのどの国よりも多くのゾウがいます。その多くはオカバンゴ・デルタの近くにすんでいます。"
+		},
+		"penguin": {
+			"name": "ケープペンギン",
+			"homeName": "南アフリカ共和国",
+			"about": "南アフリカ共和国の海岸や島に巣を作ります。ケープタウンの近くのボルダーズ・ビーチには、群れが1つすんでいます。"
+		},
+		"panda": {
+			"name": "ジャイアントパンダ",
+			"homeName": "中国",
+			"about": "中国中部の山の竹林にすんでいます。その大部分は四川省にいます。"
+		},
+		"red-panda": {
+			"name": "レッサーパンダ",
+			"homeName": "ネパール",
+			"about": "ネパールなど、ヒマラヤ山脈東部のすずしい山の森で木に登ります。"
+		},
+		"snow-monkey": {
+			"name": "ニホンザル",
+			"homeName": "日本",
+			"about": "ほかのどのサルよりも北にすんでいます。冬には温泉に入ります。"
+		},
+		"tiger": {
+			"name": "トラ",
+			"homeName": "インド",
+			"about": "世界の野生のトラの大部分はインドにいます。森や、シュンドルボンのマングローブ林にすんでいます。"
+		},
+		"orangutan": {
+			"name": "オランウータン",
+			"homeName": "インドネシア",
+			"about": "ボルネオ島とスマトラ島の2つの島だけにすんでいます。熱帯雨林の高い木の上でくらしています。"
+		},
+		"camel": {
+			"name": "フタコブラクダ",
+			"homeName": "モンゴル",
+			"about": "こぶが2つあるラクダで、ゴビ砂漠にすんでいます。そこの夏は暑く、冬の気温は0℃よりずっと低くなります。"
+		},
+		"puffin": {
+			"name": "ニシツノメドリ",
+			"homeName": "アイスランド",
+			"about": "冬は海の上ですごします。アイスランドのがけには、ほかのどの国よりも多くのニシツノメドリが巣を作ります。"
+		},
+		"reindeer": {
+			"name": "トナカイ",
+			"homeName": "フィンランド",
+			"about": "フィンランド北部のラップランドの森や、木のない丘にすんでいます。飼い主が群れの世話をしています。"
+		},
+		"hedgehog": {
+			"name": "ハリネズミ",
+			"homeName": "イギリス",
+			"about": "イギリス各地の生け垣や庭、森のはしにすんでいます。冬の間は眠っています。"
+		},
+		"brown-bear": {
+			"name": "ヒグマ",
+			"homeName": "ルーマニア",
+			"about": "カルパティア山脈の森にすんでいます。ヨーロッパでルーマニアよりヒグマが多い国は、ロシアだけです。"
+		},
+		"polar-bear": {
+			"name": "ホッキョクグマ",
+			"homeName": "ノルウェー",
+			"about": "スバールバル諸島のまわりの海氷の上でくらしています。このノルウェーの島々は、北極圏のずっと内側にあります。"
+		},
+		"kiwi": {
+			"name": "キーウィ",
+			"homeName": "ニュージーランド",
+			"about": "飛べない鳥で、ニュージーランドだけにすんでいます。夜に森の地面で食べ物を探します。"
+		},
+		"quokka": {
+			"name": "クオッカ",
+			"homeName": "オーストラリア",
+			"about": "大部分は、西オーストラリア州の沖にあるロットネスト島にすんでいます。"
+		},
+		"tree-kangaroo": {
+			"name": "キノボリカンガルー",
+			"homeName": "パプアニューギニア",
+			"about": "木に登るカンガルーです。ニューギニア島の山の熱帯雨林で、木の上でくらしています。"
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "国境と海岸線のデータです。Learn Mapsは、Mike Bostockのworld-atlasにあるデータ（ISCライセンス）を使っています。"
+		},
+		"natural-earth-places": {
+			"note": "それぞれの首都の位置のデータです。18の小さな島や地域の首都は含まれていません。その18の首都と、赤道ギニアの新しい首都は、Learn Mapsが手作業で地図に加えました。"
+		},
+		"natural-earth-physical": {
+			"note": "川、湖、山脈、砂漠、海のデータです。大洋の名前は、Learn Mapsが手作業で地図に加えました。"
+		},
+		"us-census": {
+			"note": "50の州の境界のデータです。Learn Mapsは、Mike Bostockのus-atlasにあるデータ（ISCライセンス）を使っています。州都は、Learn Mapsが手作業で地図に加えました。"
+		},
+		"us-popest": {
+			"note": "それぞれの州に住む人の数と、2020年の国勢調査での人数のデータです。"
+		},
+		"us-gazetteer": {
+			"note": "それぞれの州の陸地の面積と水面の面積のデータです。"
+		},
+		"us-acs": {
+			"note": "一部の世帯を選んで行う調査です。そのため、それぞれの数値は誤差のある推計です。"
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "アメリカ合衆国以外で、専用の地図がある国の州や省などの境界のデータです。Learn Mapsは、この境界をもとにそれぞれの面積を測っています。州都などは、Learn Mapsが手作業で地図に加えました。"
+		},
+		"inegi-census": {
+			"note": "メキシコのそれぞれの州の人口、年齢、生まれた場所、教育、住居のデータです。一部の数値は、Learn Mapsがこの集計から計算しています。INEGIは、その数値を作成しておらず、推奨もしていません。"
+		},
+		"inegi-gdp": {
+			"note": "それぞれの州の経済の規模を、その年の価格で示すデータです。最も新しい年の数値は速報値です。"
+		},
+		"statcan-estimates": {
+			"note": "カナダのそれぞれの州と準州の、毎年7月1日の人口と年齢のデータです。"
+		},
+		"statcan-census": {
+			"note": "それぞれの州と準州の陸地の面積のデータです。母語、生まれた場所、先住民としてのアイデンティティ、教育について、国勢調査で人々が答えた内容も含みます。"
+		},
+		"statcan-accounts": {
+			"note": "それぞれの州と準州の経済の規模を、その年の価格で示すデータです。"
+		},
+		"statcan-life": {
+			"note": "それぞれの州と準州で生まれた赤ちゃんの平均寿命のデータです。Statistics Canadaは、ユーコン準州の数値を示していません。"
+		},
+		"ibge-census": {
+			"note": "ブラジルのそれぞれの州の2022年と2010年の人口、面積、住民の年齢、住居、教育のデータです。"
+		},
+		"ibge-estimates": {
+			"note": "毎年7月1日のそれぞれの州の人口を、IBGEが推計したデータです。"
+		},
+		"ibge-accounts": {
+			"note": "それぞれの州の経済の規模を、その年の価格で示すデータです。"
+		},
+		"japan-yearbook": {
+			"note": "日本の47の都道府県の人口、土地、経済のデータです。この年鑑のデータは、国勢調査、土地の調査、出生の記録、都道府県の経済計算によるものです。"
+		},
+		"eurostat-regions": {
+			"note": "EUの各地方の人口、土地、経済、暮らしのデータです。Learn Mapsは、ドイツの州、イタリアの州、スペインの自治州に使っています。"
+		},
+		"dwd-regional": {
+			"note": "ドイツのそれぞれの州の、毎年の平均的な天候のデータです。Learn Mapsは、1991年から2020年までの平均を計算しています。"
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "それぞれの州の、毎年の平均気温と降水量のデータです。Learn Mapsは、過去30年の平均を計算しています。"
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "それぞれの州の最高地点のデータです。Learn Mapsは、デナリとほかのいくつかの山頂に、より新しい測量の数値を使っています。"
+		},
+		"commons-state-flags": {
+			"note": "50の州の旗のデータです。旗の形はそれぞれ元のままです。Learn Mapsは、それを小さな画像に描き直しています。"
+		},
+		"country-flag-icons": {
+			"note": "縦横の比が2：3の国旗のデータです。ソマリランドと北キプロスの国旗はありません。そのため、国旗のゲームにこの2か所は出ません。"
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Mapsは、これを台湾だけに使っています。FAOが台湾について報告していないためです。"
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bankがそれぞれの国の土地に占める保護区の割合を計算し、World Bankのライセンスで公表しています。"
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

@@ -4,9 +4,10 @@
 	// places: the continent last opened, or failing that the one furthest along, opening
 	// on the first country not yet seen. A continent that is finished, or not begun, is
 	// not offered.
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { CONTINENTS, countriesIn } from '#lib/data/countries.ts';
-	import { figureTopic, isWhere, whereName } from '#lib/learn.ts';
+	import { continentOf, figureTopic, isWhere, topicName } from '#lib/learn.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { recent } from '#lib/state/recent.svelte.ts';
 
@@ -42,11 +43,13 @@
 			topic: figure.topic.id
 		})}
 	>
-		<span class="kicker">{strong ? 'Where you left off' : 'Carry on learning'}</span>
+		<span class="kicker">{strong ? m.learn.common.lastLesson : m.learn.continueCard.kicker}</span>
 		<strong>
-			{strong ? 'Carry on with ' : ''}{figure.topic.name}: {whereName(figure.where)}
+			{strong
+				? m.learn.continueCard.continueFigure(topicName(figure.topic), continentOf(figure.where))
+				: m.learn.continueCard.figure(topicName(figure.topic), continentOf(figure.where))}
 		</strong>
-		<span class="muted">{figure.seen} of {figure.of} seen</span>
+		<span class="muted">{m.learn.common.seen(figure.seen, figure.of)}</span>
 		{#if !strong}
 			<span class="bar"><span style:width="{(figure.seen / figure.of) * 100}%"></span></span>
 		{/if}
@@ -57,17 +60,17 @@
 		class:strong
 		href={resolve(`/learn/[continent]?at=${lesson.next.id}`, { continent: lesson.id })}
 	>
-		<span class="kicker">{strong ? 'Where you left off' : 'Carry on learning'}</span>
-		<strong>{strong ? `Carry on with ${lesson.name}` : lesson.name}</strong>
-		<span class="muted">{lesson.seen} of {lesson.total} seen</span>
+		<span class="kicker">{strong ? m.learn.common.lastLesson : m.learn.continueCard.kicker}</span>
+		<strong>{strong ? m.learn.common.continueWith(lesson.name) : lesson.name}</strong>
+		<span class="muted">{m.learn.common.seen(lesson.seen, lesson.total)}</span>
 		{#if !strong}
 			<span class="bar"><span style:width="{(lesson.seen / lesson.total) * 100}%"></span></span>
 		{/if}
 	</a>
 {:else if !strong && progress.ready}
 	<a class="card" href={resolve('/learn')}>
-		<span class="kicker">New here?</span>
-		<strong>Learn a continent</strong>
-		<span class="muted">Its countries, one at a time. No scores.</span>
+		<span class="kicker">{m.learn.continueCard.newHere}</span>
+		<strong>{m.learn.continueCard.learnContinent}</strong>
+		<span class="muted">{m.learn.continueCard.aboutLesson}</span>
 	</a>
 {/if}

@@ -10,24 +10,29 @@
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
-	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
 	import { hintsFor, shapePool, type Level } from '#lib/guess.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { roundLength } from '#lib/quiz.ts';
+	import { guessLabel, hintAndGuesses } from '#lib/spoken.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 
 	type Mode = 'type' | 'pick';
-	const MODES: { id: Mode; name: string; detail: string }[] = [
-		{ id: 'type', name: 'Type the name', detail: 'A hint after each wrong guess' },
-		{ id: 'pick', name: 'Pick from four', detail: 'Easier: one of four names is right' }
-	];
+	const game = GAMES.find((g) => g.id === 'shapes')!;
+	const say = m.quiz.shapes;
+	const MODES = (['type', 'pick'] as const).map((id) => ({
+		id,
+		name: say.modes[id],
+		detail: say.modeDetails[id]
+	}));
 
-	const LEVELS: { id: Level | 'all'; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'The biggest countries and best-known shapes' },
-		{ id: 'medium', name: 'Medium', detail: 'Mid-sized countries and shapes that stand out' },
-		{ id: 'hard', name: 'Hard', detail: 'Small countries and plain shapes' },
-		{ id: 'all', name: 'All', detail: 'Every one of them' }
-	];
+	const LEVELS = (['easy', 'medium', 'hard', 'all'] as const).map((id) => ({
+		id,
+		name: say.levels[id],
+		detail: say.levelDetails[id]
+	}));
 
 	let scope = $state('world');
 	let territories = $state(false);
@@ -38,7 +43,11 @@
 	// No round means the game is being set up.
 	const round = new Round();
 
-	const title = $derived(scopeName(scope) + (level === 'all' ? '' : `, ${level}`));
+	const title = $derived(
+		level === 'all'
+			? scopeName(scope)
+			: m.quiz.play.whereAndChoice(scopeName(scope), say.levels[level])
+	);
 	const poolFor = (where: string, withTerritories: boolean) =>
 		shapePool(where, withTerritories, level);
 	const pool = $derived(poolFor(scope, territories).map((c) => c.id));
@@ -70,25 +79,31 @@
 	}
 
 	// The question is over: say so, and what the capital is.
-	function finish(tone: 'good' | 'bad', lead: string) {
-		if (target) round.note = { tone, text: `${lead} Capital: ${target.capital}.` };
+	function finish(tone: 'good' | 'bad') {
+		if (!target) return;
+		const text = tone === 'good' ? say.correct : say.answer;
+		round.note = { tone, text: text(nameInSentence(target.id), target.capital) };
 	}
 
 	function pick(id: string) {
 		const outcome = round.answer(id);
 		if (!outcome || !target) return;
-		if (outcome.correct) return finish('good', `Correct — ${target.name}.`);
+		if (outcome.correct) return finish('good');
 		if (mode === 'type' && guessesLeft <= 0) return reveal();
+		// The hint this wrong guess brings up and the guesses left are shown below the box.
+		// A screen reader is told them with the verdict, in one go.
+		const hint = mode === 'type' ? hints[round.state.wrong.length - 1] : undefined;
 		round.note = {
 			tone: 'bad',
-			text: outcome.neighbour ? `Not ${nameOf(id)}, but it borders it.` : `Not ${nameOf(id)}.`
+			text: outcome.neighbour ? say.close(nameOf(id)) : say.notCorrect(nameOf(id)),
+			heard: hint && hintAndGuesses(hint.label, hint.value, guessesLeft)
 		};
 	}
 
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		finish('bad', `It is ${target.name}.`);
+		finish('bad');
 	}
 
 	$effect(() => {
@@ -117,7 +132,11 @@
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, level, mode, length });
 	const summary = $derived(
-		`${placesName(scope, territories)} · ${level === 'all' ? 'every level' : level} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
+		m.quiz.setup.summaryWithLevel(
+			placesName(scope, territories),
+			level === 'all' ? say.allLevels : say.levels[level],
+			say.modes[mode]
+		)
 	);
 	recall(
 		'shapes',
@@ -128,27 +147,29 @@
 	);
 </script>
 
-<svelte:head><title>Shapes — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Shapes · {title} · done"
+		kicker={m.quiz.play.complete(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Shape {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{say.shape(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			<h1>
-				{round.state.answered ? target.name : `Which ${territories ? 'place' : 'country'} is this?`}
+				{round.state.answered ? target.name : territories ? say.whichPlace : say.whichCountry}
 			</h1>
 		</div>
 
@@ -156,15 +177,20 @@
 			<Choices {round} onpick={pick} />
 		{:else if !round.state.answered}
 			<div class="stack-s">
-				<GuessBox {places} tried={round.state.wrong} onpick={pick} />
+				<GuessBox
+					{places}
+					tried={round.state.wrong}
+					onpick={pick}
+					label={guessLabel(territories ? m.quiz.noun.place : m.quiz.noun.country)}
+				/>
 				<p class="kicker">
-					{guessesLeft === 1 ? 'Last guess' : `${guessesLeft} guesses left`}
+					{guessesLeft === 1 ? say.lastGuess : say.guessesLeft(guessesLeft)}
 				</p>
 			</div>
 		{/if}
 
 		{#if mode === 'type' && round.state.wrong.length}
-			<ul class="row" aria-label="Wrong guesses">
+			<ul class="row" aria-label={say.wrongGuesses}>
 				{#each round.state.wrong as id (id)}
 					<li class="chip tried">{nameOf(id)}</li>
 				{/each}
@@ -174,7 +200,7 @@
 		{#snippet pending()}
 			{#if mode === 'type'}
 				{#if round.state.wrong.length}
-					<dl class="stack-s" aria-label="Hints">
+					<dl class="stack-s" aria-label={say.hints}>
 						{#each hints.slice(0, round.state.wrong.length) as hint (hint.label)}
 							<div class="tile">
 								<dt class="kicker">{hint.label}</dt>
@@ -183,26 +209,30 @@
 						{/each}
 					</dl>
 				{/if}
-				<button class="btn" onclick={reveal}>Show the answer</button>
+				<button class="btn" onclick={reveal}>{m.quiz.play.showAnswer}</button>
 			{/if}
 		{/snippet}
 	</RoundPlay>
 {:else}
 	<GameSetup
 		game="shapes"
-		about="You see one outline, with no map around it and nothing to show how big it is. Name it, then see where it is."
-		label={count
-			? `Start — ${count} ${count === 1 ? 'shape' : 'shapes'}`
-			: 'No shapes in this choice'}
+		about={say.about}
+		label={count ? m.quiz.setup.startShapes(count) : m.quiz.setup.noShapes}
 		onstart={() => begin(pool, count)}
 		disabled={!count}
 		{summary}
 		{settings}
 	>
-		<RoundSetup bind:scope bind:territories bind:length many="How many shapes" pool={poolFor}>
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+		<RoundSetup
+			bind:scope
+			bind:territories
+			bind:length
+			many={m.quiz.setup.shapeCount}
+			pool={poolFor}
+		>
+			<Choice legend={m.quiz.setup.level} bind:value={level} options={LEVELS} />
 
-			<Choice legend="How to answer" bind:value={mode} options={MODES} />
+			<Choice legend={m.quiz.setup.howToAnswer} bind:value={mode} options={MODES} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

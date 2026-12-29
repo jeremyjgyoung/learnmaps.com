@@ -12,17 +12,18 @@
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFacings, sayDegrees, type Facing, type Level } from '#lib/games/north.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const LEVELS: { id: Level; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'Far apart' },
-		{ id: 'medium', name: 'Medium', detail: 'Closer' },
-		{ id: 'hard', name: 'Hard', detail: 'A few degrees' }
-	];
+	const game = ALL_GAMES.find((g) => g.id === 'further-north')!;
+	const LEVELS: { id: Level; name: string; detail: string }[] = (
+		['easy', 'medium', 'hard'] as const
+	).map((id) => ({ id, name: m.games.common.levels[id], detail: m.games.north.gaps[id] }));
 
 	let scope = $state('world');
 	let territories = $state(false);
@@ -44,7 +45,7 @@
 
 	onMount(() => capitals.load());
 
-	const title = $derived(`${scopeName(scope)}, ${level}`);
+	const title = $derived(m.games.common.title(scopeName(scope), level));
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 
 	const question = $derived(round.question);
@@ -52,7 +53,7 @@
 
 	const city = (id: string) => capitals.all?.[id]?.name ?? nameOf(id);
 	// A capital with its country, as the choices and the results name it.
-	const label = (id: string) => `${city(id)}, ${nameOf(id)}`;
+	const label = (id: string) => m.games.north.capitalOf(city(id), nameOf(id));
 
 	function begin() {
 		const all = capitals.all;
@@ -76,10 +77,15 @@
 		const right = id === question.target;
 		round.settle(right, right ? [] : [id]);
 		const other = facing.a === question.target ? facing.b : facing.a;
-		const where = (place: string) => `${city(place)} is at ${sayDegrees(all[place], facing.way)}`;
+		const where = (place: string) => ({
+			capital: city(place),
+			degrees: sayDegrees(all[place], facing.way)
+		});
 		round.note = {
 			tone: right ? 'good' : 'bad',
-			text: `${right ? 'Correct' : 'Not this time'} — ${where(question.target)}, ${where(other)}.`
+			text: right
+				? m.games.north.correct(where(question.target), where(other))
+				: m.games.north.notCorrect(where(question.target), where(other))
 		};
 	}
 
@@ -98,14 +104,14 @@
 				kind: 'point',
 				x: all[id].x,
 				y: all[id].y,
-				label: `${all[id].name} ${sayDegrees(all[id], facing.way)}`
+				label: m.games.north.pointLabel(all[id].name, sayDegrees(all[id], facing.way))
 			}))
 		});
 	});
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, level });
-	const summary = $derived(`${placesName(scope, territories)} · ${level}`);
+	const summary = $derived(m.games.common.summary(placesName(scope, territories), level));
 	recall(
 		'further-north',
 		() => settings,
@@ -115,40 +121,40 @@
 	);
 </script>
 
-<svelte:head><title>Further north? — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Further north? · {title} · done"
+		kicker={m.games.common.done(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
 		{label}
 	>
 		<AfterRound game="further-north" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && facing}
 	<RoundPlay {round}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Pair {round.state.index + 1} of {round.questions.length} · {title}
+					{m.games.common.progress.pair(round.state.index + 1, round.questions.length, title)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>Which capital is further {facing.way}?</h1>
+			<h1>{m.games.north.ask[facing.way]}</h1>
 		</div>
 
 		<Choices {round} onpick={pick} {label} />
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="further-north"
-		about="You get two capital cities and a direction. Pick the one that lies further that way. The map shows both once you have answered. East and west are only asked of two capitals in the same continent."
-		label="Start — {length} pairs"
+		about={m.games.north.about}
+		label={m.games.common.start.pairs(Number(length))}
 		onstart={begin}
 		waiting={capitals.all ? null : capitals.waiting}
 		{summary}
@@ -158,10 +164,10 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many pairs"
+			many={m.games.common.howMany.pairs}
 			lengths={['5', '10', '20']}
 		>
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+			<Choice legend={m.games.common.howHard} bind:value={level} options={LEVELS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

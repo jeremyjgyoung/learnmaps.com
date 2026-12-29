@@ -7,6 +7,8 @@ import type { LandLayer, LandTable, Region, Unit } from './data/lands/types.ts';
 import type { GroupId } from './data/layers.ts';
 import type { Packed } from './figures.ts';
 import type { Box, Point } from './geo.ts';
+import { loadLandWords, m } from './i18n/index.ts';
+import { localizeLand } from './i18n/tables.ts';
 import type { Capital } from './state/capitals.svelte.ts';
 
 /** Where a land's units are on its sheet (written by the land's build script). */
@@ -77,34 +79,57 @@ const opened: Record<string, Land> = {};
 const asked: Record<string, Promise<Land>> = {};
 
 function assemble(info: LandInfo, table: LandTable, meta: Meta, flags: Flags): Land {
-	const all: Scope = { id: info.id, name: `All ${info.count}`, detail: `Every ${info.one}` };
-	return {
-		...info,
-		...table,
-		...meta,
+	// A round on a region of one or two units would be no round.
+	const regions = table.regions.flatMap((region) => {
+		const size = table.units.filter((u) => u.region === region.id).length;
+		return size >= 3 ? [{ region, size }] : [];
+	});
+	const own = {
 		flags,
 		unit: Object.fromEntries(table.units.map((u) => [u.id, u])),
 		layer: Object.fromEntries(table.layers.map((l) => [l.id, l])),
-		scopes: [
-			all,
-			// A round on a region of one or two units would be no round.
-			...table.regions.flatMap((r) => {
-				const size = table.units.filter((u) => u.region === r.id).length;
-				return size >= 3 ? [{ id: r.id, name: r.name, detail: `${size} ${info.many}` }] : [];
-			})
-		]
+		// Put in words each time it is read: a land is opened once, and then it serves the
+		// pages of every language.
+		get scopes(): readonly Scope[] {
+			const say = m.learn.scope;
+			return [
+				{ id: info.id, name: say.all(info.count, info.many), detail: say.every(info.one) },
+				...regions.map(({ region, size }) => ({
+					id: region.id,
+					name: region.name,
+					detail: say.count(size, info.one, info.many)
+				}))
+			];
+		}
 	};
+	// Each part is taken as it is defined, not as it reads now: a name that the tables give
+	// in the language of the page (i18n/overlay.ts) goes on doing so.
+	return Object.defineProperties(
+		{},
+		{
+			...Object.getOwnPropertyDescriptors(info),
+			...Object.getOwnPropertyDescriptors(table),
+			...Object.getOwnPropertyDescriptors(meta),
+			...Object.getOwnPropertyDescriptors(own)
+		}
+	) as Land;
 }
 
-/** Fetch a land. Safe to call more than once: it is fetched once. */
+/**
+ * Fetch a land, and its words in the language of the page. Safe to call more than once:
+ * the land is fetched once, and its words once for each language.
+ */
 export function loadLand(id: string): Promise<Land> {
 	const info = LAND[id];
 	const table = tables[`./data/lands/${id}.ts`];
 	if (!info || !table) return Promise.reject(new Error(`No land ${id}`));
 	asked[id] ??= Promise.all([table(), landFile(id, 'meta'), landFile(id, 'flags', {})]).then(
-		([t, meta, flags]) => (opened[id] = assemble(info, t, meta, flags))
+		([t, meta, flags]) => {
+			localizeLand(t);
+			return (opened[id] = assemble(info, t, meta, flags));
+		}
 	);
-	return asked[id];
+	return Promise.all([asked[id], loadLandWords(id)]).then(([found]) => found);
 }
 
 /** A land already opened. The pages under /[land] can count on theirs. */
@@ -135,7 +160,7 @@ export function regionName(l: Land, id: string): string {
 
 /** What a round's "where" is called: a region's name, or "All 50 states". */
 export function scopeName(l: Land, scope: string): string {
-	return isRegion(l, scope) ? regionName(l, scope) : `All ${l.count} ${l.many}`;
+	return isRegion(l, scope) ? regionName(l, scope) : m.learn.scope.allNamed(l.count, l.many);
 }
 
 /** The units a round can ask about: one region's, or all of them. */

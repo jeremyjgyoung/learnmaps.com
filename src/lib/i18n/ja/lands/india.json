@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "ラージャスターン州",
+			"regionLabel": "地方",
+			"figuresTitle": "インドの州と連邦直轄領",
+			"figuresNote": "Learn Mapsは、現在、インドの州と連邦直轄領の数値を示していません。Learn Mapsが読み取ることができ、出典として示すことができる公式の表が、見つかりませんでした。最高地点はWikipediaの一覧によるものです。説明はLearn Mapsが書きました。"
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "北部"
+		},
+		"in-central": {
+			"name": "中部"
+		},
+		"in-east": {
+			"name": "東部"
+		},
+		"in-north-east": {
+			"name": "北東部"
+		},
+		"in-west": {
+			"name": "西部"
+		},
+		"in-south": {
+			"name": "南部"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "ジャンムー・カシミール連邦直轄領",
+			"capital": "スリナガル",
+			"peak": "ヌン山",
+			"note": "冬はジャンムー"
+		},
+		"in-ladakh": {
+			"name": "ラダック連邦直轄領",
+			"capital": "レー",
+			"peak": "サルトロカンリ山",
+			"note": "カルギルとともに首府"
+		},
+		"in-himachal-pradesh": {
+			"name": "ヒマーチャルプラデーシュ州",
+			"capital": "シムラ",
+			"peak": "レオパルギル山",
+			"note": "冬はダラムサラ"
+		},
+		"in-punjab": {
+			"name": "パンジャブ州",
+			"capital": "チャンディーガル",
+			"city": "ルディアナ",
+			"note": "ハリヤーナ州と共有"
+		},
+		"in-chandigarh": {
+			"name": "チャンディーガル連邦直轄領",
+			"capital": "チャンディーガル"
+		},
+		"in-haryana": {
+			"name": "ハリヤーナ州",
+			"capital": "チャンディーガル",
+			"city": "ファリダバード",
+			"peak": "カロー山",
+			"note": "パンジャブ州と共有"
+		},
+		"in-delhi": {
+			"name": "デリー連邦直轄領",
+			"capital": "ニューデリー",
+			"peak": "デヘリ"
+		},
+		"in-rajasthan": {
+			"name": "ラージャスターン州",
+			"capital": "ジャイプル",
+			"peak": "グルシカール山"
+		},
+		"in-uttarakhand": {
+			"name": "ウッタラーカンド州",
+			"capital": "デヘラードゥーン",
+			"peak": "ナンダデビ山",
+			"note": "夏はガイルサイン"
+		},
+		"in-uttar-pradesh": {
+			"name": "ウッタルプラデーシュ州",
+			"capital": "ラクナウ",
+			"peak": "アムソト山"
+		},
+		"in-madhya-pradesh": {
+			"name": "マディヤプラデーシュ州",
+			"capital": "ボパール",
+			"city": "インドール",
+			"peak": "ドゥープガル山"
+		},
+		"in-chhattisgarh": {
+			"name": "チャッティースガル州",
+			"capital": "ライプル",
+			"peak": "ナンディラージ山"
+		},
+		"in-bihar": {
+			"name": "ビハール州",
+			"capital": "パトナ",
+			"peak": "ソメーシュワル要塞"
+		},
+		"in-jharkhand": {
+			"name": "ジャールカンド州",
+			"capital": "ラーンチー",
+			"city": "ジャムシェドプル",
+			"peak": "パラスナート山"
+		},
+		"in-west-bengal": {
+			"name": "西ベンガル州",
+			"capital": "コルカタ",
+			"peak": "サンダクフー山"
+		},
+		"in-odisha": {
+			"name": "オディシャ州",
+			"capital": "ブバネシュワル",
+			"peak": "デオマリ山"
+		},
+		"in-sikkim": {
+			"name": "シッキム州",
+			"capital": "ガントク",
+			"peak": "カンチェンジュンガ山"
+		},
+		"in-arunachal-pradesh": {
+			"name": "アルナーチャルプラデーシュ州",
+			"capital": "イタナガル",
+			"peak": "カントー山"
+		},
+		"in-assam": {
+			"name": "アッサム州",
+			"capital": "ディスプル",
+			"city": "グワハティ"
+		},
+		"in-nagaland": {
+			"name": "ナガランド州",
+			"capital": "コヒマ",
+			"city": "ディマプル",
+			"peak": "サラマティ山"
+		},
+		"in-manipur": {
+			"name": "マニプル州",
+			"capital": "インパール",
+			"peak": "テンプー山"
+		},
+		"in-mizoram": {
+			"name": "ミゾラム州",
+			"capital": "アイゾール",
+			"peak": "ポーンプイ山"
+		},
+		"in-tripura": {
+			"name": "トリプラ州",
+			"capital": "アガルタラ",
+			"peak": "ベトリンチップ山"
+		},
+		"in-meghalaya": {
+			"name": "メガラヤ州",
+			"capital": "シロン",
+			"peak": "シロン山"
+		},
+		"in-gujarat": {
+			"name": "グジャラート州",
+			"capital": "ガンディーナガル",
+			"city": "アーメダバード",
+			"peak": "パルガティヤドンガル山"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "ダドラ・ナガルハベリおよびダマン・ディウ連邦直轄領",
+			"capital": "ダマン",
+			"city": "シルバッサ"
+		},
+		"in-maharashtra": {
+			"name": "マハーラーシュトラ州",
+			"capital": "ムンバイ",
+			"peak": "カルスバイ山",
+			"note": "冬はナグプル"
+		},
+		"in-goa": {
+			"name": "ゴア州",
+			"capital": "パナジ",
+			"city": "バスコダガマ",
+			"peak": "ソンソゴル山"
+		},
+		"in-telangana": {
+			"name": "テランガーナ州",
+			"capital": "ハイデラバード",
+			"peak": "ドリグッタ山"
+		},
+		"in-andhra-pradesh": {
+			"name": "アーンドラプラデーシュ州",
+			"capital": "アマラバティ",
+			"city": "ビシャカパトナム",
+			"peak": "アルマコンダ山"
+		},
+		"in-karnataka": {
+			"name": "カルナータカ州",
+			"capital": "ベンガルール",
+			"peak": "ムッラヤナギリ山"
+		},
+		"in-kerala": {
+			"name": "ケーララ州",
+			"capital": "ティルバナンタプラム",
+			"peak": "アナムディ山"
+		},
+		"in-tamil-nadu": {
+			"name": "タミルナードゥ州",
+			"capital": "チェンナイ",
+			"peak": "ドッダベッタ山"
+		},
+		"in-puducherry": {
+			"name": "プドゥチェリー連邦直轄領",
+			"capital": "プドゥチェリー"
+		},
+		"in-lakshadweep": {
+			"name": "ラクシャディープ連邦直轄領",
+			"capital": "カバラッティ"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "アンダマン・ニコバル諸島連邦直轄領",
+			"capital": "スリビジャヤプラム",
+			"peak": "サドル山",
+			"note": "2024年までの名前はポートブレア"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "連邦直轄領"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "カシミール語とドーグリー語"
+		},
+		"Ladakhi": {
+			"name": "ラダック語"
+		},
+		"Punjabi": {
+			"name": "パンジャブ語"
+		},
+		"Bengali": {
+			"name": "ベンガル語"
+		},
+		"Odia": {
+			"name": "オディア語"
+		},
+		"Nepali": {
+			"name": "ネパール語"
+		},
+		"Assamese": {
+			"name": "アッサム語"
+		},
+		"Meitei": {
+			"name": "メイテイ語"
+		},
+		"Mizo": {
+			"name": "ミゾ語"
+		},
+		"Bengali and Kokborok": {
+			"name": "ベンガル語とコクボロック語"
+		},
+		"Khasi and Garo": {
+			"name": "カシ語とガロ語"
+		},
+		"Gujarati": {
+			"name": "グジャラート語"
+		},
+		"Marathi": {
+			"name": "マラーティー語"
+		},
+		"Konkani": {
+			"name": "コンカニ語"
+		},
+		"Telugu": {
+			"name": "テルグ語"
+		},
+		"Kannada": {
+			"name": "カンナダ語"
+		},
+		"Malayalam": {
+			"name": "マラヤーラム語"
+		},
+		"Tamil": {
+			"name": "タミル語"
+		}
+	}
+}

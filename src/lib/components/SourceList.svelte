@@ -10,12 +10,12 @@
 <ul class="fine">
 	{#each sources as s (s.id)}
 		<li>
-			<a href={s.url} rel="external">{s.work}</a>, {s.by}.
+			<a href={s.url} rel="external"><bdi>{s.work}</bdi></a>, <bdi>{s.by}</bdi>.
 			{#if s.licence}
 				<a class="licence" href={LICENCES[s.licence]} rel="external license">{s.licence}</a>.
 			{/if}
-			{#if s.note}<span class="muted">{s.note}</span>{/if}
-			{#if s.notice}<span class="muted">{s.notice}</span>{/if}
+			{#if s.note}<span class="muted" dir="auto">{s.note}</span>{/if}
+			{#if s.notice}<span class="muted" dir="auto">{s.notice}</span>{/if}
 		</li>
 	{/each}
 </ul>
@@ -25,6 +25,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+
+	/* A notice can have an address in it, longer than a phone is wide. */
+	li {
+		overflow-wrap: anywhere;
 	}
 
 	.licence {

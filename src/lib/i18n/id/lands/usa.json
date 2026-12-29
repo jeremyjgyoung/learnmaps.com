@@ -1,0 +1,502 @@
+{
+	"land-tables": {
+		"usa": {
+			"example": "Ohio",
+			"regionLabel": "Kawasan",
+			"joinedLabel": "Menjadi negara bagian",
+			"figuresFrom": "Census Bureau dan lembaga lain Amerika Serikat",
+			"figuresTitle": "Angka negara bagian Amerika Serikat",
+			"figuresIntro": "Angka-angkanya berasal dari lembaga Amerika Serikat yang menerbitkannya.",
+			"figuresLicence": "Karya pemerintah nasional berada di domain publik.",
+			"figuresNote": "Learn Maps menghitung 4 angka dari angka-angka lain, yaitu Kepadatan penduduk, Pertumbuhan sejak 2020, Perairan, dan Produksi per orang. Suhu serta Hujan dan salju adalah rata-rata 30 tahun. Learn Maps menulis deskripsi negara bagian."
+		}
+	},
+	"land-regions": {
+		"us-northeast": {
+			"name": "Timur Laut"
+		},
+		"us-midwest": {
+			"name": "Barat Tengah"
+		},
+		"us-south": {
+			"name": "Selatan"
+		},
+		"us-west": {
+			"name": "Barat"
+		}
+	},
+	"units": {
+		"us-maine": {
+			"name": "Maine",
+			"capital": "Augusta",
+			"city": "Portland",
+			"peak": "Gunung Katahdin"
+		},
+		"us-new-hampshire": {
+			"name": "New Hampshire",
+			"capital": "Concord",
+			"city": "Manchester",
+			"peak": "Gunung Washington"
+		},
+		"us-vermont": {
+			"name": "Vermont",
+			"capital": "Montpelier",
+			"city": "Burlington",
+			"peak": "Gunung Mansfield"
+		},
+		"us-massachusetts": {
+			"name": "Massachusetts",
+			"capital": "Boston",
+			"city": "Boston",
+			"peak": "Gunung Greylock"
+		},
+		"us-rhode-island": {
+			"name": "Rhode Island",
+			"capital": "Providence",
+			"city": "Providence",
+			"peak": "Bukit Jerimoth"
+		},
+		"us-connecticut": {
+			"name": "Connecticut",
+			"capital": "Hartford",
+			"city": "Bridgeport",
+			"peak": "Lereng selatan Gunung Frissell"
+		},
+		"us-new-york": {
+			"name": "New York",
+			"capital": "Albany",
+			"city": "Kota New York",
+			"peak": "Gunung Marcy"
+		},
+		"us-new-jersey": {
+			"name": "New Jersey",
+			"capital": "Trenton",
+			"city": "Newark",
+			"peak": "High Point"
+		},
+		"us-pennsylvania": {
+			"name": "Pennsylvania",
+			"capital": "Harrisburg",
+			"city": "Philadelphia",
+			"peak": "Gunung Davis"
+		},
+		"us-ohio": {
+			"name": "Ohio",
+			"capital": "Columbus",
+			"city": "Columbus",
+			"peak": "Bukit Campbell"
+		},
+		"us-michigan": {
+			"name": "Michigan",
+			"capital": "Lansing",
+			"city": "Detroit",
+			"peak": "Gunung Arvon"
+		},
+		"us-indiana": {
+			"name": "Indiana",
+			"capital": "Indianapolis",
+			"city": "Indianapolis",
+			"peak": "Bukit Hoosier"
+		},
+		"us-illinois": {
+			"name": "Illinois",
+			"capital": "Springfield",
+			"city": "Chicago",
+			"peak": "Charles Mound"
+		},
+		"us-wisconsin": {
+			"name": "Wisconsin",
+			"capital": "Madison",
+			"city": "Milwaukee",
+			"peak": "Bukit Timms"
+		},
+		"us-minnesota": {
+			"name": "Minnesota",
+			"capital": "Saint Paul",
+			"city": "Minneapolis",
+			"peak": "Gunung Eagle"
+		},
+		"us-iowa": {
+			"name": "Iowa",
+			"capital": "Des Moines",
+			"city": "Des Moines",
+			"peak": "Hawkeye Point"
+		},
+		"us-missouri": {
+			"name": "Missouri",
+			"capital": "Jefferson City",
+			"city": "Kansas City",
+			"peak": "Gunung Taum Sauk"
+		},
+		"us-north-dakota": {
+			"name": "Dakota Utara",
+			"capital": "Bismarck",
+			"city": "Fargo",
+			"peak": "White Butte"
+		},
+		"us-south-dakota": {
+			"name": "Dakota Selatan",
+			"capital": "Pierre",
+			"city": "Sioux Falls",
+			"peak": "Puncak Black Elk"
+		},
+		"us-nebraska": {
+			"name": "Nebraska",
+			"capital": "Lincoln",
+			"city": "Omaha",
+			"peak": "Panorama Point"
+		},
+		"us-kansas": {
+			"name": "Kansas",
+			"capital": "Topeka",
+			"city": "Wichita",
+			"peak": "Gunung Sunflower"
+		},
+		"us-delaware": {
+			"name": "Delaware",
+			"capital": "Dover",
+			"city": "Wilmington",
+			"peak": "Ebright Azimuth"
+		},
+		"us-maryland": {
+			"name": "Maryland",
+			"capital": "Annapolis",
+			"city": "Baltimore",
+			"peak": "Hoye-Crest di Gunung Backbone"
+		},
+		"us-virginia": {
+			"name": "Virginia",
+			"capital": "Richmond",
+			"city": "Virginia Beach",
+			"peak": "Gunung Rogers"
+		},
+		"us-west-virginia": {
+			"name": "Virginia Barat",
+			"capital": "Charleston",
+			"city": "Charleston",
+			"peak": "Spruce Knob"
+		},
+		"us-kentucky": {
+			"name": "Kentucky",
+			"capital": "Frankfort",
+			"city": "Louisville",
+			"peak": "Gunung Black"
+		},
+		"us-north-carolina": {
+			"name": "Carolina Utara",
+			"capital": "Raleigh",
+			"city": "Charlotte",
+			"peak": "Gunung Mitchell"
+		},
+		"us-south-carolina": {
+			"name": "Carolina Selatan",
+			"capital": "Columbia",
+			"city": "Charleston",
+			"peak": "Gunung Sassafras"
+		},
+		"us-tennessee": {
+			"name": "Tennessee",
+			"capital": "Nashville",
+			"city": "Nashville",
+			"peak": "Kuwohi (Clingmans Dome)"
+		},
+		"us-georgia": {
+			"name": "Georgia",
+			"capital": "Atlanta",
+			"city": "Atlanta",
+			"peak": "Brasstown Bald"
+		},
+		"us-florida": {
+			"name": "Florida",
+			"capital": "Tallahassee",
+			"city": "Jacksonville",
+			"peak": "Bukit Britton"
+		},
+		"us-alabama": {
+			"name": "Alabama",
+			"capital": "Montgomery",
+			"city": "Huntsville",
+			"peak": "Gunung Cheaha"
+		},
+		"us-mississippi": {
+			"name": "Mississippi",
+			"capital": "Jackson",
+			"city": "Jackson",
+			"peak": "Gunung Woodall"
+		},
+		"us-arkansas": {
+			"name": "Arkansas",
+			"capital": "Little Rock",
+			"city": "Little Rock",
+			"peak": "Gunung Magazine"
+		},
+		"us-louisiana": {
+			"name": "Louisiana",
+			"capital": "Baton Rouge",
+			"city": "New Orleans",
+			"peak": "Gunung Driskill"
+		},
+		"us-oklahoma": {
+			"name": "Oklahoma",
+			"capital": "Kota Oklahoma",
+			"city": "Kota Oklahoma",
+			"peak": "Black Mesa"
+		},
+		"us-texas": {
+			"name": "Texas",
+			"capital": "Austin",
+			"city": "Houston",
+			"peak": "Puncak Guadalupe"
+		},
+		"us-montana": {
+			"name": "Montana",
+			"capital": "Helena",
+			"city": "Billings",
+			"peak": "Puncak Granite"
+		},
+		"us-idaho": {
+			"name": "Idaho",
+			"capital": "Boise",
+			"city": "Boise",
+			"peak": "Puncak Borah"
+		},
+		"us-wyoming": {
+			"name": "Wyoming",
+			"capital": "Cheyenne",
+			"city": "Cheyenne",
+			"peak": "Puncak Gannett"
+		},
+		"us-colorado": {
+			"name": "Colorado",
+			"capital": "Denver",
+			"city": "Denver",
+			"peak": "Gunung Elbert"
+		},
+		"us-new-mexico": {
+			"name": "New Mexico",
+			"capital": "Santa Fe",
+			"city": "Albuquerque",
+			"peak": "Puncak Wheeler"
+		},
+		"us-arizona": {
+			"name": "Arizona",
+			"capital": "Phoenix",
+			"city": "Phoenix",
+			"peak": "Puncak Humphreys"
+		},
+		"us-utah": {
+			"name": "Utah",
+			"capital": "Salt Lake City",
+			"city": "Salt Lake City",
+			"peak": "Puncak Kings"
+		},
+		"us-nevada": {
+			"name": "Nevada",
+			"capital": "Carson City",
+			"city": "Las Vegas",
+			"peak": "Puncak Boundary"
+		},
+		"us-washington": {
+			"name": "Washington",
+			"capital": "Olympia",
+			"city": "Seattle",
+			"peak": "Gunung Rainier"
+		},
+		"us-oregon": {
+			"name": "Oregon",
+			"capital": "Salem",
+			"city": "Portland",
+			"peak": "Gunung Hood"
+		},
+		"us-california": {
+			"name": "California",
+			"capital": "Sacramento",
+			"city": "Los Angeles",
+			"peak": "Gunung Whitney"
+		},
+		"us-alaska": {
+			"name": "Alaska",
+			"capital": "Juneau",
+			"city": "Anchorage",
+			"peak": "Denali (Gunung McKinley)"
+		},
+		"us-hawaii": {
+			"name": "Hawaii",
+			"capital": "Honolulu",
+			"city": "Honolulu",
+			"peak": "Mauna Kea"
+		}
+	},
+	"land-figure-groups": {
+		"usa/people": {
+			"name": "Penduduk"
+		},
+		"usa/land": {
+			"name": "Daratan"
+		},
+		"usa/economy": {
+			"name": "Ekonomi"
+		},
+		"usa/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"usa/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"usa/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² daratan.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"usa/growth": {
+			"name": "Pertumbuhan sejak 2020",
+			"unit": "% penduduk lebih banyak daripada pada 2020",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa banyak tambahan penduduk di sana sejak sensus April 2020, dalam persen. Angka di bawah 0 berarti penduduk negara bagian itu berkurang.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"usa/cities": {
+			"name": "Penduduk kota",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tinggal di kota kecil dan kota besar, bukan di perdesaan.",
+			"most": "Penduduk kota terbanyak",
+			"least": "Penduduk kota paling sedikit"
+		},
+		"usa/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"usa/born-abroad": {
+			"name": "Lahir di negara lain",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang lahir di negara lain dan pindah ke Amerika Serikat.",
+			"most": "Terbanyak lahir di negara lain",
+			"least": "Paling sedikit lahir di negara lain"
+		},
+		"usa/area": {
+			"name": "Luas daratan",
+			"unit": "km² daratan",
+			"suffix": " km²",
+			"about": "Ini adalah luas daratan negara bagian itu. Angka ini tidak menyertakan danau, sungai, dan perairan pantai.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"usa/water": {
+			"name": "Perairan",
+			"unit": "% negara bagian",
+			"suffix": "%",
+			"about": "Ini adalah bagian negara bagian itu yang berupa danau, sungai, dan perairan pantai, bukan daratan.",
+			"most": "Perairan terbanyak",
+			"least": "Perairan paling sedikit"
+		},
+		"usa/highest-point": {
+			"name": "Titik tertinggi",
+			"unit": "m di atas permukaan laut",
+			"suffix": " m",
+			"about": "Ini adalah ketinggian titik tertinggi di negara bagian itu di atas permukaan laut.",
+			"most": "Tertinggi",
+			"least": "Terendah"
+		},
+		"usa/temperature": {
+			"name": "Suhu",
+			"unit": "°C, rata-rata satu tahun",
+			"suffix": " °C",
+			"about": "Ini adalah rata-rata suhu udara di seluruh negara bagian itu dalam satu tahun. Ini adalah rata-rata 30 tahun.",
+			"most": "Terpanas",
+			"least": "Terdingin"
+		},
+		"usa/rain": {
+			"name": "Hujan dan salju",
+			"unit": "mm per tahun",
+			"suffix": " mm",
+			"about": "Ini adalah rata-rata hujan dan salju yang turun di seluruh negara bagian itu dalam satu tahun. Ini adalah rata-rata 30 tahun.",
+			"most": "Terbasah",
+			"least": "Terkering"
+		},
+		"usa/economy": {
+			"name": "Ukuran ekonomi",
+			"unit": "dolar per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah nilai semua barang yang dibuat dan semua jasa yang dijual di negara bagian itu dalam satu tahun.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"usa/output": {
+			"name": "Produksi per orang",
+			"unit": "dolar per orang per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah ukuran ekonomi negara bagian itu, dibagi jumlah penduduknya.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"usa/household-income": {
+			"name": "Pendapatan rumah tangga",
+			"unit": "dolar per tahun",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah pendapatan median rumah tangga dalam satu tahun. Separuh rumah tangga berpendapatan lebih banyak dan separuh lagi lebih sedikit.",
+			"most": "Pendapatan rumah tangga tertinggi",
+			"least": "Pendapatan rumah tangga terendah"
+		},
+		"usa/poverty": {
+			"name": "Kemiskinan",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang tinggal di rumah tangga dengan pendapatan di bawah garis kemiskinan nasional.",
+			"most": "Kemiskinan tertinggi",
+			"least": "Kemiskinan terendah"
+		},
+		"usa/home-value": {
+			"name": "Nilai rumah",
+			"unit": "dolar",
+			"suffix": "",
+			"prefix": "$",
+			"about": "Ini adalah nilai median rumah, menurut perkiraan pemiliknya. Separuh rumah memiliki nilai yang lebih tinggi.",
+			"most": "Nilai rumah tertinggi",
+			"least": "Nilai rumah terendah"
+		},
+		"usa/life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana hari ini jika angka kematian tidak berubah.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek"
+		},
+		"usa/degree": {
+			"name": "Penduduk bergelar sarjana",
+			"unit": "% orang dewasa",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 25 tahun ke atas yang menyelesaikan pendidikan universitas 4 tahun.",
+			"most": "Terbanyak bergelar sarjana",
+			"least": "Paling sedikit bergelar sarjana"
+		},
+		"usa/home-owners": {
+			"name": "Pemilik rumah",
+			"unit": "% rumah tangga",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah tangga yang memiliki rumah yang mereka tinggali.",
+			"most": "Pemilik rumah terbanyak",
+			"least": "Pemilik rumah paling sedikit"
+		}
+	}
+}

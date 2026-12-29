@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import CarryOn from '#lib/components/CarryOn.svelte';
 	import CountryCard from '#lib/components/CountryCard.svelte';
@@ -8,8 +8,11 @@
 	import ReviewLink from '#lib/components/ReviewLink.svelte';
 	import TodayCard from '#lib/components/TodayCard.svelte';
 	import { COUNTRIES, COUNTRY, continentName, countriesIn } from '#lib/data/countries.ts';
-	import { nameOf } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence } from '#lib/geo.ts';
 	import { FEATURE, kindName, PHYSICAL } from '#lib/data/physical.ts';
+	import { byName } from '#lib/i18n/format.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
 	import { featureOf, physical } from '#lib/state/physical.svelte.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
@@ -23,6 +26,8 @@
 	let picked = $state<string | null>(null);
 
 	const oceans = PHYSICAL.filter((p) => p.kind === 'ocean').length;
+	// The game that tests the rivers and mountains.
+	const waterGame = GAMES.find((g) => g.id === 'land-and-water')!;
 
 	// The country card shows the figures, and the map its capital.
 	onMount(() => {
@@ -54,7 +59,7 @@
 		id: c.id,
 		name: c.name,
 		note: continentName(c.continent)
-	})).sort((a, b) => a.name.localeCompare(b.name));
+	})).sort((a, b) => byName(a.name, b.name));
 
 	// Outline the continent the selected country belongs to.
 	const outlined = $derived(selected ? (COUNTRY[selected]?.continent ?? null) : null);
@@ -104,23 +109,23 @@
 	}
 </script>
 
-<svelte:head><title>Learn Maps — explore the world</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.atlas.home.title)}</title></svelte:head>
 
 {#if selected}
 	<CountryCard id={selected} onpick={pickCountry} onclose={() => (selected = null)} />
-	<p class="visually-hidden" role="status">{nameOf(selected)} selected</p>
+	<p class="visually-hidden" role="status">{m.atlas.common.selected(nameInSentence(selected))}</p>
 {:else if water}
 	<div class="stack">
 		<div class="stack-s">
 			<div class="top">
-				<a class="btn small" href={resolve('/')} data-sveltekit-noscroll>‹ Countries</a>
-				<span class="kicker">{PHYSICAL.length - oceans} to find · {oceans} oceans</span>
+				<a class="btn small" href={resolve('/')} data-sveltekit-noscroll>
+					‹ {m.atlas.common.countries}
+				</a>
+				<span class="kicker">{m.atlas.home.waterCount(PHYSICAL.length - oceans, oceans)}</span>
 			</div>
-			<h1>Rivers and mountains</h1>
+			<h1>{m.atlas.common.riversAndMountains}</h1>
 			<p class="muted" role="status">
-				{physical.all
-					? 'Tap a river, lake, mountain range, desert or sea on the map to name it.'
-					: physical.waiting}
+				{physical.all ? m.atlas.home.waterHint : physical.waiting}
 			</p>
 		</div>
 
@@ -128,34 +133,33 @@
 			{@const p = FEATURE[picked]}
 			<div class="tile" role="status">
 				<span class="kicker">
-					{kindName(p.kind)} · {p.region === 'oceans' ? 'The oceans' : continentName(p.region)}
+					{kindName(p.kind)} · {p.region === 'oceans'
+						? m.atlas.home.theOceans
+						: continentName(p.region)}
 				</span>
 				<strong>{p.name}</strong>
 			</div>
 		{/if}
 
-		<a class="btn" href={resolve('/play/land-and-water')}>Test yourself: Land and water</a>
+		<a class="btn" href={resolve('/play/land-and-water')}>
+			{m.atlas.common.test(waterGame.name)}
+		</a>
 	</div>
 {:else}
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">
-				{progress.seenTotal} of {COUNTRIES.length} countries and territories seen
-			</p>
-			<h1>Click any country to start learning it</h1>
-			<p class="muted">
-				A map of the world to learn from: a lesson for every continent, games to test yourself, and
-				an atlas of figures.
-			</p>
+			<p class="kicker">{m.atlas.home.seen(progress.seenTotal, COUNTRIES.length)}</p>
+			<h1>{m.atlas.home.heading}</h1>
+			<p class="muted">{m.atlas.home.intro}</p>
 		</div>
 
 		<div class="find">
-			<label class="kicker" for="find">Find</label>
+			<label class="kicker" for="find">{m.atlas.home.find}</label>
 			<FindBox id="find" {places} onpick={pickCountry} />
 		</div>
 
 		<div class="stack-s">
-			<h2 class="kicker">Or start here</h2>
+			<h2 class="kicker">{m.atlas.home.startHere}</h2>
 			<TodayCard />
 			<CarryOn />
 			<ReviewLink />

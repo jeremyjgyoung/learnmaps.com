@@ -1,7 +1,9 @@
 // Name them all: every place in a pool is to be named by typing, until the map is full.
 // The same rules play a game of countries, of capitals, or of rivers and seas: a thing
 // to name is an `Item`, whatever it is. Pure functions only.
-import { ALSO, fold } from '#lib/guess.ts';
+import { fold, otherNames, plain } from '#lib/guess.ts';
+import { english } from '#lib/i18n/overlay.ts';
+import { lang, m } from '#lib/i18n/index.ts';
 import { shuffle, type Rng } from '#lib/quiz.ts';
 
 /** Something to name: its id, the name that is typed, and other names that count. */
@@ -68,12 +70,11 @@ export function picks(order: Order): boolean {
 
 /**
  * What is compared when a whole name is typed: no case, accents, spaces or punctuation,
- * "St" for "Saint" and "&" for "and", so that "st johns" is "St. John's".
+ * "St" for "Saint", "&" for "and" and no "the" in front, so that "st johns" is
+ * "St. John's" and "The Gambia" is "Gambia".
  */
 export function squash(text: string): string {
-	return fold(text.replaceAll('&', ' and '))
-		.replace(/\bst\b/g, 'saint')
-		.replaceAll(' ', '');
+	return plain(fold(text.replaceAll('&', ' and '))).replaceAll(' ', '');
 }
 
 /** Every name an item answers to, squashed. */
@@ -296,12 +297,27 @@ export function stop(play: Play, why: 'quit' | 'time'): Play {
 	return play.over ? play : { ...play, target: null, over: why };
 }
 
-/** The first letter of a name and how long it is: "Starts with B, 7 letters". */
-export function hintFor(name: string): string {
-	const letters = [...name].filter((c) => /\p{L}/u.test(c));
+// A letter as a reader counts it, in any script: an accent or a vowel sign is part of the
+// letter it is written on.
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
+/** What a hint says of a name: its first letter, how many letters it has, and in how many words. */
+function hintParts(name: string): [first: string, letters: number, words: number] {
+	const letters = Array.from(graphemes.segment(name), (g) => g.segment).filter((g) =>
+		/\p{L}/u.test(g)
+	);
 	const words = name.trim().split(/\s+/).length;
-	const size = `${letters.length} letters${words > 1 ? ` in ${words} words` : ''}`;
-	return `Starts with ${letters[0]?.toUpperCase() ?? '?'}, ${size}`;
+	return [letters[0]?.toLocaleUpperCase(lang().tag) ?? '?', letters.length, words];
+}
+
+/** The first letter of a name and how long it is: "The name starts with B. It has 7 letters." */
+export function hintFor(name: string): string {
+	return m.naming.hints.shown(...hintParts(name));
+}
+
+/** The same hint as a screen reader is told it when it comes up. */
+export function hintHeard(name: string): string {
+	return m.naming.hints.heard(...hintParts(name));
 }
 
 /** The score: how many were named outright, with help, shown, and which are left. */
@@ -326,13 +342,17 @@ export function timeFor(places: number): number {
 
 /** "4:05" */
 export function clock(seconds: number): string {
-	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+	return m.naming.clock(Math.floor(seconds / 60), seconds % 60);
 }
 
 // ---------- countries and capitals as things to name ----------
 
 /** Other names a capital answers to, by country id. */
 export const CAPITAL_ALSO: Record<string, string[]> = {
+	// The seat of government. Sucre is the capital in law.
+	bolivia: ['La Paz'],
+	// The capital until January 2026, when it moved to Ciudad de la Paz.
+	'equatorial-guinea': ['Malabo'],
 	india: ['Delhi'],
 	kazakhstan: ['Nur-Sultan'],
 	'south-africa': ['Cape Town', 'Bloemfontein'],
@@ -343,25 +363,35 @@ export const CAPITAL_ALSO: Record<string, string[]> = {
 
 /**
  * The names a capital answers to, from how it is written in the country data: a note in
- * brackets is dropped, "Sucre and La Paz" is either, and "None" is no capital at all.
+ * brackets is dropped, "Sucre and La Paz" would be either, and "None" is no capital at
+ * all. The country data names one capital for each place; CAPITAL_ALSO has the others.
  */
 export function capitalNames(capital: string): string[] {
-	const plain = capital.replace(/\s*\(.*\)\s*$/, '');
-	return plain === 'None' ? [] : plain.split(' and ');
+	// A language may write the brackets of the note in its own form: （…）.
+	const bare = capital.replace(/\s*[(（].*[)）]\s*$/, '');
+	return bare === 'None' ? [] : bare.split(' and ');
 }
 
 type Place = { id: string; name: string; capital: string };
 
 /** Each place as its own name to type. */
 export function countryItems(places: readonly Place[]): Item[] {
-	return places.map((p) => ({ id: p.id, name: p.name, also: ALSO[p.id] ?? [] }));
+	// The English name is an answer in every language: many people know a place by it.
+	return places.map((p) => ({
+		id: p.id,
+		name: p.name,
+		also: [...otherNames(p.id), english(p, 'name')]
+	}));
 }
 
 /** Each place as its capital to type. A place with no capital is left out. */
 export function capitalItems(places: readonly Place[]): Item[] {
 	return places.flatMap((p) => {
+		// Whether there is a capital is told by the English: a language has its own word
+		// for "None". The English names are answers in every language.
+		const inEnglish = capitalNames(english(p, 'capital'));
 		const [name, ...more] = capitalNames(p.capital);
-		if (!name) return [];
-		return [{ id: p.id, name, also: [...more, ...(CAPITAL_ALSO[p.id] ?? [])] }];
+		if (!inEnglish.length || !name) return [];
+		return [{ id: p.id, name, also: [...more, ...inEnglish, ...(CAPITAL_ALSO[p.id] ?? [])] }];
 	});
 }

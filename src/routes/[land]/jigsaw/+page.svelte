@@ -9,22 +9,27 @@
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
 	import { DROPS, HINT_AFTER, piecesFor, type Level } from '#lib/games/jigsaw.ts';
+	import { GAMES } from '#lib/games/registry.ts';
 	import { nameInSentence } from '#lib/geo.ts';
-	import { capitalised, pool as poolOf, scopeName } from '#lib/lands.ts';
+	import { m } from '#lib/i18n/index.ts';
+	import { pool as poolOf, scopeName } from '#lib/lands.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
+	import { towards as whichWay } from '#lib/spoken.ts';
 	import { here } from '#lib/state/land.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 	import { sheetFor } from '#lib/sheets.ts';
 
-	const LEVELS: { id: Level; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'The borders are drawn in' },
-		{ id: 'hard', name: 'Hard', detail: 'One blank shape, no borders' }
-	];
+	const say = m.quiz.jigsaw;
+	const LEVELS = (['easy', 'hard'] as const).map((id) => ({
+		id,
+		name: say.levels[id],
+		detail: say.levelDetails[id]
+	}));
 	const land = here();
 	const game = `${land.prefix}-jigsaw` as const;
-	const name = land.games.jigsaw?.name ?? 'Jigsaw';
+	const name = land.games.jigsaw?.name ?? GAMES.find((g) => g.id === 'jigsaw')!.name;
 	const sheet = sheetFor(land.id);
 
 	// A round opens on one region, where the land has regions: a board of a few pieces,
@@ -39,7 +44,7 @@
 	let drops = $state(0);
 
 	const round = new Round();
-	const title = $derived(`${scopeName(land, scope)}, ${level}`);
+	const title = $derived(m.quiz.play.whereAndChoice(scopeName(land, scope), say.levels[level]));
 	const states = $derived(poolOf(land, scope).map((u) => u.id));
 	// The units that make good pieces: big enough to hold on this board, and in one piece.
 	const pool = $derived(
@@ -75,28 +80,30 @@
 		round.next();
 	}
 
-	function drop(hit: boolean) {
+	function drop(hit: boolean, towards: string) {
 		if (!target || round.state.answered) return;
 		if (hit) {
 			round.settle(drops === 0);
-			round.note = { tone: 'good', text: `In place — ${target.name}.` };
+			round.note = { tone: 'good', text: say.correct(target.name) };
 			return;
 		}
 		drops += 1;
 		if (drops >= DROPS) return reveal();
 		round.note = {
 			tone: 'bad',
-			text: drops >= HINT_AFTER ? 'Not there. Its place is outlined now.' : 'Not there. Try again.'
+			text: drops >= HINT_AFTER ? say.notCorrectOutlined : say.notCorrect,
+			// The board shows how far off the piece is; a screen reader is told which way to go.
+			heard: whichWay(towards)
 		};
 	}
 
 	function reveal() {
 		if (!target) return;
 		round.giveUp();
-		round.note = { tone: 'bad', text: `${target.name} ${target.plural ? 'go' : 'goes'} here.` };
+		round.note = { tone: 'bad', text: say.positionOf(nameInSentence(target.id)) };
 	}
 
-	const said = (miss: Result) => (miss.shown ? 'it was placed for you' : 'not placed first time');
+	const said = (miss: Result) => (miss.shown ? say.putForYou : say.notFirstTry);
 
 	$effect(() => {
 		if (question) setMap({ sheet: land.id, view: scope, colour: 'plain', stage: jigsaw });
@@ -113,7 +120,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, length, level });
-	const summary = $derived(`${scopeName(land, scope)} · ${level}`);
+	const summary = $derived(m.quiz.setup.summary(scopeName(land, scope), say.levels[level]));
 	recall(
 		game,
 		() => settings,
@@ -123,7 +130,7 @@
 	);
 </script>
 
-<svelte:head><title>{name} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(name)}</title></svelte:head>
 
 {#snippet jigsaw()}
 	<Jigsaw
@@ -141,46 +148,43 @@
 
 {#if round.finished}
 	<RoundResults
-		kicker="{name} · {title} · done"
+		kicker={m.quiz.play.complete(name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 		{said}
 	>
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Piece {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{say.piece(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			<h1>
 				{round.state.answered
 					? target.name
-					: `Where ${target.plural ? 'do' : 'does'} ${nameInSentence(target.id)} go?`}
+					: (target.plural ? say.whereGo : say.whereGoes)(nameInSentence(target.id))}
 			</h1>
 			{#if !round.state.answered}
-				<p class="muted">
-					Drag the piece into place on the board. From the keyboard, move it with the arrow keys and
-					press Enter to drop it.
-				</p>
+				<p class="muted">{say.how}</p>
 			{/if}
 		</div>
 
 		{#snippet pending()}
-			<button class="btn" onclick={reveal}>Place it for me</button>
+			<button class="btn" onclick={reveal}>{say.putForMe}</button>
 		{/snippet}
 	</RoundPlay>
 {:else}
 	<GameSetup
 		{game}
-		about="{capitalised(
-			land.the
-		)} is drawn blank. Its {land.many} are dealt to you one at a time, each at its true size on the map, and you drag each to where it goes."
-		label="Start — {count} {count === 1 ? 'piece' : 'pieces'}"
+		about={say.aboutLand(land.the, land.many)}
+		label={m.quiz.setup.startPieces(count)}
 		onstart={() => begin(pool, count)}
 		disabled={!count}
 		{summary}
@@ -190,14 +194,14 @@
 			bind:scope
 			territories={false}
 			bind:length
-			many="How many pieces"
+			many={m.quiz.setup.pieceCount}
 			where={false}
 			kinds={false}
 		>
 			{#if land.scopes.length > 1}
-				<Choice legend="Where" bind:value={scope} options={land.scopes} />
+				<Choice legend={m.quiz.setup.where} bind:value={scope} options={land.scopes} />
 			{/if}
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+			<Choice legend={m.quiz.setup.level} bind:value={level} options={LEVELS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

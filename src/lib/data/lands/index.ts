@@ -20,10 +20,13 @@ export const LANDS: readonly LandInfo[] = [
 		title: 'Map of the United States',
 		tagline: 'Its 50 states and their capitals',
 		games: {
-			states: { name: 'US states', blurb: 'Find a state, or name the one lit up.' },
-			capitals: { name: 'State capitals', blurb: 'Match states and capitals, or pin one.' },
-			shapes: { name: 'State shapes', blurb: 'Name a state from its bare outline.' },
-			jigsaw: { name: 'State jigsaw', blurb: 'Drag the states into place on a blank map.' }
+			states: { name: 'US states', blurb: 'Find a state, or name the highlighted one.' },
+			capitals: {
+				name: 'State capitals',
+				blurb: 'Match states and capitals, or put a pin on the map.'
+			},
+			shapes: { name: 'State shapes', blurb: 'Name a state from its outline.' },
+			jigsaw: { name: 'State jigsaw', blurb: 'Drag each state to its position on a blank map.' }
 		}
 	},
 	{
@@ -32,16 +35,21 @@ export const LANDS: readonly LandInfo[] = [
 		country: 'mexico',
 		name: 'Mexico',
 		the: 'Mexico',
-		one: 'state',
-		many: 'states',
+		// Mexico City is not a state. Mexico's own name for the 32 together, the states and
+		// the city, is "entidades federativas".
+		one: 'federal entity',
+		many: 'federal entities',
 		count: 32,
 		title: 'Map of Mexico',
 		tagline: 'Its 31 states and Mexico City',
 		games: {
-			states: { name: 'Mexico’s states', blurb: 'Find a state, or name the one lit up.' },
-			capitals: { name: 'Mexico’s capitals', blurb: 'Match states and capitals, or pin one.' },
-			shapes: { name: 'Mexico’s shapes', blurb: 'Name a state from its bare outline.' },
-			jigsaw: { name: 'Mexico jigsaw', blurb: 'Drag the states into place on a blank map.' }
+			states: { name: 'Mexico’s states', blurb: 'Find a state, or name the highlighted one.' },
+			capitals: {
+				name: 'Mexico’s capitals',
+				blurb: 'Match states and capitals, or put a pin on the map.'
+			},
+			shapes: { name: 'Mexico’s shapes', blurb: 'Name a state from its outline.' },
+			jigsaw: { name: 'Mexico jigsaw', blurb: 'Drag each state to its position on a blank map.' }
 		}
 	},
 	{
@@ -58,19 +66,19 @@ export const LANDS: readonly LandInfo[] = [
 		games: {
 			states: {
 				name: 'Canada’s provinces',
-				blurb: 'Find a province, or name the one lit up.'
+				blurb: 'Find a province, or name the highlighted one.'
 			},
 			capitals: {
 				name: 'Canada’s capitals',
-				blurb: 'Match provinces and capitals, or pin one.'
+				blurb: 'Match provinces and capitals, or put a pin on the map.'
 			},
 			shapes: {
 				name: 'Canada’s shapes',
-				blurb: 'Name a province from its bare outline.'
+				blurb: 'Name a province from its outline.'
 			},
 			jigsaw: {
 				name: 'Canada jigsaw',
-				blurb: 'Drag the provinces into place on a blank map.'
+				blurb: 'Drag each province to its position on a blank map.'
 			}
 		}
 	},
@@ -80,16 +88,21 @@ export const LANDS: readonly LandInfo[] = [
 		country: 'brazil',
 		name: 'Brazil',
 		the: 'Brazil',
-		one: 'state',
-		many: 'states',
+		// The Federal District is not a state. Brazil's own name for the 27 together, the
+		// states and the district, is "unidades federativas".
+		one: 'federative unit',
+		many: 'federative units',
 		count: 27,
 		title: 'Map of Brazil',
 		tagline: 'Its 26 states and the Federal District',
 		games: {
-			states: { name: 'Brazil’s states', blurb: 'Find a state, or name the one lit up.' },
-			capitals: { name: 'Brazil’s capitals', blurb: 'Match states and capitals, or pin one.' },
-			shapes: { name: 'Brazil’s shapes', blurb: 'Name a state from its bare outline.' },
-			jigsaw: { name: 'Brazil jigsaw', blurb: 'Drag the states into place on a blank map.' }
+			states: { name: 'Brazil’s states', blurb: 'Find a state, or name the highlighted one.' },
+			capitals: {
+				name: 'Brazil’s capitals',
+				blurb: 'Match states and capitals, or put a pin on the map.'
+			},
+			shapes: { name: 'Brazil’s shapes', blurb: 'Name a state from its outline.' },
+			jigsaw: { name: 'Brazil jigsaw', blurb: 'Drag each state to its position on a blank map.' }
 		}
 	},
 	{
@@ -104,10 +117,13 @@ export const LANDS: readonly LandInfo[] = [
 		title: 'Map of Germany',
 		tagline: 'Its 16 states',
 		games: {
-			states: { name: 'Germany’s states', blurb: 'Find a state, or name the one lit up.' },
-			capitals: { name: 'Germany’s capitals', blurb: 'Match states and capitals, or pin one.' },
-			shapes: { name: 'Germany’s shapes', blurb: 'Name a state from its bare outline.' },
-			jigsaw: { name: 'Germany jigsaw', blurb: 'Drag the states into place on a blank map.' }
+			states: { name: 'Germany’s states', blurb: 'Find a state, or name the highlighted one.' },
+			capitals: {
+				name: 'Germany’s capitals',
+				blurb: 'Match states and capitals, or put a pin on the map.'
+			},
+			shapes: { name: 'Germany’s shapes', blurb: 'Name a state from its outline.' },
+			jigsaw: { name: 'Germany jigsaw', blurb: 'Drag each state to its position on a blank map.' }
 		}
 	},
 	{
@@ -122,10 +138,13 @@ export const LANDS: readonly LandInfo[] = [
 		title: 'Map of Italy',
 		tagline: 'Its 20 regions',
 		games: {
-			states: { name: 'Italy’s regions', blurb: 'Find a region, or name the one lit up.' },
-			capitals: { name: 'Italy’s capitals', blurb: 'Match regions and capitals, or pin one.' },
-			shapes: { name: 'Italy’s shapes', blurb: 'Name a region from its bare outline.' },
-			jigsaw: { name: 'Italy jigsaw', blurb: 'Drag the regions into place on a blank map.' }
+			states: { name: 'Italy’s regions', blurb: 'Find a region, or name the highlighted one.' },
+			capitals: {
+				name: 'Italy’s capitals',
+				blurb: 'Match regions and capitals, or put a pin on the map.'
+			},
+			shapes: { name: 'Italy’s shapes', blurb: 'Name a region from its outline.' },
+			jigsaw: { name: 'Italy jigsaw', blurb: 'Drag each region to its position on a blank map.' }
 		}
 	},
 	{
@@ -138,12 +157,15 @@ export const LANDS: readonly LandInfo[] = [
 		many: 'communities and cities',
 		count: 19,
 		title: 'Map of Spain',
-		tagline: 'Its 17 communities and two cities',
+		tagline: 'Its 17 communities and 2 cities',
 		games: {
-			states: { name: 'Spain’s communities', blurb: 'Find a community, or name the one lit up.' },
+			states: {
+				name: 'Spain’s communities',
+				blurb: 'Find a community, or name the highlighted one.'
+			},
 			capitals: { name: 'Spain’s capitals', blurb: 'Match communities and capitals.' },
-			shapes: { name: 'Spain’s shapes', blurb: 'Name a community from its bare outline.' },
-			jigsaw: { name: 'Spain jigsaw', blurb: 'Drag the communities into place.' }
+			shapes: { name: 'Spain’s shapes', blurb: 'Name a community from its outline.' },
+			jigsaw: { name: 'Spain jigsaw', blurb: 'Drag each community to its position on a blank map.' }
 		}
 	},
 	{
@@ -159,9 +181,15 @@ export const LANDS: readonly LandInfo[] = [
 		tagline: 'Its 47 prefectures',
 		// No game of capitals: thirty prefectures are named after theirs.
 		games: {
-			states: { name: 'Japan’s prefectures', blurb: 'Find a prefecture, or name the one lit up.' },
-			shapes: { name: 'Japan’s shapes', blurb: 'Name a prefecture from its bare outline.' },
-			jigsaw: { name: 'Japan jigsaw', blurb: 'Drag the prefectures into place.' }
+			states: {
+				name: 'Japan’s prefectures',
+				blurb: 'Find a prefecture, or name the highlighted one.'
+			},
+			shapes: { name: 'Japan’s shapes', blurb: 'Name a prefecture from its outline.' },
+			jigsaw: {
+				name: 'Japan jigsaw',
+				blurb: 'Drag each prefecture to its position on a blank map.'
+			}
 		}
 	},
 	{
@@ -176,10 +204,10 @@ export const LANDS: readonly LandInfo[] = [
 		title: 'Map of India',
 		tagline: 'Its 28 states and 8 union territories',
 		games: {
-			states: { name: 'India’s states', blurb: 'Find a state, or name the one lit up.' },
+			states: { name: 'India’s states', blurb: 'Find a state, or name the highlighted one.' },
 			capitals: { name: 'India’s capitals', blurb: 'Match states and capitals.' },
-			shapes: { name: 'India’s shapes', blurb: 'Name a state from its bare outline.' },
-			jigsaw: { name: 'India jigsaw', blurb: 'Drag the states into place.' }
+			shapes: { name: 'India’s shapes', blurb: 'Name a state from its outline.' },
+			jigsaw: { name: 'India jigsaw', blurb: 'Drag each state to its position on a blank map.' }
 		}
 	},
 	{
@@ -194,10 +222,10 @@ export const LANDS: readonly LandInfo[] = [
 		title: 'Map of China',
 		tagline: 'Its provinces and regions, with Hong Kong and Macau',
 		games: {
-			states: { name: 'China’s provinces', blurb: 'Find a province, or name the one lit up.' },
+			states: { name: 'China’s provinces', blurb: 'Find a province, or name the highlighted one.' },
 			capitals: { name: 'China’s capitals', blurb: 'Match provinces and capitals.' },
-			shapes: { name: 'China’s shapes', blurb: 'Name a province from its bare outline.' },
-			jigsaw: { name: 'China jigsaw', blurb: 'Drag the provinces into place.' }
+			shapes: { name: 'China’s shapes', blurb: 'Name a province from its outline.' },
+			jigsaw: { name: 'China jigsaw', blurb: 'Drag each province to its position on a blank map.' }
 		}
 	}
 ];

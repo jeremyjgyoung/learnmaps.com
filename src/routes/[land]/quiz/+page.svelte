@@ -2,16 +2,18 @@
 	// Find one of a land's units on its map, or name the one lit up: the Quiz, on the
 	// land's own map. Units missed come back under Review.
 	import { onDestroy } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import Choice from '#lib/components/Choice.svelte';
 	import Choices from '#lib/components/Choices.svelte';
 	import GameSetup from '#lib/components/GameSetup.svelte';
 	import RoundPlay from '#lib/components/RoundPlay.svelte';
 	import RoundResults from '#lib/components/RoundResults.svelte';
 	import RoundSetup from '#lib/components/RoundSetup.svelte';
-	import { nameOf } from '#lib/geo.ts';
-	import { capitalised, pool as poolOf, scopeName } from '#lib/lands.ts';
+	import { nameInSentence, nameOf } from '#lib/geo.ts';
+	import { pool as poolOf, scopeName } from '#lib/lands.ts';
 	import { REVEAL_AFTER, roundLength, type QuizType } from '#lib/quiz.ts';
+	import { highlightedPlace } from '#lib/spoken.ts';
 	import { here } from '#lib/state/land.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { recall } from '#lib/state/recent.svelte.ts';
@@ -19,14 +21,15 @@
 
 	const land = here();
 	const game = `${land.prefix}-states` as const;
+	const say = m.quiz.find;
 	const TYPES: { id: QuizType; name: string; detail: string }[] = [
 		{
 			id: 'find',
-			name: 'Find on the map',
-			detail: `"Find ${land.example}" — click the ${land.one}`
+			name: say.types.find,
+			detail: say.findDetailLand(land.example, land.one)
 		},
-		{ id: 'name', name: `Name the ${land.one}`, detail: 'One lights up — pick its name' },
-		{ id: 'mix', name: 'Mix', detail: 'Both kinds, alternating' }
+		{ id: 'name', name: say.nameUnit(land.one), detail: say.nameDetailLand(land.one) },
+		{ id: 'mix', name: say.types.mix, detail: say.mixDetail }
 	];
 	// How long a correct answer stays on screen before the next question appears.
 	const ADVANCE_MS = 1600;
@@ -57,23 +60,23 @@
 		const { kind, target } = question;
 		const outcome = round.answer(id);
 		if (!outcome) return;
-		const { name, capital } = land.unit[target];
+		const { capital } = land.unit[target];
+		const name = nameInSentence(target);
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
-				text: capital ? `Correct — ${name}. Capital: ${capital}.` : `Correct — ${name}.`
+				text: capital ? say.correct(name, capital) : say.correctNoCapital(name)
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else if (kind === 'name') {
-			round.note = { tone: 'bad', text: `Not ${nameOf(id)}. Try again.` };
+			round.note = { tone: 'bad', text: say.notCorrectName(nameOf(id)) };
 		} else {
-			const hint = outcome.neighbour
-				? `So close — that's ${nameOf(id)}. ${name} is right next door.`
-				: `That's ${nameOf(id)}.`;
-			round.note = {
-				tone: 'bad',
-				text: outcome.reveal ? `${hint} Look for the pulsing outline.` : hint
-			};
+			const chosen = nameInSentence(id);
+			// The outline of the answer pulses once it is given away, and the note says so.
+			const text = outcome.neighbour
+				? (outcome.reveal ? say.closeShown : say.close)(chosen, name)
+				: (outcome.reveal ? say.notCorrectShown : say.notCorrect)(chosen);
+			round.note = { tone: 'bad', text };
 		}
 	}
 
@@ -122,7 +125,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, type, length });
-	const summary = $derived(`${title} · ${TYPES.find((t) => t.id === type)!.name.toLowerCase()}`);
+	const summary = $derived(m.quiz.setup.summary(title, TYPES.find((t) => t.id === type)!.name));
 	recall(
 		game,
 		() => settings,
@@ -132,31 +135,37 @@
 	);
 </script>
 
-<svelte:head><title>{land.games.states.name} — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(land.games.states.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="{land.games.states.name} · {title} · done"
+		kicker={m.quiz.play.complete(land.games.states.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
-		<a class="btn" href={resolve(`/[land]/learn`, { land: land.id })}>Learn the {land.many}</a>
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<a class="btn" href={resolve(`/[land]/learn`, { land: land.id })}>
+			{m.quiz.play.learnUnits(land.many)}
+		</a>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
-				<p class="kicker">Question {round.state.index + 1} of {round.questions.length} · {title}</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<p class="kicker">
+					{m.quiz.play.question(round.state.index + 1, round.questions.length, title)}
+				</p>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			{#if question.kind === 'find'}
-				<h1>Find {nameOf(question.target)}</h1>
-				<p class="muted">Click the {land.one} on the map.</p>
+				<h1>{say.findPlace(nameInSentence(question.target))}</h1>
+				<p class="muted">{say.chooseOnMapLand(land.one)}</p>
 			{:else}
-				<h1>Which {land.one} is highlighted?</h1>
+				<!-- The map shows which one: a screen reader is told where it is, not its name. -->
+				<h1 aria-describedby="highlighted">{say.whichHighlightedLand(land.one)}</h1>
+				<p class="visually-hidden" id="highlighted">{highlightedPlace(question.target)}</p>
 			{/if}
 		</div>
 
@@ -167,10 +176,8 @@
 {:else}
 	<GameSetup
 		{game}
-		about="Find each {land.one} on the map of {land.the}, or name the one that lights up. {capitalised(
-			land.many
-		)} you miss come back under Review."
-		label="Start — {count} questions"
+		about={say.aboutLand(land.one, land.the)}
+		label={m.quiz.setup.startQuestions(count)}
 		onstart={() => begin()}
 		{summary}
 		{settings}
@@ -179,14 +186,14 @@
 			bind:scope
 			territories={false}
 			bind:length
-			many="How many questions"
+			many={m.quiz.setup.questionCount}
 			where={false}
 			kinds={false}
 		>
 			{#if land.scopes.length > 1}
-				<Choice legend="Where" bind:value={scope} options={land.scopes} />
+				<Choice legend={m.quiz.setup.where} bind:value={scope} options={land.scopes} />
 			{/if}
-			<Choice legend="Question type" bind:value={type} options={TYPES} />
+			<Choice legend={m.quiz.setup.questionType} bind:value={type} options={TYPES} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

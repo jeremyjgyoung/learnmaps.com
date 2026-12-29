@@ -22,7 +22,15 @@ import type { MapState } from './map.svelte.ts';
 import { progress } from './progress.svelte.ts';
 import { unlocks } from './unlocks.svelte.ts';
 
-export type Note = { tone: 'good' | 'bad'; text: string };
+export type Note = {
+	tone: 'good' | 'bad';
+	text: string;
+	/**
+	 * Said after the text to a screen reader only: what a sighted learner sees elsewhere
+	 * on the page as the answer is judged, such as a new hint or the guesses left.
+	 */
+	heard?: string;
+};
 
 // More missed places than this are outlined on the map but not named: too many to read.
 const NAMED_MISSES = 6;

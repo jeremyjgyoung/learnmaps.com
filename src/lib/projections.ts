@@ -6,54 +6,16 @@ export type Raw = (lambda: number, phi: number) => [number, number];
 
 export type ProjectionId = 'mercator' | 'equal-earth' | 'natural-earth' | 'globe';
 
-export type Projection = {
-	id: ProjectionId;
-	name: string;
-	/** A few words for the button. */
-	short: string;
-	keeps: string;
-	stretches: string;
-};
-
-export const PROJECTIONS: readonly Projection[] = [
-	{
-		id: 'mercator',
-		name: 'Mercator',
-		short: 'For steering a ship',
-		keeps:
-			'Angles, so small places keep their shapes and a course steered on one compass bearing is a straight line.',
-		stretches:
-			'Land far from the equator, more and more towards the poles, which it cannot show at all. Greenland looks as big as Africa, which is fourteen times bigger.'
-	},
-	{
-		id: 'equal-earth',
-		name: 'Equal Earth',
-		short: 'Every area true',
-		keeps: 'The area of every place, so sizes can be compared fairly anywhere on the map.',
-		stretches: 'Shapes, which are squashed and slanted towards the edges.'
-	},
-	{
-		id: 'natural-earth',
-		name: 'Natural Earth',
-		short: 'The map in this app',
-		keeps:
-			'Nothing exactly. It bends everything a little so that the world looks about right as a whole.',
-		stretches: 'Areas and shapes alike, but neither by much except near the poles.'
-	},
-	{
-		id: 'globe',
-		name: 'Globe',
-		short: 'No stretching at all',
-		keeps: 'Everything: areas, shapes, distances and directions, as on a real globe.',
-		stretches:
-			'Nothing, but it shows only half the world at once, and the edges are seen side on. Drag it to turn it.'
-	}
+/**
+ * The projections, in the order of their buttons. Each one's name and what it keeps and
+ * stretches are in the messages (`m.atlas.projections.kinds`), by its id.
+ */
+export const PROJECTIONS: readonly ProjectionId[] = [
+	'mercator',
+	'equal-earth',
+	'natural-earth',
+	'globe'
 ];
-
-export const PROJECTION = Object.fromEntries(PROJECTIONS.map((p) => [p.id, p])) as Record<
-	ProjectionId,
-	Projection
->;
 
 /** A projection part way between two others: `t` is 0 for the first and 1 for the second. */
 export function blend(a: Raw, b: Raw, t: number): Raw {

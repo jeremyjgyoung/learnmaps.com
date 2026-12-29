@@ -1,0 +1,247 @@
+{
+	"land-tables": {
+		"spain": {
+			"example": "Aragon",
+			"regionLabel": "Kawasan",
+			"joinedLabel": "Memperoleh pemerintahan sendiri",
+			"figuresFrom": "Eurostat",
+			"figuresTitle": "Angka komunitas Spanyol",
+			"figuresIntro": "Angka-angka ini berasal dari Eurostat, kantor statistik Uni Eropa.",
+			"figuresLicence": "Eurostat mengizinkan semua orang memakai angkanya jika mereka menyebut Eurostat sebagai sumbernya.",
+			"figuresNote": "Learn Maps menghitung 2 di antaranya dari jumlah penduduk Eurostat. Kedua angka itu adalah Kepadatan penduduk dan Pertumbuhan dalam 10 tahun. Eurostat tidak bertanggung jawab atas 2 angka ini. Benderanya berasal dari Wikimedia Commons, untuk komunitas yang benderanya ada dalam domain publik di sana. Learn Maps menulis deskripsi komunitas."
+		}
+	},
+	"units": {
+		"es-galicia": {
+			"name": "Galicia",
+			"capital": "Santiago de Compostela",
+			"city": "Vigo"
+		},
+		"es-asturias": {
+			"name": "Asturias",
+			"capital": "Oviedo",
+			"city": "Gijón"
+		},
+		"es-cantabria": {
+			"name": "Cantabria",
+			"capital": "Santander"
+		},
+		"es-basque-country": {
+			"name": "Negeri Basque",
+			"capital": "Vitoria-Gasteiz",
+			"city": "Bilbao"
+		},
+		"es-navarre": {
+			"name": "Navarra",
+			"capital": "Pamplona"
+		},
+		"es-la-rioja": {
+			"name": "La Rioja",
+			"capital": "Logroño"
+		},
+		"es-aragon": {
+			"name": "Aragon",
+			"capital": "Zaragoza"
+		},
+		"es-catalonia": {
+			"name": "Catalunya",
+			"capital": "Barcelona"
+		},
+		"es-castile-and-leon": {
+			"name": "Castilla dan León",
+			"capital": "Valladolid"
+		},
+		"es-madrid": {
+			"name": "Madrid",
+			"capital": "Madrid"
+		},
+		"es-extremadura": {
+			"name": "Extremadura",
+			"capital": "Mérida",
+			"city": "Badajoz"
+		},
+		"es-castilla-la-mancha": {
+			"name": "Castilla-La Mancha",
+			"capital": "Toledo",
+			"city": "Albacete"
+		},
+		"es-valencian-community": {
+			"name": "Komunitas Valencia",
+			"capital": "Valencia"
+		},
+		"es-murcia": {
+			"name": "Murcia",
+			"capital": "Murcia"
+		},
+		"es-andalusia": {
+			"name": "Andalusia",
+			"capital": "Sevilla"
+		},
+		"es-balearic-islands": {
+			"name": "Kepulauan Balears",
+			"capital": "Palma"
+		},
+		"es-canary-islands": {
+			"name": "Kepulauan Canaria",
+			"capital": "Las Palmas de Gran Canaria",
+			"note": "Bersama Santa Cruz de Tenerife"
+		},
+		"es-ceuta": {
+			"name": "Ceuta"
+		},
+		"es-melilla": {
+			"name": "Melilla"
+		}
+	},
+	"unit-kinds": {
+		"Autonomous community": {
+			"name": "Komunitas otonom"
+		},
+		"Autonomous city": {
+			"name": "Kota otonom"
+		}
+	},
+	"unit-languages": {
+		"Galician": {
+			"name": "Bahasa Galisia"
+		},
+		"Basque": {
+			"name": "Bahasa Basque"
+		},
+		"Basque, in the north": {
+			"name": "Bahasa Basque, di bagian utara"
+		},
+		"Catalan, and Aranese in one valley": {
+			"name": "Bahasa Katalan, dan bahasa Aran di satu lembah"
+		},
+		"Valencian": {
+			"name": "Bahasa Valencia"
+		},
+		"Catalan": {
+			"name": "Bahasa Katalan"
+		}
+	},
+	"land-figure-groups": {
+		"spain/people": {
+			"name": "Penduduk"
+		},
+		"spain/land": {
+			"name": "Daratan"
+		},
+		"spain/economy": {
+			"name": "Ekonomi"
+		},
+		"spain/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"spain/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada 1 Januari.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"spain/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² komunitas itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"spain/growth": {
+			"name": "Pertumbuhan dalam 10 tahun",
+			"unit": "% lebih banyak penduduk daripada 10 tahun sebelumnya",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah sejak 1 Januari 10 tahun sebelumnya.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"spain/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"spain/over-65": {
+			"name": "Usia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih.",
+			"most": "Usia 65 tahun ke atas terbanyak",
+			"least": "Usia 65 tahun ke atas paling sedikit"
+		},
+		"spain/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas total komunitas itu.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"spain/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "euro per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam euro pada tahun itu.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"spain/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah penduduk yang tinggal di sana.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"spain/income": {
+			"name": "Pendapatan per orang",
+			"unit": "euro per orang per tahun",
+			"suffix": "",
+			"prefix": "€",
+			"about": "Ini adalah uang yang dapat dibelanjakan atau ditabung rumah tangga di sana dalam setahun setelah pajak, dibagi jumlah penduduk.",
+			"most": "Pendapatan per orang tertinggi",
+			"least": "Pendapatan per orang terendah"
+		},
+		"spain/unemployment": {
+			"name": "Pengangguran",
+			"unit": "% orang yang bekerja atau mencari kerja",
+			"suffix": "%",
+			"about": "Ini adalah bagian orang berusia 15 sampai 74 tahun yang tidak memiliki pekerjaan, di antara mereka yang bekerja atau mencari kerja.",
+			"most": "Pengangguran tertinggi",
+			"least": "Pengangguran terendah"
+		},
+		"spain/life-expectancy": {
+			"name": "Harapan hidup",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Ini adalah rata-rata lama hidup, dalam tahun, bayi yang lahir di sana hari ini jika angka kematian tidak berubah.",
+			"most": "Harapan hidup terpanjang",
+			"least": "Harapan hidup terpendek"
+		},
+		"spain/degree": {
+			"name": "Lulusan pendidikan tinggi",
+			"unit": "% penduduk berusia 25 sampai 64 tahun",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 25 sampai 64 tahun yang menyelesaikan universitas atau pendidikan lain pada tingkat yang sama.",
+			"most": "Lulusan pendidikan tinggi terbanyak",
+			"least": "Lulusan pendidikan tinggi paling sedikit"
+		},
+		"spain/internet": {
+			"name": "Rumah dengan internet",
+			"unit": "% rumah",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah tangga yang dapat memakai internet di rumah.",
+			"most": "Rumah dengan internet terbanyak",
+			"least": "Rumah dengan internet paling sedikit"
+		}
+	}
+}

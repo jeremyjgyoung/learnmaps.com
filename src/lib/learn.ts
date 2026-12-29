@@ -12,6 +12,7 @@ import {
 } from './data/countries.ts';
 import { ranked, rankOf } from './figures.ts';
 import { ALL_GAMES, type GameId } from './games/registry.ts';
+import { m, type Messages } from './i18n/index.ts';
 
 /** A game to go on to when a lesson ends. */
 type Play = {
@@ -22,11 +23,11 @@ type Play = {
 	set?: Readonly<Record<string, string>>;
 };
 
+/** A topic's id. Its name and what it teaches are in the site's words, by this id. */
+export type TopicId = keyof Messages['learn']['topics'];
+
 type Base = {
-	id: string;
-	name: string;
-	/** One sentence on what the lesson teaches. */
-	about: string;
+	id: TopicId;
 	/** The games that test it, the closest first. */
 	games: readonly Play[];
 };
@@ -44,14 +45,10 @@ export type Topic = Base | FigureTopic;
 export const TOPICS: readonly Topic[] = [
 	{
 		id: 'places',
-		name: 'Places',
-		about: 'Where each country is, its capital and who it borders.',
 		games: [{ game: 'quiz' }, { game: 'capitals', scoped: true }, { game: 'jigsaw', scoped: true }]
 	},
 	{
 		id: 'population',
-		name: 'Population',
-		about: 'How many people live in each country, and how crowded it is.',
 		layer: 'population',
 		also: ['density', 'cities', 'median-age'],
 		games: [
@@ -62,8 +59,6 @@ export const TOPICS: readonly Topic[] = [
 	},
 	{
 		id: 'size',
-		name: 'Size',
-		about: 'How big each country is, and how much of it is forest or farmland.',
 		layer: 'area',
 		also: ['forest', 'farmland'],
 		games: [
@@ -74,8 +69,6 @@ export const TOPICS: readonly Topic[] = [
 	},
 	{
 		id: 'income',
-		name: 'Income',
-		about: 'How well off each country is, and how long its people live and go to school.',
 		layer: 'income',
 		also: ['life-expectancy', 'schooling'],
 		games: [
@@ -86,8 +79,6 @@ export const TOPICS: readonly Topic[] = [
 	},
 	{
 		id: 'climate',
-		name: 'Climate',
-		about: 'How warm each country is, and how much rain and snow falls on it.',
 		layer: 'temperature',
 		also: ['rain'],
 		games: [
@@ -100,6 +91,16 @@ export const TOPICS: readonly Topic[] = [
 
 /** The lesson on places: the one Learn opens on. */
 export const PLACES = TOPICS[0];
+
+/** A topic's name, in the language of the page: "Population". */
+export function topicName(topic: Topic): string {
+	return m.learn.topics[topic.id].name;
+}
+
+/** What a topic's lesson teaches, in a sentence or two. */
+export function topicAbout(topic: Topic): string {
+	return m.learn.topics[topic.id].about;
+}
 
 export function isFigureTopic(topic: Topic): topic is FigureTopic {
 	return 'layer' in topic;
@@ -132,7 +133,12 @@ export function isWhere(value: string): value is (typeof WHERES)[number] {
 }
 
 export function whereName(where: string): string {
-	return isContinent(where) ? continentName(where) : 'The world';
+	return isContinent(where) ? continentName(where) : m.learn.theWorld;
+}
+
+/** The name of a lesson's continent, for a sentence. Null when the lesson is on the world. */
+export function continentOf(where: string): string | null {
+	return isContinent(where) ? continentName(where) : null;
 }
 
 /** What a lesson's progress is kept under: "population:africa". */
@@ -156,26 +162,42 @@ export function lessonRows(where: string, values: Readonly<Record<string, number
 
 /**
  * Where a country comes for a figure among the countries of the lesson's continent, or
- * of the world. Null when it has no figure.
+ * of the world. `joint` says that another of them has the same figure. Null when it has
+ * no figure.
  */
 export function standingIn(
 	where: string,
 	values: Readonly<Record<string, number>>,
 	id: string
-): { place: number; of: number } | null {
+): { place: number; of: number; joint: boolean } | null {
 	if (!isContinent(where)) return rankOf(values, id);
 	const rows = ranked(
 		values,
 		quizPool(where, false).map((c) => c.id)
 	);
 	const row = rows.find((r) => r.id === id);
-	return row ? { place: row.place, of: rows.length } : null;
+	if (!row) return null;
+	return {
+		place: row.place,
+		of: rows.length,
+		joint: rows.some((r) => r.id !== id && r.value === row.value)
+	};
 }
 
-/** A standing in words, for a figure whose order is not the lesson's: "12th highest of 54". */
-export function sayStanding({ place, of }: { place: number; of: number }, ordinal: string): string {
-	if (place === 1) return `Highest of ${of}`;
-	return place === of ? `Lowest of ${of}` : `${ordinal} highest of ${of}`;
+/**
+ * A standing in words, for a figure whose order is not the lesson's: "12th highest of
+ * 54 in Africa", "Joint highest of 54 in Africa" when another place has the same figure.
+ */
+export function sayStanding(
+	{ place, of, joint = false }: { place: number; of: number; joint?: boolean },
+	where: string
+): string {
+	const say = m.learn.standing;
+	const continent = continentOf(where);
+	if (place === 1) return joint ? say.jointHighest(of, continent) : say.highest(of, continent);
+	// Level with others at the bottom, its place is not the last one: 7th of 9.
+	if (place === of) return say.lowest(of, continent);
+	return joint ? say.jointNth(place, of, continent) : say.nth(place, of, continent);
 }
 
 /**

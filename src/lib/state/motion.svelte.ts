@@ -1,14 +1,11 @@
-// How much the app moves, kept in this browser only. Until the learner chooses, it goes
+// How much the site moves, kept in this browser only. Until the learner chooses, it goes
 // by what their device asks for: someone who has asked it for less motion gets none.
 import { prefersReducedMotion } from 'svelte/motion';
 
-export const MOTIONS = [
-	{ id: 'smooth', name: 'Smooth' },
-	{ id: 'slow', name: 'Very slow' },
-	{ id: 'off', name: 'Off' }
-] as const;
+/** The choices. Their names are with the words of the site: `m.round.motion.levels`. */
+export const MOTIONS = ['smooth', 'slow', 'off'] as const;
 
-export type MotionId = (typeof MOTIONS)[number]['id'];
+export type MotionId = (typeof MOTIONS)[number];
 
 const KEY = 'learn-maps:motion';
 /** How many times longer everything takes when it is very slow. */
@@ -33,7 +30,7 @@ class Motion {
 		this.#loaded = true;
 		try {
 			const saved = localStorage.getItem(KEY);
-			if (MOTIONS.some((m) => m.id === saved)) this.#chosen = saved as MotionId;
+			if (MOTIONS.some((level) => level === saved)) this.#chosen = saved as MotionId;
 		} catch {
 			// Private mode: the device's own setting stands.
 		}

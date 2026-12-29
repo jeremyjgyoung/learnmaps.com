@@ -12,17 +12,21 @@
 	import { recall } from '#lib/state/recent.svelte.ts';
 	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildCapitalRound, NEAR_KM, pinKm, sayKm, type Mode } from '#lib/games/capitals.ts';
-	import { neighboursOf, nameOf } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, neighboursOf, nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { roundLength, type Result } from '#lib/quiz.ts';
 	import { capitals } from '#lib/state/capitals.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap, type Feature } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 
+	const game = GAMES.find((g) => g.id === 'capitals')!;
+	const say = m.quiz.capitals;
 	const MODES: { id: Mode; name: string; detail: string }[] = [
-		{ id: 'capital', name: 'Name the capital', detail: 'A country is lit up: pick its capital' },
-		{ id: 'country', name: 'Name the country', detail: 'Given a capital, pick its country' },
-		{ id: 'pin', name: 'Pin the capital', detail: `On the map, within ${NEAR_KM} km` }
+		{ id: 'capital', name: say.modes.capital, detail: say.capitalDetail },
+		{ id: 'country', name: say.modes.country, detail: say.countryDetail },
+		{ id: 'pin', name: say.modes.pin, detail: say.pinDetail(NEAR_KM) }
 	];
 	const ADVANCE_MS = 1600;
 
@@ -52,7 +56,7 @@
 
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 	const count = $derived(roundLength(length, pool.length));
-	const title = $derived(`${scopeName(scope)}, ${MODES.find((m) => m.id === mode)!.name}`);
+	const title = $derived(m.quiz.play.whereAndChoice(scopeName(scope), say.modes[mode]));
 
 	const question = $derived(round.question);
 	const target = $derived(question ? COUNTRY[question.target] : undefined);
@@ -61,7 +65,7 @@
 	const city = (id: string) => capitals.all?.[id]?.name ?? COUNTRY[id].capital;
 	// Choices name a capital or a country, as the question asks; the results name both.
 	const choiceLabel = $derived(question?.kind === 'capital' ? city : nameOf);
-	const both = (id: string) => `${city(id)}, ${nameOf(id)}`;
+	const both = (id: string) => say.cityAndPlace(city(id), nameOf(id));
 
 	function begin(ids: readonly string[] = pool, size = count) {
 		const all = capitals.all;
@@ -91,11 +95,11 @@
 		if (outcome.correct) {
 			round.note = {
 				tone: 'good',
-				text: `Correct — ${city(question.target)} is the capital of ${target.name}.`
+				text: say.correct(city(question.target), nameInSentence(target.id))
 			};
 			timer = setTimeout(next, ADVANCE_MS);
 		} else {
-			round.note = { tone: 'bad', text: `Not ${choiceLabel(id)}. Try again.` };
+			round.note = { tone: 'bad', text: say.notCorrect(choiceLabel(id)) };
 		}
 	}
 
@@ -107,7 +111,7 @@
 		round.settle(right);
 		round.note = {
 			tone: right ? 'good' : 'bad',
-			text: `${right ? 'Correct' : 'Not this time'} — your pin is ${sayKm(km)} from ${capital.name}.`
+			text: (right ? say.pinCorrect : say.pinNotCorrect)(sayKm(km), capital.name)
 		};
 	}
 
@@ -119,10 +123,10 @@
 
 	const said = (miss: Result) =>
 		miss.wrong.length
-			? `you picked ${miss.wrong.map((id) => (miss.kind === 'capital' ? city(id) : nameOf(id))).join(', ')}`
+			? say.youChose(miss.wrong.map(miss.kind === 'capital' ? city : nameInSentence))
 			: miss.shown
-				? 'you asked for the answer'
-				: 'pinned too far away';
+				? say.askedForAnswer
+				: say.pinTooFar;
 
 	$effect(() => {
 		if (!question || !target) {
@@ -172,9 +176,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, mode });
-	const summary = $derived(
-		`${placesName(scope, territories)} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
-	);
+	const summary = $derived(m.quiz.setup.summary(placesName(scope, territories), say.modes[mode]));
 	recall(
 		'capitals',
 		() => settings,
@@ -184,11 +186,11 @@
 	);
 </script>
 
-<svelte:head><title>Capitals — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Capitals · {title} · done"
+		kicker={m.quiz.play.complete(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
@@ -197,27 +199,24 @@
 		{said}
 	>
 		<AfterRound game="capitals" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Question {round.state.index + 1} of {round.questions.length} · {title}
+					{m.quiz.play.question(round.state.index + 1, round.questions.length, title)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			{#if question.kind === 'capital'}
-				<h1>What is the capital of {target.name}?</h1>
+				<h1>{say.whatCapital(nameInSentence(target.id))}</h1>
 			{:else if question.kind === 'country'}
-				<h1>{city(question.target)} is the capital of which country?</h1>
+				<h1>{say.whichCountry(city(question.target))}</h1>
 			{:else}
-				<h1>Where is {city(question.target)}?</h1>
-				<p class="muted">
-					It is the capital of {target.name}, outlined on the map. Click where you think it is;
-					within {NEAR_KM} km counts.
-				</p>
+				<h1>{say.whereIs(city(question.target))}</h1>
+				<p class="muted">{say.pinHelp(nameInSentence(target.id), NEAR_KM)}</p>
 			{/if}
 		</div>
 
@@ -231,28 +230,28 @@
 					class="btn"
 					onclick={() => {
 						round.giveUp();
-						round.note = { tone: 'bad', text: `${city(question.target)} is marked.` };
+						round.note = { tone: 'bad', text: say.shown(city(question.target)) };
 					}}
 				>
-					Show me
+					{m.quiz.play.showAnswer}
 				</button>
 			{/if}
 		{/snippet}
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.quiz.play.preparingToday}</p>
 {:else}
 	<GameSetup
 		game="capitals"
-		about="Name a country's capital, name the country a capital belongs to, or pin the capital on the map. Capitals you miss come back under Review."
-		label="Start — {count} questions"
+		about={say.about}
+		label={m.quiz.setup.startQuestions(count)}
 		onstart={() => begin()}
 		waiting={capitals.all ? null : capitals.waiting}
 		{summary}
 		{settings}
 	>
-		<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-			<Choice legend="How to answer" bind:value={mode} options={MODES} />
+		<RoundSetup bind:scope bind:territories bind:length many={m.quiz.setup.questionCount}>
+			<Choice legend={m.quiz.setup.howToAnswer} bind:value={mode} options={MODES} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

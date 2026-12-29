@@ -14,16 +14,21 @@
 	import { hasFlag } from '#lib/data/codes.ts';
 	import { COUNTRY, placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { buildFlagRound, type FlagMode } from '#lib/games/flags.ts';
-	import { nameOf, neighboursOf } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, nameOf, neighboursOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { roundLength } from '#lib/quiz.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { pointOut, Round } from '#lib/state/round.svelte.ts';
 
-	const MODES: { id: FlagMode; name: string; detail: string }[] = [
-		{ id: 'flag', name: 'Name the country', detail: 'A flag is shown: pick its country' },
-		{ id: 'country', name: 'Pick the flag', detail: 'A country is lit up: pick its flag' }
-	];
+	const game = GAMES.find((g) => g.id === 'flags')!;
+	const say = m.quiz.flags;
+	const MODES = (['flag', 'country'] as const).map((id) => ({
+		id,
+		name: say.modes[id],
+		detail: say.modeDetails[id]
+	}));
 	const ADVANCE_MS = 1600;
 
 	let scope = $state('world');
@@ -49,12 +54,12 @@
 
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
 	const count = $derived(roundLength(length, pool.filter(hasFlag).length));
-	const title = $derived(`${scopeName(scope)}, ${MODES.find((m) => m.id === mode)!.name}`);
+	const title = $derived(m.quiz.play.whereAndChoice(scopeName(scope), say.modes[mode]));
 
 	const question = $derived(round.question);
 	const target = $derived(question ? COUNTRY[question.target] : undefined);
 	// A flag choice is read out by its place in the list, not by the country it is for.
-	const flagLabel = (id: string) => `Flag ${(question?.options.indexOf(id) ?? 0) + 1}`;
+	const flagLabel = (id: string) => say.flagNumber((question?.options.indexOf(id) ?? 0) + 1);
 
 	function begin(ids: readonly string[] = pool, size = count) {
 		clearTimeout(timer);
@@ -78,15 +83,15 @@
 		const outcome = round.answer(id);
 		if (!outcome) return;
 		if (outcome.correct) {
-			round.note = { tone: 'good', text: `Correct — the flag of ${target.name}.` };
+			round.note = { tone: 'good', text: say.correct(nameInSentence(target.id)) };
 			timer = setTimeout(next, ADVANCE_MS);
 		} else {
 			round.note = {
 				tone: 'bad',
 				text:
 					question.kind === 'flag'
-						? `Not ${nameOf(id)}. Try again.`
-						: `That is the flag of ${nameOf(id)}. Try again.`
+						? say.notCorrectName(nameOf(id))
+						: say.notCorrectFlag(nameInSentence(id))
 			};
 		}
 	}
@@ -117,9 +122,7 @@
 
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, mode });
-	const summary = $derived(
-		`${placesName(scope, territories)} · ${MODES.find((m) => m.id === mode)!.name.toLowerCase()}`
-	);
+	const summary = $derived(m.quiz.setup.summary(placesName(scope, territories), say.modes[mode]));
 	recall(
 		'flags',
 		() => settings,
@@ -129,7 +132,7 @@
 	);
 </script>
 
-<svelte:head><title>Flags — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#snippet flag(id: string)}
 	<Flag {id} width={150} alt="" />
@@ -137,31 +140,31 @@
 
 {#if round.finished}
 	<RoundResults
-		kicker="Flags · {title} · done"
+		kicker={m.quiz.play.complete(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onreview={() => begin(round.missed, round.missed.length)}
 		onagain={() => begin(pool, round.summary.total)}
 	>
 		<AfterRound game="flags" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.quiz.play.changeGame}</button>
 	</RoundResults>
 {:else if question && target}
 	<RoundPlay {round} onnext={next}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Question {round.state.index + 1} of {round.questions.length} · {title}
+					{m.quiz.play.question(round.state.index + 1, round.questions.length, title)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.quiz.play.quit}</button>
 			</div>
 			{#if question.kind === 'flag'}
-				<h1>Whose flag is this?</h1>
+				<h1>{say.whoseFlag}</h1>
 				<div class="shown">
-					<Flag id={question.target} width={240} alt="The flag to name" />
+					<Flag id={question.target} width={240} alt={say.flagToName} />
 				</div>
 			{:else}
-				<h1>Which is the flag of {target.name}?</h1>
+				<h1>{say.whichFlag(nameInSentence(target.id))}</h1>
 			{/if}
 		</div>
 
@@ -172,18 +175,18 @@
 		{/if}
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.quiz.play.preparingToday}</p>
 {:else}
 	<GameSetup
 		game="flags"
-		about="Name the country a flag belongs to, or pick a country's flag from four. The wrong choices come from its neighbours, so expect some that look alike. Flags you miss come back under Review."
-		label="Start — {count} questions"
+		about={say.about}
+		label={m.quiz.setup.startQuestions(count)}
 		onstart={() => begin()}
 		{summary}
 		{settings}
 	>
-		<RoundSetup bind:scope bind:territories bind:length many="How many questions">
-			<Choice legend="How to answer" bind:value={mode} options={MODES} />
+		<RoundSetup bind:scope bind:territories bind:length many={m.quiz.setup.questionCount}>
+			<Choice legend={m.quiz.setup.howToAnswer} bind:value={mode} options={MODES} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

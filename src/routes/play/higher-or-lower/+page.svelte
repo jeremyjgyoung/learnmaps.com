@@ -13,27 +13,33 @@
 	import { placesName, quizPool, scopeName } from '#lib/data/countries.ts';
 	import { GROUPS, LAYER, LAYERS, type GroupId } from '#lib/data/layers.ts';
 	import { write } from '#lib/figures.ts';
-	import { buildPairs, type Level, type Pair } from '#lib/games/higher.ts';
+	import { buildPairs, sayResult, type Level, type Pair } from '#lib/games/higher.ts';
+	import { ALL_GAMES } from '#lib/games/registry.ts';
 	import { nameOf } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { DAILY_LENGTH, DailyRound } from '#lib/state/daily.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import { Round } from '#lib/state/round.svelte.ts';
 
-	const LEVELS: { id: Level; name: string; detail: string }[] = [
-		{ id: 'easy', name: 'Easy', detail: 'Far apart' },
-		{ id: 'medium', name: 'Medium', detail: 'Closer' },
-		{ id: 'hard', name: 'Hard', detail: 'Neck and neck' }
-	];
+	const game = ALL_GAMES.find((g) => g.id === 'higher-or-lower')!;
+	const LEVELS: { id: Level; name: string; detail: string }[] = (
+		['easy', 'medium', 'hard'] as const
+	).map((id) => ({ id, name: m.games.common.levels[id], detail: m.games.higher.gaps[id] }));
 	const WHICH: { id: 'all' | GroupId; name: string; detail: string }[] = [
-		{ id: 'all', name: `All ${LAYERS.length}`, detail: 'Every kind of figure' },
+		{
+			id: 'all',
+			name: m.games.common.allFigures(LAYERS.length),
+			detail: m.games.common.allFiguresDetail
+		},
 		...GROUPS.map((g) => ({
 			id: g.id,
 			name: g.name,
-			detail: LAYERS.filter((l) => l.group === g.id)
-				.slice(0, 2)
-				.map((l) => l.name.toLowerCase())
-				.join(', ')
+			detail: m.games.common.groupExamples(
+				LAYERS.filter((l) => l.group === g.id)
+					.slice(0, 2)
+					.map((l) => l.name)
+			)
 		}))
 	];
 
@@ -60,7 +66,7 @@
 	onMount(() => figures.load());
 
 	const pool = $derived(quizPool(scope, territories).map((c) => c.id));
-	const title = $derived(`${scopeName(scope)}, ${level}`);
+	const title = $derived(m.games.common.title(scopeName(scope), level));
 
 	const question = $derived(round.question);
 	const pair = $derived(question?.data as Pair | undefined);
@@ -73,6 +79,7 @@
 				pool,
 				layers: LAYERS.filter((l) => which === 'all' || l.group === which).map((l) => l.id),
 				values: (id) => figures.of(id)?.values,
+				written: (id, n) => write(LAYER[id], n),
 				level,
 				length: Number(length),
 				rng: daily.rng()
@@ -86,9 +93,10 @@
 		const right = id === question.target;
 		round.settle(right, right ? [] : [id]);
 		const other = pair.a === question.target ? pair.b : pair.a;
+		const told = (place: string) => ({ name: nameOf(place), figure: write(layer, values[place]) });
 		round.note = {
 			tone: right ? 'good' : 'bad',
-			text: `${right ? 'Correct' : 'Not this time'} — ${nameOf(question.target)} has ${write(layer, values[question.target])}, ${nameOf(other)} ${write(layer, values[other])}.`
+			text: sayResult(right, told(question.target), told(other))
 		};
 	}
 
@@ -111,7 +119,13 @@
 	// The choices as they stand: kept for next time, and said in a line under Start.
 	const settings = $derived({ scope, territories, length, which, level });
 	const summary = $derived(
-		`${placesName(scope, territories)} · ${WHICH.find((w) => w.id === which)!.name.toLowerCase()} figures · ${level}`
+		which === 'all'
+			? m.games.higher.summaryAll(placesName(scope, territories), LAYERS.length, level)
+			: m.games.higher.summaryGroup(
+					placesName(scope, territories),
+					GROUPS.find((g) => g.id === which)!.name,
+					level
+				)
 	);
 	recall(
 		'higher-or-lower',
@@ -122,40 +136,40 @@
 	);
 </script>
 
-<svelte:head><title>Higher or lower — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(game.name)}</title></svelte:head>
 
 {#if round.finished}
 	<RoundResults
-		kicker="Higher or lower · {title} · done"
+		kicker={m.games.common.done(game.name, title)}
 		summary={round.summary}
 		seconds={round.seconds}
 		onagain={begin}
 	>
 		<AfterRound game="higher-or-lower" link={daily} {round} />
-		<button class="btn" onclick={() => round.clear()}>Change game</button>
+		<button class="btn" onclick={() => round.clear()}>{m.games.common.changeGame}</button>
 	</RoundResults>
 {:else if question && pair && layer}
 	<RoundPlay {round}>
 		<div class="stack-s">
 			<div class="top">
 				<p class="kicker">
-					Pair {round.state.index + 1} of {round.questions.length} · {title}
+					{m.games.common.progress.pair(round.state.index + 1, round.questions.length, title)}
 				</p>
-				<button class="btn small" onclick={() => round.clear()}>Quit</button>
+				<button class="btn small" onclick={() => round.clear()}>{m.games.common.quit}</button>
 			</div>
-			<h1>{layer.name}: which is higher?</h1>
-			<p class="muted">{layer.about}</p>
+			<h1>{layer.question}</h1>
+			<p class="muted">{m.games.higher.figureNote(layer.name, layer.about)}</p>
 		</div>
 
 		<Choices {round} onpick={pick} />
 	</RoundPlay>
 {:else if daily.waiting}
-	<p class="kicker" role="status">Setting up today’s game…</p>
+	<p class="kicker" role="status">{m.games.common.preparing}</p>
 {:else}
 	<GameSetup
 		game="higher-or-lower"
-		about="You get two places and one figure, such as population or forest. Pick the place where it is higher."
-		label="Start — {length} pairs"
+		about={m.games.higher.about}
+		label={m.games.common.start.pairs(Number(length))}
 		onstart={begin}
 		waiting={figures.all ? null : figures.waiting}
 		{summary}
@@ -165,12 +179,12 @@
 			bind:scope
 			bind:territories
 			bind:length
-			many="How many pairs"
+			many={m.games.common.howMany.pairs}
 			lengths={['5', '10', '20']}
 		>
-			<Choice legend="Which figures" bind:value={which} options={WHICH} />
+			<Choice legend={m.games.common.whichFigures} bind:value={which} options={WHICH} />
 
-			<Choice legend="How hard" bind:value={level} options={LEVELS} />
+			<Choice legend={m.games.common.howHard} bind:value={level} options={LEVELS} />
 		</RoundSetup>
 	</GameSetup>
 {/if}

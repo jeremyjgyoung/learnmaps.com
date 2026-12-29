@@ -1,0 +1,38 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import english from './en/index.ts';
+import { measured } from './format.ts';
+import { use } from './index.ts';
+
+afterEach(() => use('en', english));
+
+describe('a number with its unit', () => {
+	it('is joined as it is in English', () => {
+		expect(measured('17,100', '$')).toBe('$17,100');
+		expect(measured('1.28 million', '', ' km²')).toBe('1.28 million km²');
+	});
+
+	it('takes "de" after a noun for millions, and only there', () => {
+		use('es', english);
+		expect(measured('1,28 millones', '', ' km²')).toBe('1,28 millones de km²');
+		expect(measured('390.000', '', ' km²')).toBe('390.000 km²');
+		expect(measured('46', '', ' %')).toBe('46 %');
+	});
+
+	it('counts years with the word that the number takes', () => {
+		use('ru', english);
+		expect(['81', '63,6', '85'].map((n) => measured(n, '', ' года'))).toEqual([
+			'81 год',
+			'63,6 года',
+			'85 лет'
+		]);
+		use('ar', english);
+		expect(['7', '63.6'].map((n) => measured(n, '', ' سنة'))).toEqual(['7 سنوات', '63.6 سنة']);
+	});
+
+	it('has the currency after the number where the language writes it there', () => {
+		use('de', english);
+		expect(measured('17.100', '$')).toBe('17.100\u00a0$');
+		use('fr', english);
+		expect(measured('4,3 billions', '$')).toBe('4,3 billions\u00a0$');
+	});
+});

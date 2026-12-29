@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "राजस्थान",
+			"regionLabel": "अंचल",
+			"figuresTitle": "भारत के राज्य और केंद्र शासित प्रदेश",
+			"figuresNote": "Learn Maps इस समय भारत के राज्यों और केंद्र शासित प्रदेशों के आँकड़े नहीं दिखाता। उसे इनकी ऐसी कोई आधिकारिक तालिका नहीं मिली जिसे वह पढ़ सके और जिसका श्रेय दे सके। सबसे ऊँचे बिंदु Wikipedia की सूचियों से हैं। विवरण Learn Maps ने लिखे हैं।"
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "उत्तर"
+		},
+		"in-central": {
+			"name": "मध्य"
+		},
+		"in-east": {
+			"name": "पूर्व"
+		},
+		"in-north-east": {
+			"name": "उत्तर-पूर्व"
+		},
+		"in-west": {
+			"name": "पश्चिम"
+		},
+		"in-south": {
+			"name": "दक्षिण"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "जम्मू और कश्मीर",
+			"capital": "श्रीनगर",
+			"peak": "नून चोटी",
+			"note": "सर्दियों में जम्मू"
+		},
+		"in-ladakh": {
+			"name": "लद्दाख",
+			"capital": "लेह",
+			"peak": "साल्तोरो कांगरी",
+			"note": "कारगिल के साथ साझा"
+		},
+		"in-himachal-pradesh": {
+			"name": "हिमाचल प्रदेश",
+			"capital": "शिमला",
+			"peak": "रिओ पुर्गिल",
+			"note": "सर्दियों में धर्मशाला"
+		},
+		"in-punjab": {
+			"name": "पंजाब",
+			"capital": "चंडीगढ़",
+			"city": "लुधियाना",
+			"note": "हरियाणा के साथ साझा"
+		},
+		"in-chandigarh": {
+			"name": "चंडीगढ़",
+			"capital": "चंडीगढ़"
+		},
+		"in-haryana": {
+			"name": "हरियाणा",
+			"capital": "चंडीगढ़",
+			"city": "फ़रीदाबाद",
+			"peak": "करोह चोटी",
+			"note": "पंजाब के साथ साझा"
+		},
+		"in-delhi": {
+			"name": "दिल्ली",
+			"capital": "नई दिल्ली",
+			"peak": "देहेरी"
+		},
+		"in-rajasthan": {
+			"name": "राजस्थान",
+			"capital": "जयपुर",
+			"peak": "गुरु शिखर"
+		},
+		"in-uttarakhand": {
+			"name": "उत्तराखंड",
+			"capital": "देहरादून",
+			"peak": "नंदा देवी",
+			"note": "गर्मियों में गैरसैंण"
+		},
+		"in-uttar-pradesh": {
+			"name": "उत्तर प्रदेश",
+			"capital": "लखनऊ",
+			"peak": "अमसोत चोटी"
+		},
+		"in-madhya-pradesh": {
+			"name": "मध्य प्रदेश",
+			"capital": "भोपाल",
+			"city": "इंदौर",
+			"peak": "धूपगढ़"
+		},
+		"in-chhattisgarh": {
+			"name": "छत्तीसगढ़",
+			"capital": "रायपुर",
+			"peak": "नंदीराज"
+		},
+		"in-bihar": {
+			"name": "बिहार",
+			"capital": "पटना",
+			"peak": "सोमेश्वर किला"
+		},
+		"in-jharkhand": {
+			"name": "झारखंड",
+			"capital": "रांची",
+			"city": "जमशेदपुर",
+			"peak": "पारसनाथ"
+		},
+		"in-west-bengal": {
+			"name": "पश्चिम बंगाल",
+			"capital": "कोलकाता",
+			"peak": "संदकफू"
+		},
+		"in-odisha": {
+			"name": "ओडिशा",
+			"capital": "भुवनेश्वर",
+			"peak": "देवमाली"
+		},
+		"in-sikkim": {
+			"name": "सिक्किम",
+			"capital": "गंगटोक",
+			"peak": "कंचनजंगा"
+		},
+		"in-arunachal-pradesh": {
+			"name": "अरुणाचल प्रदेश",
+			"capital": "ईटानगर",
+			"peak": "कांगतो"
+		},
+		"in-assam": {
+			"name": "असम",
+			"capital": "दिसपुर",
+			"city": "गुवाहाटी"
+		},
+		"in-nagaland": {
+			"name": "नागालैंड",
+			"capital": "कोहिमा",
+			"city": "दीमापुर",
+			"peak": "माउंट सारामती"
+		},
+		"in-manipur": {
+			"name": "मणिपुर",
+			"capital": "इंफाल",
+			"peak": "माउंट तेंपू"
+		},
+		"in-mizoram": {
+			"name": "मिज़ोरम",
+			"capital": "आइज़ोल",
+			"peak": "फौंगपुई"
+		},
+		"in-tripura": {
+			"name": "त्रिपुरा",
+			"capital": "अगरतला",
+			"peak": "बेतलिंगछिप"
+		},
+		"in-meghalaya": {
+			"name": "मेघालय",
+			"capital": "शिलांग",
+			"peak": "शिलांग चोटी"
+		},
+		"in-gujarat": {
+			"name": "गुजरात",
+			"capital": "गांधीनगर",
+			"city": "अहमदाबाद",
+			"peak": "पालघाटिया डोंगर"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "दादरा और नगर हवेली और दमन और दीव",
+			"capital": "दमन",
+			"city": "सिलवासा"
+		},
+		"in-maharashtra": {
+			"name": "महाराष्ट्र",
+			"capital": "मुंबई",
+			"peak": "कलसूबाई",
+			"note": "सर्दियों में नागपुर"
+		},
+		"in-goa": {
+			"name": "गोवा",
+			"capital": "पणजी",
+			"city": "वास्को द गामा",
+			"peak": "सोनसोगोर"
+		},
+		"in-telangana": {
+			"name": "तेलंगाना",
+			"capital": "हैदराबाद",
+			"peak": "डोली गुट्टा"
+		},
+		"in-andhra-pradesh": {
+			"name": "आंध्र प्रदेश",
+			"capital": "अमरावती",
+			"city": "विशाखापत्तनम",
+			"peak": "अर्मा कोंडा"
+		},
+		"in-karnataka": {
+			"name": "कर्नाटक",
+			"capital": "बेंगलुरु",
+			"peak": "मुल्लयनगिरि"
+		},
+		"in-kerala": {
+			"name": "केरल",
+			"capital": "तिरुवनंतपुरम",
+			"peak": "आनमुडी"
+		},
+		"in-tamil-nadu": {
+			"name": "तमिलनाडु",
+			"capital": "चेन्नई",
+			"peak": "दोड्डाबेट्टा"
+		},
+		"in-puducherry": {
+			"name": "पुदुचेरी",
+			"capital": "पुदुचेरी"
+		},
+		"in-lakshadweep": {
+			"name": "लक्षद्वीप",
+			"capital": "कवरत्ती"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "अंडमान और निकोबार द्वीप समूह",
+			"capital": "श्री विजय पुरम",
+			"peak": "सैडल चोटी",
+			"note": "2024 तक नाम पोर्ट ब्लेयर था"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "केंद्र शासित प्रदेश"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "कश्मीरी और डोगरी"
+		},
+		"Ladakhi": {
+			"name": "लद्दाखी"
+		},
+		"Punjabi": {
+			"name": "पंजाबी"
+		},
+		"Bengali": {
+			"name": "बांग्ला"
+		},
+		"Odia": {
+			"name": "ओड़िया"
+		},
+		"Nepali": {
+			"name": "नेपाली"
+		},
+		"Assamese": {
+			"name": "असमिया"
+		},
+		"Meitei": {
+			"name": "मैतेई"
+		},
+		"Mizo": {
+			"name": "मिज़ो"
+		},
+		"Bengali and Kokborok": {
+			"name": "बांग्ला और कोकबोरोक"
+		},
+		"Khasi and Garo": {
+			"name": "खासी और गारो"
+		},
+		"Gujarati": {
+			"name": "गुजराती"
+		},
+		"Marathi": {
+			"name": "मराठी"
+		},
+		"Konkani": {
+			"name": "कोंकणी"
+		},
+		"Telugu": {
+			"name": "तेलुगु"
+		},
+		"Kannada": {
+			"name": "कन्नड़"
+		},
+		"Malayalam": {
+			"name": "मलयालम"
+		},
+		"Tamil": {
+			"name": "तमिल"
+		}
+	}
+}

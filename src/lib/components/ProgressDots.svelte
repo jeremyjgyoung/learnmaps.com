@@ -1,12 +1,14 @@
 <script lang="ts">
 	// One dot per question: filled for first-try answers, ringed for missed ones.
+	import { m } from '#lib/i18n/index.ts';
+
 	let { total, results }: { total: number; results: boolean[] } = $props();
 </script>
 
 <div
 	class="dots"
 	role="img"
-	aria-label="{results.length} of {total} answered, {results.filter(Boolean).length} first try"
+	aria-label={m.round.play.progress(results.length, total, results.filter(Boolean).length)}
 >
 	{#if total <= 24}
 		{#each { length: total }, i (i)}

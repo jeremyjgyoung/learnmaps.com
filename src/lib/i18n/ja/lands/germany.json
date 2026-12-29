@@ -1,0 +1,250 @@
+{
+	"land-tables": {
+		"germany": {
+			"example": "ヘッセン州",
+			"regionLabel": "地方",
+			"joinedLabel": "連邦共和国への加盟",
+			"figuresFrom": "Eurostatとドイツの気象局",
+			"figuresTitle": "ドイツの州の統計",
+			"figuresIntro": "数値は、EUの統計局Eurostat、またはドイツの気象局Deutscher Wetterdienstによるものです。",
+			"figuresLicence": "Eurostatは、出典としてEurostatの名前を示せば、だれでも数値を使えるとしています。気象局は、公開データをCreative Commons Attribution 4.0ライセンスで提供しています。",
+			"figuresNote": "Learn Mapsは、このうち5種類を計算しています。人口密度と10年間の増加率は、Eurostatの集計から計算しています。気温、降水量、日照時間は、気象局の1991年から2020年までの毎年の数値を平均しています。Eurostatと気象局は、この5種類の数値に責任を負いません。旗は、Wikimedia Commonsのものです。最高地点は、Wikipediaの一覧によるものです。州の説明は、Learn Mapsが書きました。"
+		}
+	},
+	"units": {
+		"de-schleswig-holstein": {
+			"name": "シュレースウィヒ・ホルシュタイン州",
+			"capital": "キール",
+			"peak": "ブングスベルク山"
+		},
+		"de-hamburg": {
+			"name": "ハンブルク州",
+			"peak": "ハッセルブラック山"
+		},
+		"de-mecklenburg-vorpommern": {
+			"name": "メクレンブルク・フォアポンメルン州",
+			"capital": "シュウェリーン",
+			"city": "ロストック",
+			"peak": "ヘルプト丘陵"
+		},
+		"de-bremen": {
+			"name": "ブレーメン州",
+			"capital": "ブレーメン",
+			"peak": "フリーデホルスト公園"
+		},
+		"de-lower-saxony": {
+			"name": "ニーダーザクセン州",
+			"capital": "ハノーファー",
+			"peak": "ブルムベルク山"
+		},
+		"de-berlin": {
+			"name": "ベルリン州",
+			"peak": "アルケンベルゲの丘"
+		},
+		"de-brandenburg": {
+			"name": "ブランデンブルク州",
+			"capital": "ポツダム",
+			"peak": "クッチェンベルク山"
+		},
+		"de-saxony-anhalt": {
+			"name": "ザクセン・アンハルト州",
+			"capital": "マクデブルク",
+			"peak": "ブロッケン山"
+		},
+		"de-north-rhine-westphalia": {
+			"name": "ノルトライン・ウェストファーレン州",
+			"capital": "デュッセルドルフ",
+			"city": "ケルン",
+			"peak": "ランゲンベルク山"
+		},
+		"de-hesse": {
+			"name": "ヘッセン州",
+			"capital": "ウィースバーデン",
+			"city": "フランクフルト",
+			"peak": "ワッサークッペ山"
+		},
+		"de-thuringia": {
+			"name": "チューリンゲン州",
+			"capital": "エアフルト",
+			"peak": "グローサー・ベーアベルク山"
+		},
+		"de-saxony": {
+			"name": "ザクセン州",
+			"capital": "ドレスデン",
+			"city": "ライプツィヒ",
+			"peak": "フィヒテルベルク山"
+		},
+		"de-rhineland-palatinate": {
+			"name": "ラインラント・プファルツ州",
+			"capital": "マインツ",
+			"peak": "エルベスコプフ山"
+		},
+		"de-saarland": {
+			"name": "ザールラント州",
+			"capital": "ザールブリュッケン",
+			"peak": "ドルベルク山"
+		},
+		"de-baden-wurttemberg": {
+			"name": "バーデン・ビュルテンベルク州",
+			"capital": "シュツットガルト",
+			"peak": "フェルトベルク山"
+		},
+		"de-bavaria": {
+			"name": "バイエルン州",
+			"capital": "ミュンヘン",
+			"peak": "ツークシュピッツェ山"
+		}
+	},
+	"unit-kinds": {
+		"City-state": {
+			"name": "都市州"
+		}
+	},
+	"land-figure-groups": {
+		"germany/people": {
+			"name": "人口"
+		},
+		"germany/land": {
+			"name": "土地"
+		},
+		"germany/economy": {
+			"name": "経済"
+		},
+		"germany/living": {
+			"name": "暮らし"
+		}
+	},
+	"land-figures": {
+		"germany/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "人",
+			"about": "1月1日にそこに住んでいた人の数です。",
+			"most": "人口が多い",
+			"least": "人口が少ない"
+		},
+		"germany/density": {
+			"name": "人口密度",
+			"unit": "人/km²",
+			"suffix": "人/km²",
+			"about": "州の1km²あたりの人の数です。",
+			"most": "人口密度が高い",
+			"least": "人口密度が低い"
+		},
+		"germany/growth": {
+			"name": "10年間の増加率",
+			"unit": "%（10年前と比べた人口の増加）",
+			"suffix": "%",
+			"about": "10年前の1月1日と比べて、そこに住む人がどれだけ増えたかを割合で示します。",
+			"most": "10年間の増加率が高い",
+			"least": "10年間の増加率が低い"
+		},
+		"germany/median-age": {
+			"name": "年齢の中央値",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "この年齢より年上の人が半分、年下の人が半分います。",
+			"most": "年齢の中央値が高い",
+			"least": "年齢の中央値が低い"
+		},
+		"germany/over-65": {
+			"name": "65歳以上の人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "65歳以上の人の割合です。",
+			"most": "65歳以上の人の割合が高い",
+			"least": "65歳以上の人の割合が低い"
+		},
+		"germany/area": {
+			"name": "面積",
+			"unit": "km²",
+			"suffix": "km²",
+			"about": "州の総面積です。",
+			"most": "面積が広い",
+			"least": "面積が狭い"
+		},
+		"germany/temperature": {
+			"name": "気温",
+			"unit": "℃（1年の平均）",
+			"suffix": "℃",
+			"about": "州全体の1年の平均気温です。1991年から2020年までの30年の平均です。気象局は、都市州だけの数値を示していません。",
+			"most": "気温が高い",
+			"least": "気温が低い"
+		},
+		"germany/rain": {
+			"name": "降水量",
+			"unit": "mm（1年間）",
+			"suffix": "mm",
+			"about": "州全体に1年に降る雨と雪の量の平均です。1991年から2020年までの30年の平均です。気象局は、都市州だけの数値を示していません。",
+			"most": "降水量が多い",
+			"least": "降水量が少ない"
+		},
+		"germany/sunshine": {
+			"name": "日照時間",
+			"unit": "時間（1年間）",
+			"suffix": "時間",
+			"about": "州全体の1年の日照時間の平均です。1991年から2020年までの30年の平均です。気象局は、都市州だけの数値を示していません。",
+			"most": "日照時間が長い",
+			"least": "日照時間が短い"
+		},
+		"germany/gdp": {
+			"name": "経済の規模",
+			"unit": "ユーロ（年間）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "1年間にそこで生産されたものと売られたサービスすべての価値です。その年のユーロで示しています。",
+			"most": "経済の規模が大きい",
+			"least": "経済の規模が小さい"
+		},
+		"germany/gdp-per-person": {
+			"name": "1人あたりの生産額",
+			"unit": "ユーロ（1人あたり、年間）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "経済の規模を、そこに住んでいる人の数で割った額です。",
+			"most": "1人あたりの生産額が多い",
+			"least": "1人あたりの生産額が少ない"
+		},
+		"germany/income": {
+			"name": "1人あたりの所得",
+			"unit": "ユーロ（1人あたり、年間）",
+			"suffix": "",
+			"prefix": "€",
+			"about": "そこの世帯が、税金を払った後に1年間に使ったり貯金したりできるお金を、人口で割った額です。",
+			"most": "1人あたりの所得が多い",
+			"least": "1人あたりの所得が少ない"
+		},
+		"germany/unemployment": {
+			"name": "失業率",
+			"unit": "%（働いている人と仕事を探している人に占める割合）",
+			"suffix": "%",
+			"about": "15～74歳の、働いている人と仕事を探している人のうち、仕事がない人の割合です。",
+			"most": "失業率が高い",
+			"least": "失業率が低い"
+		},
+		"germany/life-expectancy": {
+			"name": "平均寿命",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "死亡率が変わらない場合に、今そこで生まれた赤ちゃんが生きる年数の平均です。",
+			"most": "平均寿命が長い",
+			"least": "平均寿命が短い"
+		},
+		"germany/degree": {
+			"name": "大学などを卒業した人",
+			"unit": "%（25～64歳の人に占める割合）",
+			"suffix": "%",
+			"about": "25～64歳の人のうち、大学や、同じ水準のほかの教育を修了した人の割合です。",
+			"most": "大学などを卒業した人の割合が高い",
+			"least": "大学などを卒業した人の割合が低い"
+		},
+		"germany/internet": {
+			"name": "インターネットがある家",
+			"unit": "%（家に占める割合）",
+			"suffix": "%",
+			"about": "家でインターネットを使える世帯の割合です。",
+			"most": "インターネットがある家の割合が高い",
+			"least": "インターネットがある家の割合が低い"
+		}
+	}
+}

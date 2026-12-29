@@ -1,0 +1,214 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "Sichuan",
+			"regionLabel": "Kawasan",
+			"figuresTitle": "Provinsi dan daerah Tiongkok",
+			"figuresNote": "Saat ini Learn Maps tidak menampilkan angka untuk provinsi dan daerah Tiongkok. Biro statistik Tiongkok menerbitkan tabelnya secara daring sebagai gambar, dan Learn Maps tidak dapat membaca gambar. Bendera Hong Kong dan Makau berasal dari Wikimedia Commons. Titik tertingginya berasal dari daftar di Wikipedia. Learn Maps menulis deskripsinya."
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "Utara"
+		},
+		"cn-north-east": {
+			"name": "Timur Laut"
+		},
+		"cn-east": {
+			"name": "Timur"
+		},
+		"cn-south-central": {
+			"name": "Tengah-Selatan"
+		},
+		"cn-south-west": {
+			"name": "Barat Daya"
+		},
+		"cn-north-west": {
+			"name": "Barat Laut"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "Beijing",
+			"peak": "Gunung Ling"
+		},
+		"cn-tianjin": {
+			"name": "Tianjin",
+			"peak": "Puncak Jiushan"
+		},
+		"cn-hebei": {
+			"name": "Hebei",
+			"capital": "Shijiazhuang",
+			"peak": "Gunung Xiaowutai"
+		},
+		"cn-shanxi": {
+			"name": "Shanxi",
+			"capital": "Taiyuan",
+			"peak": "Gunung Wutai"
+		},
+		"cn-inner-mongolia": {
+			"name": "Mongolia Dalam",
+			"capital": "Hohhot",
+			"peak": "Pegunungan Helan"
+		},
+		"cn-liaoning": {
+			"name": "Liaoning",
+			"capital": "Shenyang",
+			"peak": "Gunung Huabozi"
+		},
+		"cn-jilin": {
+			"name": "Jilin",
+			"capital": "Changchun",
+			"peak": "Puncak Baiyun"
+		},
+		"cn-heilongjiang": {
+			"name": "Heilongjiang",
+			"capital": "Harbin",
+			"peak": "Gunung Datudingzi"
+		},
+		"cn-shanghai": {
+			"name": "Shanghai"
+		},
+		"cn-jiangsu": {
+			"name": "Jiangsu",
+			"capital": "Nanjing",
+			"city": "Suzhou",
+			"peak": "Gunung Huaguo"
+		},
+		"cn-zhejiang": {
+			"name": "Zhejiang",
+			"capital": "Hangzhou",
+			"peak": "Puncak Huangmao"
+		},
+		"cn-anhui": {
+			"name": "Anhui",
+			"capital": "Hefei",
+			"peak": "Puncak Lianhua"
+		},
+		"cn-fujian": {
+			"name": "Fujian",
+			"capital": "Fuzhou",
+			"peak": "Gunung Huanggang"
+		},
+		"cn-jiangxi": {
+			"name": "Jiangxi",
+			"capital": "Nanchang",
+			"peak": "Gunung Huanggang"
+		},
+		"cn-shandong": {
+			"name": "Shandong",
+			"capital": "Jinan",
+			"city": "Qingdao",
+			"peak": "Gunung Tai"
+		},
+		"cn-henan": {
+			"name": "Henan",
+			"capital": "Zhengzhou",
+			"peak": "Laoyachan’ao"
+		},
+		"cn-hubei": {
+			"name": "Hubei",
+			"capital": "Wuhan",
+			"peak": "Puncak Shennong"
+		},
+		"cn-hunan": {
+			"name": "Hunan",
+			"capital": "Changsha",
+			"peak": "Gunung Huping"
+		},
+		"cn-guangdong": {
+			"name": "Guangdong",
+			"capital": "Guangzhou",
+			"peak": "Shikengkong"
+		},
+		"cn-guangxi": {
+			"name": "Guangxi",
+			"capital": "Nanning",
+			"peak": "Gunung Mao’er"
+		},
+		"cn-hainan": {
+			"name": "Hainan",
+			"capital": "Haikou",
+			"peak": "Gunung Wuzhi"
+		},
+		"cn-hong-kong": {
+			"name": "Hong Kong",
+			"peak": "Tai Mo Shan"
+		},
+		"cn-macau": {
+			"name": "Makau",
+			"peak": "Coloane Alto"
+		},
+		"cn-chongqing": {
+			"name": "Chongqing",
+			"peak": "Gunung Guangtou"
+		},
+		"cn-sichuan": {
+			"name": "Sichuan",
+			"capital": "Chengdu",
+			"peak": "Gunung Gongga"
+		},
+		"cn-guizhou": {
+			"name": "Guizhou",
+			"capital": "Guiyang",
+			"peak": "Jiucaiping"
+		},
+		"cn-yunnan": {
+			"name": "Yunnan",
+			"capital": "Kunming",
+			"peak": "Kawagebo"
+		},
+		"cn-tibet": {
+			"name": "Tibet",
+			"capital": "Lhasa",
+			"peak": "Gunung Everest"
+		},
+		"cn-shaanxi": {
+			"name": "Shaanxi",
+			"capital": "Xi’an",
+			"peak": "Gunung Taibai"
+		},
+		"cn-gansu": {
+			"name": "Gansu",
+			"capital": "Lanzhou",
+			"peak": "Altyn-Tagh"
+		},
+		"cn-qinghai": {
+			"name": "Qinghai",
+			"capital": "Xining",
+			"peak": "Bukadaban Feng"
+		},
+		"cn-ningxia": {
+			"name": "Ningxia",
+			"capital": "Yinchuan",
+			"peak": "Pegunungan Helan"
+		},
+		"cn-xinjiang": {
+			"name": "Xinjiang",
+			"capital": "Urumqi",
+			"peak": "K2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "Kota setingkat provinsi"
+		},
+		"Special administrative region": {
+			"name": "Daerah administratif khusus"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "Kanton dan Inggris"
+		},
+		"Cantonese and Portuguese": {
+			"name": "Kanton dan Portugis"
+		},
+		"Tibetan": {
+			"name": "Tibet"
+		},
+		"Uyghur": {
+			"name": "Uyghur"
+		}
+	}
+}

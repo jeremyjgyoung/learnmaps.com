@@ -34,13 +34,95 @@
 	--shade-5: #1c3554;
 	--hatch: #c9bea4;
 
-	--font: 'Archivo Variable', system-ui, sans-serif;
-	--mono: 'IBM Plex Mono', ui-monospace, monospace;
 	--r1: 12px;
 	--r2: 16px;
 	--r3: 22px;
 	--bw: 1.5px;
 	--gutter: clamp(16px, 2.8vw, 40px);
+}
+
+/* ---------- type, by language ----------
+   The two fonts of the site have Latin letters only (Archivo has Vietnamese too, and no
+   Cyrillic). They stay first for every language, so that Latin letters and figures keep the
+   site's look; after them comes a list of the fonts that systems have for the script of the
+   language. No font is fetched for a script. Set on each element that has `lang`, so that a
+   name in another language (the language menu) gets the fonts of its own script. */
+:root,
+[lang] {
+	/* The fonts of the script, after the Latin font: plain, and for the small labels. */
+	--script: system-ui, sans-serif;
+	--script-mono: ui-monospace, monospace;
+	--font: 'Archivo Variable', var(--script);
+	--mono: 'IBM Plex Mono', var(--script-mono);
+	/* Each line-height is multiplied by this: 1 for Latin, more for a taller script. */
+	--leading: 1;
+	/* Each letter-spacing is multiplied by this: 0 for a script that cannot be spaced. */
+	--tracking: 1;
+	/* How a name of water is set on the map. Not every script has an italic. */
+	--slant: italic;
+	font-family: var(--font);
+}
+
+/* Russian needs nothing here: system-ui and ui-monospace have Cyrillic on every system. */
+
+/* Scripts with no capitals. Space between the letters breaks the joined ones (Arabic) and
+   harms the others, and their monospace labels use the fonts of the script. */
+[lang]:lang(zh),
+[lang]:lang(ja),
+[lang]:lang(hi),
+[lang]:lang(bn),
+[lang]:lang(ar),
+[lang]:lang(ur) {
+	--script-mono: var(--script);
+	--tracking: 0;
+}
+
+[lang]:lang(zh) {
+	--script:
+		'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC',
+		sans-serif;
+	--leading: 1.15;
+	--slant: normal;
+}
+
+[lang]:lang(ja) {
+	--script:
+		'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP',
+		'Noto Sans JP', sans-serif;
+	--leading: 1.15;
+	--slant: normal;
+}
+
+[lang]:lang(hi) {
+	--script: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+	--leading: 1.2;
+}
+
+[lang]:lang(bn) {
+	--script: 'Noto Sans Bengali', 'Kohinoor Bangla', 'Nirmala UI', 'Vrinda', sans-serif;
+	--leading: 1.2;
+}
+
+[lang]:lang(ar) {
+	--script: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', 'Tahoma', sans-serif;
+	--leading: 1.2;
+	--slant: normal;
+}
+
+/* Nastaliq hangs far below its line and climbs far above it. */
+[lang]:lang(ur) {
+	--script:
+		'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Geeza Pro', 'Segoe UI', 'Tahoma', serif;
+	--leading: 1.7;
+	--slant: normal;
+}
+
+/* A word can be longer than a phone is wide ("Центральноафриканская"): only such a word is
+   divided, with a hyphen where the browser knows how. No English word here is so long. */
+:root:not(:lang(en)) {
+	overflow-wrap: break-word;
+	hyphens: auto;
+	hyphenate-limit-chars: 16 5 5;
 }
 
 *,
@@ -55,7 +137,7 @@ body {
 	color: var(--ink);
 	font-family: var(--font);
 	font-size: 15px;
-	line-height: 1.4;
+	line-height: calc(1.4 * var(--leading));
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -98,8 +180,13 @@ button {
 h1 {
 	font-size: clamp(30px, 3vw, 44px);
 	font-weight: 900;
-	line-height: 1.05;
+	line-height: calc(1.05 * var(--leading));
 	text-wrap: balance;
+}
+
+/* Two lines of a large Nastaliq heading touch at the spacing that is enough for text. */
+h1:lang(ur) {
+	line-height: 2.1;
 }
 
 h2 {
@@ -111,7 +198,7 @@ h2 {
 .kicker {
 	font-family: var(--mono);
 	font-size: 12px;
-	letter-spacing: 0.08em;
+	letter-spacing: calc(0.08em * var(--tracking));
 	text-transform: uppercase;
 	color: var(--ink-2);
 }
@@ -207,6 +294,25 @@ h2 {
 	font-size: 14px;
 }
 
+/* Nastaliq words start high and come down to the line, so in the middle of a button or a
+   box they look too high, and the first letters touch its edge. A button that is only a
+   sign has a label for a screen reader, and stays as it is. */
+.btn:lang(ur):not([aria-label]) {
+	padding-block: 14px 8px;
+}
+
+.btn.small:lang(ur):not([aria-label]) {
+	padding-block: 10px 4px;
+}
+
+:root:lang(ur) :is(input, [role='option']) {
+	padding-block-start: 6px;
+}
+
+.btn[aria-label]:lang(ur) {
+	line-height: 1.4;
+}
+
 /* A button that is switched on, such as the continent the Atlas is showing. */
 .btn[aria-pressed='true'] {
 	background: var(--ink);
@@ -232,7 +338,7 @@ h2 {
 	margin-top: 4px;
 	font-weight: 900;
 	font-size: 17px;
-	line-height: 1.25;
+	line-height: calc(1.25 * var(--leading));
 }
 
 /* A tile whose words run on, such as a list of borders: set smaller than a single fact. */
@@ -274,11 +380,17 @@ h2 {
 	rotate: 90deg;
 }
 
+/* The arrow is a character that turns round by itself in a right-to-left line, so there it
+   turns the other way to point down. */
+[dir='rtl'] .fold[open] > summary strong::before {
+	rotate: -90deg;
+}
+
 /* A few sentences about a place, set to be read. */
 .fold > .about {
 	padding: 10px 14px 14px;
 	border-top: 1px solid var(--off);
-	line-height: 1.5;
+	line-height: calc(1.5 * var(--leading));
 	text-wrap: pretty;
 }
 
@@ -308,7 +420,7 @@ h2 {
 .card strong {
 	font-weight: 900;
 	font-size: 16px;
-	line-height: 1.2;
+	line-height: calc(1.2 * var(--leading));
 }
 
 .card .muted {
@@ -367,6 +479,24 @@ h2 {
 	background: var(--primary);
 }
 
+/* A map or a chart is drawn by coordinates, and is the same in every language: it is never
+   mirrored, and "start" and "end" of its text are left and right. A name in it is still
+   written the way of its own script. */
+svg {
+	direction: ltr;
+}
+
+svg text {
+	unicode-bidi: plaintext;
+}
+
+/* A figure that must read from left to right in a right-to-left line: a score, a clock,
+   coordinates, a range of numbers. */
+.ltr {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;
@@ -413,7 +543,7 @@ legend {
 
 .option strong {
 	font-weight: 900;
-	line-height: 1.2;
+	line-height: calc(1.2 * var(--leading));
 }
 
 .option .muted {

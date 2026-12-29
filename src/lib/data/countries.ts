@@ -115,6 +115,10 @@ export const LANDLOCKED: readonly string[] = [
 // The countries are the 193 UN member states, the two UN observer states (Vatican City
 // and Palestine), Taiwan and Kosovo: 197. Territories and disputed areas are listed
 // separately in TERRITORIES. countries.test.ts counts both.
+//
+// A place has one capital here: the city its pin marks, and the name the games ask for.
+// A note in brackets after it says what else is true: a second seat, a dispute. The other
+// cities a typed answer may give are in CAPITAL_ALSO (../games/naming.ts).
 const REGIONS: RegionDef[] = [
 	[
 		'north-america',
@@ -162,7 +166,7 @@ const REGIONS: RegionDef[] = [
 			Colombia: 'Bogotá',
 			Venezuela: 'Caracas',
 			Ecuador: 'Quito',
-			Bolivia: 'Sucre and La Paz',
+			Bolivia: 'Sucre (the government is in La Paz)',
 			Paraguay: 'Asunción',
 			Uruguay: 'Montevideo',
 			Guyana: 'Georgetown',
@@ -296,7 +300,7 @@ const REGIONS: RegionDef[] = [
 	],
 	[
 		'asia',
-		'Southeast Asia',
+		'South-East Asia',
 		{
 			Myanmar: 'Naypyidaw',
 			Thailand: 'Bangkok',
@@ -356,14 +360,14 @@ const REGIONS: RegionDef[] = [
 			'Republic of the Congo': 'Brazzaville',
 			Gabon: 'Libreville',
 			'Equatorial Guinea': 'Ciudad de la Paz',
-			'São Tomé and Príncipe': 'São Tomé',
-			'South Sudan': 'Juba'
+			'São Tomé and Príncipe': 'São Tomé'
 		}
 	],
 	[
 		'africa',
 		'East Africa',
 		{
+			'South Sudan': 'Juba',
 			Ethiopia: 'Addis Ababa',
 			Eritrea: 'Asmara',
 			Djibouti: 'Djibouti City',
@@ -390,7 +394,7 @@ const REGIONS: RegionDef[] = [
 			Zimbabwe: 'Harare',
 			Botswana: 'Gaborone',
 			Namibia: 'Windhoek',
-			'South Africa': 'Pretoria',
+			'South Africa': 'Pretoria (one of 3 capitals, with Cape Town and Bloemfontein)',
 			Lesotho: 'Maseru',
 			Eswatini: 'Mbabane'
 		}
@@ -422,7 +426,7 @@ const CROWN = 'British Crown Dependency';
 const US = 'Territory of the United States';
 const FRENCH_DEPARTMENT = 'Overseas department of France';
 const FRENCH_COLLECTIVITY = 'Overseas collectivity of France';
-const DUTCH = 'Constituent country of the Netherlands';
+const DUTCH = 'Country in the Kingdom of the Netherlands';
 const DANISH = 'Autonomous territory of Denmark';
 const WITH_NEW_ZEALAND = 'Self-governing, in free association with New Zealand';
 
@@ -486,7 +490,11 @@ const TERRITORIES: TerritoryDef[] = [
 		'africa',
 		'Territories & disputed areas',
 		{
-			'Western Sahara': ['Laayoune', 'Disputed territory, mostly controlled by Morocco'],
+			// The map draws only the part Morocco does not control; the rest is drawn in Morocco.
+			'Western Sahara': [
+				'Laayoune (in the part that Morocco controls)',
+				'Disputed territory: the map shows only the part that Morocco does not control'
+			],
 			Somaliland: ['Hargeisa', 'Self-declared state, claimed by Somalia'],
 			'Saint Helena': ['Jamestown', UK],
 			Mayotte: ['Mamoudzou', `${FRENCH_DEPARTMENT}, claimed by Comoros`],
@@ -502,7 +510,7 @@ const TERRITORIES: TerritoryDef[] = [
 			Guam: ['Hagåtña', US],
 			'Northern Mariana Islands': ['Saipan', US],
 			'Wallis and Futuna': ['Mata-Utu', FRENCH_COLLECTIVITY],
-			Tokelau: ['None (each of the three atolls governs itself)', 'Territory of New Zealand'],
+			Tokelau: ['None (each of the 3 atolls governs itself)', 'Territory of New Zealand'],
 			'American Samoa': ['Pago Pago', US],
 			Niue: ['Alofi', WITH_NEW_ZEALAND],
 			'Cook Islands': ['Avarua', WITH_NEW_ZEALAND],

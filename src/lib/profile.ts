@@ -7,6 +7,7 @@ import { CONTINENTS, COUNTRIES, type Country } from './data/countries.ts';
 import { LAYERS, type Measure } from './data/layers.ts';
 import { shadeOf, totalOf, type Figures } from './figures.ts';
 import { neighboursOf, pointOf } from './geo.ts';
+import { m } from '#lib/i18n/index.ts';
 
 /**
  * What the model needs to know of a place. A country is one as it stands; a state of the
@@ -85,7 +86,10 @@ export type Profile = {
 	missing: readonly string[];
 	/** The figures furthest from the middle, the most extreme first. */
 	standouts: readonly Standout[];
-	/** The places most like it across the figures, the nearest first. */
+	/**
+	 * The places most like it, the nearest first: those with the nearest ranks on the
+	 * figures that both have, the crops left out.
+	 */
 	peers: readonly string[];
 };
 
@@ -341,14 +345,43 @@ export function buildWorld(
 	return { profile, profiles: () => places.map((p) => profile(p.id)!), total };
 }
 
-/** "the highest", "the 3rd lowest", "the joint highest": where a standout comes, in words. */
+/**
+ * "the highest", "the 3rd lowest", "the joint highest": where a standout comes, in words.
+ * The message counts for itself, so a second argument (once the `ordinal` function) is
+ * taken and not used.
+ */
 export function sayStandout(
 	standout: Pick<Standout, 'end' | 'place'> & { joint?: boolean },
-	ordinal: (n: number) => string
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars -- games/mystery.ts still hands it over
+	_ordinal?: (n: number) => string
 ): string {
-	const end = standout.end === 'top' ? 'highest' : 'lowest';
-	const nth = standout.place === 1 ? '' : `${ordinal(standout.place)} `;
-	return `the ${standout.joint ? 'joint ' : ''}${nth}${end}`;
+	return m.atlas.numbers.standout(standout.end, standout.place, standout.joint ?? false);
+}
+
+/**
+ * The group a place stands out in when that is not all the places: its continent, a
+ * region of its land ("the Midwest"), or its land when the land has no regions. `name`
+ * is the group's name; for a land, as it reads in a sentence ("the United States").
+ */
+export type Nearby = { kind: 'continent' | 'region' | 'land'; name: string };
+
+/**
+ * A standout with how many places it is among: "the 2nd highest of 197", "the joint
+ * lowest of 38 in Africa". `nearby` is the continent or region that a local one is in.
+ */
+export function sayAmong(
+	standout: Pick<Standout, 'end' | 'place' | 'of' | 'within'> & { joint?: boolean },
+	nearby: Nearby
+): string {
+	const words = m.atlas.numbers;
+	const which = sayStandout(standout);
+	if (standout.within === 'world') return words.standoutInWorld(which, standout.of);
+	if (nearby.kind === 'continent') {
+		return words.standoutInContinent(which, standout.of, nearby.name);
+	}
+	return nearby.kind === 'region'
+		? words.standoutInRegion(which, standout.of, nearby.name)
+		: words.standoutInLand(which, standout.of, nearby.name);
 }
 
 /** One figure of two places side by side. */

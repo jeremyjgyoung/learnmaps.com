@@ -2,8 +2,9 @@
 	// Asked once, after someone first signs in: do they want to be on the leaderboards,
 	// and under what name and picture? Either answer is kept; the account page changes it.
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import ProfileFields from '#lib/components/ProfileFields.svelte';
+	import { m } from '#lib/i18n/index.ts';
 	import { nameProblem } from '#lib/names.ts';
 	import { account } from '#lib/state/account.svelte.ts';
 
@@ -40,12 +41,9 @@
 >
 	<div class="stack">
 		<div class="stack-s">
-			<p class="kicker">Signed in · your progress is saved</p>
-			<h1 id="join-title">Join the leaderboard?</h1>
-			<p class="muted">
-				Your daily challenge scores, your streak and your best ranked rounds would be listed under
-				this name and picture. Nothing else about you is shown.
-			</p>
+			<p class="kicker">{m.account.join.kicker}</p>
+			<h1 id="join-title">{m.account.join.title}</h1>
+			<p class="muted">{m.account.join.text}</p>
 		</div>
 
 		<ProfileFields
@@ -63,12 +61,16 @@
 				disabled={busy || nameProblem(name) !== null}
 				onclick={() => answer(true)}
 			>
-				Join the leaderboard
+				{m.account.join.yes}
 			</button>
-			<button class="btn" disabled={busy} onclick={() => answer(false)}>Not now</button>
+			<button class="btn" disabled={busy} onclick={() => answer(false)}>
+				{m.account.common.notNow}
+			</button>
 			<p class="fine bad" role="alert">{said}</p>
 			<p class="muted fine">
-				You can change this at any time under <a href={resolve('/account')}>Your profile</a>.
+				{m.account.join.change.before}<a href={resolve('/account')}>
+					{m.account.join.change.link}
+				</a>{m.account.join.change.after}
 			</p>
 		</div>
 	</div>

@@ -3,9 +3,10 @@
 	// and mountains, or any figure. Every choice is a link, so one press changes the map
 	// from wherever in the Atlas you are, and there is no list of figures to go back to.
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import { GROUPS, LAYER, layersIn } from '#lib/data/layers.ts';
+	import { m } from '#lib/i18n/index.ts';
 
 	let open = $state(false);
 	// Set by an effect, so it is read in the browser only: a page built ahead of time has
@@ -25,12 +26,12 @@
 	const two = $derived(page.route.id === '/atlas/compare');
 	const current = $derived(
 		two
-			? 'Two figures'
+			? m.atlas.common.twoFigures
 			: figure
-				? (LAYER[figure]?.name ?? 'Countries')
+				? (LAYER[figure]?.name ?? m.atlas.common.countries)
 				: water
-					? 'Rivers and mountains'
-					: 'Countries'
+					? m.atlas.common.riversAndMountains
+					: m.atlas.common.countries
 	);
 
 	function onclick(e: MouseEvent) {
@@ -51,7 +52,7 @@
 		aria-controls="showing-menu"
 		onclick={() => (open = !open)}
 	>
-		<span class="kicker">Showing</span>
+		<span class="kicker">{m.atlas.showing.label}</span>
 		<strong>{current}</strong>
 		<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" class:up={open}>
 			<path d="M2 4l4 4 4-4" />
@@ -59,9 +60,9 @@
 	</button>
 
 	{#if open}
-		<nav id="showing-menu" class="menu" aria-label="What the map shows">
+		<nav id="showing-menu" class="menu" aria-label={m.atlas.showing.menu}>
 			<div class="line">
-				<span class="kicker">Places</span>
+				<span class="kicker">{m.atlas.showing.places}</span>
 				<div class="row">
 					<a
 						class="btn small"
@@ -69,7 +70,7 @@
 						aria-current={countries ? 'true' : undefined}
 						data-sveltekit-noscroll
 					>
-						Countries
+						{m.atlas.common.countries}
 					</a>
 					<a
 						class="btn small"
@@ -77,7 +78,7 @@
 						aria-current={water ? 'true' : undefined}
 						data-sveltekit-noscroll
 					>
-						Rivers and mountains
+						{m.atlas.common.riversAndMountains}
 					</a>
 				</div>
 			</div>
@@ -100,17 +101,19 @@
 			{/each}
 			<hr class="rule" />
 			<div class="line">
-				<span class="kicker">Tools</span>
+				<span class="kicker">{m.atlas.showing.tools}</span>
 				<div class="row">
 					<a
 						class="btn small"
 						href={resolve('/atlas/compare')}
 						aria-current={two ? 'true' : undefined}
 					>
-						Two figures ›
+						{m.atlas.common.twoFigures} ›
 					</a>
-					<a class="btn small" href={resolve('/atlas/true-size')}>True size ›</a>
-					<a class="btn small" href={resolve('/atlas/projections')}>Projections ›</a>
+					<a class="btn small" href={resolve('/atlas/true-size')}>{m.atlas.common.trueSize} ›</a>
+					<a class="btn small" href={resolve('/atlas/projections')}>
+						{m.atlas.common.projections} ›
+					</a>
 				</div>
 			</div>
 		</nav>
@@ -124,8 +127,7 @@
 		position: absolute;
 		z-index: 3;
 		top: 12px;
-		left: 12px;
-		right: 12px;
+		inset-inline: 12px;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;

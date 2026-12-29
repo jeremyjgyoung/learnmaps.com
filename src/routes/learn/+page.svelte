@@ -5,12 +5,21 @@
 	import { countriesIn, type ContinentId } from '#lib/data/countries.ts';
 	import { onDestroy, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import { LANDS } from '#lib/data/lands/index.ts';
 	import { LAYER } from '#lib/data/layers.ts';
 	import { shadeBy } from '#lib/figures.ts';
-	import { isFigureTopic, PLACES, topicOf, TOPICS, type Topic } from '#lib/learn.ts';
+	import {
+		isFigureTopic,
+		PLACES,
+		topicAbout,
+		topicName,
+		topicOf,
+		TOPICS,
+		type Topic
+	} from '#lib/learn.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { progress } from '#lib/state/progress.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
@@ -76,24 +85,22 @@
 	});
 </script>
 
-<svelte:head><title>Learn — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.learn.common.title)}</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
-		<p class="kicker">Learn · no scores here</p>
-		<h1>What do you want to learn?</h1>
-		<div class="row" role="group" aria-label="Topic">
+		<p class="kicker">{m.learn.common.noScores}</p>
+		<h1>{m.learn.index.heading}</h1>
+		<div class="row" role="group" aria-label={m.learn.index.topic}>
 			{#each TOPICS as t (t.id)}
 				<button class="btn small" aria-pressed={t === topic} onclick={() => choose(t)}>
-					{t.name}
+					{topicName(t)}
 				</button>
 			{/each}
 		</div>
 		<p class="muted">
-			{topic.about}
-			{isFigureTopic(topic)
-				? 'You’ll go through the countries in order, the highest first.'
-				: 'You’ll go through the countries one at a time.'}
+			{topicAbout(topic)}
+			{isFigureTopic(topic) ? m.learn.index.inOrder : m.learn.index.oneAtATime}
 		</p>
 	</div>
 
@@ -103,7 +110,7 @@
 
 	<div class="stack-s">
 		<h2 class="kicker">
-			{isFigureTopic(topic) ? 'The world, or a continent' : 'Which continent?'}
+			{isFigureTopic(topic) ? m.learn.index.worldOrContinent : m.learn.index.whichContinent}
 		</h2>
 		<ContinentPicker {topic} {onhover} />
 	</div>
@@ -111,7 +118,7 @@
 	<!-- Some countries have a map of their own, with a lesson and games about their states. -->
 	{#if topic === PLACES}
 		<div class="stack-s">
-			<h2 class="kicker">One country, closer in</h2>
+			<h2 class="kicker">{m.learn.index.lands}</h2>
 			<ul class={LANDS.length > 1 ? 'grid-2' : undefined}>
 				{#each LANDS as land (land.id)}
 					{@const seen = progress.seenInLand(land.prefix)}
@@ -125,7 +132,9 @@
 							onblur={() => (near = null)}
 						>
 							<strong>{land.name}</strong>
-							<span class="muted">{land.tagline} · {seen} of {land.count} seen</span>
+							<span class="muted">
+								{m.learn.index.landProgress(land.tagline, seen, land.count)}
+							</span>
 							<span class="bar"><span style:width="{(seen / land.count) * 100}%"></span></span>
 						</a>
 					</li>

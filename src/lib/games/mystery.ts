@@ -1,9 +1,12 @@
 // Mystery place: a place is described by its figures, one clue at a time, each clue
 // giving more away than the last, and the learner names it. Built on the model of each
 // place (../profile.ts). Pure rules; the page is routes/play/mystery-place.
+import { COUNTRY } from '../data/countries.ts';
 import type { Layer } from '../data/layers.ts';
-import { ordinal, sayShare, write } from '../figures.ts';
-import { sayStandout, type Fact, type Profile } from '../profile.ts';
+import { sayShare, write } from '../figures.ts';
+import { lang, m } from '../i18n/index.ts';
+import { english } from '../i18n/overlay.ts';
+import type { Fact, Profile } from '../profile.ts';
 import { shuffle, type Question, type Rng } from '../quiz.ts';
 
 export type ClueKind = 'size' | 'figure' | 'where' | 'borders' | 'name';
@@ -24,6 +27,16 @@ const fold = (text: string) =>
 /** Whether saying `text` would give `name` away. */
 function says(text: string, name: string): boolean {
 	return fold(text).includes(fold(name));
+}
+
+/**
+ * The first letter of a name as its script counts letters: a letter with its marks, or a
+ * whole syllable block, and never half of one.
+ */
+export function firstLetter(name: string): string {
+	const letters = new Intl.Segmenter(lang().tag, { granularity: 'grapheme' });
+	for (const { segment } of letters.segment(name)) return segment;
+	return '';
 }
 
 /** Whether a place has enough figures to be described by them. */
@@ -78,57 +91,82 @@ export function cluesFor(
 	nameOf: (id: string) => string
 ): Clue[] {
 	const { facts } = profile;
-	const them = profile.kind === 'country' ? 'countries' : 'places';
+	const say = m.games.mystery;
 	const clues: Clue[] = [];
 
-	const sizes = [
-		facts.population && `${write(layer('population'), facts.population.value)} people`,
-		facts.area && `${write(layer('area'), facts.area.value)} of land and lakes`
-	].filter((part) => !!part);
+	const people = facts.population && write(layer('population'), facts.population.value);
+	const area = facts.area && write(layer('area'), facts.area.value);
 	clues.push({
 		kind: 'size',
-		text: sizes.length
-			? `It has ${sizes.join(' and ')}.`
-			: `It is in the ${profile.north ? 'northern' : 'southern'} half of the world.`
+		text:
+			people && area
+				? say.sizeBoth(people, area)
+				: people
+					? say.sizePeople(people)
+					: area
+						? say.sizeArea(area)
+						: profile.north
+							? say.northHalf
+							: say.southHalf
 	});
 
 	for (const { fact, end, place } of tellingFacts(profile, layer)) {
 		const l = layer(fact.layer);
-		const share = fact.share !== null ? `, ${sayShare(fact.share)} of the total` : '';
 		clues.push({
 			kind: 'figure',
-			text: `${l.name}: ${write(l, fact.value)}${share}. That is ${sayStandout({ end, place, joint: fact.level > 1 }, ordinal)} of ${fact.rank.of} ${them}.`
+			text: say.figure({
+				name: l.name,
+				figure: write(l, fact.value),
+				share: fact.share !== null ? sayShare(fact.share) : null,
+				end,
+				place,
+				joint: fact.level > 1,
+				of: fact.rank.of,
+				countries: profile.kind === 'country'
+			})
 		});
 	}
 
-	const coast = profile.landlocked ? 'has no coast' : profile.alone ? 'is surrounded by sea' : null;
 	clues.push({
 		kind: 'where',
-		text: `It is in ${profile.continentName}${coast ? ` and ${coast}` : ''}.`
+		text: profile.landlocked
+			? say.inContinentNoCoast(profile.continentName)
+			: profile.alone
+				? say.inContinentIsland(profile.continentName)
+				: say.inContinent(profile.continentName)
 	});
 
 	const count = profile.neighbours.length;
 	// A neighbour whose name holds this one's ("Nigeria" for Niger) would give it away.
 	const named = profile.neighbours.map(nameOf).find((name) => !says(name, profile.name));
+	const middle = Math.abs(profile.lat);
 	clues.push({
 		kind: 'borders',
 		text: !count
-			? `It shares no land border with anywhere, and its middle is ${Math.abs(profile.lat).toFixed(0)}° ${profile.north ? 'north' : 'south'} of the equator.`
+			? profile.north
+				? say.noNeighboursNorth(middle)
+				: say.noNeighboursSouth(middle)
 			: count === 1
-				? `It borders one place only${named ? `: ${named}` : ''}.`
-				: `It borders ${count} places${named ? `, ${named} among them` : ''}.`
+				? named
+					? say.oneNeighbour(named)
+					: say.oneNeighbourUnnamed
+				: named
+					? say.neighbours(count, named)
+					: say.neighboursUnnamed(count)
 	});
 
 	// A capital named after its country ("Mexico City") says too much; the first letter
 	// of the name is given in its place.
-	const capital = !says(profile.capital, profile.name) && !says(profile.name, profile.capital);
+	const country = COUNTRY[profile.id];
+	const none = country && /^none\b/i.test(english(country, 'capital'));
+	const capital =
+		!none && !says(profile.capital, profile.name) && !says(profile.name, profile.capital);
 	const letters = profile.name.replace(/[^\p{L}]/gu, '').length;
 	clues.push({
 		kind: 'name',
-		text:
-			capital && !/^none\b/i.test(profile.capital)
-				? `Its capital is ${profile.capital}.`
-				: `Its name begins with ${profile.name[0]} and has ${letters} letters.`
+		text: capital
+			? say.capital(profile.capital)
+			: say.firstLetter(firstLetter(profile.name), letters)
 	});
 
 	return clues;

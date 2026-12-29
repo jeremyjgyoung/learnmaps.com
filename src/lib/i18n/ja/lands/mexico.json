@@ -1,0 +1,303 @@
+{
+	"land-tables": {
+		"mexico": {
+			"example": "ソノラ州",
+			"regionLabel": "地方",
+			"joinedLabel": "連邦への加盟",
+			"figuresFrom": "メキシコの統計局INEGI",
+			"figuresTitle": "メキシコの州の統計",
+			"figuresIntro": "数値は、メキシコの統計局INEGIのファイルによるものです。一部の数値は、地図の上で測っています。",
+			"figuresLicence": "INEGIは、出典としてINEGIの名前を示せば、だれでも数値を使えるとしています。",
+			"figuresNote": "Learn Mapsは、このうち6種類を計算しています。人口密度、2010年からの増加率、都市に住む人、年齢の中央値、面積、1人あたりの生産額です。年齢の中央値は、5歳ごとの人数から計算しています。面積は、地図の上で測っています。1人あたりの生産額は、最も新しい集計である2020年の国勢調査の人口で割っています。INEGIは、この6種類の数値を作成しておらず、確認もしていません。州の説明は、Learn Mapsが書きました。"
+		}
+	},
+	"land-regions": {
+		"mx-north": {
+			"name": "北部"
+		},
+		"mx-centre-north": {
+			"name": "中央北部"
+		},
+		"mx-centre": {
+			"name": "中央部"
+		},
+		"mx-south": {
+			"name": "南部"
+		}
+	},
+	"units": {
+		"mx-baja-california": {
+			"name": "バハカリフォルニア州",
+			"capital": "メヒカリ",
+			"city": "ティフアナ"
+		},
+		"mx-sonora": {
+			"name": "ソノラ州",
+			"capital": "エルモシージョ"
+		},
+		"mx-chihuahua": {
+			"name": "チワワ州",
+			"capital": "チワワ",
+			"city": "シウダーフアレス"
+		},
+		"mx-coahuila": {
+			"name": "コアウイラ州",
+			"capital": "サルティージョ"
+		},
+		"mx-nuevo-leon": {
+			"name": "ヌエボレオン州",
+			"capital": "モンテレイ"
+		},
+		"mx-tamaulipas": {
+			"name": "タマウリパス州",
+			"capital": "シウダービクトリア",
+			"city": "レイノサ"
+		},
+		"mx-baja-california-sur": {
+			"name": "バハカリフォルニアスル州",
+			"capital": "ラパス"
+		},
+		"mx-sinaloa": {
+			"name": "シナロア州",
+			"capital": "クリアカン"
+		},
+		"mx-durango": {
+			"name": "ドゥランゴ州",
+			"capital": "ドゥランゴ"
+		},
+		"mx-zacatecas": {
+			"name": "サカテカス州",
+			"capital": "サカテカス",
+			"city": "グアダルーペ"
+		},
+		"mx-san-luis-potosi": {
+			"name": "サンルイスポトシ州",
+			"capital": "サンルイスポトシ"
+		},
+		"mx-aguascalientes": {
+			"name": "アグアスカリエンテス州",
+			"capital": "アグアスカリエンテス"
+		},
+		"mx-nayarit": {
+			"name": "ナヤリット州",
+			"capital": "テピック"
+		},
+		"mx-jalisco": {
+			"name": "ハリスコ州",
+			"capital": "グアダラハラ"
+		},
+		"mx-colima": {
+			"name": "コリマ州",
+			"capital": "コリマ",
+			"city": "マンサニージョ"
+		},
+		"mx-michoacan": {
+			"name": "ミチョアカン州",
+			"capital": "モレリア"
+		},
+		"mx-guanajuato": {
+			"name": "グアナフアト州",
+			"capital": "グアナフアト",
+			"city": "レオン"
+		},
+		"mx-queretaro": {
+			"name": "ケレタロ州",
+			"capital": "ケレタロ"
+		},
+		"mx-hidalgo": {
+			"name": "イダルゴ州",
+			"capital": "パチューカ"
+		},
+		"mx-state-of-mexico": {
+			"name": "メヒコ州",
+			"capital": "トルーカ",
+			"city": "エカテペック"
+		},
+		"mx-mexico-city": {
+			"name": "メキシコシティ"
+		},
+		"mx-tlaxcala": {
+			"name": "トラスカラ州",
+			"capital": "トラスカラ",
+			"city": "サンパブロデルモンテ"
+		},
+		"mx-morelos": {
+			"name": "モレロス州",
+			"capital": "クエルナバカ"
+		},
+		"mx-puebla": {
+			"name": "プエブラ州",
+			"capital": "プエブラ"
+		},
+		"mx-guerrero": {
+			"name": "ゲレロ州",
+			"capital": "チルパンシンゴ",
+			"city": "アカプルコ"
+		},
+		"mx-oaxaca": {
+			"name": "オアハカ州",
+			"capital": "オアハカ"
+		},
+		"mx-veracruz": {
+			"name": "ベラクルス州",
+			"capital": "ハラパ"
+		},
+		"mx-tabasco": {
+			"name": "タバスコ州",
+			"capital": "ビジャエルモサ"
+		},
+		"mx-chiapas": {
+			"name": "チアパス州",
+			"capital": "トゥストラ・グティエレス"
+		},
+		"mx-campeche": {
+			"name": "カンペチェ州",
+			"capital": "カンペチェ"
+		},
+		"mx-yucatan": {
+			"name": "ユカタン州",
+			"capital": "メリダ"
+		},
+		"mx-quintana-roo": {
+			"name": "キンタナロー州",
+			"capital": "チェトゥマル",
+			"city": "カンクン"
+		}
+	},
+	"unit-kinds": {
+		"State": {
+			"name": "州"
+		},
+		"The capital of Mexico": {
+			"name": "メキシコの首都"
+		}
+	},
+	"land-figure-groups": {
+		"mexico/people": {
+			"name": "人口"
+		},
+		"mexico/land": {
+			"name": "土地"
+		},
+		"mexico/economy": {
+			"name": "経済"
+		},
+		"mexico/living": {
+			"name": "暮らし"
+		}
+	},
+	"land-figures": {
+		"mexico/population": {
+			"name": "人口",
+			"unit": "人",
+			"suffix": "人",
+			"about": "2020年の国勢調査のときに、そこに住んでいた人の数です。",
+			"most": "人口が多い",
+			"least": "人口が少ない"
+		},
+		"mexico/density": {
+			"name": "人口密度",
+			"unit": "人/km²",
+			"suffix": "人/km²",
+			"about": "州の1km²あたりの人の数です。",
+			"most": "人口密度が高い",
+			"least": "人口密度が低い"
+		},
+		"mexico/growth": {
+			"name": "2010年からの増加率",
+			"unit": "%（2010年と比べた人口の増加）",
+			"suffix": "%",
+			"about": "2010年の国勢調査と比べて、2020年の国勢調査でそこの人口がどれだけ増えたかを割合で示します。",
+			"most": "2010年からの増加率が高い",
+			"least": "2010年からの増加率が低い"
+		},
+		"mexico/cities": {
+			"name": "都市に住む人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "人口2,500人以上の町や村に住んでいる人の割合です。国勢調査は、このような町や村を都市として数えます。",
+			"most": "都市に住む人の割合が高い",
+			"least": "都市に住む人の割合が低い"
+		},
+		"mexico/median-age": {
+			"name": "年齢の中央値",
+			"unit": "歳",
+			"suffix": "歳",
+			"about": "この年齢より年上の人が半分、年下の人が半分います。",
+			"most": "年齢の中央値が高い",
+			"least": "年齢の中央値が低い"
+		},
+		"mexico/born-elsewhere": {
+			"name": "ほかの州で生まれた人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "メキシコのほかの州で生まれて、そこに移り住んだ人の割合です。",
+			"most": "ほかの州で生まれた人の割合が高い",
+			"least": "ほかの州で生まれた人の割合が低い"
+		},
+		"mexico/indigenous": {
+			"name": "先住民の言語を話す人",
+			"unit": "%（3歳以上の人に占める割合）",
+			"suffix": "%",
+			"about": "3歳以上の人のうち、ナワトル語やマヤ語などの先住民の言語を話す人の割合です。メキシコでは、スペイン語より前からこれらの言語が話されていました。",
+			"most": "先住民の言語を話す人の割合が高い",
+			"least": "先住民の言語を話す人の割合が低い"
+		},
+		"mexico/area": {
+			"name": "面積",
+			"unit": "km²",
+			"suffix": "km²",
+			"about": "州の面積です。Learn Mapsが、この地図の境界をもとに測っています。",
+			"most": "面積が広い",
+			"least": "面積が狭い"
+		},
+		"mexico/gdp": {
+			"name": "経済の規模",
+			"unit": "ペソ（年間）",
+			"suffix": "ペソ",
+			"about": "1年間にそこで生産されたものと売られたサービスすべての価値です。メキシコのペソで示しています。これは国内総生産（GDP）にあたります。",
+			"most": "経済の規模が大きい",
+			"least": "経済の規模が小さい"
+		},
+		"mexico/gdp-per-person": {
+			"name": "1人あたりの生産額",
+			"unit": "ペソ（1人あたり、年間）",
+			"suffix": "ペソ",
+			"about": "経済の規模を、2020年の国勢調査で数えたそこの人口で割った額です。石油は、とれた州の生産額に入れています。",
+			"most": "1人あたりの生産額が多い",
+			"least": "1人あたりの生産額が少ない"
+		},
+		"mexico/schooling": {
+			"name": "学校に通った年数",
+			"unit": "年",
+			"suffix": "年",
+			"about": "15歳以上の人が修了した学校の年数の平均です。中学校は9年で終わります。",
+			"most": "学校に通った年数が長い",
+			"least": "学校に通った年数が短い"
+		},
+		"mexico/illiteracy": {
+			"name": "読み書きができない人",
+			"unit": "%（15歳以上の人に占める割合）",
+			"suffix": "%",
+			"about": "15歳以上の人のうち、短い文を読んだり書いたりできない人の割合です。",
+			"most": "読み書きができない人の割合が高い",
+			"least": "読み書きができない人の割合が低い"
+		},
+		"mexico/internet": {
+			"name": "インターネットがある家",
+			"unit": "%（家に占める割合）",
+			"suffix": "%",
+			"about": "2020年の国勢調査のときに、インターネットにつながっていた家の割合です。",
+			"most": "インターネットがある家の割合が高い",
+			"least": "インターネットがある家の割合が低い"
+		},
+		"mexico/no-health-cover": {
+			"name": "医療サービスのない人",
+			"unit": "%（人口に占める割合）",
+			"suffix": "%",
+			"about": "2020年の国勢調査のときに、公的な医療サービスにも民間の医療サービスにも登録していなかった人の割合です。",
+			"most": "医療サービスのない人の割合が高い",
+			"least": "医療サービスのない人の割合が低い"
+		}
+	}
+}

@@ -4,7 +4,8 @@
 	// the Jigsaw game is played (a page hands it to the map as its `stage`).
 	import { onMount } from 'svelte';
 	import { isHome, tolerance, type Level } from '#lib/games/jigsaw.ts';
-	import { nameOf, type Box } from '#lib/geo.ts';
+	import { compass, directionOnMap, nameOf, type Box } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { sheetFor, type SheetId } from '#lib/sheets.ts';
 
 	let {
@@ -33,8 +34,11 @@
 		hint: boolean;
 		/** The piece has been placed (by the learner or for them): draw it at home. */
 		home: boolean;
-		/** The piece was let go: whether it was close enough to its place to count. */
-		ondrop: (hit: boolean) => void;
+		/**
+		 * The piece was let go: whether it was close enough to its place to count, and the
+		 * compass point its place lies at from where it was let go ("north-east").
+		 */
+		ondrop: (hit: boolean, towards: string) => void;
 	} = $props();
 
 	let shapes = $state.raw<Record<string, string> | null>(null);
@@ -89,7 +93,9 @@
 	function drop() {
 		if (!piece || home) return;
 		const within = tolerance(POINTS[piece].a, box[2], level);
-		ondrop(isHome(offset.x, offset.y, within));
+		// `offset` is how far the piece is from its place, so its place is at none.
+		const towards = compass(directionOnMap(offset, { x: 0, y: 0 })).name;
+		ondrop(isHome(offset.x, offset.y, within), towards);
 	}
 
 	function onpointerdown(e: PointerEvent) {
@@ -139,7 +145,7 @@
 		bind:clientHeight={height}
 		viewBox={box.join(' ')}
 		role="group"
-		aria-label="Jigsaw board"
+		aria-label={m.quiz.jigsaw.board}
 	>
 		<g class="board" class:lined={level === 'easy'}>
 			{#each drawn as id (id)}
@@ -160,8 +166,7 @@
 				style:transform={shift}
 				role="button"
 				tabindex="0"
-				aria-label="{nameOf(piece)}, a loose piece. Drag it to its place, or move it with the
-					arrow keys and press Enter to drop it."
+				aria-label={m.quiz.jigsaw.loosePiece(nameOf(piece))}
 				{onpointerdown}
 				{onpointermove}
 				{onpointerup}
@@ -177,7 +182,7 @@
 	</svg>
 {:else}
 	<p class="kicker" role="status">
-		{failed ? 'Could not load the board. Reload to try again.' : 'Laying out the board…'}
+		{failed ? m.quiz.jigsaw.failed : m.quiz.jigsaw.loading}
 	</p>
 {/if}
 

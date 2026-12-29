@@ -1,0 +1,261 @@
+{
+	"land-tables": {
+		"brazil": {
+			"example": "Bahia",
+			"regionLabel": "Kawasan",
+			"figuresFrom": "IBGE, kantor statistik Brasil",
+			"figuresTitle": "Angka negara bagian Brasil",
+			"figuresIntro": "Angka-angka ini berasal dari tabel IBGE, kantor statistik Brasil.",
+			"figuresLicence": "Dekret dari tahun 2016 mengizinkan semua orang memakai angka yang diterbitkan pemerintah federal Brasil jika mereka menyebut sumbernya.",
+			"figuresNote": "Learn Maps menghitung 5 di antaranya dari jumlah dalam tabel itu. Kelima angka itu adalah Kepadatan penduduk, Pertumbuhan sejak 2010, Usia 65 tahun ke atas, Buta aksara, dan Produksi per orang. Untuk Produksi per orang, pembaginya adalah jumlah penduduk dari sensus 2022, yaitu 1 tahun sebelum angka produksi terbaru. IBGE tidak membuat 5 angka ini dan tidak memeriksanya. Benderanya berasal dari Wikimedia Commons. Learn Maps menulis deskripsi negara bagian."
+		}
+	},
+	"land-regions": {
+		"br-north": {
+			"name": "Utara"
+		},
+		"br-northeast": {
+			"name": "Timur Laut"
+		},
+		"br-central-west": {
+			"name": "Tengah-Barat"
+		},
+		"br-southeast": {
+			"name": "Tenggara"
+		},
+		"br-south": {
+			"name": "Selatan"
+		}
+	},
+	"units": {
+		"br-acre": {
+			"name": "Acre",
+			"capital": "Rio Branco"
+		},
+		"br-amazonas": {
+			"name": "Amazonas",
+			"capital": "Manaus"
+		},
+		"br-roraima": {
+			"name": "Roraima",
+			"capital": "Boa Vista"
+		},
+		"br-rondonia": {
+			"name": "Rondônia",
+			"capital": "Porto Velho"
+		},
+		"br-para": {
+			"name": "Pará",
+			"capital": "Belém"
+		},
+		"br-amapa": {
+			"name": "Amapá",
+			"capital": "Macapá"
+		},
+		"br-tocantins": {
+			"name": "Tocantins",
+			"capital": "Palmas"
+		},
+		"br-maranhao": {
+			"name": "Maranhão",
+			"capital": "São Luís"
+		},
+		"br-piaui": {
+			"name": "Piauí",
+			"capital": "Teresina"
+		},
+		"br-ceara": {
+			"name": "Ceará",
+			"capital": "Fortaleza"
+		},
+		"br-rio-grande-do-norte": {
+			"name": "Rio Grande do Norte",
+			"capital": "Natal"
+		},
+		"br-paraiba": {
+			"name": "Paraíba",
+			"capital": "João Pessoa"
+		},
+		"br-pernambuco": {
+			"name": "Pernambuco",
+			"capital": "Recife"
+		},
+		"br-alagoas": {
+			"name": "Alagoas",
+			"capital": "Maceió"
+		},
+		"br-sergipe": {
+			"name": "Sergipe",
+			"capital": "Aracaju"
+		},
+		"br-bahia": {
+			"name": "Bahia",
+			"capital": "Salvador"
+		},
+		"br-mato-grosso": {
+			"name": "Mato Grosso",
+			"capital": "Cuiabá"
+		},
+		"br-mato-grosso-do-sul": {
+			"name": "Mato Grosso do Sul",
+			"capital": "Campo Grande"
+		},
+		"br-goias": {
+			"name": "Goiás",
+			"capital": "Goiânia"
+		},
+		"br-federal-district": {
+			"name": "Distrik Federal",
+			"capital": "Brasília"
+		},
+		"br-minas-gerais": {
+			"name": "Minas Gerais",
+			"capital": "Belo Horizonte"
+		},
+		"br-espirito-santo": {
+			"name": "Espírito Santo",
+			"capital": "Vitória",
+			"city": "Serra"
+		},
+		"br-rio-de-janeiro": {
+			"name": "Rio de Janeiro",
+			"capital": "Rio de Janeiro"
+		},
+		"br-sao-paulo": {
+			"name": "São Paulo",
+			"capital": "São Paulo"
+		},
+		"br-parana": {
+			"name": "Paraná",
+			"capital": "Curitiba"
+		},
+		"br-santa-catarina": {
+			"name": "Santa Catarina",
+			"capital": "Florianópolis",
+			"city": "Joinville"
+		},
+		"br-rio-grande-do-sul": {
+			"name": "Rio Grande do Sul",
+			"capital": "Porto Alegre"
+		}
+	},
+	"unit-kinds": {
+		"Federal district": {
+			"name": "Distrik federal"
+		}
+	},
+	"land-figure-groups": {
+		"brazil/people": {
+			"name": "Penduduk"
+		},
+		"brazil/land": {
+			"name": "Daratan"
+		},
+		"brazil/economy": {
+			"name": "Ekonomi"
+		},
+		"brazil/living": {
+			"name": "Kualitas hidup"
+		}
+	},
+	"land-figures": {
+		"brazil/population": {
+			"name": "Jumlah penduduk",
+			"unit": "jiwa",
+			"suffix": "",
+			"about": "Ini adalah jumlah orang yang tinggal di sana pada 1 Juli, menurut perkiraan IBGE.",
+			"most": "Penduduk terbanyak",
+			"least": "Penduduk paling sedikit"
+		},
+		"brazil/density": {
+			"name": "Kepadatan penduduk",
+			"unit": "jiwa per km²",
+			"suffix": " per km²",
+			"about": "Ini adalah jumlah penduduk untuk setiap km² negara bagian itu.",
+			"most": "Terpadat",
+			"least": "Paling tidak padat"
+		},
+		"brazil/growth": {
+			"name": "Pertumbuhan sejak 2010",
+			"unit": "% lebih banyak penduduk daripada tahun 2010",
+			"suffix": "%",
+			"about": "Ini menunjukkan berapa persen jumlah penduduk di sana bertambah dari sensus 2010 ke sensus 2022.",
+			"most": "Pertumbuhan tertinggi",
+			"least": "Pertumbuhan terendah"
+		},
+		"brazil/cities": {
+			"name": "Penduduk kota",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang rumahnya dihitung sebagai perkotaan oleh sensus 2022.",
+			"most": "Penduduk kota terbanyak",
+			"least": "Penduduk kota paling sedikit"
+		},
+		"brazil/median-age": {
+			"name": "Usia median",
+			"unit": "tahun",
+			"suffix": " tahun",
+			"about": "Separuh penduduk lebih tua dari usia ini dan separuh lagi lebih muda.",
+			"most": "Usia median tertinggi",
+			"least": "Usia median terendah"
+		},
+		"brazil/over-65": {
+			"name": "Usia 65 tahun ke atas",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang berusia 65 tahun atau lebih pada sensus 2022.",
+			"most": "Usia 65 tahun ke atas terbanyak",
+			"least": "Usia 65 tahun ke atas paling sedikit"
+		},
+		"brazil/indigenous": {
+			"name": "Penduduk Pribumi",
+			"unit": "% penduduk",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk yang mengatakan pada sensus 2022 bahwa warna kulit atau ras mereka adalah Pribumi.",
+			"most": "Penduduk Pribumi terbanyak",
+			"least": "Penduduk Pribumi paling sedikit"
+		},
+		"brazil/area": {
+			"name": "Luas",
+			"unit": "km²",
+			"suffix": " km²",
+			"about": "Ini adalah luas negara bagian itu, menurut pengukuran IBGE.",
+			"most": "Terluas",
+			"least": "Terkecil"
+		},
+		"brazil/gdp": {
+			"name": "Ukuran ekonomi",
+			"unit": "real per tahun",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "Ini adalah nilai semua yang diproduksi dan semua jasa yang dijual di sana dalam setahun, dalam real pada tahun itu.",
+			"most": "Ekonomi terbesar",
+			"least": "Ekonomi terkecil"
+		},
+		"brazil/gdp-per-person": {
+			"name": "Produksi per orang",
+			"unit": "real per orang per tahun",
+			"suffix": "",
+			"prefix": "R$",
+			"about": "Ini adalah ukuran ekonomi, dibagi jumlah penduduk yang dihitung sensus 2022 di sana.",
+			"most": "Produksi per orang terbanyak",
+			"least": "Produksi per orang paling sedikit"
+		},
+		"brazil/illiteracy": {
+			"name": "Buta aksara",
+			"unit": "% penduduk berusia 15 tahun ke atas",
+			"suffix": "%",
+			"about": "Ini adalah bagian penduduk berusia 15 tahun ke atas yang tidak dapat membaca dan menulis catatan sederhana pada sensus 2022.",
+			"most": "Buta aksara terbanyak",
+			"least": "Buta aksara paling sedikit"
+		},
+		"brazil/sewers": {
+			"name": "Rumah dengan saluran limbah",
+			"unit": "% rumah",
+			"suffix": "%",
+			"about": "Ini adalah bagian rumah yang air limbahnya mengalir ke jaringan saluran limbah atau saluran air hujan pada sensus 2022.",
+			"most": "Rumah dengan saluran limbah terbanyak",
+			"least": "Rumah dengan saluran limbah paling sedikit"
+		}
+	}
+}

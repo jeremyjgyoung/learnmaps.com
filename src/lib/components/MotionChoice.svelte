@@ -1,14 +1,15 @@
 <script lang="ts">
 	// How the map moves, chosen under the map itself: smoothly, very slowly for anyone
 	// whom movement on a screen unsettles, or not at all.
+	import { m } from '#lib/i18n/index.ts';
 	import { MOTIONS, motion, type MotionId } from '#lib/state/motion.svelte.ts';
 </script>
 
 <label class="kicker">
-	Motion
+	{m.round.motion.label}
 	<select value={motion.level} onchange={(e) => motion.choose(e.currentTarget.value as MotionId)}>
-		{#each MOTIONS as m (m.id)}
-			<option value={m.id}>{m.name}</option>
+		{#each MOTIONS as level (level)}
+			<option value={level}>{m.round.motion.levels[level]}</option>
 		{/each}
 	</select>
 </label>
@@ -18,8 +19,8 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		margin-left: auto;
-		padding-right: 4px;
+		margin-inline-start: auto;
+		padding-inline-end: 4px;
 		text-transform: none;
 		letter-spacing: 0;
 	}

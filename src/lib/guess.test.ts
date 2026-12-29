@@ -3,6 +3,7 @@ import { CONTINENTS, COUNTRY, quizPool } from './data/countries';
 import { ALSO, EASY, fold, hintsFor, levelOf, MEDIUM, shapePool, suggest } from './guess';
 
 const countries = quizPool('world', false);
+const capitals = [{ id: 'antigua-and-barbuda', name: "St. John's", also: [] }];
 
 describe('shapePool', () => {
 	const LEVELS = ['easy', 'medium', 'hard'] as const;
@@ -81,6 +82,29 @@ describe('suggest', () => {
 		expect(suggest('holland', countries)).toEqual(['netherlands']);
 	});
 
+	it('reads St as Saint and leaves out a "the" in front', () => {
+		expect(suggest('st lucia', countries)).toEqual(['saint-lucia']);
+		expect(suggest('St. Kitts', countries)).toEqual(['saint-kitts-and-nevis']);
+		expect(suggest('st vincent', countries)).toEqual(['saint-vincent-and-the-grenadines']);
+		expect(suggest('saint john', capitals)).toEqual(['antigua-and-barbuda']);
+		expect(suggest('The Gambia', countries)).toEqual(['gambia']);
+		expect(suggest('the bahamas', countries)).toEqual(['bahamas']);
+		// Typed so far, "the" and "st" still find the names that hold those letters.
+		expect(suggest('the', countries)).toContain('netherlands');
+		expect(suggest('st', countries, 99)).toEqual(
+			expect.arrayContaining(['saint-lucia', 'estonia', 'costa-rica'])
+		);
+	});
+
+	it('knows the names a place has in other countries', () => {
+		const places = quizPool('world', true);
+		expect(suggest('Macau', places)).toEqual(['macao']);
+		expect(suggest('Malvinas', places)).toEqual(['falkland-islands']);
+		expect(suggest('Falklands', places)).toEqual(['falkland-islands']);
+		expect(suggest('Federated States of Micronesia', places)).toEqual(['micronesia']);
+		expect(suggest('Russian Federation', places)).toEqual(['russia']);
+	});
+
 	it('only offers the places it is given', () => {
 		expect(suggest('greenland', countries)).toEqual([]);
 		expect(suggest('greenland', quizPool('world', true))).toEqual(['greenland']);
@@ -94,7 +118,7 @@ describe('hintsFor', () => {
 		).toEqual([
 			{ label: 'Continent', value: 'Africa' },
 			{ label: 'Region', value: 'Central Africa' },
-			{ label: 'Borders', value: 'Libya, Niger, Sudan and 2 more' },
+			{ label: 'Neighbours', value: 'Libya, Niger, Sudan and 2 more' },
 			{ label: 'Capital', value: "N'Djamena" }
 		]);
 	});
@@ -102,10 +126,44 @@ describe('hintsFor', () => {
 	it('leaves out what the round already tells you or what says nothing', () => {
 		const labels = (id: string, world: boolean) =>
 			hintsFor(COUNTRY[id], [], world).map((h) => h.label);
-		expect(labels('chad', false)).toEqual(['Region', 'Borders', 'Capital']);
+		expect(labels('chad', false)).toEqual(['Region', 'Neighbours', 'Capital']);
 		// South America is one region: naming it again would not help.
-		expect(labels('peru', true)).toEqual(['Continent', 'Borders', 'Capital']);
-		expect(labels('greenland', true)).toEqual(['Continent', 'Status', 'Borders', 'Capital']);
-		expect(hintsFor(COUNTRY.iceland, [], true)[2].value).toBe('No land borders');
+		expect(labels('peru', true)).toEqual(['Continent', 'Neighbours', 'Capital']);
+		expect(labels('greenland', true)).toEqual(['Continent', 'Status', 'Neighbours', 'Capital']);
+		expect(hintsFor(COUNTRY.iceland, [], true)[2].value).toBe('No neighbours');
+	});
+});
+
+describe('folding a name in any script', () => {
+	it('folds Latin names as before', () => {
+		expect(fold("Côte d'Ivoire")).toBe('cote d ivoire');
+		expect(fold("N'Djamena")).toBe('n djamena');
+		expect(fold('St. John’s')).toBe('st john s');
+		expect(fold('  São Tomé & Príncipe ')).toBe('sao tome principe');
+	});
+
+	it('reads letters with no accent to take off as people type them', () => {
+		expect(fold('Øresund')).toBe('oresund');
+		expect(fold('Łódź')).toBe('lodz');
+		expect(fold('Straße')).toBe('strasse');
+		expect(fold('İstanbul')).toBe('istanbul');
+	});
+
+	it('keeps the letters of other scripts', () => {
+		expect(fold('Россия')).toBe('россия');
+		expect(fold('中国')).toBe('中国');
+		expect(fold('भारत')).toBe('भारत');
+		expect(fold('বাংলাদেশ')).toBe('বাংলাদেশ');
+		// A vowel sign is a letter of the name: without it two names would be one.
+		expect(fold('भारत')).not.toBe(fold('भरत'));
+	});
+
+	it('takes two ways to type one name as the same', () => {
+		expect(fold('مِصْر')).toBe(fold('مصر'));
+		expect(fold('أفغانستان')).toBe(fold('افغانستان'));
+		expect(fold('ایران')).toBe(fold('ايران'));
+		expect(fold('फ़्रांस')).toBe(fold('फ्रांस'));
+		expect(fold('ふらんす')).toBe(fold('フランス'));
+		expect(fold('ＪＡＰＡＮ')).toBe('japan');
 	});
 });

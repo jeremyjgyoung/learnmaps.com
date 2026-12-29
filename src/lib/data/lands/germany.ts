@@ -97,8 +97,8 @@ const CLIMATE: readonly LandLayer[] = [
 		unit: '°C, average for the year',
 		suffix: ' °C',
 		about:
-			'The air temperature averaged over the whole state and the whole year, across the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
-		most: 'Warmest',
+			'This is the average air temperature of the whole state in a year. It is the average of the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
+		most: 'Hottest',
 		least: 'Coldest',
 		digits: 1,
 		breaks: [9.05, 9.2, 9.6, 9.7],
@@ -111,10 +111,10 @@ const CLIMATE: readonly LandLayer[] = [
 		id: 'rain',
 		group: 'land',
 		name: 'Rain and snow',
-		unit: 'mm a year',
+		unit: 'mm per year',
 		suffix: ' mm',
 		about:
-			'The rain and snow that fall in a year, averaged over the whole state and across the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
+			'This is the average rain and snow that falls on the whole state in a year. It is the average of the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
 		most: 'Wettest',
 		least: 'Driest',
 		digits: 0,
@@ -128,12 +128,12 @@ const CLIMATE: readonly LandLayer[] = [
 		id: 'sunshine',
 		group: 'land',
 		name: 'Sunshine',
-		unit: 'hours a year',
+		unit: 'hours per year',
 		suffix: ' hours',
 		about:
-			'The hours of sunshine in a year, averaged over the whole state and across the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
-		most: 'Sunniest',
-		least: 'Least sunny',
+			'This is the average number of hours of sunshine in the whole state in a year. It is the average of the 30 years 1991 to 2020. The weather service gives no figure for a city-state alone.',
+		most: 'Most sunshine',
+		least: 'Least sunshine',
 		digits: 0,
 		breaks: [1585, 1635, 1685, 1705],
 		cite: `${DWD}, yearly sunshine duration of each state, averaged over 1991 to 2020`,
@@ -173,11 +173,11 @@ export const TABLE: LandTable = {
 	figuresFrom: 'Eurostat and the German weather service',
 	figuresTitle: 'The figures of the states of Germany',
 	figuresIntro:
-		'come from Eurostat, the statistics office of the European Union, or from Deutscher Wetterdienst, the weather service of Germany. They were read',
+		'The figures come from Eurostat, the statistics office of the European Union, or from Deutscher Wetterdienst, the weather service of Germany.',
 	figuresLicence:
-		'Eurostat lets anyone use its figures who names it as the source. The weather service gives its open data under the Creative Commons Attribution 4.0 licence.',
+		'Eurostat lets all people use its figures if they name Eurostat as the source. The weather service gives its open data under the Creative Commons Attribution 4.0 licence.',
 	figuresNote:
-		'Learn Maps works out five of them itself: how crowded a state is and its growth in ten years from Eurostat’s counts, and temperature, rain and sunshine as averages of the weather service’s yearly figures over 1991 to 2020. Neither Eurostat nor the weather service is responsible for these. The flags are from Wikimedia Commons. The highest points are as Wikipedia lists them. The descriptions of the states are Learn Maps’ own.',
+		'Learn Maps calculates 5 of them. It calculates How crowded and Growth in 10 years from the counts of Eurostat. It calculates Temperature, Rain and snow and Sunshine as averages of the yearly figures of the weather service for 1991 to 2020. Eurostat and the weather service are not responsible for these 5 figures. The flags are from Wikimedia Commons. The highest points are from the lists in Wikipedia. Learn Maps wrote the descriptions of the states.',
 	groups: EUROPE_GROUPS,
 	layers: LAYERS
 };

@@ -15,11 +15,27 @@
 // same rules.
 
 import type { ContinentId } from '#lib/data/countries.ts';
+import { lang } from '#lib/i18n/index.ts';
 
 export type Blurbs = Record<string, string>;
 
+// The same text in each other language: i18n/es/blurbs/africa.json, by place id. A
+// language that has no file for a continent or a land shows the English.
+const translated = import.meta.glob<Blurbs>('../i18n/*/blurbs/**/*.json', { import: 'default' });
+
+function inLanguage(file: string, english: () => Promise<Blurbs>): Promise<Blurbs> {
+	const read = translated[`../i18n/${lang().code}/blurbs/${file}.json`];
+	return read ? read() : english();
+}
+
 /** The blurbs of the places in one continent. North and South America share a file. */
 export function blurbsIn(continent: ContinentId): Promise<Blurbs> {
+	const file =
+		continent === 'north-america' || continent === 'south-america' ? 'americas' : continent;
+	return inLanguage(file, () => englishIn(continent));
+}
+
+function englishIn(continent: ContinentId): Promise<Blurbs> {
 	switch (continent) {
 		case 'africa':
 			return import('#lib/data/blurbs/africa.ts').then((m) => m.AFRICA);
@@ -41,5 +57,5 @@ const lands = import.meta.glob<Blurbs>('./blurbs/lands/*.ts', { import: 'BLURBS'
 /** The blurbs of a land's units: the 50 states of the United States, say. */
 export function blurbsOfLand(id: string): Promise<Blurbs> {
 	const read = lands[`./blurbs/lands/${id}.ts`];
-	return read ? read() : Promise.resolve({});
+	return inLanguage(`lands/${id}`, () => (read ? read() : Promise.resolve({})));
 }

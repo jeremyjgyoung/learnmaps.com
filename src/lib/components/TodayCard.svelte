@@ -2,7 +2,8 @@
 	// The game of the day, first thing on the home page. It is drawn only in the browser,
 	// once the day and what has been played are known, so a page built ahead of time
 	// never shows a stale day.
-	import { resolve } from '$app/paths';
+	import { m } from '#lib/i18n/index.ts';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { dayNumber } from '#lib/daily.ts';
 	import { daily } from '#lib/state/daily.svelte.ts';
 
@@ -17,15 +18,15 @@
 
 {#if daily.ready}
 	<a class="card today" class:strong={strong && !done} class:done href="{resolve(game.path)}?daily">
-		<span class="kicker">Today’s game · day {dayNumber(daily.today)}</span>
+		<span class="kicker">{m.round.daily.kicker(dayNumber(daily.today))}</span>
 		<strong>{game.name}</strong>
 		<span class="muted">
 			{#if done}
-				Done: {right} of {done.marks.length} first try. {streak === 1 ? '1 day' : `${streak} days`}
-				in a row.
+				{m.round.daily.done(right, done.marks.length, streak)}
+			{:else if streak}
+				{m.round.daily.continueStreak(game.blurb, streak)}
 			{:else}
 				{game.blurb}
-				{streak ? `Keep your ${streak}-day streak going.` : ''}
 			{/if}
 		</span>
 	</a>

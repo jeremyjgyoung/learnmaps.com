@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { quizPool } from '../data/countries';
 import packed from '../data/generated/figures.json';
-import { LAYERS } from '../data/layers';
-import { unpack } from '../figures';
+import { LAYER, LAYERS } from '../data/layers';
+import { unpack, write } from '../figures';
 import { mulberry32 } from '../quiz';
-import { buildPairs, GAPS, type Level, type PairOptions } from './higher';
+import { buildPairs, GAPS, sayResult, type Level, type PairOptions } from './higher';
 
 const figures = unpack(packed);
 const base = (over: Partial<PairOptions> = {}): PairOptions => ({
@@ -59,6 +59,59 @@ describe('higher or lower', () => {
 
 	it('is the same round every time for a seed', () => {
 		expect(buildPairs(base())).toEqual(buildPairs(base()));
+	});
+
+	it('never asks about two places whose figures are written alike', () => {
+		const written = (layer: string, n: number) => write(LAYER[layer], n);
+		// Electricity is 100% for half the world and hunger is "under 2.5%" for a third of it.
+		for (const level of ['easy', 'medium', 'hard'] as Level[]) {
+			for (const seed of [1, 2, 3]) {
+				const round = buildPairs(
+					base({
+						layers: ['electricity', 'hunger', 'income', 'cities'],
+						level,
+						written,
+						length: 40,
+						rng: mulberry32(seed)
+					})
+				);
+				expect(round.length, level).toBeGreaterThan(20);
+				for (const q of round) {
+					const { layer, a, b } = q.data!;
+					const values = figures[layer].values;
+					expect(written(layer, values[a]), `${layer} ${a} ${b}`).not.toBe(
+						written(layer, values[b])
+					);
+				}
+			}
+		}
+	});
+
+	it('moves on from a figure that is the same nearly everywhere', () => {
+		const pool = Array.from({ length: 12 }, (_, i) => `p${i}`);
+		const flat = Object.fromEntries(pool.map((id) => [id, 100]));
+		const rising = Object.fromEntries(pool.map((id, i) => [id, i]));
+		const round = buildPairs(
+			base({
+				pool,
+				layers: ['flat', 'rising'],
+				values: (layer) => (layer === 'flat' ? flat : rising),
+				length: 6
+			})
+		);
+		expect(round).toHaveLength(6);
+		expect(round.every((q) => q.data!.layer === 'rising')).toBe(true);
+	});
+
+	it('says the answer with both figures', () => {
+		const more = { name: 'Morocco', figure: '100%' };
+		const less = { name: 'Bangladesh', figure: '99%' };
+		expect(sayResult(true, more, less)).toBe('Correct. Morocco: 100%. Bangladesh: 99%.');
+		expect(sayResult(false, more, less)).toBe('Not correct. Morocco: 100%. Bangladesh: 99%.');
+	});
+
+	it('has a question for every figure', () => {
+		for (const layer of LAYERS) expect(layer.question, layer.id).toMatch(/^[A-Z].*\?$/);
 	});
 
 	it('asks nothing when too few places have a figure', () => {

@@ -9,11 +9,12 @@
 <script lang="ts">
 	// One place drawn on its own, filling the frame: no map, no neighbours, no scale.
 	import { fade } from 'svelte/transition';
+	import { m } from '#lib/i18n/index.ts';
 
 	let {
 		id,
 		sheet = 'world',
-		label = 'Outline of the country to name'
+		label = m.quiz.map.outlineToName(m.quiz.noun.country)
 	}: {
 		id: string;
 		/** The sheet the place is on. */
@@ -51,7 +52,7 @@
 	{/key}
 {:else}
 	<p class="kicker" role="status">
-		{failed ? 'Could not load the outline. Reload to try again.' : 'Drawing the outline…'}
+		{failed ? m.quiz.map.outlineFailed : m.quiz.map.outlineLoading}
 	</p>
 {/if}
 

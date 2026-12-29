@@ -15,6 +15,7 @@ import {
 	give,
 	hint,
 	hintFor,
+	hintHeard,
 	lettersApart,
 	makeRules,
 	match,
@@ -55,6 +56,13 @@ describe('squash', () => {
 		expect(squash('Trinidad & Tobago')).toBe(squash('Trinidad and Tobago'));
 		expect(squash('Estonia')).toBe('estonia');
 	});
+
+	it('leaves out a "the" in front', () => {
+		expect(squash('The Gambia')).toBe('gambia');
+		expect(squash('the valley')).toBe(squash('The Valley'));
+		expect(squash('The')).toBe('the');
+		expect(squash('Netherlands')).toBe('netherlands');
+	});
 });
 
 describe('lettersApart', () => {
@@ -76,6 +84,18 @@ describe('match', () => {
 		expect(match('NIGERIA', countries)).toBe('nigeria');
 		expect(match('ivory coast', countries)).toBe('cote-d-ivoire');
 		expect(match('uk', countries)).toBe('united-kingdom');
+	});
+
+	it('takes the other names a place goes by', () => {
+		const places = countryItems(quizPool('world', true));
+		expect(match('The Gambia', countries)).toBe('gambia');
+		expect(match('the bahamas', countries)).toBe('bahamas');
+		expect(match('St Lucia', countries)).toBe('saint-lucia');
+		expect(match('St. Kitts & Nevis', countries)).toBe('saint-kitts-and-nevis');
+		expect(match('Russian Federation', countries)).toBe('russia');
+		expect(match('Federated States of Micronesia', countries)).toBe('micronesia');
+		expect(match('Macau', places)).toBe('macao');
+		expect(match('Malvinas', places)).toBe('falkland-islands');
 	});
 
 	it('lets a letter or two be wrong in a long name, and none in a short one', () => {
@@ -142,6 +162,19 @@ describe('capitals as things to name', () => {
 		expect(match('washington dc', capitals)).toBe('united-states');
 		expect(match('st johns', capitals)).toBe('antigua-and-barbuda');
 		expect(match('ndjamena', capitals)).toBe('chad');
+	});
+
+	it('asks for one capital of a place and takes its others', () => {
+		const name = (id: string) => capitals.find((c) => c.id === id)?.name;
+		expect(name('bolivia')).toBe('Sucre');
+		expect(name('south-africa')).toBe('Pretoria');
+		expect(name('western-sahara')).toBe('Laayoune');
+		for (const city of ['Pretoria', 'Cape Town', 'Bloemfontein']) {
+			expect(match(city, capitals), city).toBe('south-africa');
+		}
+		// The capital of Equatorial Guinea until 2026.
+		expect(match('Ciudad de la Paz', capitals)).toBe('equatorial-guinea');
+		expect(match('Malabo', capitals)).toBe('equatorial-guinea');
 	});
 
 	it('counts a capital two places share as right for either', () => {
@@ -296,10 +329,18 @@ describe('a chain of neighbours', () => {
 
 describe('hints and the clock', () => {
 	it('gives the first letter and the length', () => {
-		expect(hintFor('Chad')).toBe('Starts with C, 4 letters');
-		expect(hintFor('Burkina Faso')).toBe('Starts with B, 11 letters in 2 words');
-		expect(hintFor("N'Djamena")).toBe('Starts with N, 8 letters');
-		expect(hintFor('Åland')).toBe('Starts with Å, 5 letters');
+		expect(hintFor('Chad')).toBe('The name starts with C. It has 4 letters.');
+		expect(hintFor('Burkina Faso')).toBe('The name starts with B. It has 11 letters in 2 words.');
+		expect(hintFor("N'Djamena")).toBe('The name starts with N. It has 8 letters.');
+		expect(hintFor('Åland')).toBe('The name starts with Å. It has 5 letters.');
+		expect(hintHeard('Chad')).toBe('Hint. The name starts with C. It has 4 letters.');
+	});
+
+	it('counts a letter once in any script, with the marks written on it', () => {
+		// "A" and a ring written apart, a name in Hindi and a name in Japanese.
+		expect(hintFor('A\u030Aland')).toBe('The name starts with A\u030A. It has 5 letters.');
+		expect(hintFor('दिल्ली')).toBe('The name starts with दि. It has 2 letters.');
+		expect(hintFor('東京')).toBe('The name starts with 東. It has 2 letters.');
 	});
 
 	it('allows fifteen minutes for the 197 countries, and never less than one', () => {

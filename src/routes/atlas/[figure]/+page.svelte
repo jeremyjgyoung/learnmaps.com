@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve } from '#lib/i18n/paths.ts';
 	import { page } from '$app/state';
 	import {
 		CONTINENTS,
@@ -14,23 +14,32 @@
 	import SourceList from '#lib/components/SourceList.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { GROUPS, LAYER, LAYERS } from '#lib/data/layers.ts';
-	import { OWID, PROCESSING } from '#lib/data/sources.ts';
+	import { OWID } from '#lib/data/sources.ts';
 	import {
-		halfOf,
+		around,
 		keyOf,
-		middleOf,
-		ordinal,
+		labelYears,
 		ranked,
 		rankOf,
-		say,
+		sayHolders,
+		sayMiddle,
+		sayMissing,
+		sayNoCrop,
+		sayRank,
 		sayShare,
+		sayYears,
 		shadeBy,
 		shadeOf,
 		spreadOf,
 		totalOf,
-		write
+		write,
+		writeBare,
+		writeIn,
+		yearsOf
 	} from '#lib/figures.ts';
-	import { nameOf, POINTS } from '#lib/geo.ts';
+	import { GAMES } from '#lib/games/registry.ts';
+	import { nameInSentence, nameOf, POINTS } from '#lib/geo.ts';
+	import { m } from '#lib/i18n/index.ts';
 	import { figures } from '#lib/state/figures.svelte.ts';
 	import { setMap } from '#lib/state/map.svelte.ts';
 	import type { PageProps } from './$types';
@@ -64,6 +73,7 @@
 	const before = $derived(LAYERS[(index - 1 + LAYERS.length) % LAYERS.length]);
 	const after = $derived(LAYERS[(index + 1) % LAYERS.length]);
 	const group = $derived(GROUPS.find((g) => g.id === layer.group)!.name);
+	const credit = $derived(m.account.sources.credit[layer.processing](layer.cite));
 
 	const pool = $derived(quizPool(where, territories));
 	const rows = $derived(
@@ -76,7 +86,12 @@
 	);
 	const listed = $derived(lowFirst ? [...rows].reverse() : rows);
 	const missing = $derived(shown ? pool.filter((c) => !(c.id in shown.values)) : []);
-	const middle = $derived(middleOf(rows.map((r) => r.value)));
+	const middle = $derived(
+		sayMiddle(
+			layer,
+			rows.map((r) => r.value)
+		)
+	);
 	const spread = $derived(
 		spreadOf(
 			layer,
@@ -97,36 +112,52 @@
 			(id) => POINTS[id].a
 		);
 	});
-	// "197 countries", "58 places in Africa".
-	const them = $derived(
-		`${rows.length} ${territories ? 'places' : 'countries'}` +
-			(isContinent(where) ? ` in ${continentName(where)}` : '')
+	// The heading of the list: "197 countries in order", "58 places in Africa in order".
+	const heading = $derived(
+		m.atlas.figure.inOrder(
+			rows.length,
+			territories,
+			isContinent(where) ? continentName(where) : null,
+			layer.unit
+		)
 	);
 
-	// For a figure that adds up: what every place has between them, and how few places
-	// hold half of it.
+	// For a figure that adds up: the total of the places listed, and the fewest of them
+	// that have half of it. With a continent picked, both are the continent's.
+	const holders = $derived(
+		layer.sum
+			? sayHolders(layer, Object.fromEntries(rows.map((r) => [r.id, r.value])), nameOf)
+			: null
+	);
+	// A place's share is of the total for every place on the map, as on its card.
 	const whole = $derived(shown && layer.sum ? totalOf(shown.values) : 0);
-	const half = $derived(shown && layer.sum ? halfOf(shown.values) : []);
-	const holders = $derived.by(() => {
-		if (!half.length || half.length > 5) return null;
-		const names = half.map(nameOf);
-		const listed =
-			names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-		return `${listed} ${names.length > 1 ? 'have' : 'has'} half of the total ${names.length > 1 ? 'between them' : 'alone'}.`;
-	});
-	// The figure to set this one against: income, or life expectancy for income itself.
+	// The places with no figure. For a crop they are the places that do not grow it.
+	const absent = $derived(
+		layer.sparse
+			? sayNoCrop(missing.length, territories ? 'places' : 'countries')
+			: sayMissing(missing.map((c) => c.name))
+	);
+	// The figure to compare this one with: output per person, or life expectancy for that one.
 	const against = $derived(layer.id === 'income' ? 'life-expectancy' : 'income');
+	// The game that tests the figures.
+	const higherOrLower = GAMES.find((g) => g.id === 'higher-or-lower')!;
 
 	const chosen = $derived.by(() => {
 		if (!selected || !shown) return null;
 		const at = rankOf(shown.values, selected);
 		const country = COUNTRY[selected]?.kind === 'country';
+		const figure = selected in shown.values ? write(layer, shown.values[selected]) : null;
+		// The year is said only when it is not the year most of the figures are for.
+		const year = shown.years[selected] ?? null;
 		return {
-			kind: country ? 'Country' : 'Territory',
-			figure: selected in shown.values ? write(layer, shown.values[selected]) : null,
-			rank: at ? `${ordinal(at.place)} of ${at.of} ${country ? 'countries' : 'places'}` : null,
-			// Said only when it is not the year most of the figures are for.
-			year: shown.years[selected] ?? null,
+			kind: country ? m.atlas.common.country : m.atlas.common.territory,
+			figure,
+			rank: at ? sayRank(at, at.joint, country ? 'countries' : 'places') : null,
+			// The words that go round the figure to give its year: "46%" and " in 2011".
+			inYear:
+				figure !== null && year !== null
+					? around(writeIn(layer, shown.values[selected], year), figure)
+					: null,
 			share:
 				layer.sum && selected in shown.values && whole
 					? sayShare(shown.values[selected] / whole)
@@ -134,11 +165,8 @@
 		};
 	});
 
-	const when = $derived.by(() => {
-		if (!shown?.year) return '';
-		const mixed = Object.keys(shown.years).length > 0;
-		return `Figures for ${shown.year}${mixed ? ' or the latest year before it' : ''}. `;
-	});
+	// The years the figures are for, from the figures: not all are for the layer's own year.
+	const years = $derived(shown ? yearsOf(shown) : null);
 
 	$effect(() => {
 		setMap({
@@ -168,14 +196,16 @@
 	});
 </script>
 
-<svelte:head><title>{layer.name} — Atlas — Learn Maps</title></svelte:head>
+<svelte:head><title>{m.shell.title(m.atlas.common.inAtlas(layer.name))}</title></svelte:head>
 
 <div class="stack">
 	<div class="stack-s">
 		<div class="top">
-			<a class="btn small" href={resolve('/')}>‹ Countries</a>
-			<span class="kicker where">{group}{shown?.year ? ` · ${shown.year}` : ''}</span>
-			<ShareButton path="/atlas/{layer.id}" title={layer.name} label="Share this map" icon />
+			<a class="btn small" href={resolve('/')}>‹ {m.atlas.common.countries}</a>
+			<span class="kicker where">
+				{group}{#if years}&nbsp;· <bdi class="ltr">{labelYears(years)}</bdi>{/if}
+			</span>
+			<ShareButton path="/atlas/{layer.id}" title={layer.name} label={m.atlas.figure.share} icon />
 		</div>
 		<h1>{layer.name}</h1>
 		<p class="muted">{layer.about}</p>
@@ -201,14 +231,12 @@
 		{#if total}
 			<div class="stack-s">
 				<button class="btn small" aria-pressed={resizing} onclick={() => (resizing = !resizing)}>
-					Resize the map by {total.name.toLowerCase()}
+					{m.atlas.totals[total.id].resize}
 				</button>
 				{#if redrawn}
 					<p class="muted fine">
-						Each place is drawn as big as its share of {total.what}.
-						{#if redrawn.anchor}
-							{nameOf(redrawn.anchor)} has the most for its size, so it stays as it is and the rest shrink.
-						{/if}
+						{m.atlas.totals[total.id].drawn}
+						{#if redrawn.anchor}{m.atlas.figure.anchor(nameOf(redrawn.anchor))}{/if}
 					</p>
 				{/if}
 			</div>
@@ -220,7 +248,7 @@
 					<span class="kicker">{chosen.kind}{chosen.rank ? ` · ${chosen.rank}` : ''}</span>
 					<button
 						class="btn small"
-						aria-label="Clear the selection"
+						aria-label={m.atlas.common.clear}
 						onclick={() => (selected = null)}
 					>
 						×
@@ -228,24 +256,34 @@
 				</div>
 				<h2>{nameOf(selected)}</h2>
 				<p class="figure">
-					{chosen.figure ?? 'No figure'}
-					{#if chosen.year}<span class="muted">in {chosen.year}</span>{/if}
-					{#if chosen.share}<span class="muted">· {chosen.share} of the total</span>{/if}
+					{#if chosen.inYear}
+						<!-- One message, "46% in 2011": the words round the figure are set smaller. -->
+						<span class="muted">{chosen.inYear[0]}</span>{chosen.figure}<span class="muted">
+							{chosen.inYear[1]}
+						</span>
+					{:else}
+						{chosen.figure ?? m.atlas.common.noData}
+					{/if}
+					{#if chosen.share}
+						<span class="muted">· {m.atlas.numbers.ofTotal(chosen.share)}</span>
+					{/if}
 				</p>
-				<a class="btn small" href={resolve(`/?at=${selected}`)}>All its figures</a>
+				<a class="btn small" href={resolve(`/?at=${selected}`)}>{m.atlas.figure.allFigures}</a>
 			</div>
-			<p class="visually-hidden" role="status">{nameOf(selected)} selected</p>
+			<p class="visually-hidden" role="status">
+				{m.atlas.common.selected(nameInSentence(selected))}
+			</p>
 		{/if}
 
 		<div class="stack-s">
-			<h2 class="kicker">Where</h2>
+			<h2 class="kicker">{m.atlas.figure.where}</h2>
 			<div class="row">
 				<button
 					class="btn small"
 					aria-pressed={where === 'world'}
 					onclick={() => (where = 'world')}
 				>
-					World
+					{m.atlas.common.world}
 				</button>
 				{#each CONTINENTS as c (c.id)}
 					<button class="btn small" aria-pressed={where === c.id} onclick={() => (where = c.id)}>
@@ -255,18 +293,18 @@
 			</div>
 			<label class="check">
 				<input type="checkbox" bind:checked={territories} />
-				With territories
+				{m.atlas.figure.withTerritories}
 			</label>
 		</div>
 
 		<div class="stack-s order">
-			<h2 class="kicker">{them} in order · {layer.unit}</h2>
+			<h2 class="kicker">{heading}</h2>
 			<div class="grid-2">
 				<button class="btn small" aria-pressed={!lowFirst} onclick={() => (lowFirst = false)}>
-					{layer.most} first
+					{m.atlas.figure.first(layer.most)}
 				</button>
 				<button class="btn small" aria-pressed={lowFirst} onclick={() => (lowFirst = true)}>
-					{layer.least} first
+					{m.atlas.figure.first(layer.least)}
 				</button>
 			</div>
 			<ol class="ranks" bind:this={list}>
@@ -284,22 +322,18 @@
 							<span class="place">{row.place}</span>
 							<i style:background="var(--shade-{shadeOf(layer, row.value) + 1})"></i>
 							<span class="name">{nameOf(row.id)}</span>
-							<span class="number">{say(row.value, layer.digits)}</span>
+							<span class="number">{writeBare(layer, row.value)}</span>
 						</button>
 					</li>
 				{/each}
 			</ol>
-			{#if missing.length && layer.sparse}
-				<p class="muted fine">
-					The other {missing.length} are not listed as producing any, and are left plain on the map.
-				</p>
-			{:else if missing.length}
-				<p class="muted fine">No figure for {missing.map((c) => c.name).join(', ')}.</p>
+			{#if absent}
+				<p class="muted fine">{absent}</p>
 			{/if}
 		</div>
 
 		<div class="stack-s">
-			<h2 class="kicker">How the {them} spread</h2>
+			<h2 class="kicker">{m.atlas.figure.ranges}</h2>
 			<ul class="spread">
 				{#each [4, 3, 2, 1, 0] as i (i)}
 					<li>
@@ -316,46 +350,41 @@
 					</li>
 				{/each}
 			</ul>
-			{#if middle !== null}
-				<p class="muted fine">
-					Half are above {write(layer, middle)} and half are below.
-				</p>
+			{#if middle}
+				<p class="muted fine">{middle}</p>
 			{/if}
 		</div>
 
-		{#if layer.sum}
+		{#if holders}
 			<div class="stack-s">
-				<h2 class="kicker">Who has the most</h2>
-				<p>
-					{#if holders}
-						{holders}
-					{:else}
-						It takes the {half.length} biggest to make up half of the total.
-					{/if}
-					Every place on the map has {write(layer, whole)} between them.
-				</p>
+				<h2 class="kicker">{m.atlas.figure.holders}</h2>
+				<p>{holders}</p>
 			</div>
 		{/if}
 
 		<p class="muted fine">
-			{when}{Object.keys(shown.values).length} of the {COUNTRIES.length} places on the map have one.
+			{#if years}{sayYears(years)}{/if}
+			{m.atlas.figure.have(Object.keys(shown.values).length, COUNTRIES.length)}
 		</p>
 
 		<div class="stack-s">
 			<a class="btn" href={resolve(`/atlas/compare?y=${layer.id}&x=${against}`)}>
-				Set it against another figure
+				{m.atlas.figure.compare}
 			</a>
-			<a class="btn" href={resolve('/play/higher-or-lower')}>Test yourself: Higher or lower</a>
+			<a class="btn" href={resolve('/play/higher-or-lower')}>
+				{m.atlas.common.test(higherOrLower.name)}
+			</a>
 		</div>
 
 		<div class="stack-s">
-			<h2 class="kicker">Source</h2>
+			<h2 class="kicker">{m.atlas.figure.source}</h2>
 			<p class="fine">
-				{layer.cite} – {PROCESSING[layer.processing]}
-				<a href="{OWID.url}/grapher/{layer.chart}" rel="external">{OWID.name}</a>
+				{credit.before}<a href="{OWID.url}/grapher/{layer.chart}" rel="external">
+					{OWID.name}
+				</a>{credit.after}
 			</p>
 			<SourceList ids={layer.sources} />
-			<p class="fine"><a href={resolve('/sources')}>All sources and licences</a></p>
+			<p class="fine"><a href={resolve('/sources')}>{m.atlas.figure.allSources}</a></p>
 		</div>
 	{:else}
 		<p class="kicker" role="status">{figures.waiting}</p>
@@ -365,11 +394,11 @@
 <style>
 	.where {
 		flex: 1;
-		text-align: right;
+		text-align: end;
 	}
 
 	.turn {
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	.chosen {
@@ -381,7 +410,7 @@
 
 	.chosen h2 {
 		font-size: 22px;
-		line-height: 1.15;
+		line-height: calc(1.15 * var(--leading));
 	}
 
 	.figure {
@@ -437,7 +466,8 @@
 		min-width: 3px;
 		height: 100%;
 		border: 1px solid var(--stroke);
-		border-radius: 0 4px 4px 0;
+		border-start-end-radius: 4px;
+		border-end-end-radius: 4px;
 	}
 
 	.count,
@@ -449,7 +479,7 @@
 	}
 
 	.count {
-		text-align: right;
+		text-align: end;
 	}
 
 	.ranks {
@@ -475,7 +505,7 @@
 		padding: 6px 12px;
 		border: 0;
 		background: none;
-		text-align: left;
+		text-align: start;
 	}
 
 	.rank:hover {
@@ -501,7 +531,7 @@
 	.place {
 		color: var(--ink-2);
 		font-size: 13px;
-		text-align: right;
+		text-align: end;
 	}
 
 	.rank[aria-pressed='true'] .place {
@@ -510,7 +540,7 @@
 
 	.name {
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: calc(1.2 * var(--leading));
 	}
 
 	/* On a phone the list is part of the page: a list that scrolls inside a page that

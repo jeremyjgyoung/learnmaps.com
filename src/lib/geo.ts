@@ -1,7 +1,10 @@
 // Typed access to the small, always-loaded half of the generated map data.
 // The country outlines themselves (shapes.json) are loaded lazily by MapView.
 import { COUNTRY } from './data/countries.ts';
+import { called, type Physical } from './data/physical.ts';
 import meta from './data/generated/meta.json';
+import { lang, m, type Messages } from '#lib/i18n/index.ts';
+import { own } from '#lib/i18n/overlay.ts';
 import { landHolding, unitOf } from './lands.ts';
 
 export type Box = [x: number, y: number, width: number, height: number];
@@ -31,7 +34,7 @@ export function nameOf(id: string): string {
 	);
 }
 
-// The places whose name takes "the" in a sentence.
+// The places whose name takes "the" in an English sentence.
 const THE: ReadonlySet<string> = new Set([
 	'bahamas',
 	'british-virgin-islands',
@@ -61,9 +64,23 @@ const THE: ReadonlySet<string> = new Set([
 	'united-states'
 ]);
 
-/** The name as it reads in a sentence: "the Netherlands", but "Japan". */
+/**
+ * The name as it reads in a sentence: in English "the Netherlands", but "Japan". The
+ * article is English grammar. Another language gives the names that a sentence takes in
+ * another form ("la France") in its own words, and for the rest it is the plain name.
+ */
 export function nameInSentence(id: string): string {
-	return THE.has(id) || unitOf(id)?.the ? `the ${nameOf(id)}` : nameOf(id);
+	const given = own(COUNTRY[id] ? 'countries' : 'units', id, 'inSentence');
+	if (given) return given;
+	const the = lang().code === 'en' && (THE.has(id) || unitOf(id)?.the);
+	return the ? `the ${nameOf(id)}` : nameOf(id);
+}
+
+/** A river, sea or range as it reads in a sentence: "the Nile", but "Lake Victoria". */
+export function featureInSentence(feature: Physical): string {
+	const given = own('features', feature.id, 'inSentence');
+	if (given) return given;
+	return lang().code === 'en' ? called(feature) : feature.name;
 }
 
 /** The part of its sheet a place is taught with: a country's continent, a state's region. */
@@ -83,10 +100,7 @@ export function neighboursOf(id: string): readonly string[] {
 /** "10.7°S 53.2°W" for the place's main landmass. */
 export function coordsOf(id: string): string {
 	const p = pointOf(id);
-	if (!p) return '';
-	const part = (v: number, pos: string, neg: string) =>
-		`${Math.abs(v).toFixed(1)}°${v >= 0 ? pos : neg}`;
-	return `${part(p.lat, 'N', 'S')} ${part(p.lon, 'E', 'W')}`;
+	return p ? m.atlas.numbers.coords(p.lat, p.lon) : '';
 }
 
 /** A spot on the globe, in degrees. */
@@ -114,20 +128,23 @@ export function directionOnMap(a: { x: number; y: number }, b: { x: number; y: n
 	return (degrees + 360) % 360;
 }
 
+/** A compass point: its name in the language of the page, and an arrow that points that way. */
 export type Heading = { name: string; arrow: string };
 
-const HEADINGS: readonly Heading[] = [
-	{ name: 'north', arrow: '↑' },
-	{ name: 'north-east', arrow: '↗' },
-	{ name: 'east', arrow: '→' },
-	{ name: 'south-east', arrow: '↘' },
-	{ name: 'south', arrow: '↓' },
-	{ name: 'south-west', arrow: '↙' },
-	{ name: 'west', arrow: '←' },
-	{ name: 'north-west', arrow: '↖' }
+// Clockwise from north. The names are in the messages, by these ids.
+const HEADINGS: readonly { id: keyof Messages['atlas']['compass']; arrow: string }[] = [
+	{ id: 'north', arrow: '↑' },
+	{ id: 'northEast', arrow: '↗' },
+	{ id: 'east', arrow: '→' },
+	{ id: 'southEast', arrow: '↘' },
+	{ id: 'south', arrow: '↓' },
+	{ id: 'southWest', arrow: '↙' },
+	{ id: 'west', arrow: '←' },
+	{ id: 'northWest', arrow: '↖' }
 ];
 
 /** The nearest of the eight compass points to a bearing. */
 export function compass(degrees: number): Heading {
-	return HEADINGS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
+	const { id, arrow } = HEADINGS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
+	return { name: m.atlas.compass[id], arrow };
 }

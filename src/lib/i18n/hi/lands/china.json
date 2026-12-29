@@ -1,0 +1,214 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "सिचुआन",
+			"regionLabel": "भाग",
+			"figuresTitle": "चीन के प्रांत और क्षेत्र",
+			"figuresNote": "Learn Maps इस समय चीन के प्रांतों और क्षेत्रों के आँकड़े नहीं दिखाता। चीन का सांख्यिकी ब्यूरो अपनी तालिकाएँ ऑनलाइन तस्वीरों के रूप में प्रकाशित करता है, और Learn Maps तस्वीरें नहीं पढ़ सकता। हांगकांग और मकाऊ के झंडे Wikimedia Commons से हैं। सबसे ऊँचे बिंदु Wikipedia की सूचियों से हैं। विवरण Learn Maps ने लिखे हैं।"
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "उत्तर"
+		},
+		"cn-north-east": {
+			"name": "उत्तर-पूर्व"
+		},
+		"cn-east": {
+			"name": "पूर्व"
+		},
+		"cn-south-central": {
+			"name": "मध्य-दक्षिण"
+		},
+		"cn-south-west": {
+			"name": "दक्षिण-पश्चिम"
+		},
+		"cn-north-west": {
+			"name": "उत्तर-पश्चिम"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "बीजिंग",
+			"peak": "माउंट लिंग"
+		},
+		"cn-tianjin": {
+			"name": "तियानजिन",
+			"peak": "जिउशान चोटी"
+		},
+		"cn-hebei": {
+			"name": "हेबेई",
+			"capital": "शिजियाझुआंग",
+			"peak": "माउंट शियाओवुताई"
+		},
+		"cn-shanxi": {
+			"name": "शंशी",
+			"capital": "ताइयुआन",
+			"peak": "माउंट वुताई"
+		},
+		"cn-inner-mongolia": {
+			"name": "भीतरी मंगोलिया",
+			"capital": "होहोट",
+			"peak": "हेलान पर्वत"
+		},
+		"cn-liaoning": {
+			"name": "लियाओनिंग",
+			"capital": "शेनयांग",
+			"peak": "माउंट हुआबोज़ी"
+		},
+		"cn-jilin": {
+			"name": "जिलिन",
+			"capital": "चांगचुन",
+			"peak": "बाइयुन चोटी"
+		},
+		"cn-heilongjiang": {
+			"name": "हेइलोंगजियांग",
+			"capital": "हार्बिन",
+			"peak": "दातुदिंगज़ी पर्वत"
+		},
+		"cn-shanghai": {
+			"name": "शंघाई"
+		},
+		"cn-jiangsu": {
+			"name": "जियांगसू",
+			"capital": "नानजिंग",
+			"city": "सुझोउ",
+			"peak": "माउंट हुआगुओ"
+		},
+		"cn-zhejiang": {
+			"name": "झेजियांग",
+			"capital": "हांगझोउ",
+			"peak": "हुआंगमाओ चोटी"
+		},
+		"cn-anhui": {
+			"name": "अनहुई",
+			"capital": "हेफ़ेई",
+			"peak": "लियानहुआ चोटी"
+		},
+		"cn-fujian": {
+			"name": "फ़ुजियान",
+			"capital": "फ़ुझोउ",
+			"peak": "माउंट हुआंगगांग"
+		},
+		"cn-jiangxi": {
+			"name": "जियांगशी",
+			"capital": "नानचांग",
+			"peak": "माउंट हुआंगगांग"
+		},
+		"cn-shandong": {
+			"name": "शानदोंग",
+			"capital": "जिनान",
+			"city": "चिंगदाओ",
+			"peak": "माउंट ताई"
+		},
+		"cn-henan": {
+			"name": "हेनान",
+			"capital": "झेंगझोउ",
+			"peak": "लाओयाचानआओ"
+		},
+		"cn-hubei": {
+			"name": "हुबेई",
+			"capital": "वुहान",
+			"peak": "शेननोंग चोटी"
+		},
+		"cn-hunan": {
+			"name": "हुनान",
+			"capital": "चांगशा",
+			"peak": "माउंट हुपिंग"
+		},
+		"cn-guangdong": {
+			"name": "गुआंगदोंग",
+			"capital": "गुआंगझोउ",
+			"peak": "शिकेंगकोंग"
+		},
+		"cn-guangxi": {
+			"name": "गुआंगशी",
+			"capital": "नाननिंग",
+			"peak": "माउंट माओअर"
+		},
+		"cn-hainan": {
+			"name": "हाइनान",
+			"capital": "हाइकोउ",
+			"peak": "माउंट वुझी"
+		},
+		"cn-hong-kong": {
+			"name": "हांगकांग",
+			"peak": "ताई मो शान"
+		},
+		"cn-macau": {
+			"name": "मकाऊ",
+			"peak": "कोलोआन आल्तो"
+		},
+		"cn-chongqing": {
+			"name": "चोंगकिंग",
+			"peak": "माउंट गुआंगतोउ"
+		},
+		"cn-sichuan": {
+			"name": "सिचुआन",
+			"capital": "चेंगदू",
+			"peak": "माउंट गोंगगा"
+		},
+		"cn-guizhou": {
+			"name": "गुइझोउ",
+			"capital": "गुइयांग",
+			"peak": "जिउचाइपिंग"
+		},
+		"cn-yunnan": {
+			"name": "युन्नान",
+			"capital": "कुनमिंग",
+			"peak": "कावागेबो"
+		},
+		"cn-tibet": {
+			"name": "तिब्बत",
+			"capital": "ल्हासा",
+			"peak": "माउंट एवरेस्ट"
+		},
+		"cn-shaanxi": {
+			"name": "शांशी",
+			"capital": "शिआन",
+			"peak": "माउंट ताइबाई"
+		},
+		"cn-gansu": {
+			"name": "गांसू",
+			"capital": "लानझोउ",
+			"peak": "अल्तिन-ताग"
+		},
+		"cn-qinghai": {
+			"name": "चिंगहाई",
+			"capital": "शिनिंग",
+			"peak": "बुकादाबान फ़ेंग"
+		},
+		"cn-ningxia": {
+			"name": "निंगशिया",
+			"capital": "यिनचुआन",
+			"peak": "हेलान पर्वत"
+		},
+		"cn-xinjiang": {
+			"name": "शिनजियांग",
+			"capital": "उरुमची",
+			"peak": "के2"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "नगरपालिका"
+		},
+		"Special administrative region": {
+			"name": "विशेष प्रशासनिक क्षेत्र"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "कैंटोनीज़ और अंग्रेज़ी"
+		},
+		"Cantonese and Portuguese": {
+			"name": "कैंटोनीज़ और पुर्तगाली"
+		},
+		"Tibetan": {
+			"name": "तिब्बती"
+		},
+		"Uyghur": {
+			"name": "उइगर"
+		}
+	}
+}

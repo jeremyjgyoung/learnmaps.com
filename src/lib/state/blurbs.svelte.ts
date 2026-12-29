@@ -3,6 +3,7 @@
 // of its units is, so no page pays for text it does not show.
 import { blurbsIn, blurbsOfLand, type Blurbs } from '#lib/data/blurbs.ts';
 import type { ContinentId } from '#lib/data/countries.ts';
+import { m } from '#lib/i18n/index.ts';
 
 class BlurbsStore {
 	/** Every description fetched so far, by place id. */
@@ -31,9 +32,7 @@ class BlurbsStore {
 
 	/** What to say in place of a description while there is none to show. */
 	get waiting(): string {
-		return this.failed
-			? 'Could not load the description. Reload to try again.'
-			: 'Fetching the description…';
+		return this.failed ? m.atlas.loading.descriptionFailed : m.atlas.loading.description;
 	}
 }
 

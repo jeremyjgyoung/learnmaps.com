@@ -2,17 +2,22 @@
 	// One quiet way to share a page or a score: its address is copied, ready to paste
 	// anywhere. It never appears during a round.
 	import { copyOrShare } from '#lib/copy.ts';
+	import { lang, m } from '#lib/i18n/index.ts';
+	import { inLocale } from '#lib/i18n/locales.ts';
 
 	let {
 		path,
 		title = 'Learn Maps',
 		text = '',
-		label = 'Share',
+		label = m.round.share.button,
 		icon = false,
 		primary = false,
 		quiet = false
 	}: {
-		/** What to share: a path on this site, with its query. */
+		/**
+		 * What to share: a path on this site, with its query and with no language. The link
+		 * is to the page in the language of the reader who shares it.
+		 */
 		path: string;
 		title?: string;
 		/** A line to go with the link where it cannot be copied: "I got 4 of 5 at Flags." */
@@ -36,10 +41,10 @@
 	}
 
 	async function share() {
-		const url = new URL(path, location.origin).href;
+		const url = new URL(inLocale(path, lang().code), location.origin).href;
 		const sent = await copyOrShare(url, { title, text: text || undefined, url });
-		if (sent === 'copied') say('Link copied.');
-		else if (sent === 'failed') say('Could not copy the link from this browser.');
+		if (sent === 'copied') say(m.round.share.copied);
+		else if (sent === 'failed') say(m.round.share.notCopied);
 	}
 </script>
 
@@ -87,7 +92,7 @@
 	}
 
 	.quiet + .said:not(:empty) {
-		margin-left: 6px;
+		margin-inline-start: 6px;
 	}
 
 	.share {
@@ -122,7 +127,7 @@
 	.icon .said {
 		position: absolute;
 		top: 100%;
-		right: 0;
+		inset-inline-end: 0;
 		z-index: 3;
 		margin-top: 4px;
 		padding: 4px 8px;
