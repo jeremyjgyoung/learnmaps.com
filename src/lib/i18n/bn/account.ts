@@ -22,7 +22,7 @@ const of = (name: string) => {
 const outOf = (n: number, total: number) => `${num(total)}টির মধ্যে ${num(n)}টি`;
 
 const COLLECTS =
-	'Our World in Data নিচের প্রকাশকদের কাছ থেকে এগুলো সংগ্রহ করে। তার নিজের কাজ সে এই লাইসেন্সে শেয়ার করে: ';
+	'Our World in Data নিচের প্রকাশকদের কাছ থেকে এগুলো সংগ্রহ করে। নিজের কাজ তারা এই লাইসেন্সে শেয়ার করে: ';
 
 export const account: Messages['account'] = {
 	common: {
@@ -185,7 +185,7 @@ export const account: Messages['account'] = {
 		game: 'খেলা',
 		whichScores: 'কোন স্কোর',
 		thisWeek: 'এই সপ্তাহ',
-		allTime: 'সব সময়',
+		allTime: 'সর্বকাল',
 		playRound: 'লিডারবোর্ড রাউন্ড খেলুন',
 		loading: 'বোর্ড লোড হচ্ছে…',
 		failed: 'সাইটটি বোর্ড লোড করতে পারেনি। আপনার সংযোগ দেখে নিন। তারপর আবার চেষ্টা করুন।',

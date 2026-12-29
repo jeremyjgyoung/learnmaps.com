@@ -101,9 +101,9 @@ export const quiz: Messages['quiz'] = {
 		notCorrectName: (name) => `${name} সঠিক নয়। আবার চেষ্টা করুন।`,
 		notCorrect: (chosen) => `সঠিক নয়। এটি ${chosen}।`,
 		notCorrectShown: (chosen) => `সঠিক নয়। এটি ${chosen}। ${FIND_OUTLINE}`,
-		close: (chosen, target) => `কাছাকাছি। এটি ${chosen}। ${target} এর প্রতিবেশী।`,
+		close: (chosen, target) => `কাছাকাছি। এটি ${chosen}, ${of(target)} প্রতিবেশী।`,
 		closeShown: (chosen, target) =>
-			`কাছাকাছি। এটি ${chosen}। ${target} এর প্রতিবেশী। ${FIND_OUTLINE}`,
+			`কাছাকাছি। এটি ${chosen}, ${of(target)} প্রতিবেশী। ${FIND_OUTLINE}`,
 		learnContinent: (continent) => `${continent} চিনুন`,
 		changeQuiz: 'কুইজ বদলান',
 		preparing: 'সাইটটি আপনার কুইজ তৈরি করছে।'
@@ -111,16 +111,16 @@ export const quiz: Messages['quiz'] = {
 
 	shapes: {
 		about:
-			'এই খেলায় একটি রূপরেখা দেখানো হয়। তার চারপাশে কোনো মানচিত্র থাকে না। কিছুই তার আকার বোঝায় না। এর নাম বলুন। তারপর এটি কোথায়, মানচিত্রে তা দেখানো হয়।',
+			'এই খেলায় একটি রূপরেখা দেখানো হয়। তার চারপাশে কোনো মানচিত্র থাকে না। এটি কত বড়, তা দেখানো হয় না। এর নাম বলুন। তারপর এটি কোথায়, মানচিত্রে তা দেখানো হয়।',
 		aboutLand: (one) =>
-			`এই খেলায় একটি ${of(one)} রূপরেখা দেখানো হয়। তার চারপাশে কোনো মানচিত্র থাকে না। কিছুই তার আকার বোঝায় না। এর নাম বলুন। তারপর এটি কোথায়, মানচিত্রে তা দেখানো হয়।`,
+			`এই খেলায় একটি ${of(one)} রূপরেখা দেখানো হয়। তার চারপাশে কোনো মানচিত্র থাকে না। এটি কত বড়, তা দেখানো হয় না। এর নাম বলুন। তারপর এটি কোথায়, মানচিত্রে তা দেখানো হয়।`,
 		modes: {
 			type: 'নাম টাইপ করুন',
 			pick: '৪টি থেকে বেছে নিন'
 		},
 		modeDetails: {
 			type: 'প্রতিবার অনুমান সঠিক না হলে আপনি একটি ইঙ্গিত পাবেন।',
-			pick: 'এটি বেশি সহজ। ৪টি নামের মধ্যে ১টি সঠিক।'
+			pick: 'এটি আরও সহজ। ৪টি নামের মধ্যে ১টি সঠিক।'
 		},
 		levels: {
 			easy: 'সহজ',
@@ -187,7 +187,7 @@ export const quiz: Messages['quiz'] = {
 		pinCorrect: (distance, city) => `সঠিক। আপনার পিন ${city} থেকে ${distance} দূরে।`,
 		pinNotCorrect: (distance, city) => `সঠিক নয়। আপনার পিন ${city} থেকে ${distance} দূরে।`,
 		km: (km) => `${num(km)} কিমি`,
-		shown: (city) => `মানচিত্রে ${of(city)} অবস্থান দেখানো হয়েছে।`,
+		shown: (city) => `মানচিত্রে রাজধানীর অবস্থান দেখানো হয়েছে: ${city}।`,
 		cityAndPlace: (city, place) => `${city}, ${place}`,
 		youChose: (names) => `আপনি ${list(names)} বেছে নিয়েছেন।`,
 		askedForAnswer: 'আপনি উত্তর দেখতে চেয়েছেন।',
@@ -196,7 +196,7 @@ export const quiz: Messages['quiz'] = {
 
 	flags: {
 		about:
-			'এই খেলার ২টি মোড আছে। আপনি পতাকা দেখে দেশের নাম বলবেন, অথবা ৪টি পতাকা থেকে একটি দেশের পতাকা বেছে নেবেন। বাকি বিকল্পগুলো দেশটির প্রতিবেশীদের থেকে আসে, তাই কিছু বিকল্প দেখতে একই রকম। আপনার উত্তর সঠিক না হলে, পুনরালোচনায় পতাকাটি আবার জিজ্ঞাসা করা হয়।',
+			'এই খেলার ২টি মোড আছে। আপনি পতাকা দেখে দেশের নাম বলবেন, অথবা ৪টি পতাকা থেকে একটি দেশের পতাকা বেছে নেবেন। বাকি বিকল্পগুলো দেশটির প্রতিবেশীদের থেকে আসে, তাই কিছু বিকল্প দেখতে প্রায় একই রকম। আপনার উত্তর সঠিক না হলে, পুনরালোচনায় পতাকাটি আবার জিজ্ঞাসা করা হয়।',
 		modes: {
 			flag: 'দেশটির নাম বলুন',
 			country: 'পতাকা বেছে নিন'
@@ -318,7 +318,7 @@ export const quiz: Messages['quiz'] = {
 		boardToday: (count) => `আজকের লিডারবোর্ড: ${players(count)}।`,
 		boardStreaks: (count) => `ধারার লিডারবোর্ড: ${players(count)}।`,
 		boardWeek: (game, count) => `${game}, এই সপ্তাহ: ${players(count)}।`,
-		boardAllTime: (game, count) => `${game}, সব সময়: ${players(count)}।`,
+		boardAllTime: (game, count) => `${game}, সর্বকাল: ${players(count)}।`,
 		rowStreak: (rank, name, streak) => `র‍্যাঙ্ক ${num(rank)}: ${name}। ধারা: ${num(streak)} দিন।`,
 		rowStreakMine: (rank, name, streak) =>
 			`র‍্যাঙ্ক ${num(rank)}: ${name} (আপনি)। ধারা: ${num(streak)} দিন।`,

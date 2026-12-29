@@ -103,7 +103,7 @@ export const round: Messages['round'] = {
 
 	after: {
 		playLeaderboardRound: 'লিডারবোর্ড রাউন্ড খেলুন',
-		countsForLeaderboard: 'আপনার স্কোর লিডারবোর্ডে গোনা হয়।',
+		countsForLeaderboard: 'আপনার স্কোর লিডারবোর্ডের জন্য ধরা হয়।',
 		leaderboardRound: 'লিডারবোর্ড রাউন্ড',
 		score: (right, total, time) => `${scoreIn(right, total, time)}।`,
 		sendToFriend: 'লিংকটি একজন বন্ধুকে পাঠান। আপনার বন্ধু একই প্রশ্ন পাবেন।',
@@ -122,7 +122,7 @@ export const round: Messages['round'] = {
 		todayKept: 'আপনার আজকের স্কোর লিডারবোর্ডে আছে।',
 		bestThisWeek: 'এটি এই সপ্তাহে আপনার সেরা স্কোর।',
 		seeLeaderboard: 'লিডারবোর্ড দেখুন',
-		firstTryCounts: 'শুধু আপনার আজকের প্রথম চেষ্টা গোনা হয়।',
+		firstTryCounts: 'শুধু আপনার আজকের প্রথম চেষ্টা ধরা হয়।',
 		notBest: 'এটি এই সপ্তাহে আপনার সেরা স্কোর নয়। আপনার আগের স্কোর লিডারবোর্ডে থাকছে।',
 		notSent: 'সাইটটি এই স্কোর লিডারবোর্ডে পাঠাতে পারেনি।',
 		signIn: 'লিডারবোর্ডে আপনার স্কোর রাখতে সাইন ইন করুন'
@@ -277,7 +277,7 @@ export const round: Messages['round'] = {
 			place: (name) => `সঠিক। এটি ${name}।`,
 			notThat: (name) => `${name} সঠিক নয়। আবার চেষ্টা করুন।`,
 			close: (chosen, target, outline) =>
-				withOutline(`কাছাকাছি। এটি ${chosen}। ${target} এর প্রতিবেশী।`, outline),
+				withOutline(`কাছাকাছি। এটি ${chosen}, ${of(target)} প্রতিবেশী।`, outline),
 			notCorrect: (chosen, outline) => withOutline(`সঠিক নয়। এটি ${chosen}।`, outline)
 		}
 	},

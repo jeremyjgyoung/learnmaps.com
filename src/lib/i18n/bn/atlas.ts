@@ -121,7 +121,7 @@ export const atlas: Messages['atlas'] = {
 		standoutInLand: (standout, count, land) => `${of(land)} ${num(count)}টির মধ্যে ${standout}`,
 
 		middle: (figure) => `মাঝের পরিসংখ্যান: ${figure}।`,
-		middleHalves: (figure) => `মাঝের পরিসংখ্যান: ${figure}। অর্ধেক স্থান এর উপরে আর অর্ধেক এর নিচে।`,
+		middleHalves: (figure) => `মাঝের পরিসংখ্যান: ${figure}। অর্ধেক স্থান এর ওপরে আর অর্ধেক এর নিচে।`,
 
 		onlyHolder: (name, whole) => `তালিকায় শুধু ${name} আছে। এর মোট: ${whole}।`,
 		holderOne: (name, more, whole) => `শুধু ${of(name)} অংশই ${half(more)}। ${altogether(whole)}`,
@@ -216,7 +216,7 @@ export const atlas: Messages['atlas'] = {
 		city: 'সবচেয়ে বড় শহর',
 		joined: (order, count) => `${num(count)}টির মধ্যে ${nth(order)}`,
 		languages: 'অন্যান্য ভাষা',
-		peak: 'সর্বোচ্চ স্থান',
+		peak: 'সর্বোচ্চ বিন্দু',
 		height: (peak, metres) => `${peak}, ${metres} মি`,
 		figuresFrom: (who) => `পরিসংখ্যানের উৎস: ${who}।`,
 		rankOne: (count, many) => `${num(count)}টি ${of(many)} মধ্যে ১ম মানে সর্বোচ্চ।`,
@@ -343,8 +343,8 @@ export const atlas: Messages['atlas'] = {
 	compare: {
 		heading: 'দুটি পরিসংখ্যানের তুলনা করুন',
 		intro:
-			'প্রতিটি দেশ একটি বিন্দু। বাঁ থেকে ডানের জন্য একটি এবং নিচ থেকে উপরের জন্য একটি পরিসংখ্যান বেছে নিন। তারপর দেখুন, যেসব দেশে একটি বেশি, সেখানে অন্যটিও বেশি কি না।',
-		up: 'নিচ থেকে উপরে',
+			'প্রতিটি দেশ একটি বিন্দু। বাঁ থেকে ডানের জন্য একটি এবং নিচ থেকে ওপরের জন্য একটি পরিসংখ্যান বেছে নিন। তারপর দেখুন, যেসব দেশে একটি বেশি, সেখানে অন্যটিও বেশি কি না।',
+		up: 'নিচ থেকে ওপরে',
 		across: 'বাঁ থেকে ডানে',
 		swap: 'পরিসংখ্যান দুটি অদলবদল করুন',
 		chart: (up, across, pattern) => `দুটি পরিসংখ্যানের তুলনা: ${up} ও ${across}। ${pattern}`,
@@ -376,7 +376,7 @@ export const atlas: Messages['atlas'] = {
 		linesAcross: (times) =>
 			`বাঁ থেকে ডানে প্রতিটি রেখার মান আগের রেখার ${times === 100 ? 'একশ' : 'দশ'} গুণ।`,
 		linesUp: (times) =>
-			`নিচ থেকে উপরে প্রতিটি রেখার মান আগের রেখার ${times === 100 ? 'একশ' : 'দশ'} গুণ।`,
+			`নিচ থেকে ওপরে প্রতিটি রেখার মান আগের রেখার ${times === 100 ? 'একশ' : 'দশ'} গুণ।`,
 		hidden: (count) =>
 			`${num(count)}টি দেশ দেখানো হয়নি, কারণ ${count === 1 ? 'তার' : 'সেগুলোর'} একটি পরিসংখ্যান শূন্য।`,
 		sentences: (sentences) => sentences.join(' ')
