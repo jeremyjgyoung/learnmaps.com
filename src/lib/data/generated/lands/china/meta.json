@@ -1,0 +1,308 @@
+{
+	"width": 1000,
+	"height": 840,
+	"views": {
+		"china": [0, 0, 1000, 840],
+		"cn-north": [414.4, 17.2, 434, 441.9],
+		"cn-north-east": [772.1, 6, 221.9, 339.7],
+		"cn-east": [714.8, 364.6, 166.4, 329.6],
+		"cn-south-central": [532.9, 414.8, 265.3, 418.6],
+		"cn-south-west": [45.8, 384, 596.9, 381.6],
+		"cn-north-west": [6.1, 109.2, 649.7, 415.4]
+	},
+	"points": {
+		"cn-beijing": {
+			"x": 738.4,
+			"y": 325.4,
+			"a": 661.7,
+			"lat": 40.2,
+			"lon": 116.4,
+			"nb": ["cn-hebei", "cn-tianjin"]
+		},
+		"cn-tianjin": {
+			"x": 756.4,
+			"y": 343,
+			"a": 464.8,
+			"lat": 39.3,
+			"lon": 117.3,
+			"nb": ["cn-beijing", "cn-hebei"]
+		},
+		"cn-hebei": {
+			"x": 734.7,
+			"y": 340.4,
+			"a": 7680.2,
+			"lat": 39.5,
+			"lon": 116.1,
+			"nb": [
+				"cn-beijing",
+				"cn-henan",
+				"cn-inner-mongolia",
+				"cn-liaoning",
+				"cn-shandong",
+				"cn-shanxi",
+				"cn-tianjin"
+			]
+		},
+		"cn-shanxi": {
+			"x": 672.1,
+			"y": 390.9,
+			"a": 6322.5,
+			"lat": 37.5,
+			"lon": 112.3,
+			"nb": ["cn-hebei", "cn-henan", "cn-inner-mongolia", "cn-shaanxi"]
+		},
+		"cn-inner-mongolia": {
+			"x": 678.5,
+			"y": 241.8,
+			"a": 47337.7,
+			"lat": 44.1,
+			"lon": 113.2,
+			"nb": [
+				"cn-gansu",
+				"cn-hebei",
+				"cn-heilongjiang",
+				"cn-jilin",
+				"cn-liaoning",
+				"cn-ningxia",
+				"cn-shaanxi",
+				"cn-shanxi"
+			]
+		},
+		"cn-liaoning": {
+			"x": 838.8,
+			"y": 284.6,
+			"a": 5972.1,
+			"lat": 41.3,
+			"lon": 122.6,
+			"nb": ["cn-hebei", "cn-inner-mongolia", "cn-jilin"]
+		},
+		"cn-jilin": {
+			"x": 886.8,
+			"y": 220.3,
+			"a": 7863.3,
+			"lat": 43.7,
+			"lon": 126.2,
+			"nb": ["cn-heilongjiang", "cn-inner-mongolia", "cn-liaoning"]
+		},
+		"cn-heilongjiang": {
+			"x": 890.7,
+			"y": 122.1,
+			"a": 19106.4,
+			"lat": 47.8,
+			"lon": 127.9,
+			"nb": ["cn-inner-mongolia", "cn-jilin"]
+		},
+		"cn-shanghai": {
+			"x": 857.5,
+			"y": 514,
+			"a": 272.1,
+			"lat": 31.1,
+			"lon": 121.4,
+			"nb": ["cn-jiangsu", "cn-zhejiang"]
+		},
+		"cn-jiangsu": {
+			"x": 814.1,
+			"y": 477.9,
+			"a": 4068.1,
+			"lat": 33,
+			"lon": 119.5,
+			"nb": ["cn-anhui", "cn-shandong", "cn-shanghai", "cn-zhejiang"]
+		},
+		"cn-zhejiang": {
+			"x": 838.3,
+			"y": 560.7,
+			"a": 4169,
+			"lat": 29.2,
+			"lon": 120,
+			"nb": ["cn-anhui", "cn-fujian", "cn-jiangsu", "cn-jiangxi", "cn-shanghai"]
+		},
+		"cn-anhui": {
+			"x": 776.1,
+			"y": 509.6,
+			"a": 5718.6,
+			"lat": 31.8,
+			"lon": 117.2,
+			"nb": ["cn-henan", "cn-hubei", "cn-jiangsu", "cn-jiangxi", "cn-shandong", "cn-zhejiang"]
+		},
+		"cn-fujian": {
+			"x": 806.9,
+			"y": 635.9,
+			"a": 5044.1,
+			"lat": 26.1,
+			"lon": 118,
+			"nb": ["cn-guangdong", "cn-jiangxi", "cn-zhejiang"]
+		},
+		"cn-jiangxi": {
+			"x": 757.4,
+			"y": 607.3,
+			"a": 6959.4,
+			"lat": 27.6,
+			"lon": 115.7,
+			"nb": ["cn-anhui", "cn-fujian", "cn-guangdong", "cn-hubei", "cn-hunan", "cn-zhejiang"]
+		},
+		"cn-shandong": {
+			"x": 779.3,
+			"y": 406.4,
+			"a": 6311.7,
+			"lat": 36.4,
+			"lon": 118.1,
+			"nb": ["cn-anhui", "cn-hebei", "cn-henan", "cn-jiangsu"]
+		},
+		"cn-henan": {
+			"x": 703.2,
+			"y": 470.8,
+			"a": 6744.1,
+			"lat": 33.9,
+			"lon": 113.6,
+			"nb": ["cn-anhui", "cn-hebei", "cn-hubei", "cn-shaanxi", "cn-shandong", "cn-shanxi"]
+		},
+		"cn-hubei": {
+			"x": 683.4,
+			"y": 537.6,
+			"a": 7587.1,
+			"lat": 31,
+			"lon": 112.3,
+			"nb": ["cn-anhui", "cn-chongqing", "cn-henan", "cn-hunan", "cn-jiangxi", "cn-shaanxi"]
+		},
+		"cn-hunan": {
+			"x": 677.7,
+			"y": 614.4,
+			"a": 8765.7,
+			"lat": 27.6,
+			"lon": 111.7,
+			"nb": ["cn-chongqing", "cn-guangdong", "cn-guangxi", "cn-guizhou", "cn-hubei", "cn-jiangxi"]
+		},
+		"cn-guangdong": {
+			"x": 719.8,
+			"y": 707.8,
+			"a": 7485.9,
+			"lat": 23.4,
+			"lon": 113.4,
+			"nb": ["cn-fujian", "cn-guangxi", "cn-hong-kong", "cn-hunan", "cn-jiangxi"]
+		},
+		"cn-guangxi": {
+			"x": 622.2,
+			"y": 703.4,
+			"a": 10081.3,
+			"lat": 23.8,
+			"lon": 108.8,
+			"nb": ["cn-guangdong", "cn-guizhou", "cn-hunan", "cn-yunnan"]
+		},
+		"cn-hainan": { "x": 647.7, "y": 809.3, "a": 1498.6, "lat": 19.2, "lon": 109.7, "nb": [] },
+		"cn-hong-kong": {
+			"x": 737.7,
+			"y": 727.8,
+			"a": 42.5,
+			"lat": 22.4,
+			"lon": 114.2,
+			"nb": ["cn-guangdong"]
+		},
+		"cn-macau": { "x": 725.6, "y": 734.9, "a": 0, "lat": 22.1, "lon": 113.6, "nb": [] },
+		"cn-chongqing": {
+			"x": 598.8,
+			"y": 562.9,
+			"a": 3378.8,
+			"lat": 30.1,
+			"lon": 107.8,
+			"nb": ["cn-guizhou", "cn-hubei", "cn-hunan", "cn-shaanxi", "cn-sichuan"]
+		},
+		"cn-sichuan": {
+			"x": 498.9,
+			"y": 550.9,
+			"a": 19854.8,
+			"lat": 30.6,
+			"lon": 102.7,
+			"nb": [
+				"cn-chongqing",
+				"cn-gansu",
+				"cn-guizhou",
+				"cn-qinghai",
+				"cn-shaanxi",
+				"cn-tibet",
+				"cn-yunnan"
+			]
+		},
+		"cn-guizhou": {
+			"x": 581,
+			"y": 636.6,
+			"a": 7297.4,
+			"lat": 26.8,
+			"lon": 106.9,
+			"nb": ["cn-chongqing", "cn-guangxi", "cn-hunan", "cn-sichuan", "cn-yunnan"]
+		},
+		"cn-yunnan": {
+			"x": 470.6,
+			"y": 677.9,
+			"a": 16252.1,
+			"lat": 25,
+			"lon": 101.5,
+			"nb": ["cn-guangxi", "cn-guizhou", "cn-sichuan", "cn-tibet"]
+		},
+		"cn-tibet": {
+			"x": 224.8,
+			"y": 498,
+			"a": 46133.4,
+			"lat": 31.7,
+			"lon": 88.2,
+			"nb": ["cn-qinghai", "cn-sichuan", "cn-xinjiang", "cn-yunnan"]
+		},
+		"cn-shaanxi": {
+			"x": 613.5,
+			"y": 448.2,
+			"a": 8339.8,
+			"lat": 35.1,
+			"lon": 108.8,
+			"nb": [
+				"cn-chongqing",
+				"cn-gansu",
+				"cn-henan",
+				"cn-hubei",
+				"cn-inner-mongolia",
+				"cn-ningxia",
+				"cn-shanxi",
+				"cn-sichuan"
+			]
+		},
+		"cn-gansu": {
+			"x": 475.3,
+			"y": 388.3,
+			"a": 16457.3,
+			"lat": 37.8,
+			"lon": 101.2,
+			"nb": [
+				"cn-inner-mongolia",
+				"cn-ningxia",
+				"cn-qinghai",
+				"cn-shaanxi",
+				"cn-sichuan",
+				"cn-xinjiang"
+			]
+		},
+		"cn-qinghai": {
+			"x": 380.2,
+			"y": 428.2,
+			"a": 28953.6,
+			"lat": 35.8,
+			"lon": 96,
+			"nb": ["cn-gansu", "cn-sichuan", "cn-tibet", "cn-xinjiang"]
+		},
+		"cn-ningxia": {
+			"x": 564,
+			"y": 402.1,
+			"a": 2106.5,
+			"lat": 37.3,
+			"lon": 106.2,
+			"nb": ["cn-gansu", "cn-inner-mongolia", "cn-shaanxi"]
+		},
+		"cn-xinjiang": {
+			"x": 207.4,
+			"y": 281.9,
+			"a": 66598.5,
+			"lat": 41,
+			"lon": 85,
+			"nb": ["cn-gansu", "cn-qinghai", "cn-tibet"]
+		}
+	},
+	"extras": [],
+	"extraNames": {}
+}

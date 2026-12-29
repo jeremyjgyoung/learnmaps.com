@@ -1,0 +1,106 @@
+{
+	"cn-hebei": {
+		"name": "Shijiazhuang",
+		"x": 710.7,
+		"y": 376.4,
+		"lat": 38.04,
+		"lon": 114.51,
+		"k": 5
+	},
+	"cn-shanxi": { "name": "Taiyuan", "x": 676.6, "y": 383.3, "lat": 37.87, "lon": 112.55, "k": 5 },
+	"cn-inner-mongolia": {
+		"name": "Hohhot",
+		"x": 657.9,
+		"y": 317.9,
+		"lat": 40.84,
+		"lon": 111.75,
+		"k": 5
+	},
+	"cn-liaoning": {
+		"name": "Shenyang",
+		"x": 850.4,
+		"y": 271.1,
+		"lat": 41.8,
+		"lon": 123.43,
+		"k": 4.9
+	},
+	"cn-jilin": {
+		"name": "Changchun",
+		"x": 871.9,
+		"y": 220.3,
+		"lat": 43.82,
+		"lon": 125.32,
+		"k": 4.9
+	},
+	"cn-heilongjiang": {
+		"name": "Harbin",
+		"x": 883.2,
+		"y": 172.8,
+		"lat": 45.76,
+		"lon": 126.64,
+		"k": 4.9
+	},
+	"cn-jiangsu": { "name": "Nanjing", "x": 804.8, "y": 499.9, "lat": 32.06, "lon": 118.8, "k": 5 },
+	"cn-zhejiang": {
+		"name": "Hangzhou",
+		"x": 836.6,
+		"y": 535.8,
+		"lat": 30.27,
+		"lon": 120.16,
+		"k": 4.9
+	},
+	"cn-anhui": { "name": "Hefei", "x": 775.9, "y": 509.2, "lat": 31.82, "lon": 117.23, "k": 5 },
+	"cn-fujian": { "name": "Fuzhou", "x": 834.1, "y": 632.2, "lat": 26.07, "lon": 119.3, "k": 4.9 },
+	"cn-jiangxi": {
+		"name": "Nanchang",
+		"x": 757.9,
+		"y": 582.5,
+		"lat": 28.68,
+		"lon": 115.86,
+		"k": 4.9
+	},
+	"cn-shandong": { "name": "Jinan", "x": 758.2, "y": 402.4, "lat": 36.65, "lon": 117, "k": 5 },
+	"cn-henan": { "name": "Zhengzhou", "x": 701.8, "y": 451.2, "lat": 34.75, "lon": 113.63, "k": 5 },
+	"cn-hubei": { "name": "Wuhan", "x": 723.2, "y": 542.9, "lat": 30.59, "lon": 114.31, "k": 4.9 },
+	"cn-hunan": { "name": "Changsha", "x": 701.2, "y": 598.3, "lat": 28.23, "lon": 112.94, "k": 4.9 },
+	"cn-guangdong": {
+		"name": "Guangzhou",
+		"x": 717.4,
+		"y": 713.4,
+		"lat": 23.13,
+		"lon": 113.26,
+		"k": 4.8
+	},
+	"cn-guangxi": {
+		"name": "Nanning",
+		"x": 614.7,
+		"y": 726.7,
+		"lat": 22.82,
+		"lon": 108.37,
+		"k": 4.8
+	},
+	"cn-hainan": { "name": "Haikou", "x": 656.8, "y": 789.1, "lat": 20.04, "lon": 110.2, "k": 4.8 },
+	"cn-sichuan": {
+		"name": "Chengdu",
+		"x": 525.3,
+		"y": 551.9,
+		"lat": 30.57,
+		"lon": 104.07,
+		"k": 4.9
+	},
+	"cn-guizhou": {
+		"name": "Guiyang",
+		"x": 576.4,
+		"y": 640.2,
+		"lat": 26.65,
+		"lon": 106.63,
+		"k": 4.9
+	},
+	"cn-yunnan": { "name": "Kunming", "x": 498.4, "y": 680.2, "lat": 24.88, "lon": 102.83, "k": 4.9 },
+	"cn-tibet": { "name": "Lhasa", "x": 273, "y": 553.3, "lat": 29.65, "lon": 91.14, "k": 4.9 },
+	"cn-shaanxi": { "name": "Xi’an", "x": 616.1, "y": 466, "lat": 34.34, "lon": 108.94, "k": 5 },
+	"cn-gansu": { "name": "Lanzhou", "x": 522.2, "y": 428.8, "lat": 36.06, "lon": 103.83, "k": 5 },
+	"cn-qinghai": { "name": "Xining", "x": 485.5, "y": 415.5, "lat": 36.62, "lon": 101.78, "k": 5 },
+	"cn-ningxia": { "name": "Yinchuan", "x": 564.9, "y": 374.5, "lat": 38.49, "lon": 106.23, "k": 5 },
+	"cn-xinjiang": { "name": "Urumqi", "x": 261.8, "y": 229.3, "lat": 43.83, "lon": 87.62, "k": 4.9 }
+}

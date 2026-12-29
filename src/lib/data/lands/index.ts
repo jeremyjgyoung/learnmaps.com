@@ -181,6 +181,24 @@ export const LANDS: readonly LandInfo[] = [
 			shapes: { name: 'India’s shapes', blurb: 'Name a state from its bare outline.' },
 			jigsaw: { name: 'India jigsaw', blurb: 'Drag the states into place.' }
 		}
+	},
+	{
+		id: 'china',
+		prefix: 'cn',
+		country: 'china',
+		name: 'China',
+		the: 'China',
+		one: 'province or region',
+		many: 'provinces and regions',
+		count: 33,
+		title: 'Map of China',
+		tagline: 'Its provinces and regions, with Hong Kong and Macau',
+		games: {
+			states: { name: 'China’s provinces', blurb: 'Find a province, or name the one lit up.' },
+			capitals: { name: 'China’s capitals', blurb: 'Match provinces and capitals.' },
+			shapes: { name: 'China’s shapes', blurb: 'Name a province from its bare outline.' },
+			jigsaw: { name: 'China jigsaw', blurb: 'Drag the provinces into place.' }
+		}
 	}
 ];
 
