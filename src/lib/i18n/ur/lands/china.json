@@ -1,0 +1,220 @@
+{
+	"land-tables": {
+		"china": {
+			"example": "سیچوان",
+			"regionLabel": "خطہ",
+			"figuresTitle": "چین کے صوبے اور علاقے",
+			"figuresNote": "Learn Maps اس وقت چین کے صوبوں اور علاقوں کے اعداد و شمار نہیں دکھاتا۔ چین کا ادارہ شماریات اپنے جدول انٹرنیٹ پر تصویروں کی شکل میں شائع کرتا ہے، اور Learn Maps تصویریں نہیں پڑھ سکتا۔ ہانگ کانگ اور مکاؤ کے پرچم Wikimedia Commons سے لیے گئے ہیں۔ بلند ترین مقامات Wikipedia کی فہرستوں سے لیے گئے ہیں۔ تحریریں Learn Maps نے لکھی ہیں۔"
+		}
+	},
+	"land-regions": {
+		"cn-north": {
+			"name": "شمال"
+		},
+		"cn-north-east": {
+			"name": "شمال مشرق"
+		},
+		"cn-east": {
+			"name": "مشرق"
+		},
+		"cn-south-central": {
+			"name": "جنوبی وسط"
+		},
+		"cn-south-west": {
+			"name": "جنوب مغرب"
+		},
+		"cn-north-west": {
+			"name": "شمال مغرب"
+		}
+	},
+	"units": {
+		"cn-beijing": {
+			"name": "بیجنگ",
+			"peak": "کوہ لنگ"
+		},
+		"cn-tianjin": {
+			"name": "تیانجین",
+			"peak": "جیوشان چوٹی"
+		},
+		"cn-hebei": {
+			"name": "ہیبئی",
+			"capital": "شیجیاژوانگ",
+			"peak": "کوہ شیاؤ ووتائی"
+		},
+		"cn-shanxi": {
+			"name": "شنسی",
+			"capital": "تائی یوآن",
+			"peak": "کوہ ووتائی"
+		},
+		"cn-inner-mongolia": {
+			"name": "اندرونی منگولیا",
+			"capital": "ہوہوت",
+			"peak": "کوہ ہیلان"
+		},
+		"cn-liaoning": {
+			"name": "لیاؤننگ",
+			"capital": "شینیانگ",
+			"peak": "کوہ ہوابوزی"
+		},
+		"cn-jilin": {
+			"name": "جیلن",
+			"capital": "چانگچون",
+			"peak": "بائیون چوٹی"
+		},
+		"cn-heilongjiang": {
+			"name": "ہیلونگجیانگ",
+			"capital": "ہاربن",
+			"peak": "کوہ ڈاتوڈنگزی"
+		},
+		"cn-shanghai": {
+			"name": "شنگھائی"
+		},
+		"cn-jiangsu": {
+			"name": "جیانگسو",
+			"capital": "نانجنگ",
+			"city": "سوژو",
+			"peak": "کوہ ہواگو"
+		},
+		"cn-zhejiang": {
+			"name": "ژجیانگ",
+			"capital": "ہانگژو",
+			"peak": "ہوانگماؤ چوٹی"
+		},
+		"cn-anhui": {
+			"name": "انہوئی",
+			"capital": "ہیفئی",
+			"peak": "لیانہوا چوٹی"
+		},
+		"cn-fujian": {
+			"name": "فوجیان",
+			"capital": "فوژو",
+			"peak": "کوہ ہوانگ گانگ"
+		},
+		"cn-jiangxi": {
+			"name": "جیانگشی",
+			"capital": "نانچانگ",
+			"peak": "کوہ ہوانگ گانگ"
+		},
+		"cn-shandong": {
+			"name": "شانڈونگ",
+			"capital": "جینان",
+			"city": "چنگ ڈاؤ",
+			"peak": "کوہ تائی"
+		},
+		"cn-henan": {
+			"name": "ہینان",
+			"capital": "ژینگژو",
+			"peak": "لاؤیاچان آؤ"
+		},
+		"cn-hubei": {
+			"name": "ہوبئی",
+			"capital": "ووہان",
+			"peak": "شینونگ چوٹی"
+		},
+		"cn-hunan": {
+			"name": "ہونان",
+			"capital": "چانگشا",
+			"peak": "کوہ ہوپنگ"
+		},
+		"cn-guangdong": {
+			"name": "گوانگڈونگ",
+			"capital": "گوانگژو",
+			"peak": "شیکینگ کونگ"
+		},
+		"cn-guangxi": {
+			"name": "گوانگشی",
+			"capital": "ناننگ",
+			"peak": "کوہ ماؤآر"
+		},
+		"cn-hainan": {
+			"name": "ہائنان",
+			"capital": "ہائی کو",
+			"peak": "کوہ ووژی"
+		},
+		"cn-hong-kong": {
+			"name": "ہانگ کانگ",
+			"peak": "تائی مو شان"
+		},
+		"cn-macau": {
+			"name": "مکاؤ",
+			"peak": "کولوآنے آلتو"
+		},
+		"cn-chongqing": {
+			"name": "چونگ چنگ",
+			"peak": "کوہ گوانگتو"
+		},
+		"cn-sichuan": {
+			"name": "سیچوان",
+			"capital": "چینگڈو",
+			"peak": "کوہ گونگا"
+		},
+		"cn-guizhou": {
+			"name": "گوئیژو",
+			"capital": "گوئیانگ",
+			"peak": "جیوتسائپنگ"
+		},
+		"cn-yunnan": {
+			"name": "یوننان",
+			"capital": "کنمنگ",
+			"peak": "کاواگیبو"
+		},
+		"cn-tibet": {
+			"name": "تبت",
+			"capital": "لہاسا",
+			"peak": "ماؤنٹ ایورسٹ"
+		},
+		"cn-shaanxi": {
+			"name": "شانسی",
+			"capital": "شی آن",
+			"peak": "کوہ تائیبائی"
+		},
+		"cn-gansu": {
+			"name": "گانسو",
+			"capital": "لانژو",
+			"peak": "آلتین تاغ"
+		},
+		"cn-qinghai": {
+			"name": "چنگھائی",
+			"capital": "شیننگ",
+			"peak": "بوکادابان فینگ"
+		},
+		"cn-ningxia": {
+			"name": "نینگشیا",
+			"capital": "ینچوان",
+			"peak": "کوہ ہیلان"
+		},
+		"cn-xinjiang": {
+			"name": "سنکیانگ",
+			"capital": "ارومچی",
+			"peak": "کے ٹو"
+		}
+	},
+	"unit-kinds": {
+		"Municipality": {
+			"name": "بلدیہ"
+		},
+		"Province": {
+			"name": "صوبہ"
+		},
+		"Autonomous region": {
+			"name": "خود مختار علاقہ"
+		},
+		"Special administrative region": {
+			"name": "خصوصی انتظامی علاقہ"
+		}
+	},
+	"unit-languages": {
+		"Cantonese and English": {
+			"name": "کینٹونی اور انگریزی"
+		},
+		"Cantonese and Portuguese": {
+			"name": "کینٹونی اور پرتگالی"
+		},
+		"Tibetan": {
+			"name": "تبتی"
+		},
+		"Uyghur": {
+			"name": "ایغور"
+		}
+	}
+}

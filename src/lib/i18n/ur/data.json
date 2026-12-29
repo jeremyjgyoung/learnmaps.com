@@ -1,0 +1,2452 @@
+{
+	"continents": {
+		"africa": {
+			"name": "افریقہ"
+		},
+		"asia": {
+			"name": "ایشیا"
+		},
+		"europe": {
+			"name": "یورپ"
+		},
+		"north-america": {
+			"name": "شمالی امریکہ"
+		},
+		"south-america": {
+			"name": "جنوبی امریکہ"
+		},
+		"oceania": {
+			"name": "اوقیانوسیہ"
+		}
+	},
+	"countries": {
+		"morocco": {
+			"name": "مراکش",
+			"capital": "رباط"
+		},
+		"algeria": {
+			"name": "الجزائر",
+			"capital": "الجزائر شہر"
+		},
+		"tunisia": {
+			"name": "تیونس",
+			"capital": "تیونس شہر"
+		},
+		"libya": {
+			"name": "لیبیا",
+			"capital": "طرابلس"
+		},
+		"egypt": {
+			"name": "مصر",
+			"capital": "قاہرہ"
+		},
+		"sudan": {
+			"name": "سوڈان",
+			"capital": "خرطوم"
+		},
+		"mauritania": {
+			"name": "موریتانیہ",
+			"capital": "نواکشوط"
+		},
+		"mali": {
+			"name": "مالی",
+			"capital": "باماکو"
+		},
+		"niger": {
+			"name": "نائجر",
+			"capital": "نیامے"
+		},
+		"nigeria": {
+			"name": "نائجیریا",
+			"capital": "ابوجا"
+		},
+		"senegal": {
+			"name": "سینیگال",
+			"capital": "ڈاکار"
+		},
+		"cabo-verde": {
+			"name": "کیپ ورڈی",
+			"capital": "پرایا"
+		},
+		"gambia": {
+			"name": "گیمبیا",
+			"capital": "بانجول"
+		},
+		"guinea-bissau": {
+			"name": "گنی بساؤ",
+			"capital": "بساؤ"
+		},
+		"guinea": {
+			"name": "گنی",
+			"capital": "کوناکری"
+		},
+		"sierra-leone": {
+			"name": "سیرالیون",
+			"capital": "فری ٹاؤن"
+		},
+		"liberia": {
+			"name": "لائبیریا",
+			"capital": "منروویا"
+		},
+		"cote-d-ivoire": {
+			"name": "آئیوری کوسٹ",
+			"capital": "یاموسوکرو"
+		},
+		"ghana": {
+			"name": "گھانا",
+			"capital": "اکرا"
+		},
+		"togo": {
+			"name": "ٹوگو",
+			"capital": "لومے"
+		},
+		"benin": {
+			"name": "بینن",
+			"capital": "پورٹو نووو"
+		},
+		"burkina-faso": {
+			"name": "برکینا فاسو",
+			"capital": "واگاڈوگو"
+		},
+		"chad": {
+			"name": "چاڈ",
+			"capital": "انجمینا"
+		},
+		"cameroon": {
+			"name": "کیمرون",
+			"capital": "یاؤنڈے"
+		},
+		"central-african-republic": {
+			"name": "وسطی افریقی جمہوریہ",
+			"capital": "بنگوئی"
+		},
+		"dr-congo": {
+			"name": "جمہوری جمہوریہ کانگو",
+			"capital": "کنشاسا"
+		},
+		"republic-of-the-congo": {
+			"name": "جمہوریہ کانگو",
+			"capital": "برازاویل"
+		},
+		"gabon": {
+			"name": "گیبون",
+			"capital": "لیبرویل"
+		},
+		"equatorial-guinea": {
+			"name": "استوائی گنی",
+			"capital": "سیوداد دے لا پاز"
+		},
+		"sao-tome-and-principe": {
+			"name": "ساؤ ٹومے اور پرنسپے",
+			"capital": "ساؤ ٹومے"
+		},
+		"south-sudan": {
+			"name": "جنوبی سوڈان",
+			"capital": "جوبا"
+		},
+		"ethiopia": {
+			"name": "ایتھوپیا",
+			"capital": "ادیس ابابا"
+		},
+		"eritrea": {
+			"name": "اریٹیریا",
+			"capital": "اسمارا"
+		},
+		"djibouti": {
+			"name": "جبوتی",
+			"capital": "جبوتی سٹی"
+		},
+		"somalia": {
+			"name": "صومالیہ",
+			"capital": "موغادیشو"
+		},
+		"kenya": {
+			"name": "کینیا",
+			"capital": "نیروبی"
+		},
+		"uganda": {
+			"name": "یوگنڈا",
+			"capital": "کمپالا"
+		},
+		"rwanda": {
+			"name": "روانڈا",
+			"capital": "کیگالی"
+		},
+		"burundi": {
+			"name": "برونڈی",
+			"capital": "گیٹیگا"
+		},
+		"tanzania": {
+			"name": "تنزانیہ",
+			"capital": "ڈوڈوما"
+		},
+		"madagascar": {
+			"name": "مڈغاسکر",
+			"capital": "انتاناناریوو"
+		},
+		"comoros": {
+			"name": "کوموروس",
+			"capital": "مورونی"
+		},
+		"seychelles": {
+			"name": "سیشلز",
+			"capital": "وکٹوریہ"
+		},
+		"mauritius": {
+			"name": "ماریشس",
+			"capital": "پورٹ لوئس"
+		},
+		"angola": {
+			"name": "انگولا",
+			"capital": "لوانڈا"
+		},
+		"zambia": {
+			"name": "زیمبیا",
+			"capital": "لوساکا"
+		},
+		"malawi": {
+			"name": "ملاوی",
+			"capital": "لیلونگوے"
+		},
+		"mozambique": {
+			"name": "موزمبیق",
+			"capital": "ماپوتو"
+		},
+		"zimbabwe": {
+			"name": "زمبابوے",
+			"capital": "ہرارے"
+		},
+		"botswana": {
+			"name": "بوٹسوانا",
+			"capital": "گیبرون"
+		},
+		"namibia": {
+			"name": "نمیبیا",
+			"capital": "ونڈہوک"
+		},
+		"south-africa": {
+			"name": "جنوبی افریقہ",
+			"capital": "پریٹوریا (3 دارالحکومتوں میں سے ایک، دوسرے دو کیپ ٹاؤن اور بلوم فونٹین ہیں)"
+		},
+		"lesotho": {
+			"name": "لیسوتھو",
+			"capital": "ماسیرو"
+		},
+		"eswatini": {
+			"name": "اسواتینی",
+			"capital": "مبابانے"
+		},
+		"western-sahara": {
+			"name": "مغربی صحارا",
+			"capital": "العیون (اس حصے میں جس پر مراکش کا کنٹرول ہے)",
+			"ownName": "صحراوی عرب جمہوری جمہوریہ"
+		},
+		"somaliland": {
+			"name": "صومالی لینڈ",
+			"capital": "ہرگیسا",
+			"ownName": "جمہوریہ صومالی لینڈ"
+		},
+		"saint-helena": {
+			"name": "سینٹ ہیلینا",
+			"capital": "جیمز ٹاؤن"
+		},
+		"mayotte": {
+			"name": "مایوٹ",
+			"capital": "مامودزو"
+		},
+		"reunion": {
+			"name": "ری یونین",
+			"capital": "سینٹ ڈینس"
+		},
+		"kazakhstan": {
+			"name": "قازقستان",
+			"capital": "آستانہ"
+		},
+		"uzbekistan": {
+			"name": "ازبکستان",
+			"capital": "تاشقند"
+		},
+		"turkmenistan": {
+			"name": "ترکمانستان",
+			"capital": "اشک آباد"
+		},
+		"kyrgyzstan": {
+			"name": "کرغیزستان",
+			"capital": "بشکیک"
+		},
+		"tajikistan": {
+			"name": "تاجکستان",
+			"capital": "دوشنبے"
+		},
+		"georgia": {
+			"name": "جارجیا",
+			"capital": "تبلیسی"
+		},
+		"armenia": {
+			"name": "آرمینیا",
+			"capital": "یریوان"
+		},
+		"azerbaijan": {
+			"name": "آذربائیجان",
+			"capital": "باکو"
+		},
+		"turkey": {
+			"name": "ترکیہ",
+			"capital": "انقرہ"
+		},
+		"syria": {
+			"name": "شام",
+			"capital": "دمشق"
+		},
+		"lebanon": {
+			"name": "لبنان",
+			"capital": "بیروت"
+		},
+		"israel": {
+			"name": "اسرائیل",
+			"capital": "یروشلم (حیثیت متنازع ہے)"
+		},
+		"palestine": {
+			"name": "فلسطین",
+			"capital": "رام اللہ (انتظامی)",
+			"ownName": "ریاست فلسطین"
+		},
+		"jordan": {
+			"name": "اردن",
+			"capital": "عمّان"
+		},
+		"iraq": {
+			"name": "عراق",
+			"capital": "بغداد"
+		},
+		"iran": {
+			"name": "ایران",
+			"capital": "تہران"
+		},
+		"saudi-arabia": {
+			"name": "سعودی عرب",
+			"capital": "ریاض"
+		},
+		"yemen": {
+			"name": "یمن",
+			"capital": "صنعا"
+		},
+		"oman": {
+			"name": "عمان",
+			"capital": "مسقط"
+		},
+		"united-arab-emirates": {
+			"name": "متحدہ عرب امارات",
+			"capital": "ابوظہبی"
+		},
+		"qatar": {
+			"name": "قطر",
+			"capital": "دوحہ"
+		},
+		"kuwait": {
+			"name": "کویت",
+			"capital": "کویت سٹی"
+		},
+		"bahrain": {
+			"name": "بحرین",
+			"capital": "منامہ"
+		},
+		"cyprus": {
+			"name": "قبرص",
+			"capital": "نکوسیا"
+		},
+		"india": {
+			"name": "بھارت",
+			"capital": "نئی دہلی"
+		},
+		"pakistan": {
+			"name": "پاکستان",
+			"capital": "اسلام آباد"
+		},
+		"afghanistan": {
+			"name": "افغانستان",
+			"capital": "کابل"
+		},
+		"nepal": {
+			"name": "نیپال",
+			"capital": "کھٹمنڈو"
+		},
+		"bhutan": {
+			"name": "بھوٹان",
+			"capital": "تھمپو"
+		},
+		"bangladesh": {
+			"name": "بنگلہ دیش",
+			"capital": "ڈھاکہ"
+		},
+		"sri-lanka": {
+			"name": "سری لنکا",
+			"capital": "سری جے وردنے پورا کوٹے"
+		},
+		"maldives": {
+			"name": "مالدیپ",
+			"capital": "مالے"
+		},
+		"china": {
+			"name": "چین",
+			"capital": "بیجنگ"
+		},
+		"mongolia": {
+			"name": "منگولیا",
+			"capital": "اولان باتور"
+		},
+		"japan": {
+			"name": "جاپان",
+			"capital": "ٹوکیو"
+		},
+		"south-korea": {
+			"name": "جنوبی کوریا",
+			"capital": "سیول"
+		},
+		"north-korea": {
+			"name": "شمالی کوریا",
+			"capital": "پیانگ یانگ"
+		},
+		"taiwan": {
+			"name": "تائیوان",
+			"capital": "تائی پے",
+			"ownName": "جمہوریہ چین (تائیوان)"
+		},
+		"myanmar": {
+			"name": "میانمار",
+			"capital": "نیپیداو"
+		},
+		"thailand": {
+			"name": "تھائی لینڈ",
+			"capital": "بنکاک"
+		},
+		"laos": {
+			"name": "لاؤس",
+			"capital": "وینتیان"
+		},
+		"vietnam": {
+			"name": "ویتنام",
+			"capital": "ہنوئی"
+		},
+		"cambodia": {
+			"name": "کمبوڈیا",
+			"capital": "نوم پن"
+		},
+		"malaysia": {
+			"name": "ملائیشیا",
+			"capital": "کوالالمپور"
+		},
+		"singapore": {
+			"name": "سنگاپور",
+			"capital": "سنگاپور"
+		},
+		"indonesia": {
+			"name": "انڈونیشیا",
+			"capital": "جکارتہ"
+		},
+		"philippines": {
+			"name": "فلپائن",
+			"capital": "منیلا"
+		},
+		"brunei": {
+			"name": "برونائی",
+			"capital": "بندر سری بگاوان"
+		},
+		"timor-leste": {
+			"name": "مشرقی تیمور",
+			"capital": "دیلی"
+		},
+		"northern-cyprus": {
+			"name": "شمالی قبرص",
+			"capital": "شمالی نکوسیا",
+			"ownName": "ترک جمہوریہ شمالی قبرص"
+		},
+		"hong-kong": {
+			"name": "ہانگ کانگ",
+			"capital": "ہانگ کانگ"
+		},
+		"macao": {
+			"name": "مکاؤ",
+			"capital": "مکاؤ"
+		},
+		"iceland": {
+			"name": "آئس لینڈ",
+			"capital": "ریکیاوک"
+		},
+		"norway": {
+			"name": "ناروے",
+			"capital": "اوسلو"
+		},
+		"sweden": {
+			"name": "سویڈن",
+			"capital": "اسٹاک ہوم"
+		},
+		"finland": {
+			"name": "فن لینڈ",
+			"capital": "ہیلسنکی"
+		},
+		"denmark": {
+			"name": "ڈنمارک",
+			"capital": "کوپن ہیگن"
+		},
+		"estonia": {
+			"name": "ایسٹونیا",
+			"capital": "ٹالن"
+		},
+		"latvia": {
+			"name": "لٹویا",
+			"capital": "ریگا"
+		},
+		"lithuania": {
+			"name": "لتھوانیا",
+			"capital": "ولنیئس"
+		},
+		"ireland": {
+			"name": "آئرلینڈ",
+			"capital": "ڈبلن"
+		},
+		"united-kingdom": {
+			"name": "برطانیہ",
+			"capital": "لندن"
+		},
+		"france": {
+			"name": "فرانس",
+			"capital": "پیرس"
+		},
+		"germany": {
+			"name": "جرمنی",
+			"capital": "برلن"
+		},
+		"netherlands": {
+			"name": "نیدرلینڈز",
+			"capital": "ایمسٹرڈیم"
+		},
+		"belgium": {
+			"name": "بیلجیم",
+			"capital": "برسلز"
+		},
+		"luxembourg": {
+			"name": "لکسمبرگ",
+			"capital": "لکسمبرگ"
+		},
+		"switzerland": {
+			"name": "سوئٹزرلینڈ",
+			"capital": "برن"
+		},
+		"austria": {
+			"name": "آسٹریا",
+			"capital": "ویانا"
+		},
+		"portugal": {
+			"name": "پرتگال",
+			"capital": "لزبن"
+		},
+		"spain": {
+			"name": "اسپین",
+			"capital": "میڈرڈ"
+		},
+		"italy": {
+			"name": "اٹلی",
+			"capital": "روم"
+		},
+		"andorra": {
+			"name": "انڈورا",
+			"capital": "انڈورا لا ویلا"
+		},
+		"monaco": {
+			"name": "موناکو",
+			"capital": "موناکو"
+		},
+		"liechtenstein": {
+			"name": "لیختنسٹائن",
+			"capital": "واڈوز"
+		},
+		"san-marino": {
+			"name": "سان مارینو",
+			"capital": "سان مارینو"
+		},
+		"vatican-city": {
+			"name": "ویٹیکن سٹی",
+			"capital": "ویٹیکن سٹی",
+			"ownName": "ریاست ویٹیکن سٹی"
+		},
+		"malta": {
+			"name": "مالٹا",
+			"capital": "والیٹا"
+		},
+		"poland": {
+			"name": "پولینڈ",
+			"capital": "وارسا"
+		},
+		"czechia": {
+			"name": "جمہوریہ چیک",
+			"capital": "پراگ"
+		},
+		"slovakia": {
+			"name": "سلوواکیہ",
+			"capital": "براٹیسلاوا"
+		},
+		"hungary": {
+			"name": "ہنگری",
+			"capital": "بوڈاپیسٹ"
+		},
+		"romania": {
+			"name": "رومانیہ",
+			"capital": "بخارسٹ"
+		},
+		"bulgaria": {
+			"name": "بلغاریہ",
+			"capital": "صوفیہ"
+		},
+		"serbia": {
+			"name": "سربیا",
+			"capital": "بلغراد"
+		},
+		"croatia": {
+			"name": "کروشیا",
+			"capital": "زغرب"
+		},
+		"bosnia-and-herzegovina": {
+			"name": "بوسنیا اور ہرزیگووینا",
+			"capital": "سرائیوو"
+		},
+		"slovenia": {
+			"name": "سلووینیا",
+			"capital": "لیوبلیانا"
+		},
+		"albania": {
+			"name": "البانیا",
+			"capital": "تیرانا"
+		},
+		"north-macedonia": {
+			"name": "شمالی مقدونیہ",
+			"capital": "اسکوپیے"
+		},
+		"greece": {
+			"name": "یونان",
+			"capital": "ایتھنز"
+		},
+		"kosovo": {
+			"name": "کوسووو",
+			"capital": "پرشتینا",
+			"ownName": "جمہوریہ کوسووو"
+		},
+		"montenegro": {
+			"name": "مونٹینیگرو",
+			"capital": "پوڈگوریتسا"
+		},
+		"moldova": {
+			"name": "مالدووا",
+			"capital": "کیشیناؤ"
+		},
+		"ukraine": {
+			"name": "یوکرین",
+			"capital": "کیف"
+		},
+		"belarus": {
+			"name": "بیلاروس",
+			"capital": "منسک"
+		},
+		"russia": {
+			"name": "روس",
+			"capital": "ماسکو"
+		},
+		"faroe-islands": {
+			"name": "جزائر فارو",
+			"capital": "ٹورسہاون"
+		},
+		"aland": {
+			"name": "آلینڈ",
+			"capital": "ماریہامن"
+		},
+		"isle-of-man": {
+			"name": "آئل آف مین",
+			"capital": "ڈگلس"
+		},
+		"guernsey": {
+			"name": "گرنزی",
+			"capital": "سینٹ پیٹر پورٹ"
+		},
+		"jersey": {
+			"name": "جرسی",
+			"capital": "سینٹ ہیلیئر"
+		},
+		"gibraltar": {
+			"name": "جبل الطارق",
+			"capital": "جبل الطارق"
+		},
+		"canada": {
+			"name": "کینیڈا",
+			"capital": "اوٹاوا"
+		},
+		"united-states": {
+			"name": "امریکہ",
+			"capital": "واشنگٹن ڈی سی"
+		},
+		"mexico": {
+			"name": "میکسیکو",
+			"capital": "میکسیکو سٹی"
+		},
+		"guatemala": {
+			"name": "گوئٹے مالا",
+			"capital": "گوئٹے مالا سٹی"
+		},
+		"belize": {
+			"name": "بیلیز",
+			"capital": "بیلموپان"
+		},
+		"honduras": {
+			"name": "ہونڈوراس",
+			"capital": "ٹیگوسیگالپا"
+		},
+		"el-salvador": {
+			"name": "ایل سلواڈور",
+			"capital": "سان سلواڈور"
+		},
+		"nicaragua": {
+			"name": "نکاراگوا",
+			"capital": "ماناگوا"
+		},
+		"costa-rica": {
+			"name": "کوسٹا ریکا",
+			"capital": "سان ہوزے"
+		},
+		"panama": {
+			"name": "پاناما",
+			"capital": "پاناما سٹی"
+		},
+		"cuba": {
+			"name": "کیوبا",
+			"capital": "ہوانا"
+		},
+		"haiti": {
+			"name": "ہیٹی",
+			"capital": "پورٹ او پرنس"
+		},
+		"dominican-republic": {
+			"name": "جمہوریہ ڈومینیکن",
+			"capital": "سانتو ڈومنگو"
+		},
+		"jamaica": {
+			"name": "جمیکا",
+			"capital": "کنگسٹن"
+		},
+		"bahamas": {
+			"name": "بہاماس",
+			"capital": "ناساؤ"
+		},
+		"saint-kitts-and-nevis": {
+			"name": "سینٹ کٹس اور نیوس",
+			"capital": "باسیٹیر"
+		},
+		"antigua-and-barbuda": {
+			"name": "اینٹیگوا اور باربوڈا",
+			"capital": "سینٹ جانز"
+		},
+		"dominica": {
+			"name": "ڈومینیکا",
+			"capital": "روزو"
+		},
+		"saint-lucia": {
+			"name": "سینٹ لوسیا",
+			"capital": "کیسٹریز"
+		},
+		"saint-vincent-and-the-grenadines": {
+			"name": "سینٹ ونسنٹ اور گریناڈائنز",
+			"capital": "کنگز ٹاؤن"
+		},
+		"barbados": {
+			"name": "بارباڈوس",
+			"capital": "برج ٹاؤن"
+		},
+		"grenada": {
+			"name": "گریناڈا",
+			"capital": "سینٹ جارجز"
+		},
+		"trinidad-and-tobago": {
+			"name": "ٹرینیڈاڈ اور ٹوباگو",
+			"capital": "پورٹ آف اسپین"
+		},
+		"greenland": {
+			"name": "گرین لینڈ",
+			"capital": "نوک"
+		},
+		"saint-pierre-and-miquelon": {
+			"name": "سینٹ پیئر اور میکیلون",
+			"capital": "سینٹ پیئر"
+		},
+		"bermuda": {
+			"name": "برمودا",
+			"capital": "ہیملٹن"
+		},
+		"turks-and-caicos-islands": {
+			"name": "جزائر ٹرکس اور کیکوس",
+			"capital": "کوبرن ٹاؤن"
+		},
+		"cayman-islands": {
+			"name": "جزائر کیمین",
+			"capital": "جارج ٹاؤن"
+		},
+		"puerto-rico": {
+			"name": "پورٹو ریکو",
+			"capital": "سان خوان"
+		},
+		"u-s-virgin-islands": {
+			"name": "امریکی جزائر ورجن",
+			"capital": "شارلٹ امالی"
+		},
+		"british-virgin-islands": {
+			"name": "برطانوی جزائر ورجن",
+			"capital": "روڈ ٹاؤن"
+		},
+		"anguilla": {
+			"name": "انگویلا",
+			"capital": "دی ویلی"
+		},
+		"saint-martin": {
+			"name": "سینٹ مارٹن",
+			"capital": "ماریگو"
+		},
+		"sint-maarten": {
+			"name": "سنٹ مارٹن",
+			"capital": "فلپس برگ"
+		},
+		"saint-barthelemy": {
+			"name": "سینٹ بارتھیلمی",
+			"capital": "گستاویا"
+		},
+		"montserrat": {
+			"name": "مونٹسیراٹ",
+			"capital": "بریڈز (پلائی ماؤتھ کو چھوڑ دیا گیا تھا)"
+		},
+		"guadeloupe": {
+			"name": "گواڈیلوپ",
+			"capital": "باس تیر"
+		},
+		"martinique": {
+			"name": "مارٹینیک",
+			"capital": "فور دے فرانس"
+		},
+		"aruba": {
+			"name": "اروبا",
+			"capital": "اورانیے اسٹاڈ"
+		},
+		"curacao": {
+			"name": "کیوراساؤ",
+			"capital": "ولیم اسٹاڈ"
+		},
+		"brazil": {
+			"name": "برازیل",
+			"capital": "برازیلیا"
+		},
+		"argentina": {
+			"name": "ارجنٹائن",
+			"capital": "بیونس آئرس"
+		},
+		"chile": {
+			"name": "چلی",
+			"capital": "سانتیاگو"
+		},
+		"peru": {
+			"name": "پیرو",
+			"capital": "لیما"
+		},
+		"colombia": {
+			"name": "کولمبیا",
+			"capital": "بوگوٹا"
+		},
+		"venezuela": {
+			"name": "وینزویلا",
+			"capital": "کراکس"
+		},
+		"ecuador": {
+			"name": "ایکواڈور",
+			"capital": "کیٹو"
+		},
+		"bolivia": {
+			"name": "بولیویا",
+			"capital": "سوکرے (حکومت لا پاز میں ہے)"
+		},
+		"paraguay": {
+			"name": "پیراگوئے",
+			"capital": "اسونسیون"
+		},
+		"uruguay": {
+			"name": "یوراگوئے",
+			"capital": "مونٹی ویڈیو"
+		},
+		"guyana": {
+			"name": "گیانا",
+			"capital": "جارج ٹاؤن"
+		},
+		"suriname": {
+			"name": "سرینام",
+			"capital": "پاراماریبو"
+		},
+		"french-guiana": {
+			"name": "فرانسیسی گیانا",
+			"capital": "کایین"
+		},
+		"falkland-islands": {
+			"name": "جزائر فاکلینڈ",
+			"capital": "اسٹینلے"
+		},
+		"australia": {
+			"name": "آسٹریلیا",
+			"capital": "کینبرا"
+		},
+		"new-zealand": {
+			"name": "نیوزی لینڈ",
+			"capital": "ویلنگٹن"
+		},
+		"papua-new-guinea": {
+			"name": "پاپوا نیو گنی",
+			"capital": "پورٹ مورسبی"
+		},
+		"fiji": {
+			"name": "فجی",
+			"capital": "سووا"
+		},
+		"solomon-islands": {
+			"name": "جزائر سلیمان",
+			"capital": "ہونیارا"
+		},
+		"vanuatu": {
+			"name": "وانواتو",
+			"capital": "پورٹ ویلا"
+		},
+		"palau": {
+			"name": "پالاؤ",
+			"capital": "نگیرولمود"
+		},
+		"micronesia": {
+			"name": "مائیکرونیشیا",
+			"capital": "پالیکیر"
+		},
+		"marshall-islands": {
+			"name": "جزائر مارشل",
+			"capital": "ماجورو"
+		},
+		"nauru": {
+			"name": "ناورو",
+			"capital": "یارین (کوئی سرکاری دارالحکومت نہیں)"
+		},
+		"kiribati": {
+			"name": "کیریباتی",
+			"capital": "جنوبی تاراوا"
+		},
+		"tuvalu": {
+			"name": "ٹوالو",
+			"capital": "فونافوٹی"
+		},
+		"samoa": {
+			"name": "ساموا",
+			"capital": "آپیا"
+		},
+		"tonga": {
+			"name": "ٹونگا",
+			"capital": "نوکوالوفا"
+		},
+		"new-caledonia": {
+			"name": "نیو کیلیڈونیا",
+			"capital": "نومیا"
+		},
+		"norfolk-island": {
+			"name": "جزیرہ نارفوک",
+			"capital": "کنگسٹن"
+		},
+		"guam": {
+			"name": "گوام",
+			"capital": "ہاگاتنا"
+		},
+		"northern-mariana-islands": {
+			"name": "جزائر شمالی ماریانا",
+			"capital": "سائپان"
+		},
+		"wallis-and-futuna": {
+			"name": "والس اور فوتونا",
+			"capital": "ماتا اوتو"
+		},
+		"tokelau": {
+			"name": "ٹوکیلاؤ",
+			"capital": "کوئی نہیں (3 مرجانی جزیروں میں سے ہر ایک اپنا انتظام خود چلاتا ہے)"
+		},
+		"american-samoa": {
+			"name": "امریکی ساموا",
+			"capital": "پاگو پاگو"
+		},
+		"niue": {
+			"name": "نیوے",
+			"capital": "الوفی"
+		},
+		"cook-islands": {
+			"name": "جزائر کک",
+			"capital": "اواروا"
+		},
+		"french-polynesia": {
+			"name": "فرانسیسی پولینیشیا",
+			"capital": "پاپیتے"
+		},
+		"pitcairn-islands": {
+			"name": "جزائر پٹکیرن",
+			"capital": "ایڈمز ٹاؤن"
+		}
+	},
+	"statuses": {
+		"UN member state": {
+			"name": "اقوام متحدہ کی رکن ریاست"
+		},
+		"Disputed territory: the map shows only the part that Morocco does not control": {
+			"name": "متنازع علاقہ: نقشہ صرف وہ حصہ دکھاتا ہے جس پر مراکش کا کنٹرول نہیں ہے"
+		},
+		"Self-declared state, claimed by Somalia": {
+			"name": "خود اعلان کردہ ریاست، جس پر صومالیہ کا دعویٰ ہے"
+		},
+		"British Overseas Territory": {
+			"name": "برطانیہ کا سمندر پار علاقہ"
+		},
+		"Overseas department of France, claimed by Comoros": {
+			"name": "فرانس کا سمندر پار ڈیپارٹمنٹ، جس پر کوموروس کا دعویٰ ہے"
+		},
+		"Overseas department of France": {
+			"name": "فرانس کا سمندر پار ڈیپارٹمنٹ"
+		},
+		"UN observer state": {
+			"name": "اقوام متحدہ کی مبصر ریاست"
+		},
+		"Partially recognised state": {
+			"name": "جزوی طور پر تسلیم شدہ ریاست"
+		},
+		"Self-declared state, recognised only by Turkey": {
+			"name": "خود اعلان کردہ ریاست، جسے صرف ترکیہ تسلیم کرتا ہے"
+		},
+		"Special administrative region of China": {
+			"name": "چین کا خصوصی انتظامی علاقہ"
+		},
+		"Autonomous territory of Denmark": {
+			"name": "ڈنمارک کا خود مختار علاقہ"
+		},
+		"Autonomous region of Finland": {
+			"name": "فن لینڈ کا خود مختار علاقہ"
+		},
+		"British Crown Dependency": {
+			"name": "تاج برطانیہ کا ماتحت علاقہ"
+		},
+		"British Overseas Territory, claimed by Spain": {
+			"name": "برطانیہ کا سمندر پار علاقہ، جس پر اسپین کا دعویٰ ہے"
+		},
+		"Overseas collectivity of France": {
+			"name": "فرانس کی سمندر پار انتظامی اکائی"
+		},
+		"Territory of the United States": {
+			"name": "امریکہ کا علاقہ"
+		},
+		"Country in the Kingdom of the Netherlands": {
+			"name": "مملکت نیدرلینڈز میں شامل ملک"
+		},
+		"British Overseas Territory, claimed by Argentina": {
+			"name": "برطانیہ کا سمندر پار علاقہ، جس پر ارجنٹائن کا دعویٰ ہے"
+		},
+		"Special collectivity of France": {
+			"name": "فرانس کی خصوصی انتظامی اکائی"
+		},
+		"External territory of Australia": {
+			"name": "آسٹریلیا کا بیرونی علاقہ"
+		},
+		"Territory of New Zealand": {
+			"name": "نیوزی لینڈ کا علاقہ"
+		},
+		"Self-governing, in free association with New Zealand": {
+			"name": "خود حکمران، نیوزی لینڈ کے ساتھ آزاد وابستگی میں"
+		}
+	},
+	"regions": {
+		"North Africa": {
+			"name": "شمالی افریقہ"
+		},
+		"West Africa": {
+			"name": "مغربی افریقہ"
+		},
+		"Central Africa": {
+			"name": "وسطی افریقہ"
+		},
+		"East Africa": {
+			"name": "مشرقی افریقہ"
+		},
+		"Southern Africa": {
+			"name": "افریقہ کا جنوبی خطہ"
+		},
+		"Territories & disputed areas": {
+			"name": "علاقے اور متنازع خطے"
+		},
+		"Central Asia & Caucasus": {
+			"name": "وسطی ایشیا اور قفقاز"
+		},
+		"Middle East": {
+			"name": "مشرق وسطیٰ"
+		},
+		"South Asia": {
+			"name": "جنوبی ایشیا"
+		},
+		"East Asia": {
+			"name": "مشرقی ایشیا"
+		},
+		"South-East Asia": {
+			"name": "جنوب مشرقی ایشیا"
+		},
+		"Northern Europe": {
+			"name": "شمالی یورپ"
+		},
+		"Western Europe": {
+			"name": "مغربی یورپ"
+		},
+		"Eastern Europe & Balkans": {
+			"name": "مشرقی یورپ اور بلقان"
+		},
+		"Territories": {
+			"name": "علاقے"
+		},
+		"North America": {
+			"name": "شمالی امریکہ"
+		},
+		"Central America & Caribbean": {
+			"name": "وسطی امریکہ اور کیریبین"
+		},
+		"South America": {
+			"name": "جنوبی امریکہ"
+		},
+		"Oceania": {
+			"name": "اوقیانوسیہ"
+		}
+	},
+	"features": {
+		"nile": {
+			"name": "نیل",
+			"inSentence": "دریائے نیل"
+		},
+		"congo-river": {
+			"name": "کانگو",
+			"inSentence": "دریائے کانگو"
+		},
+		"niger-river": {
+			"name": "نائجر",
+			"inSentence": "دریائے نائجر"
+		},
+		"zambezi": {
+			"name": "زمبیزی",
+			"inSentence": "دریائے زمبیزی"
+		},
+		"orange-river": {
+			"name": "اورنج",
+			"inSentence": "دریائے اورنج"
+		},
+		"limpopo": {
+			"name": "لمپوپو",
+			"inSentence": "دریائے لمپوپو"
+		},
+		"lake-victoria": {
+			"name": "جھیل وکٹوریہ"
+		},
+		"lake-tanganyika": {
+			"name": "جھیل ٹانگانیکا"
+		},
+		"lake-malawi": {
+			"name": "جھیل ملاوی"
+		},
+		"lake-chad": {
+			"name": "جھیل چاڈ"
+		},
+		"lake-volta": {
+			"name": "جھیل وولٹا"
+		},
+		"atlas-mountains": {
+			"name": "کوہ اطلس"
+		},
+		"ethiopian-highlands": {
+			"name": "ایتھوپیا کی سطح مرتفع"
+		},
+		"drakensberg": {
+			"name": "ڈریکنزبرگ"
+		},
+		"sahara": {
+			"name": "صحرائے اعظم"
+		},
+		"kalahari": {
+			"name": "کالاہاری",
+			"inSentence": "صحرائے کالاہاری"
+		},
+		"namib": {
+			"name": "نمیب",
+			"inSentence": "صحرائے نمیب"
+		},
+		"gulf-of-guinea": {
+			"name": "خلیج گنی"
+		},
+		"mozambique-channel": {
+			"name": "رودبار موزمبیق"
+		},
+		"yangtze": {
+			"name": "یانگزی",
+			"inSentence": "دریائے یانگزی"
+		},
+		"yellow-river": {
+			"name": "دریائے زرد"
+		},
+		"mekong": {
+			"name": "میکانگ",
+			"inSentence": "دریائے میکانگ"
+		},
+		"ganges": {
+			"name": "گنگا",
+			"inSentence": "دریائے گنگا"
+		},
+		"indus": {
+			"name": "سندھ",
+			"inSentence": "دریائے سندھ"
+		},
+		"brahmaputra": {
+			"name": "برہم پتر",
+			"inSentence": "دریائے برہم پتر"
+		},
+		"euphrates": {
+			"name": "فرات",
+			"inSentence": "دریائے فرات"
+		},
+		"tigris": {
+			"name": "دجلہ",
+			"inSentence": "دریائے دجلہ"
+		},
+		"ob": {
+			"name": "اوب",
+			"inSentence": "دریائے اوب"
+		},
+		"yenisey": {
+			"name": "ینی سی",
+			"inSentence": "دریائے ینی سی"
+		},
+		"lena": {
+			"name": "لینا",
+			"inSentence": "دریائے لینا"
+		},
+		"amur": {
+			"name": "آمور",
+			"inSentence": "دریائے آمور"
+		},
+		"irrawaddy": {
+			"name": "ایراوتی",
+			"inSentence": "دریائے ایراوتی"
+		},
+		"lake-baikal": {
+			"name": "جھیل بیکال"
+		},
+		"lake-balkhash": {
+			"name": "جھیل بلخاش"
+		},
+		"aral-sea": {
+			"name": "بحیرہ ارال"
+		},
+		"dead-sea": {
+			"name": "بحیرہ مردار"
+		},
+		"himalayas": {
+			"name": "ہمالیہ"
+		},
+		"hindu-kush": {
+			"name": "ہندوکش"
+		},
+		"tian-shan": {
+			"name": "تیان شان"
+		},
+		"kunlun-mountains": {
+			"name": "کوہ کنلن"
+		},
+		"zagros-mountains": {
+			"name": "کوہ زاگرس"
+		},
+		"gobi": {
+			"name": "گوبی",
+			"inSentence": "صحرائے گوبی"
+		},
+		"arabian-desert": {
+			"name": "ربع الخالی"
+		},
+		"thar": {
+			"name": "تھر",
+			"inSentence": "صحرائے تھر"
+		},
+		"karakum": {
+			"name": "قراقم",
+			"inSentence": "صحرائے قراقم"
+		},
+		"syrian-desert": {
+			"name": "صحرائے شام"
+		},
+		"caspian-sea": {
+			"name": "بحیرہ کیسپین"
+		},
+		"red-sea": {
+			"name": "بحیرہ احمر"
+		},
+		"persian-gulf": {
+			"name": "خلیج فارس"
+		},
+		"arabian-sea": {
+			"name": "بحیرہ عرب"
+		},
+		"bay-of-bengal": {
+			"name": "خلیج بنگال"
+		},
+		"south-china-sea": {
+			"name": "جنوبی بحیرہ چین"
+		},
+		"east-china-sea": {
+			"name": "مشرقی بحیرہ چین"
+		},
+		"sea-of-japan": {
+			"name": "بحیرہ جاپان"
+		},
+		"sea-of-okhotsk": {
+			"name": "بحیرہ اوخوتسک"
+		},
+		"philippine-sea": {
+			"name": "بحیرہ فلپائن"
+		},
+		"volga": {
+			"name": "وولگا",
+			"inSentence": "دریائے وولگا"
+		},
+		"danube": {
+			"name": "ڈینیوب",
+			"inSentence": "دریائے ڈینیوب"
+		},
+		"rhine": {
+			"name": "رائن",
+			"inSentence": "دریائے رائن"
+		},
+		"dnieper": {
+			"name": "دنیپر",
+			"inSentence": "دریائے دنیپر"
+		},
+		"don": {
+			"name": "ڈان",
+			"inSentence": "دریائے ڈان"
+		},
+		"vistula": {
+			"name": "وسٹولا",
+			"inSentence": "دریائے وسٹولا"
+		},
+		"elbe": {
+			"name": "ایلب",
+			"inSentence": "دریائے ایلب"
+		},
+		"loire": {
+			"name": "لوار",
+			"inSentence": "دریائے لوار"
+		},
+		"thames": {
+			"name": "ٹیمز",
+			"inSentence": "دریائے ٹیمز"
+		},
+		"lake-ladoga": {
+			"name": "جھیل لاڈوگا"
+		},
+		"alps": {
+			"name": "ایلپس"
+		},
+		"pyrenees": {
+			"name": "پیرینیز"
+		},
+		"carpathians": {
+			"name": "کارپیتھین"
+		},
+		"caucasus": {
+			"name": "قفقاز"
+		},
+		"ural-mountains": {
+			"name": "کوہ یورال"
+		},
+		"scandinavian-mountains": {
+			"name": "کوہ اسکینڈینیویا"
+		},
+		"mediterranean-sea": {
+			"name": "بحیرہ روم"
+		},
+		"black-sea": {
+			"name": "بحیرہ اسود"
+		},
+		"baltic-sea": {
+			"name": "بحیرہ بالٹک"
+		},
+		"north-sea": {
+			"name": "بحیرہ شمال"
+		},
+		"adriatic-sea": {
+			"name": "بحیرہ ایڈریاٹک"
+		},
+		"aegean-sea": {
+			"name": "بحیرہ ایجیئن"
+		},
+		"barents-sea": {
+			"name": "بحیرہ بیرنٹس"
+		},
+		"bay-of-biscay": {
+			"name": "خلیج بسکے"
+		},
+		"english-channel": {
+			"name": "رودبار انگلستان"
+		},
+		"mississippi": {
+			"name": "مسیسپی",
+			"inSentence": "دریائے مسیسپی"
+		},
+		"missouri": {
+			"name": "مسوری",
+			"inSentence": "دریائے مسوری"
+		},
+		"st-lawrence": {
+			"name": "سینٹ لارنس",
+			"inSentence": "دریائے سینٹ لارنس"
+		},
+		"colorado-river": {
+			"name": "کولوراڈو",
+			"inSentence": "دریائے کولوراڈو"
+		},
+		"rio-grande": {
+			"name": "ریو گرانڈے",
+			"inSentence": "دریائے ریو گرانڈے"
+		},
+		"yukon": {
+			"name": "یوکون",
+			"inSentence": "دریائے یوکون"
+		},
+		"mackenzie": {
+			"name": "میکنزی",
+			"inSentence": "دریائے میکنزی"
+		},
+		"lake-superior": {
+			"name": "جھیل سپیریئر"
+		},
+		"lake-michigan": {
+			"name": "جھیل مشی گن"
+		},
+		"lake-huron": {
+			"name": "جھیل ہیورون"
+		},
+		"lake-erie": {
+			"name": "جھیل ایری"
+		},
+		"lake-ontario": {
+			"name": "جھیل اونٹاریو"
+		},
+		"great-bear-lake": {
+			"name": "جھیل گریٹ بیئر"
+		},
+		"great-slave-lake": {
+			"name": "جھیل گریٹ سلیو"
+		},
+		"lake-winnipeg": {
+			"name": "جھیل ونی پیگ"
+		},
+		"rocky-mountains": {
+			"name": "کوہ راکی"
+		},
+		"appalachians": {
+			"name": "کوہ اپالاچی"
+		},
+		"sierra-madre-occidental": {
+			"name": "سیرا مادرے اوکسیڈینٹل"
+		},
+		"gulf-of-mexico": {
+			"name": "خلیج میکسیکو"
+		},
+		"caribbean-sea": {
+			"name": "بحیرہ کیریبین"
+		},
+		"hudson-bay": {
+			"name": "خلیج ہڈسن"
+		},
+		"gulf-of-alaska": {
+			"name": "خلیج الاسکا"
+		},
+		"gulf-of-california": {
+			"name": "خلیج کیلیفورنیا"
+		},
+		"amazon": {
+			"name": "ایمیزون",
+			"inSentence": "دریائے ایمیزون"
+		},
+		"parana": {
+			"name": "پارانا",
+			"inSentence": "دریائے پارانا"
+		},
+		"orinoco": {
+			"name": "اورینوکو",
+			"inSentence": "دریائے اورینوکو"
+		},
+		"sao-francisco": {
+			"name": "ساؤ فرانسسکو",
+			"inSentence": "دریائے ساؤ فرانسسکو"
+		},
+		"lake-titicaca": {
+			"name": "جھیل ٹیٹیکاکا"
+		},
+		"andes": {
+			"name": "اینڈیز"
+		},
+		"atacama": {
+			"name": "اٹاکاما",
+			"inSentence": "صحرائے اٹاکاما"
+		},
+		"rio-de-la-plata": {
+			"name": "ریو دے لا پلاٹا"
+		},
+		"murray": {
+			"name": "مرے",
+			"inSentence": "دریائے مرے"
+		},
+		"darling": {
+			"name": "ڈارلنگ",
+			"inSentence": "دریائے ڈارلنگ"
+		},
+		"lake-eyre": {
+			"name": "جھیل آئر"
+		},
+		"great-dividing-range": {
+			"name": "گریٹ ڈیوائیڈنگ رینج"
+		},
+		"southern-alps": {
+			"name": "جنوبی ایلپس"
+		},
+		"great-victoria-desert": {
+			"name": "عظیم صحرائے وکٹوریہ"
+		},
+		"great-sandy-desert": {
+			"name": "عظیم ریتلا صحرا"
+		},
+		"coral-sea": {
+			"name": "بحیرہ مرجان"
+		},
+		"tasman-sea": {
+			"name": "بحیرہ تسمان"
+		},
+		"timor-sea": {
+			"name": "بحیرہ تیمور"
+		},
+		"gulf-of-carpentaria": {
+			"name": "خلیج کارپینٹیریا"
+		},
+		"pacific-ocean": {
+			"name": "بحر الکاہل"
+		},
+		"atlantic-ocean": {
+			"name": "بحر اوقیانوس"
+		},
+		"indian-ocean": {
+			"name": "بحر ہند"
+		},
+		"arctic-ocean": {
+			"name": "بحر منجمد شمالی"
+		}
+	},
+	"feature-kinds": {
+		"river": {
+			"one": "دریا",
+			"many": "دریا"
+		},
+		"lake": {
+			"one": "جھیل",
+			"many": "جھیلیں"
+		},
+		"range": {
+			"one": "پہاڑی سلسلہ",
+			"many": "پہاڑی سلسلے"
+		},
+		"desert": {
+			"one": "صحرا",
+			"many": "صحرا"
+		},
+		"sea": {
+			"one": "سمندر",
+			"many": "سمندر، خلیجیں اور کھاڑیاں"
+		},
+		"ocean": {
+			"one": "بحر",
+			"many": "بحر"
+		}
+	},
+	"figure-groups": {
+		"people": {
+			"name": "لوگ"
+		},
+		"land": {
+			"name": "زمین"
+		},
+		"economy": {
+			"name": "معیشت"
+		},
+		"living": {
+			"name": "معیار زندگی"
+		},
+		"air": {
+			"name": "ہوا اور سمندر"
+		},
+		"grows": {
+			"name": "فصلیں اور مچھلی"
+		}
+	},
+	"figures": {
+		"population": {
+			"name": "آبادی",
+			"unit": "لوگ",
+			"suffix": "",
+			"about": "یہ وہاں رہنے والے لوگوں کی تعداد ہے۔",
+			"most": "سب سے زیادہ لوگ",
+			"least": "سب سے کم لوگ",
+			"question": "کس جگہ زیادہ لوگ رہتے ہیں؟"
+		},
+		"density": {
+			"name": "گنجان پن",
+			"unit": "لوگ فی مربع کلومیٹر",
+			"suffix": " فی مربع کلومیٹر",
+			"about": "یہ زمین کے ہر مربع کلومیٹر پر رہنے والے لوگوں کی تعداد ہے۔",
+			"most": "سب سے زیادہ گنجان",
+			"least": "سب سے کم گنجان",
+			"question": "کون سی جگہ زیادہ گنجان ہے؟"
+		},
+		"cities": {
+			"name": "شہروں اور قصبوں کے لوگ",
+			"unit": "فیصد لوگ",
+			"suffix": "%",
+			"about": "یہ ان لوگوں کا حصہ ہے جو شہروں اور قصبوں میں رہتے ہیں، دیہات میں نہیں۔",
+			"most": "شہروں اور قصبوں میں سب سے زیادہ لوگ",
+			"least": "شہروں اور قصبوں میں سب سے کم لوگ",
+			"question": "کس جگہ لوگوں کا زیادہ حصہ شہروں اور قصبوں میں رہتا ہے؟"
+		},
+		"median-age": {
+			"name": "وسطانی عمر",
+			"unit": "سال",
+			"suffix": " سال",
+			"about": "آدھے لوگوں کی عمر اس سے زیادہ ہے اور آدھے لوگوں کی عمر اس سے کم ہے۔",
+			"most": "سب سے زیادہ وسطانی عمر",
+			"least": "سب سے کم وسطانی عمر",
+			"question": "کس جگہ وسطانی عمر زیادہ ہے؟"
+		},
+		"children": {
+			"name": "فی عورت بچے",
+			"unit": "بچے فی عورت",
+			"suffix": " فی عورت",
+			"about": "یہ بچوں کی وہ اوسط تعداد ہے جو آج کی شرح پیدائش کے حساب سے ایک عورت کے ہاں پوری زندگی میں پیدا ہوتے ہیں۔",
+			"most": "سب سے زیادہ بچے فی عورت",
+			"least": "سب سے کم بچے فی عورت",
+			"question": "کس جگہ فی عورت بچے زیادہ ہیں؟"
+		},
+		"life-expectancy": {
+			"name": "متوقع عمر",
+			"unit": "سال",
+			"suffix": " سال",
+			"about": "اگر شرح اموات نہ بدلے تو وہاں آج پیدا ہونے والا بچہ اوسطاً اتنے سال زندہ رہے گا۔",
+			"most": "سب سے زیادہ متوقع عمر",
+			"least": "سب سے کم متوقع عمر",
+			"question": "کس جگہ متوقع عمر زیادہ ہے؟"
+		},
+		"area": {
+			"name": "رقبہ",
+			"unit": "مربع کلومیٹر",
+			"suffix": " مربع کلومیٹر",
+			"about": "Learn Maps یہ رقبہ اسی نقشے پر ناپتا ہے اور اس میں جھیلیں بھی شامل کرتا ہے۔ جو جگہ ناپنے کے لیے بہت چھوٹی ہے، اس کے لیے زمین کا وہ رقبہ لیا جاتا ہے جو World Bank شائع کرتا ہے۔",
+			"most": "سب سے زیادہ رقبہ",
+			"least": "سب سے کم رقبہ",
+			"question": "کس جگہ کا رقبہ زیادہ ہے؟"
+		},
+		"farmland": {
+			"name": "زرعی زمین",
+			"unit": "فیصد زمین",
+			"suffix": "%",
+			"about": "یہ زمین کا وہ حصہ ہے جسے لوگ فصلوں اور مویشیوں کے لیے استعمال کرتے ہیں۔",
+			"most": "سب سے زیادہ زرعی زمین",
+			"least": "سب سے کم زرعی زمین",
+			"question": "کس جگہ زرعی زمین کا حصہ زیادہ ہے؟"
+		},
+		"forest": {
+			"name": "جنگلات",
+			"unit": "فیصد زمین",
+			"suffix": "%",
+			"about": "یہ زمین کا وہ حصہ ہے جس پر جنگلات ہیں۔",
+			"most": "سب سے زیادہ جنگلات",
+			"least": "سب سے کم جنگلات",
+			"question": "کس جگہ جنگلات کا حصہ زیادہ ہے؟"
+		},
+		"protected": {
+			"name": "محفوظ زمین",
+			"unit": "فیصد زمین",
+			"suffix": "%",
+			"about": "یہ زمین کا وہ حصہ ہے جو قومی پارکوں اور قدرتی ذخیروں کے طور پر محفوظ ہے۔",
+			"most": "سب سے زیادہ محفوظ زمین",
+			"least": "سب سے کم محفوظ زمین",
+			"question": "کس جگہ محفوظ زمین کا حصہ زیادہ ہے؟"
+		},
+		"temperature": {
+			"name": "درجہ حرارت",
+			"unit": "‎°C، ایک سال کا اوسط",
+			"suffix": "‎°C",
+			"about": "یہ ایک سال میں پوری جگہ کی ہوا کا اوسط درجہ حرارت ہے۔ یہ کئی سالوں کا اوسط نہیں ہے۔",
+			"most": "سب سے گرم",
+			"least": "سب سے سرد",
+			"question": "کس جگہ اس سال کا اوسط درجہ حرارت زیادہ تھا؟"
+		},
+		"rain": {
+			"name": "بارش اور برف",
+			"unit": "ملی میٹر، ایک سال میں",
+			"suffix": " ملی میٹر",
+			"about": "یہ اوسط بارش اور برف ہے جو ایک سال میں پوری جگہ پر پڑی۔ یہ کئی سالوں کا اوسط نہیں ہے۔",
+			"most": "سب سے زیادہ بارش اور برف",
+			"least": "سب سے کم بارش اور برف",
+			"question": "کس جگہ اس سال زیادہ بارش اور برف پڑی؟"
+		},
+		"income": {
+			"name": "فی کس پیداوار",
+			"unit": "بین الاقوامی $ فی کس فی سال",
+			"suffix": "",
+			"about": "یہ وہاں ایک سال میں بنی ہوئی ہر چیز کی مالیت ہے، جسے لوگوں کی تعداد پر تقسیم کیا گیا ہے۔ ڈالر کی رقم وہاں کی قیمتوں کے مطابق درست کی گئی ہے۔",
+			"most": "سب سے زیادہ فی کس پیداوار",
+			"least": "سب سے کم فی کس پیداوار",
+			"question": "کس جگہ فی کس پیداوار زیادہ ہے؟",
+			"prefix": "$"
+		},
+		"farming": {
+			"name": "زراعت کا حصہ",
+			"unit": "معیشت کا فیصد",
+			"suffix": "%",
+			"about": "یہ وہاں بنی ہوئی ہر چیز کی مالیت کا وہ حصہ ہے جو زراعت، جنگلات کے کام اور ماہی گیری سے آتا ہے۔",
+			"most": "زراعت کا سب سے زیادہ حصہ",
+			"least": "زراعت کا سب سے کم حصہ",
+			"question": "کس جگہ کی پیداوار کا زیادہ حصہ زراعت سے آتا ہے؟"
+		},
+		"farm-workers": {
+			"name": "زراعت کے کارکن",
+			"unit": "فیصد کارکن",
+			"suffix": "%",
+			"about": "یہ ان کارکنوں کا حصہ ہے جو زراعت، جنگلات یا ماہی گیری کا کام کرتے ہیں۔",
+			"most": "زراعت کے سب سے زیادہ کارکن",
+			"least": "زراعت کے سب سے کم کارکن",
+			"question": "کس جگہ زراعت کے کارکنوں کا حصہ زیادہ ہے؟"
+		},
+		"manufacturing": {
+			"name": "صنعت کا حصہ",
+			"unit": "معیشت کا فیصد",
+			"suffix": "%",
+			"about": "یہ وہاں بنی ہوئی ہر چیز کی مالیت کا وہ حصہ ہے جو کارخانوں اور ورکشاپوں میں بنی ہوئی اشیا سے آتا ہے۔",
+			"most": "صنعت کا سب سے زیادہ حصہ",
+			"least": "صنعت کا سب سے کم حصہ",
+			"question": "کس جگہ کی پیداوار کا زیادہ حصہ صنعت سے آتا ہے؟"
+		},
+		"poverty": {
+			"name": "انتہائی غربت",
+			"unit": "فیصد لوگ",
+			"suffix": "%",
+			"about": "یہ ان لوگوں کا حصہ ہے جو روزانہ 3 ڈالر سے کم پر گزارہ کرتے ہیں۔ یہ رقم وہاں کی قیمتوں کے مطابق درست کی گئی ہے۔ یہ اعداد و شمار سروے سے آتے ہیں، اس لیے ہر جگہ کا سال مختلف ہے۔",
+			"most": "انتہائی غربت میں سب سے زیادہ لوگ",
+			"least": "انتہائی غربت میں سب سے کم لوگ",
+			"question": "کس جگہ لوگوں کا زیادہ حصہ انتہائی غربت میں ہے؟"
+		},
+		"inequality": {
+			"name": "آمدنی کی عدم مساوات",
+			"unit": "جینی اشاریہ، 0 سے 1",
+			"suffix": "",
+			"about": "یہ دکھاتا ہے کہ لوگوں کی آمدنی میں کتنا فرق ہے۔ 0 پر سب لوگوں کی آمدنی برابر ہے۔ 1 پر ساری آمدنی ایک شخص کے پاس ہے۔",
+			"most": "آمدنی کی سب سے زیادہ عدم مساوات",
+			"least": "آمدنی کی سب سے کم عدم مساوات",
+			"question": "کس جگہ آمدنی کی عدم مساوات زیادہ ہے؟"
+		},
+		"development": {
+			"name": "انسانی ترقی",
+			"unit": "اشاریہ، 0 سے 1",
+			"suffix": "",
+			"about": "یہ وہ پیمانہ ہے جس سے اقوام متحدہ اچھی زندگی کو ناپتی ہے۔ اس میں 3 چیزیں شامل ہیں: لوگ کتنا عرصہ زندہ رہتے ہیں، کتنا عرصہ اسکول جاتے ہیں اور کتنا کماتے ہیں۔",
+			"most": "سب سے زیادہ انسانی ترقی",
+			"least": "سب سے کم انسانی ترقی",
+			"question": "کس جگہ انسانی ترقی کا اشاریہ زیادہ ہے؟"
+		},
+		"schooling": {
+			"name": "اسکول کے سال",
+			"unit": "سال",
+			"suffix": " سال",
+			"about": "25 سال یا اس سے زیادہ عمر کے لوگ اوسطاً اتنے سال اسکول گئے۔",
+			"most": "اسکول کے سب سے زیادہ سال",
+			"least": "اسکول کے سب سے کم سال",
+			"question": "کس جگہ اسکول کے سال زیادہ ہیں؟"
+		},
+		"hunger": {
+			"name": "خوراک کی کمی",
+			"unit": "فیصد لوگ",
+			"suffix": "%",
+			"about": "یہ ان لوگوں کا حصہ ہے جنہیں سرگرم اور صحت مند زندگی کے لیے کافی خوراک نہیں ملتی۔ ماخذ 2.5% سے کم کا کوئی عدد نہیں دیتا، اس لیے سب سے کم عدد “2.5% سے کم” ہے۔",
+			"most": "خوراک کی کمی والے سب سے زیادہ لوگ",
+			"least": "خوراک کی کمی والے سب سے کم لوگ",
+			"question": "کس جگہ لوگوں کے زیادہ حصے کو کافی خوراک نہیں ملتی؟"
+		},
+		"electricity": {
+			"name": "گھر میں بجلی",
+			"unit": "فیصد لوگ",
+			"suffix": "%",
+			"about": "یہ ان لوگوں کا حصہ ہے جن کے گھر میں بجلی ہے۔",
+			"most": "گھر میں بجلی والے سب سے زیادہ لوگ",
+			"least": "گھر میں بجلی والے سب سے کم لوگ",
+			"question": "کس جگہ لوگوں کے زیادہ حصے کے گھر میں بجلی ہے؟"
+		},
+		"internet": {
+			"name": "انٹرنیٹ کے صارفین",
+			"unit": "فیصد لوگ",
+			"suffix": "%",
+			"about": "یہ ان لوگوں کا حصہ ہے جنہوں نے پچھلے 3 مہینوں میں انٹرنیٹ استعمال کیا، کسی بھی جگہ سے اور کسی بھی ڈیوائس پر۔",
+			"most": "انٹرنیٹ کے سب سے زیادہ صارفین",
+			"least": "انٹرنیٹ کے سب سے کم صارفین",
+			"question": "کس جگہ انٹرنیٹ کے صارفین کا حصہ زیادہ ہے؟"
+		},
+		"women-in-parliament": {
+			"name": "پارلیمنٹ میں خواتین",
+			"unit": "فیصد نشستیں",
+			"suffix": "%",
+			"about": "یہ قومی پارلیمنٹ کی نشستوں کا وہ حصہ ہے جو خواتین کے پاس ہے۔ اگر پارلیمنٹ کے 2 ایوان ہوں تو یہ ایوان زیریں کا حصہ ہے۔",
+			"most": "پارلیمنٹ میں سب سے زیادہ خواتین",
+			"least": "پارلیمنٹ میں سب سے کم خواتین",
+			"question": "کس جگہ کی پارلیمنٹ میں خواتین کا حصہ زیادہ ہے؟"
+		},
+		"co2": {
+			"name": "فی کس CO₂",
+			"unit": "ٹن فی کس فی سال",
+			"suffix": " ٹن",
+			"about": "یہ وہ کاربن ڈائی آکسائیڈ ہے جو کوئلہ، تیل اور گیس جلانے سے اور سیمنٹ بنانے سے خارج ہوتی ہے، جسے لوگوں کی تعداد پر تقسیم کیا گیا ہے۔ اس میں وہ ایندھن شامل نہیں جو دوسرے ممالک میں ان چیزوں کو بنانے کے لیے جلتا ہے جو یہ جگہ خریدتی ہے۔",
+			"most": "سب سے زیادہ فی کس CO₂",
+			"least": "سب سے کم فی کس CO₂",
+			"question": "کس جگہ سے فی کس CO₂ زیادہ خارج ہوتی ہے؟"
+		},
+		"air-pollution": {
+			"name": "فضائی آلودگی",
+			"unit": "µg باریک ذرات فی مکعب میٹر",
+			"suffix": " µg/m³",
+			"about": "یہ کھلی ہوا میں باریک ذرات کی مقدار ہے۔ یہ ان جگہوں کا اوسط ہے جہاں لوگ رہتے ہیں۔ عالمی ادارہ صحت کی رہنما حد 5 ہے۔",
+			"most": "سب سے زیادہ فضائی آلودگی",
+			"least": "سب سے کم فضائی آلودگی",
+			"question": "کس جگہ فضائی آلودگی زیادہ ہے؟"
+		},
+		"protected-sea": {
+			"name": "محفوظ سمندر",
+			"unit": "ساحل کے قریب کے سمندر کا فیصد",
+			"suffix": "%",
+			"about": "یہ ساحل کے قریب کے سمندر کا وہ حصہ ہے جو سمندری پارکوں اور ذخیروں کے طور پر محفوظ ہے۔ جس جگہ کا ساحل نہیں، اس کا کوئی عدد نہیں ہے۔",
+			"most": "سب سے زیادہ محفوظ سمندر",
+			"least": "سب سے کم محفوظ سمندر",
+			"question": "کس جگہ محفوظ سمندر کا حصہ زیادہ ہے؟"
+		},
+		"coffee": {
+			"name": "کافی",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والی کافی کی سبز پھلیوں کا وزن ہے، بھوننے سے پہلے۔",
+			"most": "سب سے زیادہ کافی",
+			"least": "سب سے کم کافی",
+			"question": "کس جگہ کافی کی فصل زیادہ ہوتی ہے؟"
+		},
+		"cocoa": {
+			"name": "کوکو",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والی کوکو کی پھلیوں کا وزن ہے۔ چاکلیٹ کوکو کی پھلیوں سے بنتی ہے۔",
+			"most": "سب سے زیادہ کوکو",
+			"least": "سب سے کم کوکو",
+			"question": "کس جگہ کوکو کی فصل زیادہ ہوتی ہے؟"
+		},
+		"rice": {
+			"name": "چاول",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والے چاول کا وزن ہے، چھلکا اتارنے سے پہلے۔",
+			"most": "سب سے زیادہ چاول",
+			"least": "سب سے کم چاول",
+			"question": "کس جگہ چاول کی فصل زیادہ ہوتی ہے؟"
+		},
+		"wheat": {
+			"name": "گندم",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والی گندم کا وزن ہے۔",
+			"most": "سب سے زیادہ گندم",
+			"least": "سب سے کم گندم",
+			"question": "کس جگہ گندم کی فصل زیادہ ہوتی ہے؟"
+		},
+		"bananas": {
+			"name": "کیلے",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والے کیلوں کا وزن ہے۔ اس میں پلانٹین اور پکانے والے دوسرے کیلے شامل نہیں ہیں۔",
+			"most": "سب سے زیادہ کیلے",
+			"least": "سب سے کم کیلے",
+			"question": "کس جگہ کیلوں کی فصل زیادہ ہوتی ہے؟"
+		},
+		"sugar-cane": {
+			"name": "گنا",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس سال حاصل ہونے والے گنے کا وزن ہے۔ دنیا کی زیادہ تر چینی گنے سے بنتی ہے۔",
+			"most": "سب سے زیادہ گنا",
+			"least": "سب سے کم گنا",
+			"question": "کس جگہ گنے کی فصل زیادہ ہوتی ہے؟"
+		},
+		"palm-oil": {
+			"name": "پام آئل",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس تیل کا وزن ہے جو ایک سال میں آئل پام کے پھل سے نکالا گیا۔",
+			"most": "سب سے زیادہ پام آئل",
+			"least": "سب سے کم پام آئل",
+			"question": "کس جگہ پام آئل زیادہ بنتا ہے؟"
+		},
+		"fish": {
+			"name": "مچھلی اور سمندری خوراک",
+			"unit": "ٹن فی سال",
+			"suffix": " ٹن",
+			"about": "یہ اس مچھلی اور سمندری خوراک کا وزن ہے جو اس سال سمندر، دریاؤں اور جھیلوں سے پکڑی گئی یا مچھلی کے فارموں میں پالی گئی۔",
+			"most": "سب سے زیادہ مچھلی اور سمندری خوراک",
+			"least": "سب سے کم مچھلی اور سمندری خوراک",
+			"question": "کس جگہ مچھلی اور سمندری خوراک زیادہ پکڑی اور پالی جاتی ہے؟"
+		}
+	},
+	"game-groups": {
+		"places": {
+			"name": "جگہیں کہاں ہیں"
+		},
+		"looks": {
+			"name": "شکلیں اور پرچم"
+		},
+		"capitals": {
+			"name": "دارالحکومت"
+		},
+		"figures": {
+			"name": "اعداد و شمار"
+		},
+		"lands": {
+			"name": "ایک ملک تفصیل سے"
+		}
+	},
+	"games": {
+		"quiz": {
+			"name": "کوئز",
+			"blurb": "ملک تلاش کریں، یا نمایاں ملک کا نام بتائیں۔"
+		},
+		"shapes": {
+			"name": "شکلیں",
+			"blurb": "خاکہ دیکھ کر ملک کا نام بتائیں۔"
+		},
+		"higher-or-lower": {
+			"name": "زیادہ یا کم",
+			"blurb": "2 جگہوں کا موازنہ کریں۔ زیادہ عدد والی جگہ منتخب کریں۔"
+		},
+		"which-figure": {
+			"name": "نقشہ کیا دکھاتا ہے؟",
+			"blurb": "نقشہ ایک اشاریہ دکھاتا ہے۔ وہ اشاریہ منتخب کریں۔"
+		},
+		"hot-and-cold": {
+			"name": "قریب یا دور",
+			"blurb": "جگہ کا اندازہ لگائیں۔ ہر اندازہ دکھاتا ہے کہ آپ کتنی دور ہیں۔"
+		},
+		"border-route": {
+			"name": "سرحدوں کا راستہ",
+			"blurb": "ان پڑوسیوں کے نام بتائیں جو 2 ممالک کو ملاتے ہیں۔"
+		},
+		"size-sort": {
+			"name": "سائز کی ترتیب",
+			"blurb": "5 خاکوں کو سائز کی ترتیب سے رکھیں۔"
+		},
+		"resized": {
+			"name": "بدلا ہوا سائز",
+			"blurb": "ہر ملک کا سائز ایک اشاریے کے مطابق بدلا گیا ہے۔ اس اشاریے کا اندازہ لگائیں۔"
+		},
+		"jigsaw": {
+			"name": "جگسا",
+			"blurb": "ہر ملک کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"further-north": {
+			"name": "زیادہ شمال میں؟",
+			"blurb": "وہ دارالحکومت منتخب کریں جو زیادہ شمال میں ہے۔"
+		},
+		"capitals": {
+			"name": "دارالحکومت",
+			"blurb": "دارالحکومت اور ملک ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"flags": {
+			"name": "پرچم",
+			"blurb": "پرچم کے ملک کا نام بتائیں، یا ملک کا پرچم منتخب کریں۔"
+		},
+		"land-and-water": {
+			"name": "خشکی اور پانی",
+			"blurb": "دریا، پہاڑ اور سمندر تلاش کریں یا ان کے نام بتائیں۔"
+		},
+		"mystery-place": {
+			"name": "پراسرار جگہ",
+			"blurb": "اعداد و شمار کے سراغوں سے جگہ کا نام بتائیں۔"
+		},
+		"name-them-all": {
+			"name": "سب کے نام بتائیں",
+			"blurb": "نقشہ بھرنے تک ہر نام ٹائپ کریں۔"
+		}
+	},
+	"lands": {
+		"usa": {
+			"name": "امریکہ",
+			"the": "امریکہ",
+			"one": "ریاست",
+			"many": "ریاستیں",
+			"title": "امریکہ کا نقشہ",
+			"tagline": "اس کی 50 ریاستیں اور ان کے دارالحکومت"
+		},
+		"mexico": {
+			"name": "میکسیکو",
+			"the": "میکسیکو",
+			"one": "وفاقی اکائی",
+			"many": "وفاقی اکائیاں",
+			"title": "میکسیکو کا نقشہ",
+			"tagline": "اس کی 31 ریاستیں اور میکسیکو سٹی"
+		},
+		"canada": {
+			"name": "کینیڈا",
+			"the": "کینیڈا",
+			"one": "صوبہ یا علاقہ",
+			"many": "صوبے اور علاقے",
+			"title": "کینیڈا کا نقشہ",
+			"tagline": "اس کے 10 صوبے اور 3 علاقے"
+		},
+		"brazil": {
+			"name": "برازیل",
+			"the": "برازیل",
+			"one": "وفاقی اکائی",
+			"many": "وفاقی اکائیاں",
+			"title": "برازیل کا نقشہ",
+			"tagline": "اس کی 26 ریاستیں اور وفاقی ضلع"
+		},
+		"germany": {
+			"name": "جرمنی",
+			"the": "جرمنی",
+			"one": "ریاست",
+			"many": "ریاستیں",
+			"title": "جرمنی کا نقشہ",
+			"tagline": "اس کی 16 ریاستیں"
+		},
+		"italy": {
+			"name": "اٹلی",
+			"the": "اٹلی",
+			"one": "علاقہ",
+			"many": "علاقے",
+			"title": "اٹلی کا نقشہ",
+			"tagline": "اس کے 20 علاقے"
+		},
+		"spain": {
+			"name": "اسپین",
+			"the": "اسپین",
+			"one": "کمیونٹی یا شہر",
+			"many": "کمیونٹیاں اور شہر",
+			"title": "اسپین کا نقشہ",
+			"tagline": "اس کی 17 کمیونٹیاں اور 2 شہر"
+		},
+		"japan": {
+			"name": "جاپان",
+			"the": "جاپان",
+			"one": "پریفیکچر",
+			"many": "پریفیکچر",
+			"title": "جاپان کا نقشہ",
+			"tagline": "اس کے 47 پریفیکچر"
+		},
+		"india": {
+			"name": "بھارت",
+			"the": "بھارت",
+			"one": "ریاست یا علاقہ",
+			"many": "ریاستیں اور علاقے",
+			"title": "بھارت کا نقشہ",
+			"tagline": "اس کی 28 ریاستیں اور 8 یونین علاقے"
+		},
+		"china": {
+			"name": "چین",
+			"the": "چین",
+			"one": "صوبہ یا علاقہ",
+			"many": "صوبے اور علاقے",
+			"title": "چین کا نقشہ",
+			"tagline": "اس کے صوبے اور علاقے، ہانگ کانگ اور مکاؤ سمیت"
+		}
+	},
+	"land-games": {
+		"usa/states": {
+			"name": "امریکہ کی ریاستیں",
+			"blurb": "ریاست تلاش کریں، یا نمایاں ریاست کا نام بتائیں۔"
+		},
+		"usa/capitals": {
+			"name": "ریاستوں کے دارالحکومت",
+			"blurb": "ریاستیں اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"usa/shapes": {
+			"name": "ریاستوں کی شکلیں",
+			"blurb": "خاکہ دیکھ کر ریاست کا نام بتائیں۔"
+		},
+		"usa/jigsaw": {
+			"name": "ریاستوں کا جگسا",
+			"blurb": "ہر ریاست کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"mexico/states": {
+			"name": "میکسیکو کی ریاستیں",
+			"blurb": "ریاست تلاش کریں، یا نمایاں ریاست کا نام بتائیں۔"
+		},
+		"mexico/capitals": {
+			"name": "میکسیکو کے دارالحکومت",
+			"blurb": "ریاستیں اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"mexico/shapes": {
+			"name": "میکسیکو کی شکلیں",
+			"blurb": "خاکہ دیکھ کر ریاست کا نام بتائیں۔"
+		},
+		"mexico/jigsaw": {
+			"name": "میکسیکو کا جگسا",
+			"blurb": "ہر ریاست کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"canada/states": {
+			"name": "کینیڈا کے صوبے",
+			"blurb": "صوبہ تلاش کریں، یا نمایاں صوبے کا نام بتائیں۔"
+		},
+		"canada/capitals": {
+			"name": "کینیڈا کے دارالحکومت",
+			"blurb": "صوبے اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"canada/shapes": {
+			"name": "کینیڈا کی شکلیں",
+			"blurb": "خاکہ دیکھ کر صوبے کا نام بتائیں۔"
+		},
+		"canada/jigsaw": {
+			"name": "کینیڈا کا جگسا",
+			"blurb": "ہر صوبے کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"brazil/states": {
+			"name": "برازیل کی ریاستیں",
+			"blurb": "ریاست تلاش کریں، یا نمایاں ریاست کا نام بتائیں۔"
+		},
+		"brazil/capitals": {
+			"name": "برازیل کے دارالحکومت",
+			"blurb": "ریاستیں اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"brazil/shapes": {
+			"name": "برازیل کی شکلیں",
+			"blurb": "خاکہ دیکھ کر ریاست کا نام بتائیں۔"
+		},
+		"brazil/jigsaw": {
+			"name": "برازیل کا جگسا",
+			"blurb": "ہر ریاست کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"germany/states": {
+			"name": "جرمنی کی ریاستیں",
+			"blurb": "ریاست تلاش کریں، یا نمایاں ریاست کا نام بتائیں۔"
+		},
+		"germany/capitals": {
+			"name": "جرمنی کے دارالحکومت",
+			"blurb": "ریاستیں اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"germany/shapes": {
+			"name": "جرمنی کی شکلیں",
+			"blurb": "خاکہ دیکھ کر ریاست کا نام بتائیں۔"
+		},
+		"germany/jigsaw": {
+			"name": "جرمنی کا جگسا",
+			"blurb": "ہر ریاست کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"italy/states": {
+			"name": "اٹلی کے علاقے",
+			"blurb": "علاقہ تلاش کریں، یا نمایاں علاقے کا نام بتائیں۔"
+		},
+		"italy/capitals": {
+			"name": "اٹلی کے دارالحکومت",
+			"blurb": "علاقے اور دارالحکومت ملائیں، یا نقشے پر پن لگائیں۔"
+		},
+		"italy/shapes": {
+			"name": "اٹلی کی شکلیں",
+			"blurb": "خاکہ دیکھ کر علاقے کا نام بتائیں۔"
+		},
+		"italy/jigsaw": {
+			"name": "اٹلی کا جگسا",
+			"blurb": "ہر علاقے کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"spain/states": {
+			"name": "اسپین کی کمیونٹیاں",
+			"blurb": "کمیونٹی تلاش کریں، یا نمایاں کمیونٹی کا نام بتائیں۔"
+		},
+		"spain/capitals": {
+			"name": "اسپین کے دارالحکومت",
+			"blurb": "کمیونٹیاں اور دارالحکومت ملائیں۔"
+		},
+		"spain/shapes": {
+			"name": "اسپین کی شکلیں",
+			"blurb": "خاکہ دیکھ کر کمیونٹی کا نام بتائیں۔"
+		},
+		"spain/jigsaw": {
+			"name": "اسپین کا جگسا",
+			"blurb": "ہر کمیونٹی کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"japan/states": {
+			"name": "جاپان کے پریفیکچر",
+			"blurb": "پریفیکچر تلاش کریں، یا نمایاں پریفیکچر کا نام بتائیں۔"
+		},
+		"japan/shapes": {
+			"name": "جاپان کی شکلیں",
+			"blurb": "خاکہ دیکھ کر پریفیکچر کا نام بتائیں۔"
+		},
+		"japan/jigsaw": {
+			"name": "جاپان کا جگسا",
+			"blurb": "ہر پریفیکچر کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"india/states": {
+			"name": "بھارت کی ریاستیں",
+			"blurb": "ریاست تلاش کریں، یا نمایاں ریاست کا نام بتائیں۔"
+		},
+		"india/capitals": {
+			"name": "بھارت کے دارالحکومت",
+			"blurb": "ریاستیں اور دارالحکومت ملائیں۔"
+		},
+		"india/shapes": {
+			"name": "بھارت کی شکلیں",
+			"blurb": "خاکہ دیکھ کر ریاست کا نام بتائیں۔"
+		},
+		"india/jigsaw": {
+			"name": "بھارت کا جگسا",
+			"blurb": "ہر ریاست کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		},
+		"china/states": {
+			"name": "چین کے صوبے",
+			"blurb": "صوبہ تلاش کریں، یا نمایاں صوبے کا نام بتائیں۔"
+		},
+		"china/capitals": {
+			"name": "چین کے دارالحکومت",
+			"blurb": "صوبے اور دارالحکومت ملائیں۔"
+		},
+		"china/shapes": {
+			"name": "چین کی شکلیں",
+			"blurb": "خاکہ دیکھ کر صوبے کا نام بتائیں۔"
+		},
+		"china/jigsaw": {
+			"name": "چین کا جگسا",
+			"blurb": "ہر صوبے کو خالی نقشے پر اس کے مقام تک گھسیٹیں۔"
+		}
+	},
+	"animals": {
+		"axolotl": {
+			"name": "ایکسولوٹل",
+			"homeName": "میکسیکو",
+			"about": "جنگلی حالت میں یہ صرف سوچیملکو کی نہروں میں رہتا ہے، جو میکسیکو سٹی کے جنوبی کنارے پر ہیں۔"
+		},
+		"beaver": {
+			"name": "بیور",
+			"homeName": "کینیڈا",
+			"about": "یہ پورے کینیڈا کے جنگلات میں ندیوں پر بند بناتا ہے۔ یہ کینیڈا کا قومی جانور ہے۔"
+		},
+		"sloth": {
+			"name": "سلوتھ",
+			"homeName": "کوسٹا ریکا",
+			"about": "یہ کوسٹا ریکا کے بارانی جنگلات میں درختوں پر اونچائی پر رہتا ہے۔ یہ ہفتے میں تقریباً ایک بار نیچے اترتا ہے۔"
+		},
+		"capybara": {
+			"name": "کیپی بارا",
+			"homeName": "برازیل",
+			"about": "یہ دریاؤں اور دلدلوں کے قریب گھاس کھاتا ہے۔ بہت سے کیپی بارا برازیل کے پانتانال کی دلدلی زمین میں رہتے ہیں۔"
+		},
+		"llama": {
+			"name": "لاما",
+			"homeName": "پیرو",
+			"about": "لوگوں نے ہزاروں سال پہلے پیرو میں اینڈیز کی بلندیوں پر لاما پالنا شروع کیا، اور وہ آج بھی انہیں پالتے ہیں۔"
+		},
+		"lemur": {
+			"name": "چھلے دار دم والا لیمر",
+			"homeName": "مڈغاسکر",
+			"about": "یہ صرف مڈغاسکر میں رہتا ہے، جزیرے کے جنوب کے خشک جنگلات اور جھاڑیوں میں۔"
+		},
+		"fennec": {
+			"name": "فینک لومڑی",
+			"homeName": "الجزائر",
+			"about": "یہ صحرائے اعظم کی ریت میں اپنا بل کھودتی ہے۔ یہ الجزائر کا قومی جانور ہے۔"
+		},
+		"lion": {
+			"name": "ببر شیر",
+			"homeName": "کینیا",
+			"about": "یہ کینیا کے کھلے گھاس کے میدانوں میں شکار کرتا ہے، جیسے ماسائی مارا۔"
+		},
+		"elephant": {
+			"name": "ہاتھی",
+			"homeName": "بوٹسوانا",
+			"about": "بوٹسوانا میں کسی بھی دوسرے ملک سے زیادہ ہاتھی ہیں۔ ان میں سے بہت سے اوکاوانگو ڈیلٹا کے قریب رہتے ہیں۔"
+		},
+		"penguin": {
+			"name": "افریقی پینگوئن",
+			"homeName": "جنوبی افریقہ",
+			"about": "یہ جنوبی افریقہ کے ساحل اور جزیروں پر گھونسلا بناتا ہے۔ ان کی ایک بستی کیپ ٹاؤن کے قریب بولڈرز بیچ پر ہے۔"
+		},
+		"panda": {
+			"name": "جائنٹ پانڈا",
+			"homeName": "چین",
+			"about": "یہ وسطی چین کے پہاڑوں میں بانس کے جنگلات میں رہتا ہے۔ ان میں سے زیادہ تر سیچوان میں رہتے ہیں۔"
+		},
+		"red-panda": {
+			"name": "سرخ پانڈا",
+			"homeName": "نیپال",
+			"about": "یہ مشرقی ہمالیہ کے ٹھنڈے پہاڑی جنگلات میں درختوں پر چڑھتا ہے، مثلاً نیپال میں۔"
+		},
+		"snow-monkey": {
+			"name": "برفانی بندر",
+			"homeName": "جاپان",
+			"about": "یہ جاپانی مکاک کسی بھی دوسرے بندر سے زیادہ شمال میں رہتا ہے۔ سردیوں میں یہ گرم چشموں میں بیٹھتا ہے۔"
+		},
+		"tiger": {
+			"name": "ٹائیگر",
+			"homeName": "بھارت",
+			"about": "دنیا کے زیادہ تر جنگلی ٹائیگر بھارت میں رہتے ہیں، اس کے جنگلات میں اور سندربن کے مینگروو میں۔"
+		},
+		"orangutan": {
+			"name": "اورنگوٹان",
+			"homeName": "انڈونیشیا",
+			"about": "یہ صرف 2 جزیروں، بورنیو اور سماٹرا، پر رہتا ہے، بارانی جنگلات میں درختوں پر اونچائی پر۔"
+		},
+		"camel": {
+			"name": "دو کوہان والا اونٹ",
+			"homeName": "منگولیا",
+			"about": "اس اونٹ کے 2 کوہان ہوتے ہیں اور یہ صحرائے گوبی میں رہتا ہے۔ وہاں گرمیاں گرم ہوتی ہیں اور سردیوں میں درجہ حرارت 0 ڈگری سینٹی گریڈ سے بہت نیچے ہوتا ہے۔"
+		},
+		"puffin": {
+			"name": "پفن",
+			"homeName": "آئس لینڈ",
+			"about": "یہ سردیوں میں سمندر پر رہتا ہے۔ آئس لینڈ کی چٹانوں پر کسی بھی دوسرے ملک سے زیادہ پفن گھونسلے بناتے ہیں۔"
+		},
+		"reindeer": {
+			"name": "رینڈیئر",
+			"homeName": "فن لینڈ",
+			"about": "یہ لیپ لینڈ کے جنگلات اور خالی پہاڑیوں پر رہتا ہے، جو فن لینڈ کے شمال میں ہے۔ چرواہے اس کے ریوڑ پالتے ہیں۔"
+		},
+		"hedgehog": {
+			"name": "خارپشت",
+			"homeName": "برطانیہ",
+			"about": "یہ پورے برطانیہ میں باڑوں، باغوں اور جنگلات کے کناروں پر رہتا ہے۔ یہ پوری سردیوں میں سوتا ہے۔"
+		},
+		"brown-bear": {
+			"name": "بھورا ریچھ",
+			"homeName": "رومانیہ",
+			"about": "یہ کارپیتھین پہاڑوں کے جنگلات میں رہتا ہے۔ یورپ میں صرف روس میں رومانیہ سے زیادہ بھورے ریچھ ہیں۔"
+		},
+		"polar-bear": {
+			"name": "قطبی ریچھ",
+			"homeName": "ناروے",
+			"about": "یہ سوالبارڈ کے ارد گرد سمندری برف پر رہتا ہے۔ ناروے کے یہ جزیرے دائرہ قطب شمالی کے بہت اندر ہیں۔"
+		},
+		"kiwi": {
+			"name": "کیوی",
+			"homeName": "نیوزی لینڈ",
+			"about": "یہ پرندہ اڑ نہیں سکتا اور صرف نیوزی لینڈ میں رہتا ہے۔ رات کو یہ جنگل کی زمین پر اپنی خوراک تلاش کرتا ہے۔"
+		},
+		"quokka": {
+			"name": "کووکا",
+			"homeName": "آسٹریلیا",
+			"about": "زیادہ تر کووکا جزیرہ روٹنیسٹ پر رہتے ہیں، جو مغربی آسٹریلیا کے ساحل کے قریب ہے۔"
+		},
+		"tree-kangaroo": {
+			"name": "درختی کینگرو",
+			"homeName": "پاپوا نیو گنی",
+			"about": "یہ کینگرو درختوں پر چڑھتا ہے۔ یہ نیو گنی کے پہاڑی بارانی جنگلات کے درختوں میں رہتا ہے۔"
+		}
+	},
+	"sources": {
+		"natural-earth": {
+			"note": "اس سے سرحدیں اور ساحلی لکیریں لی گئی ہیں۔ Learn Maps وہ نقل استعمال کرتا ہے جو Mike Bostock کے world-atlas میں ہے (ISC لائسنس)۔"
+		},
+		"natural-earth-places": {
+			"note": "اس سے ہر دارالحکومت کا مقام لیا گیا ہے۔ اس میں 18 چھوٹے جزیروں اور علاقوں کے دارالحکومت شامل نہیں ہیں۔ Learn Maps نے یہ 18 دارالحکومت ہاتھ سے نقشے پر رکھے ہیں، اور استوائی گنی کا نیا دارالحکومت بھی۔"
+		},
+		"natural-earth-physical": {
+			"note": "اس سے دریا، جھیلیں، پہاڑی سلسلے، صحرا اور سمندر لیے گئے ہیں۔ Learn Maps نے بحروں کے نام ہاتھ سے نقشے پر رکھے ہیں۔"
+		},
+		"us-census": {
+			"note": "اس سے 50 ریاستوں کی سرحدیں لی گئی ہیں۔ Learn Maps وہ نقل استعمال کرتا ہے جو Mike Bostock کے us-atlas میں ہے (ISC لائسنس)۔ Learn Maps نے ریاستوں کے دارالحکومت ہاتھ سے نقشے پر رکھے ہیں۔"
+		},
+		"us-popest": {
+			"note": "اس سے ہر ریاست میں رہنے والے لوگوں کی تعداد لی گئی ہے، اور 2020 کی مردم شماری کے وقت کی تعداد بھی۔"
+		},
+		"us-gazetteer": {
+			"note": "اس سے ہر ریاست میں زمین کا رقبہ اور پانی کا رقبہ لیا گیا ہے۔"
+		},
+		"us-acs": {
+			"note": "یہ گھرانوں کے ایک نمونے کا سروے ہے، اس لیے ہر عدد ایک تخمینہ ہے جس میں غلطی کی گنجائش ہے۔"
+		},
+		"us-urban": {},
+		"natural-earth-states": {
+			"note": "اس سے ہر اس ملک کی ریاستوں اور صوبوں کی سرحدیں لی گئی ہیں جس کا اپنا نقشہ ہے، مگر امریکہ کی نہیں۔ Learn Maps ہر رقبہ انہی سرحدوں پر ناپتا ہے۔ Learn Maps نے دارالحکومت ہاتھ سے نقشے پر رکھے ہیں۔"
+		},
+		"inegi-census": {
+			"note": "اس سے میکسیکو کی ہر ریاست کے لوگوں کی تعداد، ان کی عمریں، ان کی پیدائش کی جگہ، ان کی تعلیم اور ان کے گھروں کی معلومات لی گئی ہیں۔ Learn Maps ان گنتیوں سے کچھ اعداد کا حساب لگاتا ہے۔ INEGI نے وہ اعداد نہیں بنائے اور وہ ان کی توثیق نہیں کرتا۔"
+		},
+		"inegi-gdp": {
+			"note": "اس سے ہر ریاست کی معیشت کا حجم لیا گیا ہے، اسی سال کی قیمتوں پر۔ تازہ ترین سال کا عدد ابتدائی ہے۔"
+		},
+		"statcan-estimates": {
+			"note": "اس سے ہر سال 1 جولائی کو کینیڈا کے ہر صوبے اور علاقے کے لوگوں کی تعداد اور ان کی عمریں لی گئی ہیں۔"
+		},
+		"statcan-census": {
+			"note": "اس سے ہر صوبے اور علاقے کی زمین کا رقبہ لیا گیا ہے۔ اس سے مردم شماری میں لوگوں کے وہ جوابات بھی لیے گئے ہیں جو ان کی پہلی زبان، پیدائش کی جگہ، قدیم مقامی شناخت اور تعلیم کے بارے میں ہیں۔"
+		},
+		"statcan-accounts": {
+			"note": "اس سے ہر صوبے اور علاقے کی معیشت کا حجم لیا گیا ہے، اسی سال کی قیمتوں پر۔"
+		},
+		"statcan-life": {
+			"note": "اس سے ہر صوبے اور علاقے میں پیدا ہونے والے بچے کی متوقع عمر لی گئی ہے۔ Statistics Canada یوکون کا کوئی عدد نہیں دیتا۔"
+		},
+		"ibge-census": {
+			"note": "اس سے 2022 اور 2010 میں برازیل کی ہر ریاست کے لوگوں کی تعداد، ہر ریاست کا رقبہ، اور اس کے لوگوں کی عمریں، گھر اور تعلیم کی معلومات لی گئی ہیں۔"
+		},
+		"ibge-estimates": {
+			"note": "اس سے ہر سال 1 جولائی کو ہر ریاست کے لوگوں کی تعداد کا IBGE کا تخمینہ لیا گیا ہے۔"
+		},
+		"ibge-accounts": {
+			"note": "اس سے ہر ریاست کی معیشت کا حجم لیا گیا ہے، اسی سال کی قیمتوں پر۔"
+		},
+		"japan-yearbook": {
+			"note": "اس سے جاپان کے 47 پریفیکچروں کے لوگوں، زمین اور معیشت کے اعداد و شمار لیے گئے ہیں۔ یہ سالانہ کتاب انہیں مردم شماری، زمین کے سروے، پیدائش کے ریکارڈ اور پریفیکچروں کے کھاتوں سے لیتی ہے۔"
+		},
+		"eurostat-regions": {
+			"note": "اس سے یورپی یونین کے خطوں کے لوگوں، زمین، معیشت اور معیار زندگی کے اعداد و شمار لیے گئے ہیں۔ Learn Maps انہیں جرمنی کی ریاستوں، اٹلی کے علاقوں اور اسپین کی کمیونٹیوں کے لیے استعمال کرتا ہے۔"
+		},
+		"dwd-regional": {
+			"note": "اس سے جرمنی کی ہر ریاست کے لیے ہر سال کا اوسط موسم لیا گیا ہے۔ Learn Maps 1991 سے 2020 تک کے سالوں کے اوسط کا حساب لگاتا ہے۔"
+		},
+		"bea-gdp": {},
+		"noaa-climate": {
+			"note": "اس سے ہر ریاست کے لیے ہر سال کا اوسط درجہ حرارت اور بارش اور برف کی مقدار لی گئی ہے۔ Learn Maps پچھلے 30 سالوں کے اوسط کا حساب لگاتا ہے۔"
+		},
+		"nchs-life": {},
+		"usgs-elevations": {
+			"note": "اس سے ہر ریاست کا بلند ترین مقام لیا گیا ہے۔ Learn Maps ڈینالی اور چند دوسری چوٹیوں کے لیے بعد کے سروے استعمال کرتا ہے۔"
+		},
+		"commons-state-flags": {
+			"note": "اس سے 50 ریاستوں کے پرچم لیے گئے ہیں، ہر ایک اپنی شکل میں۔ Learn Maps انہیں چھوٹی تصویروں کے طور پر دوبارہ بناتا ہے۔"
+		},
+		"country-flag-icons": {
+			"note": "اس سے پرچم لیے گئے ہیں، جو 3:2 کے تناسب سے بنے ہیں۔ اس میں صومالی لینڈ اور شمالی قبرص کے پرچم نہیں ہیں، اس لیے پرچموں کے کھیلوں میں یہ 2 جگہیں شامل نہیں ہیں۔"
+		},
+		"wpp": {},
+		"wup": {},
+		"faostat": {},
+		"fra": {},
+		"chen": {
+			"note": "Learn Maps اسے صرف تائیوان کے لیے استعمال کرتا ہے، کیونکہ FAO تائیوان کے اعداد و شمار نہیں دیتا۔"
+		},
+		"wdi": {},
+		"protected-planet": {
+			"note": "World Bank ہر ملک کی زمین کے اس حصے کا حساب لگاتا ہے اور اسے اپنے لائسنس کے تحت شائع کرتا ہے۔"
+		},
+		"faostat-crops": {},
+		"faostat-food": {},
+		"fao-sdg": {},
+		"pip": {},
+		"hdr": {},
+		"gcb": {},
+		"satpm": {},
+		"era5": {}
+	}
+}

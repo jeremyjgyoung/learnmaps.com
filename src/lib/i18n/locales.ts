@@ -29,7 +29,7 @@ export const PLANNED = [
 	{ code: 'pt', name: 'Português', tag: 'pt-BR', dir: 'ltr' },
 	{ code: 'ru', name: 'Русский', tag: 'ru', dir: 'ltr' },
 	{ code: 'id', name: 'Bahasa Indonesia', tag: 'id', dir: 'ltr' },
-	{ code: 'ur', name: 'اردو', tag: 'ur', dir: 'rtl', soon: true },
+	{ code: 'ur', name: 'اردو', tag: 'ur', dir: 'rtl' },
 	{ code: 'de', name: 'Deutsch', tag: 'de', dir: 'ltr' },
 	{ code: 'ja', name: '日本語', tag: 'ja', dir: 'ltr' }
 ] as const satisfies readonly Locale[];

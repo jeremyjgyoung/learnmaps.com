@@ -1,0 +1,285 @@
+{
+	"land-tables": {
+		"india": {
+			"example": "راجستھان",
+			"regionLabel": "زون",
+			"figuresTitle": "بھارت کی ریاستیں اور علاقے",
+			"figuresNote": "Learn Maps اس وقت بھارت کی ریاستوں اور علاقوں کے اعداد و شمار نہیں دکھاتا۔ اسے ان کا کوئی ایسا سرکاری جدول نہیں ملا جسے وہ پڑھ سکے اور جس کا حوالہ دے سکے۔ بلند ترین مقامات Wikipedia کی فہرستوں سے لیے گئے ہیں۔ تحریریں Learn Maps نے لکھی ہیں۔"
+		}
+	},
+	"land-regions": {
+		"in-north": {
+			"name": "شمال"
+		},
+		"in-central": {
+			"name": "وسط"
+		},
+		"in-east": {
+			"name": "مشرق"
+		},
+		"in-north-east": {
+			"name": "شمال مشرق"
+		},
+		"in-west": {
+			"name": "مغرب"
+		},
+		"in-south": {
+			"name": "جنوب"
+		}
+	},
+	"units": {
+		"in-jammu-and-kashmir": {
+			"name": "جموں و کشمیر",
+			"capital": "سری نگر",
+			"peak": "نون چوٹی",
+			"note": "سردیوں میں جموں"
+		},
+		"in-ladakh": {
+			"name": "لداخ",
+			"capital": "لیہہ",
+			"peak": "سالتورو کانگڑی",
+			"note": "کارگل کے ساتھ مشترکہ"
+		},
+		"in-himachal-pradesh": {
+			"name": "ہماچل پردیش",
+			"capital": "شملہ",
+			"peak": "ریو پرگیل",
+			"note": "سردیوں میں دھرم شالہ"
+		},
+		"in-punjab": {
+			"name": "پنجاب",
+			"capital": "چندی گڑھ",
+			"city": "لدھیانہ",
+			"note": "ہریانہ کے ساتھ مشترکہ"
+		},
+		"in-chandigarh": {
+			"name": "چندی گڑھ",
+			"capital": "چندی گڑھ"
+		},
+		"in-haryana": {
+			"name": "ہریانہ",
+			"capital": "چندی گڑھ",
+			"city": "فرید آباد",
+			"peak": "کروہ چوٹی",
+			"note": "پنجاب کے ساتھ مشترکہ"
+		},
+		"in-delhi": {
+			"name": "دہلی",
+			"capital": "نئی دہلی",
+			"peak": "دیہری"
+		},
+		"in-rajasthan": {
+			"name": "راجستھان",
+			"capital": "جے پور",
+			"peak": "گرو شکھر"
+		},
+		"in-uttarakhand": {
+			"name": "اتراکھنڈ",
+			"capital": "دہرادون",
+			"peak": "نندا دیوی",
+			"note": "گرمیوں میں گیرسین"
+		},
+		"in-uttar-pradesh": {
+			"name": "اتر پردیش",
+			"capital": "لکھنؤ",
+			"peak": "امسوت چوٹی"
+		},
+		"in-madhya-pradesh": {
+			"name": "مدھیہ پردیش",
+			"capital": "بھوپال",
+			"city": "اندور",
+			"peak": "دھوپ گڑھ"
+		},
+		"in-chhattisgarh": {
+			"name": "چھتیس گڑھ",
+			"capital": "رائے پور",
+			"peak": "نندی راج"
+		},
+		"in-bihar": {
+			"name": "بہار",
+			"capital": "پٹنہ",
+			"peak": "قلعہ سومیشور"
+		},
+		"in-jharkhand": {
+			"name": "جھارکھنڈ",
+			"capital": "رانچی",
+			"city": "جمشید پور",
+			"peak": "پارس ناتھ"
+		},
+		"in-west-bengal": {
+			"name": "مغربی بنگال",
+			"capital": "کولکتہ",
+			"peak": "سندکپھو"
+		},
+		"in-odisha": {
+			"name": "اڑیسہ",
+			"capital": "بھونیشور",
+			"peak": "دیومالی"
+		},
+		"in-sikkim": {
+			"name": "سکم",
+			"capital": "گنگٹوک",
+			"peak": "کنچن جنگا"
+		},
+		"in-arunachal-pradesh": {
+			"name": "اروناچل پردیش",
+			"capital": "ایٹانگر",
+			"peak": "کانگتو"
+		},
+		"in-assam": {
+			"name": "آسام",
+			"capital": "دسپور",
+			"city": "گوہاٹی"
+		},
+		"in-nagaland": {
+			"name": "ناگالینڈ",
+			"capital": "کوہیما",
+			"city": "دیماپور",
+			"peak": "کوہ سرامتی"
+		},
+		"in-manipur": {
+			"name": "منی پور",
+			"capital": "امپھال",
+			"peak": "کوہ تیمپو"
+		},
+		"in-mizoram": {
+			"name": "میزورم",
+			"capital": "آئیزول",
+			"peak": "پھونگپوئی"
+		},
+		"in-tripura": {
+			"name": "تری پورہ",
+			"capital": "اگرتلہ",
+			"peak": "بیتلنگ چھپ"
+		},
+		"in-meghalaya": {
+			"name": "میگھالیہ",
+			"capital": "شیلانگ",
+			"peak": "شیلانگ چوٹی"
+		},
+		"in-gujarat": {
+			"name": "گجرات",
+			"capital": "گاندھی نگر",
+			"city": "احمد آباد",
+			"peak": "پال گھاٹیا ڈونگر"
+		},
+		"in-dadra-and-nagar-haveli-and-daman-and-diu": {
+			"name": "دادرا و نگر حویلی اور دمن و دیو",
+			"capital": "دمن",
+			"city": "سلواسا"
+		},
+		"in-maharashtra": {
+			"name": "مہاراشٹر",
+			"capital": "ممبئی",
+			"peak": "کلسوبائی",
+			"note": "سردیوں میں ناگپور"
+		},
+		"in-goa": {
+			"name": "گوا",
+			"capital": "پنجی",
+			"city": "واسکو ڈے گاما",
+			"peak": "سونسوگور"
+		},
+		"in-telangana": {
+			"name": "تلنگانہ",
+			"capital": "حیدرآباد",
+			"peak": "ڈولی گٹا"
+		},
+		"in-andhra-pradesh": {
+			"name": "آندھرا پردیش",
+			"capital": "امراوتی",
+			"city": "وشاکھاپٹنم",
+			"peak": "ارما کونڈا"
+		},
+		"in-karnataka": {
+			"name": "کرناٹک",
+			"capital": "بنگلورو",
+			"peak": "ملیاناگیری"
+		},
+		"in-kerala": {
+			"name": "کیرالہ",
+			"capital": "ترواننت پورم",
+			"peak": "انامودی"
+		},
+		"in-tamil-nadu": {
+			"name": "تامل ناڈو",
+			"capital": "چنئی",
+			"peak": "ڈوڈابیٹا"
+		},
+		"in-puducherry": {
+			"name": "پڈوچیری",
+			"capital": "پڈوچیری"
+		},
+		"in-lakshadweep": {
+			"name": "لکشدیپ",
+			"capital": "کواراتی"
+		},
+		"in-andaman-and-nicobar-islands": {
+			"name": "جزائر انڈمان و نکوبار",
+			"capital": "سری وجے پورم",
+			"peak": "سیڈل چوٹی",
+			"note": "2024 تک اس کا نام پورٹ بلیئر تھا"
+		}
+	},
+	"unit-kinds": {
+		"Union territory": {
+			"name": "یونین علاقہ"
+		}
+	},
+	"unit-languages": {
+		"Kashmiri and Dogri": {
+			"name": "کشمیری اور ڈوگری"
+		},
+		"Ladakhi": {
+			"name": "لداخی"
+		},
+		"Punjabi": {
+			"name": "پنجابی"
+		},
+		"Bengali": {
+			"name": "بنگالی"
+		},
+		"Odia": {
+			"name": "اڑیہ"
+		},
+		"Nepali": {
+			"name": "نیپالی"
+		},
+		"Assamese": {
+			"name": "آسامی"
+		},
+		"Meitei": {
+			"name": "میتئی"
+		},
+		"Mizo": {
+			"name": "میزو"
+		},
+		"Bengali and Kokborok": {
+			"name": "بنگالی اور کوکبوروک"
+		},
+		"Khasi and Garo": {
+			"name": "کھاسی اور گارو"
+		},
+		"Gujarati": {
+			"name": "گجراتی"
+		},
+		"Marathi": {
+			"name": "مراٹھی"
+		},
+		"Konkani": {
+			"name": "کونکنی"
+		},
+		"Telugu": {
+			"name": "تیلگو"
+		},
+		"Kannada": {
+			"name": "کنڑ"
+		},
+		"Malayalam": {
+			"name": "ملیالم"
+		},
+		"Tamil": {
+			"name": "تامل"
+		}
+	}
+}
